@@ -23,7 +23,8 @@ const browser = await { chromium, firefox, webkit }[browserName].launch({
     : {}),
 });
 try {
-  const page = await browser.newPage({ colorScheme: "light" });
+  // Measure settled theme token colors; motion has its own browser fixtures.
+  const page = await browser.newPage({ colorScheme: "light", reducedMotion: "reduce" });
   await page.setContent(`
     <style>
       /* Sample token colors, not the transition from the unstyled browser button. */
