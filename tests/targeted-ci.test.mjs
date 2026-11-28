@@ -41,6 +41,25 @@ const tests = [
 ];
 
 describe("Targeted CI selection", () => {
+  it.each(["packages/mtone/src/theme.css", "packages/mtone/src/interactive.css", "apps/docs/site.css"])(
+    "adds cross-component style contracts when %s changes",
+    (path) => {
+      const contracts = ["tests/focus-unify.test.ts", "tests/styles.test.ts"];
+      const plan = makePlan([path], [...tests, ...contracts]);
+      expect(plan.docsBuild).toBe(true);
+      expect(plan.unit).toEqual(expect.arrayContaining(contracts));
+    },
+  );
+
+  it("builds shipped CSS when only its direct style contract changes", () => {
+    const path = "tests/styles.test.ts";
+    expect(makePlan([path], [...tests, path])).toMatchObject({
+      docsBuild: true,
+      unit: [path],
+      browser: [],
+    });
+  });
+
   it("checks both layouts and Splitter when the shared sidebar resize integration changes", () => {
     const layoutTests = [
       "tests/admin-layout.test.tsx", "tests/page-layout.test.tsx",

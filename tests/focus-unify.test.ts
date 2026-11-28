@@ -14,7 +14,8 @@ it('uses the Input light-blue token and a single-pixel edge for every focus outl
     }
   }
   expect(count).toBeGreaterThan(20);
-  expect(readFileSync('packages/mtone/src/styles.css', 'utf8')).toContain('--mt-focus: #93b4dc');
+  expect(readFileSync('packages/mtone/src/styles.css', 'utf8')).toContain('@import "./theme.css";');
+  expect(readFileSync('packages/mtone/src/theme.css', 'utf8')).toContain('--mt-focus: #93b4dc;');
 });
 
 it('keeps component text links and copy controls on an inset keyboard focus edge', () => {

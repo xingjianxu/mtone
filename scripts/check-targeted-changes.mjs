@@ -85,6 +85,7 @@ const aliases = {
   "tree-types": ["tree", "tree-select"],
 };
 
+const styleUnits = ["tests/focus-unify.test.ts", "tests/styles.test.ts"];
 const sharedUnits = [
   "tests/basic.test.tsx",
   "tests/input-family.test.tsx",
@@ -182,6 +183,12 @@ export function makePlan(changes, testFiles) {
   for (const path of plan.changes) {
     if (prose(path)) continue;
 
+    // These contracts span several stylesheets; component-name matching misses them.
+    if (path.endsWith(".css") &&
+        (path.startsWith("packages/mtone/src/") || path.startsWith("apps/docs/"))) {
+      add(styleUnits);
+    }
+
     if (
       path === "packages/mtone/llms.txt" ||
       path === "scripts/generate-llms.mjs"
@@ -227,6 +234,7 @@ export function makePlan(changes, testFiles) {
       build({ packageSmoke: true });
       if (!component(stem(path))) unknown(path);
     } else if (unitPattern.test(path) || browserPattern.test(path)) {
+      if (path === "tests/styles.test.ts") build({ typecheck: false });
       if (known.has(path)) add([path]);
       else {
         const family = nearestFamily(testName(path));
