@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from "react";
-import { AlertCircle, Bell, FileText, Info } from "lucide-react";
+import { AlertCircle, Bell, FileText, Info, MoreHorizontal } from "lucide-react";
 import * as M from "../../../packages/mtone/src";
 import {
   alignments,
   choice as c,
+  demoCode,
   flag as f,
+  jsxAttrs,
   number as n,
   playground as p,
   sides,
@@ -17,7 +19,7 @@ const menuItems: { key: string; label: string }[] = [
   { key: "archive", label: "归档" },
 ];
 const trigger = <M.Button>打开示例</M.Button>;
-const body = <p>这里是示例内容。设置变化后，再与预览交互查看效果。</p>;
+const body = <p>调整上方工具栏选项后，重新打开浮层即可查看效果。</p>;
 const notify = c("状态", "info", ["info", "success", "warning", "error"]);
 const side = c("位置", "bottom", sides);
 const align = c("对齐", "center", alignments);
@@ -74,7 +76,7 @@ function MenuPreview({
         ]}
         onSelect={setSelected}
       />
-      <output>{selected ? `已选择：${selected}` : ""}</output>
+      {selected && <output>已选择：{selected}</output>}
     </div>
   );
 }
@@ -87,7 +89,7 @@ function Feedback({
   return (
     <>
       {children(set)}
-      <div aria-live="polite">{msg}</div>
+      {msg && <div aria-live="polite">{msg}</div>}
     </>
   );
 }
@@ -155,7 +157,7 @@ function ToastAction({
       onClick={() =>
         toast.add({
           title: "项目文档",
-          body: "已完成模拟操作。",
+          body: "已完成操作。",
           type,
           actionProps: action ? { children: "知道了" } : undefined,
         })
@@ -187,6 +189,42 @@ function PopoverPreview({
     />
   );
 }
+function FloatingWindowPreview({
+  width,
+  height,
+  ...props
+}: Pick<
+  M.FloatingWindowProps,
+  "draggable" | "resizable" | "minimizable" | "title"
+> & {
+  width: number;
+  height: number;
+}) {
+  const [notes, setNotes] = useState("可在窗口打开时同时操作背景按钮。");
+  const [todos, setTodos] = useState(1);
+  return (
+    <div className="docs-playground-actions">
+      <M.FloatingWindow
+        {...props}
+        trigger={trigger}
+        initialSize={{ width, height }}
+      >
+        <div style={{ display: "grid", gap: 8 }}>
+          <M.Input.TextArea
+            aria-label="窗口草稿"
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            rows={3}
+          />
+          <M.Text muted>最小化再恢复后，草稿与位置均会保留。</M.Text>
+        </div>
+      </M.FloatingWindow>
+      <M.Button variant="outline" onClick={() => setTodos((c) => c + 1)}>
+        背景计数：{todos}
+      </M.Button>
+    </div>
+  );
+}
 const settings = [
   {
     value: "general",
@@ -210,6 +248,94 @@ const settings = [
     ),
   },
 ];
+
+export const popoverMenuPlayground = p(
+  "Popover.Menu",
+  {
+    triggerStyle: c("触发器", "text", [
+      ["text", "文字按钮"],
+      ["preset", "预设按钮"],
+      ["icon", "图标按钮"],
+    ]),
+    triggerMode: c("触发方式", "click", [
+      ["click", "点击"],
+      ["hover", "悬停"],
+    ]),
+    align: c("对齐", "start", ["start", "end"]),
+    nested: f("子菜单", true, true),
+    width: popupWidth,
+  },
+  ({ triggerStyle, triggerMode, align: alignVal, nested, width }) => (
+    <Feedback>
+      {(set) => (
+        <M.Popover.Menu
+          triggerMode={triggerMode}
+          align={alignVal}
+          width={width || undefined}
+          trigger={
+            triggerStyle === "text" ? (
+              "文档操作"
+            ) : triggerStyle === "preset" ? (
+              <M.Button variant="solid" preset="dropdown">
+                更多操作
+              </M.Button>
+            ) : (
+              <M.Button iconOnly aria-label="更多操作">
+                <MoreHorizontal size={15} />
+              </M.Button>
+            )
+          }
+          items={
+            nested
+              ? [
+                  ...menuItems,
+                  {
+                    key: "export",
+                    label: "导出",
+                    children: [
+                      { key: "pdf", label: "导出 PDF" },
+                      { key: "md", label: "导出 Markdown" },
+                    ],
+                  },
+                ]
+              : menuItems
+          }
+          onSelect={(key) => set(`已选择：${key}`)}
+        />
+      )}
+    </Feedback>
+  ),
+  {
+    code: ({ triggerStyle, triggerMode, align: alignVal, nested, width }) => {
+      const imports = [
+        "Popover",
+        ...(triggerStyle !== "text" ? ["Button"] : []),
+      ];
+      const extra =
+        triggerStyle === "icon"
+          ? 'import { MoreHorizontal } from "lucide-react";'
+          : "";
+      const trig =
+        triggerStyle === "text"
+          ? '"文档操作"'
+          : triggerStyle === "preset"
+            ? '{<Button variant="solid" preset="dropdown">更多操作</Button>}'
+            : '{<Button iconOnly aria-label="更多操作"><MoreHorizontal size={15} /></Button>}';
+      const attrs = jsxAttrs({
+        triggerMode: triggerMode === "click" ? undefined : triggerMode,
+        align: alignVal === "start" ? undefined : alignVal,
+        width: width || undefined,
+      });
+      return demoCode(
+        imports,
+        `return (\n  <Popover.Menu${attrs}\n    trigger=${trig}\n    items={[\n      { key: "open", label: "打开文档" },\n      { key: "copy", label: "创建副本" },${nested ? '\n      { key: "export", label: "导出", children: [{ key: "pdf", label: "导出 PDF" }] },' : ""}\n    ]}\n  />\n);`,
+        "@bixlab/mtone",
+        extra,
+      );
+    },
+  },
+);
+
 export const overlayPlaygrounds = {
   Dialog: p(
     "Dialog",
@@ -229,6 +355,19 @@ export const overlayPlaygrounds = {
         <M.Input aria-label="文档名称" defaultValue="项目文档" />
       </M.Dialog>
     ),
+    {
+      code: ({ modal, title, description, footer }) =>
+        demoCode(
+          ["Button", "Dialog", "Input"],
+          `return (\n  <Dialog${jsxAttrs({
+            title,
+            modal: modal ? undefined : "{false}",
+            description: description ? "修改项目文档信息。" : undefined,
+            trigger: "{<Button>打开示例</Button>}",
+            footer: footer ? "{<Button>保存</Button>}" : undefined,
+          })}>\n    <Input aria-label="文档名称" defaultValue="项目文档" />\n  </Dialog>\n);`,
+        ),
+    },
   ),
   Drawer: p(
     "Drawer",
@@ -245,12 +384,25 @@ export const overlayPlaygrounds = {
       <M.Drawer
         {...props}
         trigger={trigger}
-        description={description ? "不离开当前页面即可查看属性。" : undefined}
+        description={description ? "在不离开当前页面的情况下查看详情。" : undefined}
         footer={footer ? <M.Button>保存</M.Button> : undefined}
       >
         {body}
       </M.Drawer>
     ),
+    {
+      code: ({ placement, title, description, footer }) =>
+        demoCode(
+          ["Button", "Drawer"],
+          `return (\n  <Drawer${jsxAttrs({
+            title,
+            placement: placement === "right" ? undefined : placement,
+            description: description ? "在不离开当前页面的情况下查看详情。" : undefined,
+            trigger: "{<Button>打开示例</Button>}",
+            footer: footer ? "{<Button>保存</Button>}" : undefined,
+          })}>\n    <p>抽屉内容</p>\n  </Drawer>\n);`,
+        ),
+    },
   ),
   FloatingWindow: p(
     "FloatingWindow",
@@ -262,16 +414,22 @@ export const overlayPlaygrounds = {
       height: n("初始高度", 220, 150, 360, true, 10),
       title: t("标题", "浮动预览", true),
     },
-    ({ width, height, ...props }) => (
-      <M.FloatingWindow
-        {...props}
-        trigger={trigger}
-        initialSize={{ width, height }}
-      >
-        {body}
-      </M.FloatingWindow>
-    ),
-    { remountOn: ["width", "height"] },
+    (props) => <FloatingWindowPreview {...props} />,
+    {
+      remountOn: ["width", "height"],
+      code: ({ draggable, resizable, minimizable, width, height, title }) =>
+        demoCode(
+          ["Button", "FloatingWindow"],
+          `return (\n  <FloatingWindow${jsxAttrs({
+            title,
+            draggable: draggable ? undefined : "{false}",
+            resizable: resizable ? undefined : "{false}",
+            minimizable: minimizable ? undefined : "{false}",
+            initialSize: `{{ width: ${width}, height: ${height} }}`,
+            trigger: "{<Button>打开窗口</Button>}",
+          })}>\n    <p>窗口内容</p>\n  </FloatingWindow>\n);`,
+        ),
+    },
   ),
   ConfirmDialog: p(
     "ConfirmDialog",
@@ -286,13 +444,27 @@ export const overlayPlaygrounds = {
         {(set) => (
           <M.ConfirmDialog
             {...props}
-            description="只影响此演示。"
+            description="删除后无法恢复该草稿。"
             trigger={trigger}
-            onConfirm={() => set("已确认（演示）")}
+            onConfirm={() => set("已确认删除")}
           />
         )}
       </Feedback>
     ),
+    {
+      code: ({ danger, title, confirmText, cancelText }) =>
+        demoCode(
+          ["Button", "ConfirmDialog"],
+          `return (\n  <ConfirmDialog${jsxAttrs({
+            title,
+            description: "删除后无法恢复该草稿。",
+            danger,
+            confirmText: confirmText === "删除" && danger ? "删除" : confirmText,
+            cancelText: cancelText === "取消" ? undefined : cancelText,
+            trigger: "{<Button>删除草稿</Button>}",
+          })} onConfirm={() => {}} />\n);`,
+        ),
+    },
   ),
   Popconfirm: p(
     "Popconfirm",
@@ -312,8 +484,8 @@ export const overlayPlaygrounds = {
             {...props}
             trigger={trigger}
             title="归档当前文档？"
-            description="你可以稍后恢复。"
-            onConfirm={() => set("已归档（演示）")}
+            description="你可以稍后从归档中恢复。"
+            onConfirm={() => set("已归档")}
           />
         )}
       </Feedback>
@@ -329,6 +501,21 @@ export const overlayPlaygrounds = {
       unstyled: f("自定义外观", false, true),
     },
     (props) => <PopoverPreview {...props} />,
+    {
+      code: ({ side: s, align: a, width, withTitle, unstyled }) =>
+        demoCode(
+          ["Button", "Popover"],
+          `return (\n  <Popover${jsxAttrs({
+            side: s === "bottom" ? undefined : s,
+            align: a === "center" ? undefined : a,
+            width: width || undefined,
+            title: withTitle ? "项目详情" : undefined,
+            unstyled,
+            trigger: "{<Button>打开示例</Button>}",
+            content: "{<p>浮层内容</p>}",
+          })} />\n);`,
+        ),
+    },
   ),
   Tooltip: p(
     "Tooltip",
@@ -336,6 +523,12 @@ export const overlayPlaygrounds = {
       side,
       align,
       trigger: c("触发", "hover", ["hover", "focus", "click", "contextMenu"]),
+      color: c(
+        "色调",
+        "default",
+        ["default", "neutral", "blue", "green", "orange", "red", "purple"],
+        true,
+      ),
       arrow: f("箭头", true, true),
       delay: n("打开延时（ms）", 100, 0, 1000, true, 50),
       closeDelay: n("关闭延时（ms）", 0, 0, 1000, true, 50),
@@ -344,11 +537,42 @@ export const overlayPlaygrounds = {
       disabled: isDisabled,
       content: t("内容", "查看项目详情", true),
     },
-    (props) => (
-      <M.Tooltip {...props}>
+    ({ color, ...props }) => (
+      <M.Tooltip {...props} tone={color === "default" ? undefined : color}>
         <M.Button variant="outline">查看详情</M.Button>
       </M.Tooltip>
     ),
+    {
+      code: ({
+        side: s,
+        align: a,
+        trigger: tr,
+        color,
+        arrow,
+        delay,
+        closeDelay,
+        offset,
+        avoidCollisions,
+        disabled,
+        content,
+      }) =>
+        demoCode(
+          ["Button", "Tooltip"],
+          `return (\n  <Tooltip${jsxAttrs({
+            content,
+            side: s === "bottom" ? undefined : s,
+            align: a === "center" ? undefined : a,
+            trigger: tr === "hover" ? undefined : tr,
+            tone: color === "default" ? undefined : color,
+            arrow: arrow ? undefined : "{false}",
+            delay: delay === 100 ? undefined : delay,
+            closeDelay: closeDelay || undefined,
+            offset: offset === 8 ? undefined : offset,
+            avoidCollisions: avoidCollisions ? undefined : "{false}",
+            disabled,
+          })}>\n    <Button variant="outline">查看详情</Button>\n  </Tooltip>\n);`,
+        ),
+    },
   ),
   HoverCard: p(
     "HoverCard",
@@ -370,6 +594,32 @@ export const overlayPlaygrounds = {
         content={body}
       />
     ),
+    {
+      code: ({
+        side: s,
+        align: a,
+        withArrow,
+        openDelay,
+        closeDelay,
+        width,
+        disabled,
+      }) =>
+        demoCode(
+          ["Button", "HoverCard"],
+          `return (\n  <HoverCard${jsxAttrs({
+            title: "项目介绍",
+            side: s === "bottom" ? undefined : s,
+            align: a === "center" ? undefined : a,
+            withArrow: withArrow ? undefined : "{false}",
+            openDelay: openDelay === 200 ? undefined : openDelay,
+            closeDelay: closeDelay === 150 ? undefined : closeDelay,
+            width: width || undefined,
+            disabled,
+            trigger: '{<Button variant="outline">悬停看资料</Button>}',
+            content: "{<p>预览卡片内容</p>}",
+          })} />\n);`,
+        ),
+    },
   ),
   Menu: p(
     "Menu",
@@ -385,7 +635,7 @@ export const overlayPlaygrounds = {
     {
       width: popupWidth,
       nested: f("子菜单", true),
-      description: t("触发区域", "在此右键"),
+      description: t("触发区域", "在此区域点击右键"),
     },
     ({ width, nested, description }) => (
       <Feedback>
@@ -510,6 +760,17 @@ export const overlayPlaygrounds = {
       message: t("正文", "文档将在下午同步。", true),
     },
     (props) => <AlertPreview {...props} />,
+    {
+      code: ({ tone, dismissible, title, message }) =>
+        demoCode(
+          ["Alert"],
+          `return (\n  <Alert${jsxAttrs({
+            tone: tone === "info" ? undefined : tone,
+            title,
+            onClose: dismissible ? "{() => {}}" : undefined,
+          })}>\n    ${message}\n  </Alert>\n);`,
+        ),
+    },
   ),
   GlobalNotice: p(
     "GlobalNotice",
@@ -539,15 +800,24 @@ export const overlayPlaygrounds = {
             {...props}
             action={
               action ? (
-                <M.Button onClick={() => set("已触发创建操作（演示）")}>
-                  新建
-                </M.Button>
+                <M.Button onClick={() => set("已点击新建")}>新建</M.Button>
               ) : undefined
             }
           />
         )}
       </Feedback>
     ),
+    {
+      code: ({ title, description, action }) =>
+        demoCode(
+          action ? ["Button", "Empty"] : ["Empty"],
+          `return <Empty${jsxAttrs({
+            title,
+            description,
+            action: action ? "{<Button>新建</Button>}" : undefined,
+          })} />;`,
+        ),
+    },
   ),
   Skeleton: p(
     "Skeleton",
@@ -574,6 +844,10 @@ export const overlayPlaygrounds = {
     { visible: f("显示", true), label: t("读屏标签", "加载项目中") },
     ({ visible, label }) =>
       visible ? <M.Spinner label={label} /> : <M.Text muted>加载已完成</M.Text>,
+    {
+      code: ({ label }) =>
+        demoCode(["Spinner"], `return <Spinner${jsxAttrs({ label })} />;`),
+    },
   ),
   LoadingOverlay: p(
     "LoadingOverlay",
@@ -598,6 +872,20 @@ export const overlayPlaygrounds = {
         <M.Button>保存更改</M.Button>
       </div>
     ),
+    {
+      code: ({ visible, opacity, blur, radius, label, custom }) =>
+        demoCode(
+          custom ? ["LoadingOverlay", "Text"] : ["LoadingOverlay"],
+          `return (\n  <div style={{ position: "relative", minHeight: 120 }}>\n    <LoadingOverlay${jsxAttrs({
+            visible,
+            opacity: opacity === 0.65 ? undefined : opacity,
+            blur: blur || undefined,
+            radius: radius === 6 ? undefined : radius,
+            label,
+            loader: custom ? "{<Text>正在更新…</Text>}" : undefined,
+          })} />\n    <p>受遮罩保护的区域</p>\n  </div>\n);`,
+        ),
+    },
   ),
   Result: p(
     "Result",
@@ -613,7 +901,7 @@ export const overlayPlaygrounds = {
       ]),
       actions: f("操作按钮", true),
       title: t("标题", "操作结果", true),
-      subTitle: t("说明", "此示例可切换不同结果。", true),
+      subTitle: t("说明", "可在工具栏切换不同状态。", true),
       custom: f("自定义图标", false, true),
     },
     ({ actions, custom, ...props }) => (
@@ -624,13 +912,33 @@ export const overlayPlaygrounds = {
             icon={custom ? <AlertCircle size={36} /> : undefined}
             extra={
               actions ? (
-                <M.Button onClick={() => set("已继续（演示）")}>继续</M.Button>
+                <M.Button onClick={() => set("已点击继续")}>继续</M.Button>
               ) : undefined
             }
           />
         )}
       </Feedback>
     ),
+    {
+      code: ({ status, actions, title, subTitle, custom }) => {
+        const imports = ["Result", ...(actions ? ["Button"] : [])];
+        const extra = custom
+          ? 'import { AlertCircle } from "lucide-react";'
+          : "";
+        return demoCode(
+          imports,
+          `return <Result${jsxAttrs({
+            status,
+            title,
+            subTitle,
+            icon: custom ? "{<AlertCircle size={36} />}" : undefined,
+            extra: actions ? "{<Button>继续</Button>}" : undefined,
+          })} />;`,
+          "@bixlab/mtone",
+          extra,
+        );
+      },
+    },
   ),
   ToastProvider: p(
     "ToastProvider",

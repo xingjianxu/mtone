@@ -58,38 +58,29 @@ try {
       await topbarStage.locator(".mt-page-layout").evaluate((layout) => layout.style.getPropertyValue("--mt-page-layout-max-width")),
       "720px",
     );
-    await settings.press("Escape");
-    await topbarStage.getByRole("button", { name: "重置" }).click();
-    await expect(topbarStage.getByRole("tablist")).toBeVisible();
-    await expect(topbarStage.getByRole("complementary", { name: "资料分类" })).toBeVisible();
-
-    const heading = page.getByRole("heading", {
-      name: "跨部门协同与项目交付记录",
-      exact: true,
-      level: 3,
-    });
-    const stage = page.locator(".component-demo-stage").filter({ has: heading });
-    await expect(heading).toBeVisible();
-    const geometry = await stage.locator(".mt-page-layout").evaluate((layout) => {
-      const stage = layout.closest(".component-demo-stage");
-      const styles = getComputedStyle(stage);
-      const left = stage.getBoundingClientRect().left + stage.clientLeft;
+    const geometry = await topbarStage.locator(".mt-page-layout").evaluate((layout) => {
+      const preview = layout.closest(".docs-playground-preview");
+      const styles = getComputedStyle(preview);
+      const left = preview.getBoundingClientRect().left + preview.clientLeft;
       const start = left + parseFloat(styles.paddingLeft);
-      const end = left + stage.clientWidth - parseFloat(styles.paddingRight);
+      const end = left + preview.clientWidth - parseFloat(styles.paddingRight);
       const { left: layoutLeft, right: layoutRight, width } = layout.getBoundingClientRect();
       return {
         available: end - start,
         centerOffset: (layoutLeft + layoutRight - start - end) / 2,
         fits: layout.scrollWidth <= Math.ceil(width) &&
-          stage.scrollWidth <= stage.clientWidth &&
+          preview.scrollWidth <= preview.clientWidth &&
           document.documentElement.scrollWidth <= innerWidth,
         width,
       };
     });
     const message = JSON.stringify({ viewport, ...geometry });
-    assert(viewport === 1440 ? geometry.available > 520 : geometry.available < 520, message);
-    assert(Math.abs(geometry.width - Math.min(520, geometry.available)) < 1, message);
+    assert(Math.abs(geometry.width - Math.min(720, geometry.available)) < 1, message);
     assert(Math.abs(geometry.centerOffset) < 1 && geometry.fits, message);
+    await settings.press("Escape");
+    await topbarStage.getByRole("button", { name: "重置" }).click();
+    await expect(topbarStage.getByRole("tablist")).toBeVisible();
+    await expect(topbarStage.getByRole("complementary", { name: "资料分类" })).toBeVisible();
 
     const sidebar = page.getByRole("complementary", { name: "资料分类" });
     const sidebarStage = page.locator(".component-demo-stage").filter({ has: sidebar });

@@ -186,6 +186,7 @@ function ComponentPage({ doc, section }: { doc: ComponentDoc; section?: string }
   return (
     <>
       <h1>{doc.name}</h1>
+      <p className="lead">{doc.description}</p>
       <ImportLine key={reference.name} code={importCode} name={reference.name} />
       <aside className="component-outline">
         <M.TableOfContents
@@ -255,7 +256,9 @@ function ComponentPage({ doc, section }: { doc: ComponentDoc; section?: string }
                 </tr>)}</tbody>
               </table>
             </div>
-            <ul className="notes">{child.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>
+            {child.notes.length > 0 && (
+              <ul className="notes">{child.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>
+            )}
           </section>
         );
       })}
@@ -277,47 +280,42 @@ function Start() {
   return (
     <>
       <div className="eyebrow">GETTING STARTED</div>
-      <h1>从一个组件开始。</h1>
-      <p className="lead">有样式的组件，无需复制源码，也不用配置 Tailwind。</p>
+      <h1>快速开始</h1>
+      <p className="lead">开箱即用的 React 组件库，安装并导入样式即可使用，无需配置 Tailwind 或复制源码。</p>
       <section>
         <h2>安装</h2>
         <p>
-          正式版本通过 npm 发布。安装一个包即可使用全部组件，不需要逐个添加组件源码。
+          通过 npm 安装主包即可使用全部内置组件（要求 React 与 ReactDOM ^19.2.0，提供 ESM 与 TypeScript 类型）。
         </p>
-        <CodeBlock
-          code={
-            "npm install @bixlab/mtone"
-          }
-        />
-        <p>
-          宿主项目需要 React 与 ReactDOM ^19.2.0。组件包为 ESM，包含 TypeScript
-          类型。
-        </p>
+        <CodeBlock code={"npm install @bixlab/mtone"} />
       </section>
       <section>
-        <h2>导入样式与组件</h2>
+        <h2>引入样式与组件</h2>
         <CodeBlock
           code={
             'import { Button, MtoneProvider } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function App() {\n  return (\n    <MtoneProvider locale="zh">\n      <Button onClick={() => console.log("create")}>新建文档</Button>\n    </MtoneProvider>\n  );\n}'
           }
         />
-        <p>样式只需导入一次。简单组件无需 Provider，使用默认中文与 32px 控件基准。</p>
+        <p>全局导入一次样式即可。组件默认使用中文与 32px 单行控件基准，需要切换主题、语言或自定义变量时再包裹 <code>MtoneProvider</code>。</p>
       </section>
       <section id="ai-coding">
-        <h2>与 AI 一起编程</h2>
-        <p><a href={llmsHref} target="_blank" rel="noopener noreferrer">打开 llms.txt</a>，将内容提供给支持文件或网页上下文的 AI 编程工具。它包含安装方式、组件入口、重要 API、示例与文档链接。</p>
+        <h2>配合 AI 编程</h2>
+        <p>
+          <a href={llmsHref} target="_blank" rel="noopener noreferrer">查看 llms.txt</a>
+          ，将其作为上下文提供给 AI 编程工具，其中汇总了安装方式、组件导出、常用属性与示例。
+        </p>
         <CodeBlock code={'先读取 node_modules/@bixlab/mtone/llms.txt 和 dist/index.d.ts。使用已安装版本的 mtone 组件实现一个设置页，导入 styles.css，复用组件，不猜测其他 UI 库的 API。最后执行类型检查并验证键盘交互。'} />
-        <p>从 npm 安装的 @bixlab/mtone 自 0.6.0 起包含此文件，可在 <code>node_modules/@bixlab/mtone/llms.txt</code> 读取。</p>
-        <p>网站文件跟随仓库 master，可能领先 npm。优先使用已安装包中的文件和类型声明；llms.txt 不会被所有 AI 工具自动读取，也不能代替完整类型、测试或后端实现。</p>
+        <p>
+          自 0.6.0 起，npm 包已内置 <code>node_modules/@bixlab/mtone/llms.txt</code>。由于文档站跟随仓库最新主分支，使用 AI 辅助开发时请优先读取已安装包内的 <code>llms.txt</code> 和 <code>dist/index.d.ts</code>。
+        </p>
       </section>
       <section>
-        <h2>你会获得什么</h2>
+        <h2>包含范围</h2>
         <p>
-          Base UI 交互逻辑、Lucide 图标、预编译 Tailwind
-          样式，以及全部非编辑器组件。表格、树和上传提供基础能力；具体限制写在对应组件页。
+          基于 Base UI、Lucide 图标与预编译样式提供常用交互组件。表格、树、上传等组件的具体能力边界详见各自组件页。
         </p>
         <M.Alert title="范围说明">
-          不包含块编辑器、后端接口或数据库。上传需接入你的服务；演示不会发送文件。
+          主包不包含块编辑器（独立发布为 @bixlab/mtone-blockeditor）、后端接口或持久化存储；上传与表单提交需由应用接入自己的服务。
         </M.Alert>
       </section>
     </>
@@ -327,35 +325,30 @@ function Theme() {
   return (
     <>
       <div className="eyebrow">THEMING & STYLES</div>
-      <h1>安静的界面，一致的细节。</h1>
+      <h1>主题与样式</h1>
       <p className="lead">
-        通过 Provider 与 CSS 变量调整主题，而不是逐个覆盖组件。
+        通过 Provider、主题预设与语义 CSS 变量统一调整外观，无需逐个覆盖组件样式。
       </p>
       <section>
-        <h2>主题与控件尺寸</h2>
-        <p className="theme-release-note">
-          当前文档预览统一 32px 控件基准，移除了密度切换；已安装版本请以包内类型声明为准。
-        </p>
+        <h2>明暗模式与主题变量</h2>
         <CodeBlock
           code={
             '<MtoneProvider\n  locale="zh"\n  theme="system"\n  tokens={{ "--mt-primary": "#466751", "--mt-radius": "6px" }}\n>\n  <main style={{ background: "var(--mt-bg)" }}>\n    <Button>保存</Button>\n  </main>\n</MtoneProvider>'
           }
         />
         <p>
-          <code>theme</code> 支持 <code>light</code>、<code>dark</code> 和 <code>system</code>。
-          应用未指定时保持浅色；<code>system</code> 实时跟随设备设置，不用刷新。
-          下拉菜单、弹窗和通知继承所在作用域的主题，可用 <code>MtoneScope</code> 局部覆盖。
-          <code>themePreset</code> 定义配色与间距，<code>theme</code> 选择明暗模式。
-          Provider 不绘制应用画布，需要时在应用自己的容器上使用 <code>background: var(--mt-bg)</code>。
+          <code>theme</code> 支持 <code>light</code>、<code>dark</code> 与 <code>system</code>（实时跟随系统设置）；未指定时默认浅色。
+          <code>themePreset</code> 决定配色与圆角间距，默认采用「澄蓝」，也可切回「原调」或传入自定义预设。
+          弹窗、下拉菜单等浮层会自动继承所属作用域的主题。Provider 本身不填充页面背景，可在应用容器上使用 <code>background: var(--mt-bg)</code>。
         </p>
         <p>
-          文档站和应用示例默认跟随系统，也可在顶部手动切换；所选主题会记住。
-          默认单行控件统一采用 32px 基准高度，不再区分密度。升级时移除 Provider 上的 density 属性；独立 size 变体与 CSS 变量定制仍可使用。
+          所有单行控件默认采用统一的 32px 基准高度，可按需使用组件自身的 <code>size</code> 变体或覆盖 CSS 变量。
         </p>
       </section>
       <ThemePlayground />
       <section>
-        <h2>同页使用不同明暗模式</h2>
+        <h2>同页混用明暗区域</h2>
+        <p>使用 <code>MtoneScope</code> 为页面中的局部区域指定独立的明暗模式或预设。</p>
         <div className="theme-samples">
           {(["light", "dark"] as const).map((theme) => (
             <M.MtoneScope key={theme} theme={theme} className="theme-sample">
@@ -372,21 +365,14 @@ function Theme() {
         <CodeBlock code={'<MtoneScope theme="dark">\n  <Button variant="solid">保存</Button>\n</MtoneScope>'} />
       </section>
       <ThemeTokens />
-      <p>需要指定色相，而不是改变组件状态？查看<a className="docs-inline-link" href={colorPresetsHref}>颜色预设</a>。</p>
+      <p>需要为指示线或点缀元素直接选择色相？查看<a className="docs-inline-link" href={colorPresetsHref}>颜色预设</a>。</p>
       <section>
-        <h2>宿主样式与无障碍</h2>
+        <h2>样式边界与无障碍</h2>
         <ul className="notes">
-          <li>不导出全局 Tailwind Preflight，也不重置宿主标题与正文。</li>
-          <li>
-            优先用 tokens 调整样式；任意 Tailwind utility 的覆盖优先级不作保证。
-          </li>
-          <li>
-            浮层 z-index 为 1200–1300，需与应用自身层级协调；这不是 Shadow DOM
-            隔离。
-          </li>
-          <li>
-            图标按钮需要 aria-label；输入应有可访问标签。保留可见焦点样式。
-          </li>
+          <li>不导出全局 CSS Reset，不会影响宿主页面已有的标题与正文排版。</li>
+          <li>优先通过 <code>tokens</code> 或语义 CSS 变量定制样式，避免依赖不稳定的内部类名覆盖。</li>
+          <li>浮层默认 <code>z-index</code> 位于 1200–1300 区间，请与应用自身层级协调。</li>
+          <li>纯图标按钮请提供 <code>aria-label</code>，输入框提供可见或无障碍标签，并保留键盘焦点样式。</li>
         </ul>
       </section>
     </>
@@ -552,7 +538,7 @@ function DocsBody() {
                 active={route.kind === "gallery"}
                 icon={<Layers size={15} aria-hidden="true" />}
               >
-                Component gallery
+                组件总览
               </M.NavItem>
               <M.NavItem href="./showcase.html" target="_blank" rel="noopener noreferrer" icon={<Layers size={15} aria-hidden="true" />}>
                 应用示例
@@ -588,19 +574,18 @@ function DocsBody() {
           <main id="main-content" tabIndex={-1}>
             {route.kind === "gallery" ? (
               <>
-                <div className="eyebrow">THE COMPONENT COLLECTION</div>
-                <h1>为内容留出空间。</h1>
+                <div className="eyebrow">COMPONENT GALLERY</div>
+                <h1>组件总览</h1>
                 <p className="lead">
-                  从基础操作到复杂信息，探索 mtone
-                  的真实组件。选择一个组件，查看示例、代码和 API。
+                  按分类浏览全部组件，进入任意组件页即可通过交互工具栏试调参数、查看代码与 API。
                 </p>
                 <div className="intro-actions">
                   <a className="primary-link" href="#/start">
-                    开始使用 <ArrowRight size={15} />
+                    快速开始 <ArrowRight size={15} />
                   </a>
-                  <a href="./showcase.html" target="_blank" rel="noopener noreferrer">探索应用示例 <ArrowRight size={15} /></a>
+                  <a href="./showcase.html" target="_blank" rel="noopener noreferrer">查看应用示例 <ArrowRight size={15} /></a>
                   <span>
-                    {componentDocs.length} 个文档条目
+                    共 {componentDocs.length} 个组件与子组件
                   </span>
                 </div>
                 <div className="gallery-filter">

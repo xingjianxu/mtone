@@ -4,14 +4,15 @@ import {
   Folder,
   Home,
   Plus,
-  Search,
   Settings,
   Terminal,
 } from "lucide-react";
 import * as M from "../../../packages/mtone/src";
 import {
   choice as c,
+  demoCode,
   flag as f,
+  jsxAttrs,
   number as n,
   playground as p,
   sides,
@@ -65,8 +66,14 @@ const panelSize = c("标签尺寸", "md", sizes);
 
 function TabsPreview({
   showIcons,
+  showExtra,
+  indicatorColor,
   ...props
-}: Omit<M.TabsProps, "items"> & { showIcons: boolean }) {
+}: Omit<M.TabsProps, "items" | "indicatorColor"> & {
+  showIcons: boolean;
+  showExtra: boolean;
+  indicatorColor: "default" | M.MtoneAccent;
+}) {
   const [items, setItems] = useState(tabItems);
   const [active, setActive] = useState("overview");
   return (
@@ -75,19 +82,21 @@ function TabsPreview({
       label="项目页面"
       value={active}
       onValueChange={setActive}
+      indicatorColor={indicatorColor === "default" ? undefined : indicatorColor}
+      extraEnd={showExtra ? action : undefined}
       items={items.map((item) => ({
         ...item,
         icon: showIcons ? item.icon : undefined,
       }))}
-      onEdit={(action, key) => {
-        if (action === "add") {
+      onEdit={(editAction, key) => {
+        if (editAction === "add") {
           const next = String(Date.now());
           setItems((list) => [
             ...list,
             {
               value: next,
               label: "新标签",
-              icon: <FileTextIcon />,
+              icon: <BookOpen size={14} />,
               content: <p>草稿</p>,
             },
           ]);
@@ -105,9 +114,6 @@ function TabsPreview({
       }
     />
   );
-}
-function FileTextIcon() {
-  return <BookOpen size={14} />;
 }
 function ActiveNav({
   divider,
@@ -176,6 +182,25 @@ export const layoutPlaygrounds = {
         extra={extra ? action : undefined}
       />
     ),
+    {
+      code: ({ breadcrumbs: withBreadcrumb, center, extra, status, as }) => {
+        const imports = ["Topbar"];
+        if (withBreadcrumb) imports.push("Breadcrumb");
+        if (center) imports.push("Input");
+        if (status) imports.push("Tag");
+        if (extra) imports.push("Button");
+        const attrs = jsxAttrs({
+          as: as === "header" ? undefined : as,
+          breadcrumb: withBreadcrumb
+            ? '{<Breadcrumb items={[{ label: "工作区" }, { label: "项目文档" }]} />}'
+            : undefined,
+          center: center ? '{<Input.Search aria-label="搜索项目" />}' : undefined,
+          status: status ? '{<Tag tone="green">已保存</Tag>}' : undefined,
+          extra: extra ? "{<Button size=\"sm\">新建</Button>}" : undefined,
+        });
+        return demoCode(imports, `return <Topbar${attrs} />;`);
+      },
+    },
   ),
   Toolbar: p(
     "Toolbar",
@@ -188,34 +213,61 @@ export const layoutPlaygrounds = {
       search: f("搜索", true),
       start: f("左侧筛选", true, true),
       end: f("右侧操作", true, true),
+      narrow: f("模拟窄容器", false, true),
     },
-    ({ start, end, search, ...props }) => (
-      <M.Toolbar
-        {...props}
-        aria-label="文档工具栏"
-        search={search ? <M.Input.Search aria-label="搜索文档" /> : undefined}
-        start={
-          start ? (
-            <M.Select
-              label="筛选状态"
-              options={[
-                { value: "all", label: "全部" },
-                { value: "done", label: "完成" },
-              ]}
-              defaultValue="all"
-            />
-          ) : undefined
-        }
-        end={
-          end ? (
-            <M.ButtonGroup connected>
-              <M.Button>导出</M.Button>
-              <M.Button>更多</M.Button>
-            </M.ButtonGroup>
-          ) : undefined
-        }
-      />
+    ({ start, end, search, narrow, ...props }) => (
+      <div style={narrow ? { maxWidth: 360 } : undefined}>
+        <M.Toolbar
+          {...props}
+          aria-label="文档工具栏"
+          search={search ? <M.Input.Search aria-label="搜索文档" /> : undefined}
+          start={
+            start ? (
+              <M.Select
+                label="筛选状态"
+                options={[
+                  { value: "all", label: "全部" },
+                  { value: "done", label: "完成" },
+                ]}
+                defaultValue="all"
+              />
+            ) : undefined
+          }
+          end={
+            end ? (
+              <M.ButtonGroup connected>
+                <M.Button>导出</M.Button>
+                <M.Button>更多</M.Button>
+              </M.ButtonGroup>
+            ) : undefined
+          }
+        />
+      </div>
     ),
+    {
+      code: ({ background, controlStyle, search, start, end }) => {
+        const imports = ["Toolbar"];
+        if (search) imports.push("Input");
+        if (start) imports.push("Select");
+        if (end) imports.push("Button", "ButtonGroup");
+        const attrs = jsxAttrs({
+          "aria-label": "文档工具栏",
+          background: background === "gray" ? undefined : background,
+          controlStyle:
+            background === "white" || controlStyle === "borderless"
+              ? undefined
+              : controlStyle,
+          search: search ? '{<Input.Search aria-label="搜索文档" />}' : undefined,
+          start: start
+            ? '{<Select label="筛选状态" options={[{ value: "all", label: "全部" }, { value: "done", label: "完成" }]} defaultValue="all" />}'
+            : undefined,
+          end: end
+            ? "{<ButtonGroup connected><Button>导出</Button><Button>更多</Button></ButtonGroup>}"
+            : undefined,
+        });
+        return demoCode(imports, `return <Toolbar${attrs} />;`);
+      },
+    },
   ),
   Container: p(
     "Container",
@@ -243,6 +295,19 @@ export const layoutPlaygrounds = {
         </M.Container>
       </div>
     ),
+    {
+      code: ({ width, paddingInline }) => {
+        const maxWidth = /^[0-9]+$/.test(width) ? Number(width) : width;
+        const attrs = jsxAttrs({
+          maxWidth,
+          paddingInline: paddingInline === 16 ? undefined : paddingInline,
+        });
+        return demoCode(
+          ["Container"],
+          `return (\n  <Container${attrs}>\n    内容在父容器中居中，并受最大宽度限制。\n  </Container>\n);`,
+        );
+      },
+    },
   ),
   Panel: p(
     "Panel",
@@ -302,7 +367,32 @@ export const layoutPlaygrounds = {
         </M.Splitter>
       </div>
     ),
-    { remountOn: ["orientation"] },
+    {
+      remountOn: ["orientation"],
+      code: ({
+        orientation,
+        bordered,
+        separatorBordered,
+        separatorVariant,
+        disabled,
+        lazy,
+        collapsible,
+      }) => {
+        const attrs = jsxAttrs({
+          orientation: orientation === "horizontal" ? undefined : orientation,
+          bordered: bordered ? undefined : "{false}",
+          separatorBordered: separatorBordered ? undefined : "{false}",
+          separatorVariant:
+            separatorVariant === "default" ? undefined : separatorVariant,
+          disabled,
+          lazy,
+        });
+        return demoCode(
+          ["Splitter"],
+          `return (\n  <div style={{ height: 210 }}>\n    <Splitter${attrs}>\n      <Splitter.Panel defaultSize="34%" min={54} label="侧栏"${jsxAttrs({ collapsible })}>侧栏</Splitter.Panel>\n      <Splitter.Panel min={70} label="主内容">主内容</Splitter.Panel>\n    </Splitter>\n  </div>\n);`,
+        );
+      },
+    },
   ),
   SectionGroup: p(
     "SectionGroup",
@@ -328,6 +418,15 @@ export const layoutPlaygrounds = {
         </M.SectionGroup.Section>
       </M.SectionGroup>
     ),
+    {
+      code: ({ dividers, actions, heading }) => {
+        const imports = ["SectionGroup", "Switch", ...(actions ? ["Button"] : [])];
+        return demoCode(
+          imports,
+          `return (\n  <SectionGroup${jsxAttrs({ dividers: dividers ? undefined : "{false}" })}>\n    <SectionGroup.Section title="常规"${jsxAttrs({ headingLevel: heading === "3" ? undefined : Number(heading), actions: actions ? '{<Button size="sm">新建</Button>}' : undefined })}>\n      项目名称与工作区信息\n    </SectionGroup.Section>\n    <SectionGroup.Section title="通知">\n      <Switch label="接收更新" />\n    </SectionGroup.Section>\n  </SectionGroup>\n);`,
+        );
+      },
+    },
   ),
   Sidebar: p(
     "Sidebar",
@@ -384,6 +483,7 @@ export const layoutPlaygrounds = {
       active: f("选中", true),
       disabled: f("禁用"),
       icon: f("前置图标", true),
+      asLink: f("链接模式", false, true),
       visibility: c(
         "右侧按钮",
         "hover",
@@ -397,44 +497,74 @@ export const layoutPlaygrounds = {
       hasActions: f("显示右侧按钮", true, true),
       label: t("标签", "项目文档", true),
     },
-    ({ icon, visibility, hasActions, label, ...props }) => (
-      <div style={{ maxWidth: 290 }}>
-        <M.NavItem
-          {...props}
-          icon={icon ? <Folder size={15} /> : undefined}
-          actions={
-            hasActions
-              ? {
-                  visibility,
-                  content: (
-                    <M.Button
-                      variant="ghost"
-                      size="sm"
-                      iconOnly
-                      aria-label="新建文档"
-                    >
-                      <Plus size={14} />
-                    </M.Button>
-                  ),
-                }
-              : undefined
-          }
-        >
-          {label}
-        </M.NavItem>
-      </div>
-    ),
+    ({ icon, asLink, visibility, hasActions, label, ...props }) => {
+      const common = {
+        ...props,
+        icon: icon ? <Folder size={15} /> : undefined,
+        actions: hasActions
+          ? {
+              visibility,
+              content: (
+                <M.Button
+                  variant="ghost"
+                  size="sm"
+                  iconOnly
+                  aria-label="新建文档"
+                >
+                  <Plus size={14} />
+                </M.Button>
+              ),
+            }
+          : undefined,
+      };
+      return (
+        <div style={{ maxWidth: 290 }}>
+          {asLink ? (
+            <M.NavItem {...common} href="#/components/NavItem">
+              {label}
+            </M.NavItem>
+          ) : (
+            <M.NavItem {...common}>{label}</M.NavItem>
+          )}
+        </div>
+      );
+    },
+    {
+      code: ({ active, disabled, icon, asLink, visibility, hasActions, label }) => {
+        const imports = ["NavItem", ...(hasActions ? ["Button"] : [])];
+        const icons = [...(icon ? ["Folder"] : []), ...(hasActions ? ["Plus"] : [])];
+        const extra = icons.length
+          ? `import { ${icons.join(", ")} } from "lucide-react";`
+          : "";
+        const attrs = jsxAttrs({
+          active,
+          disabled,
+          href: asLink ? "#/docs" : undefined,
+          icon: icon ? "{<Folder size={15} />}" : undefined,
+          actions: hasActions
+            ? `{{ visibility: "${visibility}", content: <Button variant="ghost" size="sm" iconOnly aria-label="新建文档"><Plus size={14} /></Button> }}`
+            : undefined,
+        });
+        return demoCode(
+          imports,
+          `return <NavItem${attrs}>${label}</NavItem>;`,
+          "@bixlab/mtone",
+          extra,
+        );
+      },
+    },
   ),
   NavSubmenu: p(
     "NavSubmenu",
     {
       initial: f("初始展开", true),
+      collapsedRail: f("侧栏图标模式"),
       disabled: f("禁用"),
-      icon: f("图标", true),
+      icon: f("图标", true, true),
       label: t("标签", "项目资料", true),
     },
-    ({ initial, icon, ...props }) => (
-      <div style={{ maxWidth: 290 }}>
+    ({ initial, collapsedRail, icon, ...props }) => {
+      const submenu = (
         <M.NavSubmenu
           {...props}
           defaultExpanded={initial}
@@ -443,8 +573,22 @@ export const layoutPlaygrounds = {
           <M.NavItem active>快速开始</M.NavItem>
           <M.NavItem>发布记录</M.NavItem>
         </M.NavSubmenu>
-      </div>
-    ),
+      );
+      return collapsedRail ? (
+        <M.Sidebar
+          collapsible
+          collapsed
+          style={{
+            border: "1px solid var(--mt-border)",
+            borderRadius: 6,
+          }}
+        >
+          {submenu}
+        </M.Sidebar>
+      ) : (
+        <div style={{ maxWidth: 290 }}>{submenu}</div>
+      );
+    },
     { remountOn: ["initial"] },
   ),
   Breadcrumb: p(
@@ -453,9 +597,13 @@ export const layoutPlaygrounds = {
       separator: c("分隔符", "/", ["/", "›", "→"]),
       icons: f("图标", true),
       menu: f("下拉菜单", true),
+      splitAction: {
+        ...f("链接与菜单分离", false, true),
+        disabled: (o) => !o.menu,
+      },
       disabled: f("禁用导航项", false, true),
     },
-    ({ separator, icons, menu, disabled }) => (
+    ({ separator, icons, menu, splitAction, disabled }) => (
       <M.Breadcrumb
         separator={separator}
         items={[
@@ -467,6 +615,7 @@ export const layoutPlaygrounds = {
           },
           {
             label: "知识库",
+            href: splitAction ? "#/components/Breadcrumb" : undefined,
             icon: icons ? <Folder size={14} /> : undefined,
             menu: menu
               ? {
@@ -481,6 +630,18 @@ export const layoutPlaygrounds = {
         ]}
       />
     ),
+    {
+      code: ({ separator, icons, menu, splitAction, disabled }) => {
+        const extra = icons ? 'import { Folder, Home } from "lucide-react";' : "";
+        const sep = separator === "/" ? undefined : separator;
+        return demoCode(
+          ["Breadcrumb"],
+          `return (\n  <Breadcrumb${jsxAttrs({ separator: sep })}\n    items={[\n      { label: "主页", href: "#/"${icons ? ", icon: <Home size={14} />" : ""}${disabled ? ", disabled: true" : ""} },\n      { label: "知识库"${splitAction ? ', href: "#/docs"' : ""}${icons ? ", icon: <Folder size={14} />" : ""}${menu ? ', menu: { items: [{ key: "overview", label: "概览" }, { key: "project", label: "项目" }] }' : ""} },\n      { label: "组件文档" },\n    ]}\n  />\n);`,
+          "@bixlab/mtone",
+          extra,
+        );
+      },
+    },
   ),
   Tabs: p(
     "Tabs",
@@ -488,6 +649,25 @@ export const layoutPlaygrounds = {
       variant: c("外观", "line", ["line", "card", "editable-card", "attached"]),
       size: panelSize,
       placement: c("标签位置", "top", ["top", "bottom", "start", "end"]),
+      indicatorColor: {
+        ...c(
+          "指示线颜色",
+          "default",
+          [
+            ["default", "默认"],
+            ["blue", "蓝色"],
+            ["green", "绿色"],
+            ["orange", "橙色"],
+            ["red", "红色"],
+            ["purple", "紫色"],
+            ["teal", "青色"],
+            ["coral", "珊瑚色"],
+          ],
+          true,
+        ),
+        when: (o) => o.variant === "line",
+      },
+      showExtra: f("右侧附加操作", false, true),
       centered: f("居中", false, true),
       gap: n("标签间距", 6, 0, 18, true),
       activateOnFocus: f("聚焦即激活", false, true),
@@ -500,6 +680,43 @@ export const layoutPlaygrounds = {
       },
     },
     (props) => <TabsPreview {...props} />,
+    {
+      code: ({
+        variant,
+        size,
+        placement,
+        indicatorColor,
+        showExtra,
+        centered,
+        gap,
+        activateOnFocus,
+        destroyOnHidden,
+        reorderable,
+        hideAdd,
+      }) => {
+        const imports = ["Tabs", ...(showExtra ? ["Button"] : [])];
+        const attrs = jsxAttrs({
+          variant: variant === "line" ? undefined : variant,
+          size: size === "md" ? undefined : size,
+          placement: placement === "top" ? undefined : placement,
+          indicatorColor:
+            variant === "line" && indicatorColor !== "default"
+              ? indicatorColor
+              : undefined,
+          extraEnd: showExtra ? '{<Button size="sm">新建</Button>}' : undefined,
+          centered,
+          gap: gap === 6 ? undefined : gap,
+          activateOnFocus,
+          destroyOnHidden,
+          reorderable,
+          hideAdd: variant === "editable-card" ? hideAdd : false,
+        });
+        return demoCode(
+          imports,
+          `return (\n  <Tabs${attrs}\n    items={[\n      { value: "overview", label: "概览", content: "项目进展与待办事项" },\n      { value: "docs", label: "文档", content: "会议纪要与交付文档" },\n    ]}\n  />\n);`,
+        );
+      },
+    },
   ),
   AppLayout: p(
     "AppLayout",
@@ -539,9 +756,10 @@ export const layoutPlaygrounds = {
       sidebarResize: f("拖拽调宽"),
       fullHeight: f("充满所在区域", true, true),
       notice: f("常驻提醒", false, true),
+      footer: f("底部栏", false, true),
       width: n("侧栏宽度", 185, 115, 280, true, 5),
     },
-    ({ collapsible, notice, width, fullHeight, ...props }) => (
+    ({ collapsible, notice, footer, width, fullHeight, ...props }) => (
       <div style={{ blockSize: fullHeight ? 280 : undefined }}>
         <M.AdminLayout
           key={width}
@@ -569,6 +787,7 @@ export const layoutPlaygrounds = {
             <M.AdminLayout.Content as="section">
               {workspace}
             </M.AdminLayout.Content>
+            {footer && <M.AdminLayout.Footer>v1.0 · 工作区正常</M.AdminLayout.Footer>}
           </M.AdminLayout>
         </M.AdminLayout>
       </div>
@@ -582,6 +801,18 @@ export const layoutPlaygrounds = {
       enabled: f("开启吸附", true),
     },
     (props) => <AffixPreview {...props} />,
+    {
+      code: ({ side, offset }) => {
+        const attr =
+          side === "top"
+            ? `offsetTop={${offset}}`
+            : `offsetBottom={${offset}}`;
+        return demoCode(
+          ["Affix", "Button"],
+          `return (\n  <Affix ${attr}>\n    <Button>新建文档</Button>\n  </Affix>\n);`,
+        );
+      },
+    },
   ),
   Divider: p(
     "Divider",
@@ -589,9 +820,18 @@ export const layoutPlaygrounds = {
       orientation: c("方向", "horizontal", ["horizontal", "vertical"]),
       variant: c("线型", "solid", ["solid", "dashed", "dotted"]),
       size: c("粗细", "medium", ["small", "medium", "large"]),
-      titlePlacement: c("标题位置", "center", ["start", "center", "end"], true),
-      plain: f("常规字重", false, true),
-      label: t("标题", "分组", true),
+      titlePlacement: {
+        ...c("标题位置", "center", ["start", "center", "end"], true),
+        when: (o) => o.orientation === "horizontal",
+      },
+      plain: {
+        ...f("常规字重", false, true),
+        when: (o) => o.orientation === "horizontal",
+      },
+      label: {
+        ...t("标题", "分组", true),
+        when: (o) => o.orientation === "horizontal",
+      },
     },
     ({ label, ...props }) =>
       props.orientation === "vertical" ? (
@@ -605,6 +845,32 @@ export const layoutPlaygrounds = {
           章节上方<M.Divider {...props}>{label}</M.Divider>章节下方
         </div>
       ),
+    {
+      code: ({ orientation, variant, size, titlePlacement, plain, label }) => {
+        const attrs = jsxAttrs({
+          orientation: orientation === "horizontal" ? undefined : orientation,
+          variant: variant === "solid" ? undefined : variant,
+          size: size === "medium" ? undefined : size,
+          titlePlacement:
+            orientation === "horizontal" && titlePlacement !== "center"
+              ? titlePlacement
+              : undefined,
+          plain: orientation === "horizontal" ? plain : false,
+        });
+        if (orientation === "vertical") {
+          return demoCode(
+            ["Divider"],
+            `return (\n  <div>\n    上一项 <Divider${attrs} /> 下一项\n  </div>\n);`,
+          );
+        }
+        return demoCode(
+          ["Divider"],
+          label
+            ? `return <Divider${attrs}>${label}</Divider>;`
+            : `return <Divider${attrs} />;`,
+        );
+      },
+    },
   ),
   TableOfContents: p(
     "TableOfContents",

@@ -10,39 +10,43 @@ export type PropDoc = {
  * This is the shared taxonomy for sidebar, catalog categories, and category search.
  */
 const taxonomy = {
-  "布局容器": [
-    "AdminLayout", "AppLayout", "PageLayout", "Topbar", "Container", "Toolbar", "SectionGroup", "Panel", "Splitter", "Affix", "Divider",
-  ],
   "基础组件": [
     "Button", "ButtonGroup", "Typography", "Title", "Text",
     "Paragraph", "Link", "Blockquote", "HoverMarquee",
   ],
+  "布局容器": [
+    "AppLayout", "AdminLayout", "PageLayout", "Container",
+    "Topbar", "Toolbar", "SectionGroup", "Panel", "Splitter",
+    "Divider", "Affix",
+  ],
   "导航切换": [
-    "Sidebar", "NavGroup", "NavItem", "NavSubmenu", "Breadcrumb",
-    "TableOfContents", "Tabs", "Pagination",
+    "Sidebar", "NavGroup", "NavItem", "NavSubmenu",
+    "Tabs", "Breadcrumb", "Pagination", "TableOfContents",
   ],
   "表单输入": [
-    "Form", "Fieldset", "SettingRow", "SettingsDialog", "Input", "BlockEditor", "Mentions", "NumberInput", "AutoComplete", "Select",
-    "TreeSelect", "Cascader", "CascaderPanel", "Transfer",
+    "Input", "NumberInput", "AutoComplete", "Mentions",
+    "Select", "TreeSelect", "Cascader", "CascaderPanel", "Transfer",
     "Checkbox", "RadioGroup", "Switch", "TagSelect", "CheckCard",
-    "Slider", "Rate", "DatePicker",
-    "Upload", "Questionnaire",
+    "Slider", "Rate", "DatePicker", "Upload",
+    "Form", "Fieldset", "SettingRow", "Questionnaire", "BlockEditor",
   ],
   "数据展示": [
-    "Card", "CardGroup", "List", "ListItem", "DataList",
-    "DocumentList", "DocumentCard", "Table", "DataTable", "Tree",
-    "PropertyList", "PropertyItem", "Image", "ImageGroup", "ImagePreview",
-    "Avatar", "AvatarGroup", "Tag", "Calendar", "Timeline",
+    "Card", "CardGroup", "PropertyList", "PropertyItem",
+    "List", "ListItem", "DataList", "DocumentList", "DocumentCard",
+    "Table", "DataTable", "Tree",
+    "Timeline", "Calendar",
+    "Image", "ImageGroup", "ImagePreview", "Avatar", "AvatarGroup", "Tag",
   ],
   "弹层与菜单": [
-    "Popover", "Menu", "ContextMenu", "Menubar", "HoverCard",
-    "Tooltip", "Spotlight", "Dialog", "ConfirmDialog", "Popconfirm",
-    "Drawer", "FloatingWindow",
+    "Tooltip", "HoverCard", "Popover", "Popconfirm",
+    "Menu", "ContextMenu", "Menubar",
+    "Dialog", "ConfirmDialog", "Drawer", "SettingsDialog",
+    "FloatingWindow", "Spotlight",
   ],
   "状态反馈": [
-    "Alert", "GlobalNotice", "ToastProvider", "Status",
-    "Progress", "Spinner", "LoadingOverlay", "Skeleton", "Empty",
-    "Result",
+    "Alert", "GlobalNotice", "ToastProvider",
+    "Status", "Progress", "Spinner", "LoadingOverlay", "Skeleton",
+    "Empty", "Result",
   ],
   "AI 界面": [
     "AiChat", "AiMessage", "AiPromptInput", "AiSuggestion", "AiModelSelector",
@@ -79,7 +83,7 @@ const componentReferences: (Omit<ComponentDoc, "category"> & { name: DocumentedC
   {
     name: "BlockEditor",
     packageName: "@bixlab/mtone-blockeditor",
-    description: "可选的块编辑器：BlockNote 管理正文与选区，mtone 提供工具栏、菜单和主题。独立于主包。",
+    description: "基于 BlockNote 的富文本块编辑器（独立可选包 @bixlab/mtone-blockeditor），集成 mtone 工具栏、菜单与主题。",
     importNames: ["BlockEditor", "getBlockEditorStats"],
     code: `import { BlockEditor, getBlockEditorStats, type BlockEditorBlock } from "@bixlab/mtone-blockeditor";
 import "@bixlab/mtone/styles.css";
@@ -114,21 +118,17 @@ export default function Demo() {
       { name: "label / locale / className", type: "string / 'zh' | 'en' / string", description: "正文的无障碍名称、界面语言和外层样式。语言未指定时继承 mtone，主题同步继承。" },
     ],
     notes: [
-      "单独安装：npm install @bixlab/mtone @bixlab/mtone-blockeditor。主包不包含、也不依赖编辑器。",
-      "导入两份 CSS；Next.js 使用客户端组件，推荐动态导入并设置 ssr: false。移动端 viewport 建议加 interactive-widget=resizes-content。",
-      "选中文字时浮出单行工具栏，包含块类型、格式、对齐、颜色、缩进和链接。颜色下拉分为文字色和背景色，末尾「⋯」只提供撤销和重做；窄栏可横向滚动工具。键入 / 添加块。选中表格、图片或媒体块时显示对应的浮动操作；表格支持增删行列和切换表头，不支持合并单元格。代码可切换语言，编辑时即有 Shiki 高亮和等宽字体，也可单独预览；图片可编辑替代文本和说明。",
-      "选中单元格后，在表格悬浮工具栏打开「行」或「列」菜单，可在当前行列前后插入、移动或删除；不显示点阵拖动手柄。右侧和底部加号仍分别快速追加列与行。只读模式不显示编辑控件。",
-      "视频、音频和附件使用直接 HTTP(S) 地址。图片、视频、音频和附件的说明在悬停或键盘聚焦时以提示气泡显示。视频支持设置宽度百分比；视频使用浏览器控件；音频使用 mtone 播放器，支持进度、音量和倍速，窄栏把音量与倍速收进更多。两者均不自动播放。附件支持自定义显示名称并在新标签页打开。",
-      "提供上传回调后可在「上传」和「嵌入链接」之间切换。上传支持选择或拖放单个文件，失败后可以重试。库不提供存储服务；文件大小、类型和权限由宿主服务验证。取消会忽略上传结果，不会停止宿主正在执行的上传。",
-      "正文粘贴与拖放复用 BlockNote 原生处理。浏览器须提供实际文件，截图与媒体按 MIME 类型插入对应块，其他文件插入附件块；剪贴板若同时提供可用文本或 HTML，优先粘贴文字内容。首次启用正文上传时须在文档创建时提供回调。",
-      "统计包含嵌套内容、代码、表格单元格和链接显示文字，不计元数据（如媒体说明和链接地址），不添加块间分隔字符。汉字逐个计字，其他连续字母或数字计一词，词内撇号不拆分，标点与表情不计词。字符按可见字素统计，不支持 Intl.Segmenter 时按 Unicode 码点；块数包含空块、非文本块和子块，表格单元格不单独计块。",
-      "使用原生扩展时，应用直接依赖与编辑器相同版本的 @blocknote/core 和 @blocknote/react。自定义节点用 BlockEditorRef<typeof inlineContentSpecs>、BlockEditorBlock<typeof inlineContentSpecs> 和 BlockEditorInput<typeof inlineContentSpecs> 获得类型。候选请求、校验与错误处理由应用负责；统计不计自定义节点的显示标签。示例与内置斜杠菜单共用候选行样式，相邻选项由 --mt-option-row-gap 控制，默认 3px。",
-      "原生 JSON 是主存储格式。只读只影响界面。不要自行销毁或重新挂载 getEditor() 返回的实例，也不要把它当作权限控制。外部内容仍需由应用验证来源、权限以及数据结构。",
+      "需单独安装：npm install @bixlab/mtone @bixlab/mtone-blockeditor。主包不包含、也不依赖编辑器。",
+      "使用时需同时导入主包与编辑器两份 CSS；在 Next.js 等 SSR 框架中建议使用客户端动态导入（ssr: false）。",
+      "选中文字弹出格式工具栏，键入 / 插入内容块；支持表格行列操作、Shiki 代码高亮、图片说明以及视频、音频与附件块。",
+      "传入 uploadFile 回调后可启用文件上传、正文粘贴与拖放上传；文件存储、大小校验与权限控制由宿主服务负责。",
+      "正文以 BlockNote JSON 格式存取。readOnly 仅控制界面展示，不能替代服务端权限校验；切勿自行销毁 ref.current?.getEditor() 实例。",
+      "接入原生扩展（inlineContentSpecs / renderExtensions）时，需确保编辑与只读模式使用同一套节点定义，并在更新定义时切换 documentKey。",
     ],
   },
   {
     name: "CheckCard",
-    description: "以卡片呈现可选项。独立使用可勾选，CheckCard.Group 管理单选或多选，CardGroup 负责响应式排列。",
+    description: "以卡片形式呈现单选或多选项；独立使用为复选框，配合 CheckCard.Group 管理选项组，搭配 CardGroup 实现响应式列布局。",
     importNames: ["CheckCard", "CardGroup"],
     code: `import { CheckCard, CardGroup } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -165,14 +165,14 @@ export default function Demo() {
       { name: "CheckCard.Group.disabled / loading / size / bordered", type: "boolean / boolean / 'sm' | 'md' | 'lg' / boolean", description: "禁用组内选择、显示整组加载状态，或设置组内卡片的默认尺寸和边框。" },
     ],
     notes: [
-      "CheckCard.Group 管理表单选择，不负责响应式列数；CardGroup 管理列数、间距和跨列，不管理选择。把 CardGroup 放在 CheckCard.Group 内，可同时获得两种行为。",
-      "选项使用原生单选框或复选框，支持 Tab、空格和单选组方向键。为 Group 提供可读 legend，为每张卡片提供明确标题；仅用于装饰的图形应从无障碍树隐藏。",
-      "需要提交表单时明确指定 name 和 value；多选用 FormData.getAll(name) 读取同名项。可用 CheckCardProps、CheckCardGroupProps 和 CheckCardOption 类型描述使用方式。",
+      "CheckCard.Group 负责选择状态，CardGroup 负责响应式列数与间距；将 CardGroup 放进 CheckCard.Group 内即可同时获得两种能力。",
+      "底层使用原生单选框与复选框，支持 Tab、空格和方向键切换；请为组提供 legend，为每张卡片提供清晰标题。",
+      "提交原生表单时请指定 name 与 value；多选模式可用 FormData.getAll(name) 读取全部选中值。",
     ],
   },
 {
   "name": "Questionnaire",
-  "description": "逐题填写的多步问卷，支持单选、多选、自由文本、其他答案、必答校验和跳过。",
+  "description": "逐题作答的多步问卷组件，支持单选、多选、自由文本、「其他」自定义选项与必答校验。",
   "importNames": [
     "Questionnaire"
   ],
@@ -205,15 +205,15 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "答案为 {type:\"choice\",value}、{type:\"choices\",values} 或 {type:\"text\",value}。提交文本会去除首尾空白，多选按选项顺序返回。",
-    "必答题不能跳过；选答题可留空，显式跳过清除本题草稿。上一题不会清除答案。",
-    "问题 id 在问卷内必须唯一且稳定，选项 value 在本题内必须唯一。已提交后保留完成提示；开始新问卷时以不同 React key 挂载。",
-    "组件不处理保存、传输和条件分支；由调用方在 onSubmit 中处理。"
+    "答案结构为 { type: \"choice\", value }、{ type: \"choices\", values } 或 { type: \"text\", value }；文本答案会自动去除首尾空白。",
+    "必答题不可跳过；选答题留空或跳过会清除本题草稿，返回上一题保留已填内容。",
+    "每题 id 在问卷内必须唯一，选项 value 在本题内必须唯一；重新开始新问卷时请更换组件 key。",
+    "数据提交、持久化与条件跳题逻辑由调用方在 onSubmit 中实现。",
   ]
 },
 {
   "name": "TreeSelect",
-  "description": "在紧凑输入框中选择树形数据，支持单选、多选勾选、搜索和异步展开。",
+  "description": "在紧凑下拉框中选择树形数据，支持单选、多选级联勾选、关键词搜索与异步展开子节点。",
   "importNames": [
     "TreeSelect"
   ],
@@ -397,21 +397,16 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "TreeKey 为 string | number。单选 value 是键或 null；多选 value 是键数组，不是路径数组。数字 1 与字符串 \"1\" 不同。",
-    "TreeItem 支持 id、label、children、disabled、disableCheckbox、checkable、selectable、isLeaf、icon。非文本 label 可补充 textValue 供搜索与标签移除按钮命名。",
-    "多选默认父子联动并返回全部勾选键；disabled、disableCheckbox 和 checkable=false 的节点阻断勾选传播。单选遵循 disabled 和 selectable；多选遵循勾选限制。",
-    "搜索只处理已提供的 items，保留匹配节点和祖先。筛选时勾选父节点仍以完整数据计算，不限于可见结果。",
-    "异步分支设 isLeaf=false，在 loadData 中获取数据并不可变更新 items；组件不存储服务端结果；非受控加载完成键会保留到组件卸载，关闭弹层不清空。搜索期间不会触发 loadData。",
-    "受控 value、open、searchValue、expandedKeys 和 loadedKeys 需由应用响应回调更新。默认值仅在初始化时使用。",
-    "name 对单选提交键文本，多选提交全部勾选键的 JSON 数组；禁用时不参与表单提交。与 Form 集成时使用 value / onValueChange。",
-    "尚未出现在 items 的选中键保留并显示键文本，支持异步数据更新；onValueChange 第二参数 nodes 仅包含已存在的节点。",
-    "上下键移动焦点，左右键展开、折叠或进入子级，Enter / 空格选择，Escape 关闭并回到触发器。搜索框按下箭头进入树。",
-    "不提供自动远程搜索或动态测量行高；虚拟树适合固定行高的单行节点。数据中的 id 必须全局唯一。"
+    "TreeKey 为 string | number（数字 1 与字符串 \"1\" 视为不同键）。单选 value 为键或 null，多选为键数组；节点 id 在整棵树中须唯一。",
+    "多选默认父子联动；disabled、disableCheckbox 或 checkable={false} 节点会阻断勾选传导。筛选状态下勾选父节点仍按完整 items 计算。",
+    "异步节点需标记 isLeaf={false}，并在 loadData 中拉取数据后不可变更新 items；搜索期间不会触发 loadData。",
+    "尚未出现在 items 中的选中键会暂时以键文本显示，待异步数据加载后自动匹配节点标题。",
+    "支持上下键移动焦点、左右键展开或收起、Enter / 空格选择、Escape 关闭；虚拟树适用于固定行高的单行节点。",
   ]
 },
 {
   "name": "Fieldset",
-  "description": "用原生 fieldset 与 legend 为相关表单控件分组，支持统一禁用。",
+  "description": "使用原生 fieldset 与 legend 对相关表单控件分组，支持外观变体与整组统一禁用。",
   "importNames": [
     "Fieldset"
   ],
@@ -447,15 +442,14 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "Fieldset 负责语义分组与统一禁用，不替代 Form 的提交/校验或 Form.Item 的单字段标签。内容布局由调用方控制，可用 Stack 或 Grid。",
-    "disabled 保留原生 fieldset 语义：本组第一个 legend 内的控件不受本组禁用影响，仍继承祖先禁用。",
-    "mtone 的 Button、Input、Input.TextArea、Checkbox、Switch、RadioGroup、Select、Slider、NumberInput、AutoComplete、Mentions、Cascader/CascaderPanel、TreeSelect、Rate、Transfer、DatePicker、Upload 会继承禁用。Select 等弹层同时关闭，disabled={false} 不会覆盖分组禁用。",
-    "原生 input/button/select/textarea 使用浏览器禁用语义；自定义第三方控件、链接、Menu 等非表单动作需应用自行传递 disabled。受控值仍由应用管理，Fieldset 不清空已有值。"
+    "Fieldset 负责语义分组与整组禁用，不替代 Form 的数据管理与校验；内部布局由调用方自由编排。",
+    "遵循原生 fieldset 语义：第一个 legend 内的控件不受本组 disabled 影响。",
+    "mtone 内置表单控件均会自动继承分组禁用状态，并关闭已打开的下拉浮层；第三方自定义控件需自行传递 disabled。",
   ]
 },
 {
   "name": "LoadingOverlay",
-  "description": "覆盖局部区域的紧凑加载遮罩，支持模糊、圆角和自定义加载内容。",
+  "description": "覆盖在局部内容区域之上的加载遮罩，支持透明度、背景模糊、圆角与自定义加载指示器。",
   "importNames": [
     "LoadingOverlay"
   ],
@@ -520,15 +514,14 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "父容器必须设置 position: relative（或其他定位方式）并具有实际尺寸。遮罩绝对定位，不占据布局空间；默认圆角继承父容器。",
-    "遮罩拦截鼠标/触摸，但不会禁用下层键盘焦点，也不管理焦点、修改父 DOM 或提供模态语义。请在内容区域设置 aria-busy，并按需禁用表单或为独立的内容容器设置 inert；不要把遮罩或取消按钮放进 inert 容器。",
-    "默认复用 Spinner，遵循 reduced-motion 设置；自定义加载动画由调用方处理。没有自动请求、计时器、全屏 Portal、延迟或过渡动画。",
-    "高级定位元素或更高层级的后代可能显示在遮罩之上；按布局设置 zIndex。状态提示名称默认 Loading，可通过 label 本地化。"
+    "父容器需设置定位（如 position: relative）并具有明确尺寸；遮罩使用绝对定位且默认继承父容器圆角。",
+    "遮罩仅拦截指针事件，不会自动禁用下层键盘焦点；需要阻止操作时，请为内容区设置 aria-busy、inert 或禁用内部控件。",
+    "默认使用 Spinner 并遵循系统减少动态效果设置；可通过 label 自定义读屏文本，按布局需要调整 zIndex。",
   ]
 },
   {
     name: "Panel",
-    description: "IDE 风格的标签面板，可独立使用，也可与 Splitter 组合停靠和调节大小。",
+    description: "IDE 风格的可折叠标签面板，可独立使用，也可与 Splitter 组合实现多区域停靠与调宽。",
     importNames: ["Panel"],
     code: 'import { Panel } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Panel label="工作区" items={[{ value: "output", label: "输出", content: <code>编译完成</code> }]} />;\n}',
     props: [
@@ -544,14 +537,14 @@ export default function Demo() {
       { name: "原生属性", type: "ComponentPropsWithRef<'div'>", description: "支持 className、style 和原生属性；ref 指向根 div。" },
     ],
     notes: [
-      "Panel 不负责停靠和调整尺寸。与 Splitter 组合时，顶部和底部用纵向分栏，左右用横向分栏，停靠示例使用默认顶部标签栏；双击分隔条或聚焦后按 Enter 可收起或展开工作面板，展开后恢复此前的分栏尺寸。",
-      "左右栏使用图标和文字提示；没有图标的标签仍显示文字。收起时操作和展开按钮保留在同一侧栏。",
-      "鼠标点击、Enter 或空格键都可激活标签；方向键只移动焦点。窄宽度下也可通过溢出菜单激活。面板收起时保留选中标签和已访问内容的状态。",
+      "Panel 聚焦面板标签切换与收起；与 Splitter 组合时可实现拖拽调宽，双击分隔条或聚焦后按 Enter 可快速收起与恢复。",
+      "侧边标签位支持图标与文字提示；收起面板时会保留当前选中标签及已访问面板的内部状态。",
+      "支持键盘方向键浏览标签、Enter 或空格激活，窄宽度下可通过溢出菜单切换。",
     ],
   },
   {
     name: "HoverMarquee",
-    description: "在宽度受限时滚动查看溢出的单行文本或自定义行内内容。",
+    description: "在宽度受限的容器内，悬停或聚焦时自动横向滚动查看溢出的单行文本。",
     importNames: ["HoverMarquee"],
     code: 'import { HoverMarquee } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <div style={{ inlineSize: "100%", maxInlineSize: "15rem", minInlineSize: 0 }}>\n      <HoverMarquee>面向多模态教学数据的人工智能实验记录、阶段性研究报告与后续模型评估计划及数据整理说明</HoverMarquee>\n    </div>\n  );\n}',
     props: [
@@ -561,13 +554,13 @@ export default function Demo() {
       { name: "原生属性", type: "ComponentPropsWithRef<'span'>", description: "支持 className、style、ARIA 属性，ref 指向外层 span。" },
     ],
     notes: [
-      "在宽度受限的容器中使用。仅溢出时滚动；文字始终向左滚动，RTL 也不反向。循环模式在末尾停顿约 650ms，再向左滚过 16px 留白，无缝接回开头。悬停与焦点都离开时恢复省略状态。",
-      "启用减少动态效果或设备不支持悬停时不自动滚动：聚焦后可用方向键横向滚动，触屏可横向滑动。原内容始终保留在同一份可访问的 DOM 中。",
+      "仅在内容实际溢出时启用滚动；循环模式在末尾短暂停顿后无缝回到开头，移开鼠标与焦点后恢复省略显示。",
+      "当系统开启减少动态效果或设备不支持悬停时，不自动滚动，仍可通过键盘方向键或触屏横向滑动查看全文。",
     ],
   },
   {
     name: "HoverCard",
-    description: "悬停或键盘聚焦显示的富内容预览卡片。",
+    description: "悬停或键盘聚焦触发元素时展示的富内容预览卡片。",
     importNames: ["HoverCard", "Button"],
     code: '<HoverCard trigger={<Button>作者</Button>} title="mtone" withArrow content="简约紧凑的 React 组件库" />',
     props: [
@@ -583,15 +576,15 @@ export default function Demo() {
       { name: "withArrow / disabled", type: "boolean", default: "false", description: "显示箭头 / 禁用预览但保留触发元素原本行为" },
     ],
     notes: [
-      "复用 Base UI PreviewCard 的悬停安全区域、延迟与键盘聚焦行为。鼠标从触发元素移动到卡片时保持显示；Escape 或点击外部关闭。不会自动把焦点移入卡片。",
-      "HoverCard 用于补充预览，不替代点击式 Popover；表单和必须完成的操作应使用 Popover。触摸设备不依赖悬停打开，也不拦截触发链接原本点击。",
-      "提供可聚焦 trigger 以支持键盘；预览信息不应是完成任务的唯一入口。API 不兼容 Mantine，不提供复合子组件、delay group 或触摸开关。",
+      "内置悬停安全区域与开闭延迟，鼠标移入卡片时保持显示；按 Escape 或点击外部关闭，且不会自动抢占焦点。",
+      "适合补充信息预览，不适合放置表单或关键操作（需要交互确认请使用 Popover）。",
+      "请传入可聚焦的 trigger 元素，并确保卡片中的信息不是完成核心任务的唯一入口。",
     ],
   },
   {
     name: "Cascader",
     description:
-      "路径式级联选择，支持单选、多选联动、搜索、异步加载与独立面板。",
+      "多级路径选择器，支持单选、多选父子联动、关键词搜索、异步加载与独立面板。",
     importNames: ["Cascader"],
     code: '<Cascader aria-label="地区" options={[{value:"zhejiang",label:"浙江",children:[{value:"hangzhou",label:"杭州"}]}]} searchable allowClear onValueChange={(path) => console.log(path)} />',
     props: [
@@ -743,16 +736,10 @@ export default function Demo() {
       },
     ],
     notes: [
-      "同组相邻菜单或选项行之间保留 3px 间距；首项、分组标题和分隔线不额外增加间距。",
-      'CascaderPath = (string | number)[]。单选如 ["zhejiang","hangzhou"]，多选如 [["zhejiang","hangzhou"]]；数字 1 和字符串 "1" 是不同值。',
-      "CascaderOption 支持 value、label、textValue、children、disabled、isLeaf。富文本 label 应提供 textValue，用于搜索、路径文字和可访问名称。禁用分支的后代也不可选。",
-      "CascaderPanel 使用同一选项、选择、搜索与加载 API，但常驻页面，不支持触发器、标签展示、清除按钮、尺寸、定位及隐藏表单字段属性。",
-      "搜索只处理当前已加载的路径，不触发递归远程加载。自定义远程检索需调用方更新 options。多选父级联动仅包括当前已加载的可用叶节点，不自动选择后来加载的数据。",
-      "options 的路径值、文字、禁用状态、叶节点标记或子节点结构变化会清除加载缓存并忽略旧响应；仅重建数组或 loadOptions 函数引用不会清除缓存。远程数据源切换但结构相同时，请更换组件 key 显式重置。isLeaf:false 表示待加载分支，isLeaf:true 强制作为叶节点。",
-      "上下键、Home/End 导航同级；左右键进入/返回层级；Enter/空格选择，Escape 关闭弹层。选项采用 mtone 灰底高亮，不叠加蓝色粗边框。",
-      "不提供 fieldNames、任意触发器、variant、虚拟滚动或内置远程搜索；可在传入前映射数据字段。大树建议分批加载。",
-      "name 提交 JSON 字符串，不自动接入 Form.Item 的 onChange 协议，也不实现原生表单 reset；需受控值时请响应 onValueChange。",
-      "自 0.4.0 提供；文档站跟随 master，请以安装版本的声明为准。",
+      "路径类型为 (string | number)[]（单选如 [\"east\", \"hangzhou\"]，多选为路径数组）；数字与同名字符串视为不同值。",
+      "富文本 label 建议补充 textValue 供搜索与读屏使用；禁用节点及其子节点均不可选。",
+      "搜索与多选父子联动均基于当前已加载的 options；异步分支需标记 isLeaf={false} 并在 loadOptions 中更新选项树。",
+      "支持方向键在同级与层级间移动、Enter / 空格选择、Escape 关闭；接入 Form 时请使用受控 value / onValueChange。",
     ],
   },
   {
@@ -760,7 +747,7 @@ export default function Demo() {
     sidebarSection: "panel",
     name: "CascaderPanel",
     description:
-      "常驻页面的级联选择面板，复用路径选择、多选联动、搜索与异步加载交互。",
+      "常驻页面的级联选择面板，复用 Cascader 的单选、多选联动、搜索与异步加载交互。",
     importNames: ["CascaderPanel"],
     code: '<CascaderPanel aria-label="地区面板" options={[{value:"zhejiang",label:"浙江",children:[{value:"hangzhou",label:"杭州"}]}]} multiple searchable />',
     props: [
@@ -858,19 +845,12 @@ export default function Demo() {
       },
     ],
     notes: [
-      'CascaderPath = (string | number)[]。单选如 ["zhejiang","hangzhou"]，多选如 [["zhejiang","hangzhou"]]；数字 1 和字符串 "1" 是不同值。',
-      "CascaderOption 支持 value、label、textValue、children、disabled、isLeaf。富文本 label 应提供 textValue，用于搜索、路径文字和可访问名称。禁用分支的后代也不可选。",
-      "CascaderPanel 使用同一选项、选择、搜索与加载 API，但常驻页面，不支持触发器、标签展示、清除按钮、尺寸、定位及隐藏表单字段属性。",
-      "搜索只处理当前已加载的路径，不触发递归远程加载。自定义远程检索需调用方更新 options。多选父级联动仅包括当前已加载的可用叶节点，不自动选择后来加载的数据。",
-      "options 的路径值、文字、禁用状态、叶节点标记或子节点结构变化会清除加载缓存并忽略旧响应；仅重建数组或 loadOptions 函数引用不会清除缓存。远程数据源切换但结构相同时，请更换组件 key 显式重置。isLeaf:false 表示待加载分支，isLeaf:true 强制作为叶节点。",
-      "上下键、Home/End 导航同级；左右键进入/返回层级；Enter/空格选择，Escape 关闭弹层。选项采用 mtone 灰底高亮，不叠加蓝色粗边框。",
-      "不提供 fieldNames、任意触发器、variant、虚拟滚动或内置远程搜索；可在传入前映射数据字段。大树建议分批加载。",
-      "自 0.4.0 提供；文档站跟随 master，请以安装版本的声明为准。",
+      "与 Cascader 共用选项结构与选择逻辑，但不包含触发输入框、标签展示、清空按钮与浮层定位属性。",
     ],
   },
 {
   "name": "Transfer",
-  "description": "双栏穿梭选择，支持搜索、分页、单向移动和自定义列表。",
+  "description": "双栏穿梭选择框，支持搜索过滤、分页、单向移动与自定义列表渲染。",
   "importNames": [
     "Transfer"
   ],
@@ -971,17 +951,14 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "支持受控和非受控，未内置 Tree/DataTable 适配器，可通过 renderList 自行连接。",
-    "key 必须唯一且稳定。items 应包含两侧完整记录；未知 targetKeys 保留以支持外部数据更新。",
-    "搜索和分页不会清除隐藏选择，移动按钮移动该侧所有选中可用项，不仅当前页。分页全选仅当前页；不提供反选菜单或虚拟化。",
-    "键盘使用原生/本库复选框 Tab 与空格，操作按钮 Enter/空格；不使用伪 listbox 组合键。",
-    "窄于480px时两栏上下排列；仅布局改变，left/right 仍代表来源/目标。",
-    "自定义 renderList 自行负责键盘和无障碍，不提供远端请求或请求竞态管理。"
+    "每个选项的 key 必须唯一且稳定，items 应包含左右两栏的完整数据。",
+    "搜索和分页不会清除已隐藏项的勾选状态，移动按钮会转移当前侧全部已勾选项；分页下的全选仅作用于当前页。",
+    "容器窄于 480px 时自动转为上下排列；自定义 renderList 需自行维护键盘与无障碍交互。",
   ]
 },
 {
   "name": "AutoComplete",
-  "description": "允许自由输入的自动补全，支持分组建议、远程搜索与完整键盘交互。",
+  "description": "允许自由输入的自动补全输入框，支持分组建议、自定义过滤与远程联想。",
   "importNames": [
     "AutoComplete"
   ],
@@ -1085,20 +1062,14 @@ export default function Demo() {
     }
   ],
   "notes": [
-      "同组相邻菜单或选项行之间保留 3px 间距；首项、分组标题和分隔线不额外增加间距。",
-    "自由输入不限定为选项值；选择后填入 value 而不是富文本 label。值必须在整个列表唯一。键盘可聚焦禁用项以朗读，但不能选中。",
-    "options 支持 {label:string,options:AutoCompleteOption[]} 分组；选项支持 value、label、disabled、keywords。",
-    "默认按 value、字符串 label 和 keywords 忽略大小写包含匹配；远程数据请使用 filterOption={false}，应用自行处理防抖、取消及过期响应。",
-    "onSearch 只在用户输入（包括 IME 完成）时触发，选择和清除不触发；onChange 包含输入、选择及清除。",
-    "默认无结果显示空状态。open 受控时仍由调用方响应 onOpenChange；disabled/readOnly 始终关闭弹层。",
-    "原生 input ref 支持 focus/blur；Form.Item 绑定字符串 value/onChange。非受控原生表单 reset 恢复 defaultValue。",
-    "不支持 textarea/任意输入替换、虚拟滚动、多选或 variant。大数据建议服务端筛选。",
-    "自 0.4.0 提供；文档站跟随 master，请以安装版本的声明为准。"
+    "允许输入任意不在候选列表中的文本；选中候选项时回填其 value，候选 value 在列表内须唯一。",
+    "默认按 value、字符串 label 与 keywords 忽略大小写匹配；远程搜索请设 filterOption={false} 并由应用处理防抖与竞态。",
+    "onSearch 仅在用户输入时触发，onChange 覆盖输入、选择与清空；disabled 或 readOnly 时自动关闭候选列表。",
   ]
 },
 {
   "name": "TableOfContents",
-  "description": "自动采集文章标题、跟随滚动高亮并跳转的页内目录，适合文档与知识库。",
+  "description": "自动采集页面标题、随滚动高亮当前章节并支持点击跳转的页内目录。",
   "importNames": [
     "TableOfContents"
   ],
@@ -1241,20 +1212,14 @@ export default function Demo() {
     }
   ],
   "notes": [
-      "同组相邻菜单或选项行之间保留 3px 间距；首项、分组标题和分隔线不额外增加间距。",
-    "功能参考 Mantine，API 独立设计，不是其直接替代。组件支持按视口宽度启用原生折叠导航；固定定位和全文检索由应用处理。",
-    "默认跳转不修改 location.hash，适合 hash 路由；Ctrl/Cmd 等修饰点击保留原生链接行为。需要分享固定锚点时应自行给标题指定稳定、唯一的 id。",
-    "没有 id 的匹配元素会被分配唯一 id，并保留在 DOM 上。自动 id 不保证跨页面重新挂载稳定；已有 id 不改写。重复 authored id 仅保留第一个匹配标题，请保证全页面唯一。",
-    "目录自己的标题与后代、hidden 元素及其后代、空白标签不会被采集；显示样式隐藏的标题需要通过 selector 或应用逻辑排除。",
-    "默认层级仅影响平铺列表的缩进；listStyle 为 nested 时生成嵌套列表。aria-current=\"location\" 标记活动链接。内置跳转将焦点移至目标标题，自动添加的 tabindex 在失焦时移除；自定义链接不执行此焦点操作。",
-    "滚动监听以当前滚动容器顶部加 offset 为阈值，按采集到的 DOM 顺序或 items 顺序取最后经过阈值的标题；尚未越过任何标题时使用 fallbackActiveId 或首项；可选滚动到底时激活末项。标题应按页面垂直阅读顺序排列。",
-    "自动观察当前 root 中节点、文本和属性变化。React 重新渲染时会重新解析 root 与 scrollContainer getter；在 React 外部替换作用域或滚动容器后请调用 refresh()。",
-    "未提供 items 时，initialItems 仅供服务端及首次渲染；挂载后以 DOM 为准。自定义 getLabel/getLevel 建议保持引用稳定。"
+    "支持自动扫描 root 内的标题或直接传入 items；需要可分享的固定锚点时，建议为标题显式设置唯一 id。",
+    "默认跳转不会改动 location.hash（兼容 hash 路由），按住 Ctrl/Cmd 点击保留原生链接行为。",
+    "通过 aria-current=\"location\" 标记当前章节，跳转后自动将焦点移至目标标题；在 React 外部动态改动 DOM 后可调用 ref.current?.refresh()。",
   ]
 },
 {
   "name": "Image",
-  "description": "带加载占位、失败备用图和模态大图预览的图片。",
+  "description": "支持加载占位、失败回退图与模态大图灯箱预览的图片组件。",
   "importNames": [
     "Image"
   ],
@@ -1326,18 +1291,16 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "图片展示与预览使用 mtone 自身的属性和交互，支持范围以此处文档和类型声明为准。",
-    "预览提供 100%–500% 缩放（每次 50%）、90° 旋转、水平/垂直翻转和重置；放大后可通过指针拖动。",
-    "预览支持 Escape 关闭、左右方向键切换、焦点约束及关闭后焦点返回；切换图片或重新打开会重置变换。",
-    "不提供下载、双指捏合、自动轮播、任意工具栏/预览内容替换或网络加载百分比。图组以显式 items 定义，不收集嵌套子 Image。",
-    "MtoneProvider locale 控制界面中文/英文。Image 本身不是按钮替代品；原生 img 事件作用于图片节点。"
+    "大图预览支持 100%–500% 缩放、90° 旋转、水平/垂直翻转、放大后拖拽平移与一键重置。",
+    "支持 Escape 关闭、左右方向键切图及关闭后焦点恢复；切换图片或重新打开会重置变换状态。",
+    "图片组请使用 ImageGroup 并传入显式 items 数组；自定义独立预览入口请使用受控的 ImagePreview。",
   ]
 },
 {
     sidebarParent: "Image",
     sidebarSection: "groups",
   "name": "ImageGroup",
-  "description": "使用显式图片数组展示缩略图，并在同一个预览器中前后切换。",
+  "description": "渲染多张缩略图并在同一个灯箱预览器中前后切换。",
   "importNames": [
     "ImageGroup"
   ],
@@ -1383,18 +1346,14 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "图片展示与预览使用 mtone 自身的属性和交互，支持范围以此处文档和类型声明为准。",
-    "预览提供 100%–500% 缩放（每次 50%）、90° 旋转、水平/垂直翻转和重置；放大后可通过指针拖动。",
-    "预览支持 Escape 关闭、左右方向键切换、焦点约束及关闭后焦点返回；切换图片或重新打开会重置变换。",
-    "不提供下载、双指捏合、自动轮播、任意工具栏/预览内容替换或网络加载百分比。图组以显式 items 定义，不收集嵌套子 Image。",
-    "到达首尾时停止切换，不循环。点击第几张就从该张打开；关闭后恢复到对应缩略图按钮。"
+    "点击任意缩略图从该张打开预览，到达首尾时停止切换；关闭后焦点返回对应的缩略图按钮。",
   ]
 },
 {
     sidebarParent: "Image",
     sidebarSection: "controlled",
   "name": "ImagePreview",
-  "description": "独立、受控的模态图片预览器，可由任意业务按钮打开而不渲染缩略图。",
+  "description": "独立的受控大图预览器，可由任意按钮或自定义入口触发，不渲染缩略图。",
   "importNames": [
     "ImagePreview"
   ],
@@ -1444,16 +1403,12 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "图片展示与预览使用 mtone 自身的属性和交互，支持范围以此处文档和类型声明为准。",
-    "预览提供 100%–500% 缩放（每次 50%）、90° 旋转、水平/垂直翻转和重置；放大后可通过指针拖动。",
-    "预览支持 Escape 关闭、左右方向键切换、焦点约束及关闭后焦点返回；切换图片或重新打开会重置变换。",
-    "不提供下载、双指捏合、自动轮播、任意工具栏/预览内容替换或网络加载百分比。图组以显式 items 定义，不收集嵌套子 Image。",
-    "使用 Base UI 模态对话框并通过 Portal 挂载。预览关闭后不保留缩放和拖动位置。"
+    "通过 open / onOpenChange 与 current / onCurrentChange 控制显示与当前索引；关闭后自动重置缩放与位置。",
   ]
 },
 {
   "name": "Timeline",
-  "description": "紧凑的时间线，支持横向、纵向、交替排列、标题、加载节点及倒序。",
+  "description": "紧凑的时间线组件，支持纵向、横向、交替排列、进行中节点与倒序展示。",
   "importNames": [
     "Timeline"
   ],
@@ -1512,14 +1467,12 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "使用 mtone 中性灰节点，可用 blue/red/green/gray 或 CSS 颜色。",
-    "节点支持 content/title/icon/placement，并兼容 children/label/dot/position；新属性优先。自定义 icon 是装饰内容，不应放交互控件。",
-    "通过 aria-busy 标记加载项，读屏顺序与显示顺序一致。无自动播报、事件编辑或拖拽调度。",
-    "titleSpan 仅控制纵向 start 布局；end/alternate 居中。styles/classNames 仅支持对象，不支持回调。"
+    "节点颜色支持 blue、red、green、gray 或任意 CSS 颜色；自定义 icon 仅作视觉装饰，请勿放入交互控件。",
+    "加载节点自动标记 aria-busy；titleSpan 仅作用于纵向 start 对齐模式。",
   ]
 },
 {
- name: "Affix", description: "将操作栏固定到窗口或滚动容器的顶部、底部，并保留原位置占位。",
+ name: "Affix", description: "将操作栏或按钮固定在视口或指定滚动容器的顶部/底部，同时保留原位置占位。",
  importNames: ["Affix", "Button"],
  code: 'import { Affix, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() { return <Affix offsetTop={16}><Button>保存</Button></Affix>; }',
  props: [
@@ -1530,12 +1483,15 @@ export default function Demo() {
  { name: "children", type: "ReactNode", description: "被固定的内容，应参与常规文档流。" },
  { name: "ref / className / style / HTML 属性", type: "HTMLDivElement / string / CSSProperties", description: "作用于外层占位容器；固定时高度由内容测量值管理。" }
  ],
- notes: ["支持窗口及嵌套垂直滚动、窗口/容器/内容尺寸变化。监听祖先滚动以更新目标位置。", "使用 position: fixed，不是 position: sticky；内容可能超出滚动容器，不做容器裁剪。不要用于 transform/filter/perspective 或 contain 创建固定包含块的祖先中。", "仅支持垂直滚动；子元素不要使用 absolute/fixed 脱离文档流，外层避免 padding/border、显式高度及高度依赖百分比的子元素。", "自定义 --mt-affix-z-index 可调整固定层叠级别（默认 10）；小屏时确保不遮挡关键内容。", "SSR 输出普通文档流，挂载测量后才固定。target 引用改变后需触发渲染；不提供命令式实例方法。"]
+ notes: [
+   "底层使用 position: fixed 实现，请避免将其放在设置了 transform、filter 或 perspective 的祖先容器中。",
+   "仅支持垂直滚动监听；可通过 --mt-affix-z-index 调整层叠顺序（默认 10），小屏下注意避免遮挡主体内容。",
+ ]
 },
 
 {
   "name": "Result",
-  "description": "操作结果页：状态图标、标题、说明、动作与详细内容，沿用 mtone 紧凑风格。",
+  "description": "用于展示操作成功、失败、警告或常见 HTTP 状态（403 / 404 / 500）的结果反馈页。",
   "importNames": [
     "Result",
     "Button"
@@ -1575,15 +1531,13 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "Result 是静态反馈布局，不会自动抢焦点或宣读。动态状态可显式设置 role=\"status\" 或 aria-live；错误详情需由业务提供。",
-    "title 默认是 div，不假定页面标题层级；可传入合适的 h1/h2。",
-    "成功和失败图标使用 --mt-status-success-icon / --mt-status-error-icon，信息和警告仍可用 --mt-result-info / --mt-result-warning 覆盖。",
-    "默认图标为装饰性 SVG；自定义图标的无障碍标签由调用者负责。"
+    "Result 为静态反馈布局，不会主动抢占焦点；动态出现的结果可显式添加 role=\"status\" 或 aria-live。",
+    "title 默认渲染为 div，可按页面大纲需要传入 h1 / h2 等标题元素。",
   ]
 },
 {
   "name": "Popconfirm",
-  "description": "轻量的锚定确认浮层，支持异步确认、失败重试、键盘操作和边界避让。",
+  "description": "锚定在触发元素旁边的轻量确认浮层，支持异步确认、失败重试与边界避让。",
   "importNames": [
     "Popconfirm",
     "Button"
@@ -1663,15 +1617,13 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "异步操作期间禁用按钮、外部点击和 Escape 关闭，防止重复请求。父组件仍可通过 open 强制关闭；旧 Promise 不会影响重新打开的确认。",
-    "弹层使用 portal 和本库主题上下文，关闭后恢复触发焦点；默认聚焦安全的取消按钮。",
-    "使用 trigger 元素而非 children；不支持 hover/contextMenu 或多种触发数组，外观使用 mtone 主题变量。",
-    "拒绝结果显示通用本地化错误而不直接暴露异常内容，业务可通过 errorText 与 onConfirmError 提供反馈。"
+    "异步 onConfirm 执行期间会禁用按钮并阻止外部点击或 Escape 关闭，防止重复提交；默认聚焦更安全的取消按钮。",
+    "确认失败时显示本地化错误提示，可通过 onConfirmError 与 errorText 自定义反馈并允许重试。",
   ]
 },
 {
   "name": "Rate",
-  "description": "紧凑的星级评分，支持半星、受控值、键盘操作与自定义字符。",
+  "description": "紧凑的星级评分控件，支持半星、键盘调节、悬浮评价文案与自定义符号。",
   "importNames": [
     "Rate"
   ],
@@ -1762,16 +1714,13 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "单个 slider Tab 停靠点支持 0 和半星；读屏值描述使用已提交分数，不播报未确认的鼠标预览。未提供标签时按 MtoneProvider locale 使用“评分”或“Rating”；推荐给多个实例设置不同 aria-label。",
-    "字符绘制两层以裁剪半星。自定义字符是固定方形中的纯展示内容，长文本会裁剪；请勿包含交互元素、有副作用组件或重复 DOM id。没有拖拽评分或表单隐藏字段；需要表单时通过 value/onChange 绑定。",
-    "tooltips 只接收字符串数组；character 函数接收明确的 RateCharacterInfo，不接收完整 RateProps。外观使用 mtone 主题变量。",
-    "数值按配置步长归一化（关闭半星时 2.5 显示为 3）；动态 count/allowHalf/value 变化会重算显示并清除旧预览，不触发 onChange。非受控初始值仅首次挂载读取。",
-    "自 0.4.0 提供；文档站跟随 master，使用前请检查所安装版本的导出与类型。"
+    "以单个 slider 控件支持键盘方向键与 0 分/半星调节；同一页面有多个评分控件时建议分别设置 aria-label。",
+    "自定义 character 应为纯展示图标或字符，避免嵌入可交互元素；接入表单时通过 value / onChange 绑定。",
   ]
 },
 {
   "name": "Calendar",
-  "description": "使用 mtone 样式展示月历、年度概览与日期内容，支持完整面板及紧凑卡片。",
+  "description": "月历与年度概览视图，支持完整面板与紧凑卡片模式、日期范围限制及自定义单元格。",
   "importNames": [
     "Calendar"
   ],
@@ -1865,17 +1814,15 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "日期值和所有日期回调均使用 YYYY-MM-DD 字符串，与 DatePicker 一致；无效 value/defaultValue 或无效、倒置 validRange 会抛出 RangeError。默认初始值会收敛到范围内；自定义头部 onChange 的越界值先收敛再检查 disabledDate，无效字符串忽略。可用年份为 0001–9999；边缘网格越出此范围的日期显示空单元格。不接收 Dayjs 或 Date 对象。此组件自 0.4.0 提供；请以已安装版本声明为准。",
-    "默认头部使用本库 Select 和 Button，保留紧凑样式与 Provider 主题。导航对应日不可选时改选目标月首个可用日；该月全禁用时不改变值。month 展示日期，year 展示月份；选择月份不会自动切换模式。受控 value 必须由调用方接受回调并更新；拒绝更新则保留已选日期及选择前面板（键盘仍可独立移动焦点）。",
-    "方向键移动焦点，Home / End 定位行边缘，Page Up / Page Down 翻页，Enter / Space 选择。Shift + Page Up / Page Down 按年翻页。Tab 正常离开网格。禁用日期不可选择。键盘沿目标方向跳过禁用日期或月份，最多探测 366 步；没有可用项则保持原焦点。",
-    "cellRender 在日期或月份数字后追加内容；fullCellRender 替换单元格内部内容并优先于 cellRender，组件保留可访问按钮。不要在渲染内容内嵌套按钮、链接或输入框。",
-    "仅单日期公历展示和选择；不内置日期范围多选、时间选择、农历换算、拖拽日程、网络请求或日程持久化。农历文字、事件列表等可通过单元格回调自行计算展示。",
-    "不支持 Dayjs locale、dateCellRender/monthCellRender 或函数式 semantic styles。使用 MtoneProvider、locale、cellRender/fullCellRender 及对象形式 classNames/styles。"
+    "所有日期值与回调均采用 YYYY-MM-DD 字符串（与 DatePicker 一致），不接受 Date 或 Dayjs 对象；无效日期或倒置 validRange 会抛出错误。",
+    "支持方向键移动焦点、Home / End 跳转行首尾、PageUp / PageDown 切月、Shift + PageUp / PageDown 切年、Enter / 空格选择。",
+    "cellRender 在日期数字后追加内容，fullCellRender 替换整个单元格内部；渲染内容中请勿嵌套按钮、链接或输入框。",
+    "仅负责单日期公历展示与选择，农历或日程数据可通过单元格渲染回调自行组合。",
   ]
 },
 {
   "name": "Mentions",
-  "description": "紧凑的纯文本提及输入框，支持光标候选、多个触发符、键盘选择与异步搜索。",
+  "description": "纯文本提及输入框，支持多触发符（如 @ / #）、光标定位候选、键盘选择与异步搜索。",
   "importNames": [
     "Mentions",
 
@@ -2010,19 +1957,14 @@ export default function Demo() {
     }
   ],
   "notes": [
-      "同组相邻菜单或选项行之间保留 3px 间距；首项、分组标题和分隔线不额外增加间距。",
-    "相关类型：MentionsProps、MentionOption、MentionsRef、MentionsSemantic。此组件自 0.4.0 提供；请以已安装版本声明为准。",
-    "这是原生 textarea 上的纯文本补全，不是富文本 token 编辑器。选项使用 options；不支持 Mentions.Option、children 选项、variant 或函数式语义样式；尺寸使用 sm/md/lg，主题通过 MtoneProvider 配置。",
-    "↑ / ↓ 在可用候选间循环，Enter 插入当前项，Escape 关闭，Tab 关闭并正常切换焦点；输入法组合期间不会选择候选。Home/End 保留文本编辑行为。选中一段文本时不弹出建议。",
-    "插入替换光标之前的当前触发符和查询，保留光标之后的文本；超出 maxLength 时不插入，不截断候选。不会把已有提及变成不可分割的标签。默认查询禁止空白，含空格的实体值不适合默认解析规则。",
-    "异步示例只模拟本地延迟，不发送网络请求。业务端须自行请求、处理错误、取消或忽略旧响应；loading 时不会选中旧候选，filterOption={false} 可保留服务端排序。",
-    "Form.Item 可直接绑定字符串 value/onChange。原生表单 reset 会恢复非受控 defaultValue，受控值仍由应用管理。getMentions 只解析文本，不能替代成员校验或权限检查。",
-    "候选使用灰色背景高亮，不加蓝色边框。弹层挂到 document.body 时通过 MtoneProvider 继承 tokens/颜色主题；自定义 popupRender 应保留完整 menu 与可访问语义。复杂变换容器、自定义候选内容需在目标布局验证。"
+    "基于原生 textarea 的纯文本补全，并非富文本标签编辑器；插入后替换光标前的触发词且受 maxLength 限制。",
+    "支持上下键循环选择、Enter 插入、Escape 关闭，中文输入法组合期间不会误触发；远程候选请设 filterOption={false} 并由应用处理防抖与过期响应。",
+    "支持直接绑定 Form.Item 的 value / onChange；getMentions 仅用于解析文本中的提及，不能替代业务权限校验。",
   ]
 },
 {
   "name": "Splitter",
-  "description": "可拖动的紧凑分栏布局，支持横向、纵向、受控大小和可折叠面板。",
+  "description": "可拖拽调整尺寸的分栏容器，支持横向/纵向分割、折叠面板与布局持久化。",
   "importNames": [
     "Splitter"
   ],
@@ -2146,22 +2088,15 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "无独立折叠按钮。鼠标双击、触屏双击分隔条或聚焦后按 Enter 执行相邻面板循环；前/后按渲染顺序定义，纵向和 RTL 同样适用。两侧都不可折叠则不改变布局；disabled 或任一相邻面板不可调整时禁用此边界交互。",
-    "初始比例来自首次布局稳定后相邻两个面板的实际尺寸；恢复将此比例应用到当前两者总尺寸，其他面板不变。手动拖动/方向键调整会重启循环，但不改写初始比例；面板标识/顺序变化重新记录。受控父组件不接受请求时不推进循环。",
-    "折叠和恢复仍受其他面板的 min/max 约束。若希望任意一侧完全收起，另一侧必须允许占满剩余空间；例如不要给另一侧设置 55% 的 max。",
-    "所有大小数值均为 px；字符串必须带 % 或 px，如 240、'240px'、'30%'。不接受裸数字字符串、负数、NaN 或其他单位。回调返回像素，不是百分比。",
-    "sizes 为整个布局受控数组，不支持 Panel.size。父组件需要在 onResize 中接受请求并更新；动态面板变化时同时更新数组长度与顺序。",
-    "受控 sizes 先换算为像素，再按总和归一化填满可用面板空间（不含分隔条）。因此 [100,100] 表示等分，不保证各为 100px；总和应匹配实际空间才能精确表达像素请求。所有值为 0 无效。受控值会优先于容器变化的自动策略。",
-    "显式提供稳定唯一 id 可在动态增删/重排中识别面板。只支持直接 Splitter.Panel（含 Fragment）；不要在 Panel 外另包 div 或自定义包装组件。",
-    "min/max、容器可用尺寸与总布局必须协调。无效单位和同单位 min 大于 max 会报错；空间不足或相互冲突时引擎会调整布局以填满可用区域，不保证所有不可能同时满足的约束。",
-    "这是基于 react-resizable-panels 的 mtone 封装。没有 Panel.size、layout/vertical 别名、动画配置或 destroyOnHidden；样式通过根节点和面板的 className/style 设置。",
-    "Esc 或 pointercancel 撤销本次拖动并请求回到开始大小；窗口失焦提交最后有效大小。lazy 模式在释放时发出大小请求，取消时发回滚请求。0 大小面板保留挂载内容，但会 inert/aria-hidden，不参与交互。",
-    "storageKey 只保存同源浏览器本地布局，不同步账号或设备。比例面板按容器缩放，像素面板优先恢复像素；面板结构或方向不匹配时忽略旧记录。库已包含所需依赖。"
+    "双击分隔条或聚焦后按 Enter 可循环折叠与恢复相邻可折叠面板；若需一侧完全收起，请确保另一侧未限制过小的 max 尺寸。",
+    "数值尺寸单位为 px，百分比请传带 % 的字符串（如 \"30%\"）；受控 sizes 为完整面板数组，需在 onResize 中同步更新。",
+    "直接子节点须为 Splitter.Panel（允许 Fragment）；传入 storageKey 可在同源浏览器本地记住拖拽比例。",
+    "拖动过程中按 Escape 可撤销本次调整；尺寸为 0 的面板仍保持挂载，但会自动设置 inert 防止误交互。",
   ]
 },
 {
   "name": "Spotlight",
-  "description": "可搜索的快捷操作面板，支持分组、键盘导航和动作回调。",
+  "description": "支持快捷键呼出、关键词检索与分组导航的全局命令面板。",
   "importNames": [
     "Spotlight"
   ],
@@ -2269,20 +2204,14 @@ export default function Demo() {
     }
   ],
   "notes": [
-      "同组相邻菜单或选项行之间保留 3px 间距；首项、分组标题和分隔线不额外增加间距。",
-    "这是 mtone 自己的组件 API，不是 Mantine Spotlight API 的兼容实现；不提供全局 singleton、spotlight.open() 或命令注册中心。每个实例独立管理状态。",
-    "默认 Ctrl/Cmd+K 切换面板；默认不拦截 input、textarea、select 和可编辑内容中的按键，忽略组合输入、重复按键及 Alt/Shift 组合。同一应用的 Spotlight 可加入 ShortcutsProvider 并随 ShortcutScope 的启用状态和优先级切换。需要自定义组合时，用 shortcut={false}、受控 open/onOpenChange 和 useShortcut。文档演示禁用内建键，避免 Gallery 的多个实例争抢。",
-    "默认搜索 label、description 和 keywords，不区分大小写，并去除查询首尾空白；group 不参与默认搜索。filter 接收未经裁剪的原始查询。",
-    "动作按传入顺序保留，连续相同 group 合并为一组；相同分组若不连续，会出现多个同名组。每个 action.id 必须在实例中唯一。limit 在过滤之后应用，禁用项也计入数量。",
-    "方向键上下循环选择可用项，Home/End 到首尾，Enter 执行，Esc 关闭。禁用项显示但不会执行。焦点保持在搜索框，关闭与焦点恢复由 Dialog 处理。",
-    "默认选择后先关闭并请求清空查询，然后调用 action.onSelect 和 onActionSelect。回调不自动导航、等待异步任务、捕获业务错误或保存数据，业务逻辑由应用负责。",
-    "open/query 受控时，父组件必须响应对应回调更新状态。resetQueryOnClose 作用于组件发出的关闭请求；外部直接改变 open 不应被视为自动重置 query 的保证。",
-    "面板复用 mtone Dialog 和 Input.Search，上边缘固定在视窗中上方，不随搜索结果数量变化；结果过多时仅列表滚动。"
+    "默认绑定 Ctrl / Cmd + K 呼出，自动忽略输入框与可编辑区域内的按键；如需自定义快捷键，可设 shortcut={false} 并配合 ShortcutsProvider 使用。",
+    "默认按 label、description 与 keywords 忽略大小写匹配；连续相同 group 的动作会自动归组，每个 action.id 须唯一。",
+    "支持上下键循环选择、Home / End 定位首尾、Enter 执行、Escape 关闭；选中后默认先关闭再触发 action.onSelect。",
   ]
 },
   {
     name: "AppLayout",
-    description: "无全局顶栏的应用外壳，左侧导航及底部账户入口，右侧直接显示内容。",
+    description: "无全局顶栏的应用外壳布局，左侧提供导航栏与底部账户入口，右侧直接展示主内容区。",
     importNames: ["AppLayout"],
     code: 'import { AppLayout, NavItem, PageLayout } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function App() {\n  return (\n    <AppLayout fullHeight brand="mtone" navigation={<NavItem href="/projects" active>项目</NavItem>}\n      account={{ name: "工作区成员", description: "个人工作区", items: [{ key: "profile", label: "个人资料", onSelect: () => console.log("profile") }] }}>\n      <PageLayout title="项目">项目列表</PageLayout>\n    </AppLayout>\n  );\n}',
     props: [
@@ -2298,14 +2227,14 @@ export default function Demo() {
       { name: "children", type: "ReactNode", description: "右侧主内容，可组合不带 tabs 的 PageLayout。根元素还接受标准 div 属性、className、style 和 ref。" },
     ],
     notes: [
-      "本组件只渲染应用框架，不创建全局顶栏、面包屑或标签栏。需要带全局顶栏的后台外壳时用 AdminLayout。",
-      "拖拽调宽和图标收起独立启用。双击 Splitter 不会收起侧栏；用侧栏按钮切换图标模式。交互示例可试调初始宽度、分隔条边框和侧栏内容。图标栏隐藏品牌和自定义底部内容，建议用带 icon 的 NavItem、NavSubmenu 组合导航。",
-      "侧栏复用 Sidebar，账户菜单复用 Popover.Menu。账号资料、主题切换及退出逻辑由使用方提供。可用 --mt-app-layout-content-padding 调整主内容内边距。",
+      "适合不需要全局顶栏的现代工作台；需要顶部全局导航栏与页脚时请使用 AdminLayout。",
+      "侧栏拖拽调宽（sidebarResize）与图标收起（sidebarCollapsible）可独立启用；收起为图标窄栏时会隐藏品牌文字与自定义底部内容，建议为每个 NavItem 提供 icon。",
+      "可通过 --mt-app-layout-content-padding 调整主内容区内边距；账户菜单与退出逻辑由调用方传入。",
     ],
   },
   {
     name: "PageLayout",
-    description: "组织单页标题、操作、标签页和正文，可添加页面顶栏与侧栏，也可限制整页宽度并在父容器内居中。",
+    description: "单页内容结构容器，统一编排页面顶栏、标题、操作按钮、标签页、页面侧栏与最大宽度。",
     importNames: ["PageLayout"],
     code: 'import { PageLayout } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <PageLayout title="项目总览" maxWidth="md">本周有 3 项任务待处理。</PageLayout>;\n}',
     props: [
@@ -2328,15 +2257,15 @@ export default function Demo() {
       { name: "HTML div 属性", type: 'Omit<ComponentPropsWithRef<"div">, "title">', description: "className、style、ref 等传给根元素。" },
     ],
     notes: [
-      "maxWidth 同时约束页头、标签页、侧栏和正文，不影响外层 AdminLayout 的侧栏或顶栏。",
-      "当 PageLayout 是有可用高度的 AdminLayout.Content 中唯一的直接子元素时，默认至少撑满主内容区的内边距以内；宽屏的页面侧栏同步延伸到底部。长页仍由 AdminLayout.Content 滚动。独立使用、有额外包裹或与其他区块一起使用时，按内容高度布局。",
-      "文档的「侧栏分隔线」示例可切换侧栏位置、边框和拖拽调宽；PageLayout 本身的可用宽度达到 640px 时左右分栏；未启用拖拽时侧栏默认 240px，可用 CSS 变量 --mt-page-layout-sidebar-width 覆盖，最多为布局内宽的 50%。较窄时改为上下排列，full 和 header 模式的页头始终在最上方。",
-      "只负责单页布局，不管理侧栏折叠、独立滚动、标签状态、路由或应用导航。",
+      "maxWidth 会统一约束页头、标签页、侧栏与正文宽度，不影响外层 AdminLayout 的侧栏和顶栏。",
+      "作为 AdminLayout.Content 的唯一直接子元素时，默认自动撑满主内容区高度，宽屏侧栏同步延伸到底部。",
+      "容器可用宽度达到 640px 时左右分栏（侧栏默认 240px，可通过 --mt-page-layout-sidebar-width 调整），更窄时自动转为上下堆叠。",
+      "仅负责单页内部布局，不管理路由、侧栏折叠或标签页状态。",
     ],
   },
   {
     name: "Container",
-    description: "在父容器内居中并限制内容宽度，窄屏下自动收缩。",
+    description: "在父容器内水平居中并限制最大内容宽度，窄屏下自动收缩。",
     importNames: ["Container"],
     code: 'import { Container } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Container maxWidth="md" paddingInline={24}>项目详情</Container>;\n}',
     props: [
@@ -2345,13 +2274,13 @@ export default function Demo() {
       { name: "HTML div 属性", type: 'ComponentPropsWithRef<"div">', description: "children、className、style、ref 等均传给根元素。" },
     ],
     notes: [
-      "宽度上限包含内边距，不是视口断点。父容器比上限窄时，Container 随父容器收缩。",
-      "仅处理限宽、居中和左右留白。需要页头、操作区、标签页或侧栏时使用 PageLayout；PageLayout 默认仍然全宽。",
+      "maxWidth 包含左右内边距，基于父容器宽度收缩而非视口断点。",
+      "仅负责限宽与居中留白；需要组合页头、操作区、标签页或侧栏时请使用 PageLayout。",
     ],
   },
   {
     name: "Topbar",
-    description: "独立的单行顶栏，左侧组合面包屑与状态，可选居中控件，右侧放置常用操作。",
+    description: "单行页面顶栏，左侧展示面包屑与状态，可选居中控件，右侧放置常用操作。",
     importNames: ["Topbar", "Breadcrumb", "Tag", "Button"],
     code: 'import { Breadcrumb, Button, Tag, Topbar } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Topbar\n    breadcrumb={<Breadcrumb items={[{ label: "笔记", href: "/notes" }, { label: "产品架构与设计规范" }]} />}\n    status={<Tag tone="green">已保存 · v18</Tag>}\n    extra={<Button variant="solid">记录版本</Button>}\n  />;\n}',
     props: [
@@ -2364,14 +2293,14 @@ export default function Demo() {
       { name: "HTML 属性", type: "HTMLAttributes<HTMLElement>", description: "className、style、aria 属性与 ref 传给根元素。" },
     ],
     notes: [
-      "AdminLayout.Header 直接复用 Topbar，已有 breadcrumb、children 和 extra 不必迁移。默认高度仍为 48px，可用 --mt-layout-header-height 覆盖。",
-      "路径过长会省略，右侧仍保持单行可横向滚动；示例在窄容器把次要按钮收到「更多操作」菜单。Topbar 不接管路由、主题、全屏或账号逻辑，也不自动移动调用方传入的操作。",
-      "Topbar 是面包屑式标题与操作栏，Toolbar 则是通用操作控件容器。AppLayout 默认不包含顶栏。",
+      "AdminLayout.Header 内部直接复用 Topbar；默认高度 48px，可通过 --mt-layout-header-height 调整。",
+      "路径过长时自动省略，右侧保持单行；窄容器下建议将次要操作收入 Popover.Menu。",
+      "Topbar 用于页面标题与面包屑栏；通用筛选与批量操作栏请使用 Toolbar。",
     ],
   },
   {
     name: "Toolbar",
-    description: "独立排列搜索、筛选和操作，可放在表格、列表或普通页面。",
+    description: "通用工具栏容器，有序排列搜索框、筛选控件与操作按钮，可独立使用或嵌入表格与列表。",
     importNames: ["Toolbar"],
     code: 'import { Button, Input, Toolbar } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Toolbar aria-label="项目操作" search={<Input.Search aria-label="搜索项目" placeholder="搜索项目" />} start={<Button>筛选</Button>} end={<Button>新建</Button>} />;\n}',
     props: [
@@ -2383,14 +2312,14 @@ export default function Demo() {
       { name: "原生属性 / ref", type: "div 原生属性（不含 children）/ HTMLDivElement", description: "支持 className、style、ref 和可访问名称；有 aria-label 或 aria-labelledby 时默认作为 group。内容通过三个插槽传入。" },
     ],
     notes: [
-      "响应自己的容器宽度，而不是只看视口。start 和 end 使用逻辑方向，RTL 自动镜像。",
-      "只负责布局；不执行搜索、过滤、数据更新或快捷键，也不接管 Tab 顺序。表格、列表、普通页面的状态由应用各自管理，可独立使用，也可传入 DataTable 或 DataList 的 toolbar 插槽，让工具栏与内容共享外框。",
+      "基于自身容器宽度自适应排布（而非仅依赖视口宽度），start 与 end 自动适配 RTL 方向。",
+      "默认采用浅灰底与无边框控件风格；可通过 toolbar 插槽直接嵌入 DataTable 或 DataList 共享外框。",
     ],
   },
   {
     name: "AdminLayout",
     description:
-      "可组合的页面骨架，组织左侧品牌与导航、右侧顶部操作和独立滚动主体。",
+      "经典后台管理骨架布局，组合左侧导航栏、顶部操作栏、独立滚动主内容区与可选页脚。",
     importNames: ["AdminLayout"],
     code: 'import { useState } from "react";\nimport { Box, BookOpen, Home, Settings } from "lucide-react";\nimport { AdminLayout, Breadcrumb, NavItem, Button, Card } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [collapsed, setCollapsed] = useState(false);\n  return (\n    <AdminLayout hasSider style={{ height: 480 }}>\n      <AdminLayout.Sider\n        collapsible\n        collapsed={collapsed}\n        onCollapsedChange={setCollapsed}\n        width={240}\n        collapsedWidth={52}\n        version="v1.0.0"\n        breakpoint={768}\n        logo={<strong>mtone</strong>}\n        collapsedLogo={<Box size={22} aria-label="mtone" />}\n        aria-label="主导航"\n      >\n        <NavItem icon={<Home size={16} />}>首页</NavItem>\n        <NavItem icon={<BookOpen size={16} />} active>知识库</NavItem>\n      </AdminLayout.Sider>\n      <AdminLayout>\n        <AdminLayout.Header\n          breadcrumb={<Breadcrumb items={[{ label: "知识库" }, { label: "设计规范" }]} />}\n          extra={<Button iconOnly aria-label="设置"><Settings size={16} /></Button>}\n        />\n        <AdminLayout.Content>\n          <h1>设计规范</h1>\n          <Card>这里是独立滚动的主体内容。</Card>\n        </AdminLayout.Content>\n      </AdminLayout>\n    </AdminLayout>\n  );\n}',
     props: [
@@ -2522,19 +2451,15 @@ export default function Demo() {
       },
     ],
     notes: [
-      "将跨页面的状态通知放在持续挂载的外层 AdminLayout.notice，不要放在会随路由切换的 Content 子页面。应用负责状态、异步操作和关闭后的焦点。",
-      "主体 Footer 与侧栏版本/折叠底栏是独立区域，默认高度均为 42px。需要时加入 <AdminLayout.Footer>内容</AdminLayout.Footer>；主体 Footer 可用 style.height 覆盖高度；--mt-layout-footer-height 可统一覆盖左右两个底栏高度。Topbar 与品牌行共用固定的 --mt-layout-header-height（默认 48px，包含底边框），内容垂直居中。顶栏保持单行，面包屑过长时省略；窄栏操作较多时，可在 extra 中将次要操作收进 Popover.Menu。",
-      "使用 AdminLayout.Sider、AdminLayout.Header、AdminLayout.Content、AdminLayout.Footer 组合，不需要单独安装子组件。支持的属性以 mtone 文档与类型声明为准。",
-      "AdminLayout.Sider 复用本库 Sidebar 的状态、32px 高的 NavItem、图标窄栏和键盘提示，不重写导航逻辑。Header 推荐复用 Breadcrumb、Button 等已有组件。",
-      "默认头部 48px，侧栏 240px，窄栏 52px；可通过 width、collapsedWidth 和区域 style 配置。使用有限高度或 fullHeight 后，侧栏内容和 Content 独立滚动，品牌、侧栏底部版本/折叠行与顶部操作保持可见。",
-      "响应式收起为图标窄栏，不是弹出式抽屉。breakpoint 按浏览器视口判断，不按示例容器宽度判断；希望自定义手机抽屉时可组合已有 Drawer。",
-      "受控状态必须在 onCollapsedChange 中更新，否则切换只发出请求。导航、路由、数据保存、账号菜单与持久化由应用实现。",
-      "示例右上按钮仅更新本地提示；不发送搜索、通知请求，也不更改账号或安全设置。",
+      "跨页面常驻通知请传入外层 AdminLayout 的 notice 插槽，避免切换子页面时重复卸载或闪烁。",
+      "顶栏默认高 48px（--mt-layout-header-height），底栏默认高 42px（--mt-layout-footer-height）；设置 fullHeight 或固定高度后，侧栏与主内容区各自独立滚动。",
+      "侧栏默认宽 240px、收起窄栏 52px，内部复用 Sidebar 与 32px 导航项；breakpoint 按浏览器视口宽度自动收起为图标窄栏。",
+      "受控折叠时须在 onCollapsedChange 中同步更新状态；路由、数据加载与权限控制由应用自行实现。",
     ],
   },
   {
     name: "Button",
-    description: "带完整样式的基础操作按钮，支持可选的按下状态。",
+    description: "基础操作按钮，提供多种视觉外观、尺寸、加载态、纯图标及开关按下态。",
     importNames: ["Button"],
     code: "import React from \"react\";\nimport { ArrowRight, Download, Image, Plus } from \"lucide-react\";\nimport { Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ display: \"flex\", gap: 8, flexWrap: \"wrap\" }}>\n      <Button leftSection={<Image size={14} aria-hidden=\"true\" />}>图库</Button>\n      <Button\n        variant=\"solid\"\n        rightSection={<Download size={14} aria-hidden=\"true\" />}\n      >\n        下载\n      </Button>\n      <Button\n        variant=\"soft\"\n        leftSection={<Image size={14} aria-hidden=\"true\" />}\n        rightSection={<ArrowRight size={14} aria-hidden=\"true\" />}\n      >\n        查看图库\n      </Button>\n      <Button iconOnly aria-label=\"添加文档\">\n        <Plus size={16} aria-hidden=\"true\" />\n      </Button>\n    </div>\n  );\n}",
     props: [
@@ -2625,18 +2550,14 @@ export default function Demo() {
       },
     ],
     notes: [
-      "文字按钮行高为 20px，标准带边框样式的上下内边距为 3 / 5 / 7px；纯图标按钮与高度等宽，不添加内边距。normal 可用 --mt-height 覆盖。",
-      "未开启 toggle 时保留普通按钮行为，不接管应用手动设置的 aria-pressed。开启时由 Button 提供 aria-pressed。保留前后状态一致的按钮名；纯图标使用固定 aria-label 或 aria-labelledby。",
-      "图标模式不改变按钮背景，切换图标替代左侧 leftSection 与 icon，加载指示器优先，rightSection 保留。preset 和自定义图标对互斥；建议自定义图标两态同尺寸，且不要传入可交互内容。",
-      "例如 <Button toggle>仅显示未读</Button> 或 <Button iconOnly aria-label=\"收藏\" toggle={{ mode: \"icon\", preset: \"star\" }} />。",
-      "支持 ref 和 Base UI Button 的可组合属性。加载中显示前置加载图标并禁用按钮，右侧内容不变。",
-      "左右内容按阅读方向排列，在 RTL 中自动对调。传入内容的一侧使用更紧凑的内边距；装饰图标可标记 aria-hidden。",
-      "blue 为蓝色实心变体：背景 #2783DE、文字 #F3F9FD，悬停背景 #2276C9，背景颜色过渡 100ms ease-in-out。danger 会优先使用危险操作色。",
+      "默认高度 32px（可通过 --mt-height 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。",
+      "开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode=\"icon\" 图标切换表达状态。",
+      "loading 状态会显示加载图标并禁用点击；danger 优先应用危险操作配色，blue 变体用于主强调操作。",
     ],
   },
   {
     name: "ButtonGroup",
-    description: "将关联按钮组织为一个操作组，支持默认分开排列或相连组合。",
+    description: "将一组关联按钮组织为操作组，支持常规间距排列或连体边框组合。",
     importNames: ["ButtonGroup", "Button", "Popover"],
     code: "import { useState } from \"react\";\nimport { ChevronDown } from \"lucide-react\";\nimport { ButtonGroup, Button, Popover } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const [message, setMessage] = useState(\"\");\n  return (\n    <div>\n      <ButtonGroup connected aria-label=\"导出文档\">\n        <Button onClick={() => setMessage(\"已选择导出 PDF\")}>导出 PDF</Button>\n        <Popover.Menu\n          trigger={<Button iconOnly aria-label=\"更多导出格式\"><ChevronDown size={14} /></Button>}\n          items={[\n            { key: \"markdown\", label: \"导出 Markdown\", onSelect: () => setMessage(\"已选择导出 Markdown\") },\n            { key: \"html\", label: \"导出 HTML\", onSelect: () => setMessage(\"已选择导出 HTML\") },\n          ]}\n        />\n      </ButtonGroup>\n      <p role=\"status\">{message}</p>\n    </div>\n  );\n}",
     props: [
@@ -2654,11 +2575,14 @@ export default function Demo() {
           "支持对应元素的 className、style 与适用的 DOM 属性；以 TypeScript 定义为准。",
       },
     ],
-    notes: ['Popover.Menu 的 trigger 直接渲染为组内按钮，无需外层包裹；主按钮执行默认动作，箭头按钮打开其他选项。示例只展示操作反馈，不下载真实文件。', '默认保留 4px 间距。相连模式请直接放置 Button（可使用 iconOnly）；在 ButtonGroup 设置 size 可统一尺寸，子按钮显式 size 会覆盖继承值。', '使用 aria-label 为操作组命名；保留各按钮的原生 Tab 导航，不是单选分段控件。', '危险实心按钮使用 <Button danger variant="solid">删除</Button>。'],
+    notes: [
+      "常规模式按钮间距 4px；开启 connected 后合并相邻边框，常用于工具切换或主按钮 + Popover.Menu 分割菜单。",
+      "在 ButtonGroup 上设置 size 可统一子按钮尺寸，子按钮显式传入 size 时优先；请使用 aria-label 为操作组命名。",
+    ],
   },
   {
   "name": "Input",
-  "description": "紧凑输入家族：基础、搜索、密码、多行文本与分格验证码。",
+  "description": "紧凑输入框家族，包含基础单行输入及 Search、Password、TextArea、OTP 子组件。",
   "importNames": [
     "Input"
   ],
@@ -2758,17 +2682,14 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "默认单行32px，sm为24px，lg为36px；焦点保持浅蓝 #93B4DC 的1px细边框，不加粗。",
-    "搜索和多行输入分别使用 Input.Search 和 Input.TextArea。",
-    "原生 size、type、name、form、aria-* 和原生 ref 保留。className/style 面向原生输入，不代表外层容器。",
-    "Input.OTP 支持粘贴、组合输入、方向键与删除；删除会将后续字符前移，不保留空格占位。空白字符会移除。mask 不提供任意字符替换。",
-    "Search/Password 支持基础输入通用属性；TextArea/OTP 使用各自的原生属性，不能假定所有基础输入属性可通用。",
-    "本页示例仅演示界面交互，不执行真实搜索、登录或验证码验证。"
+    "默认单行高度 32px（sm 为 24px、lg 为 36px），聚焦时呈现 1px 蓝色细边框，不引起布局抖动。",
+    "原生 size、type、name、form、aria-* 与 ref 均透传到实际输入元素；className 与 style 作用于原生输入框而非外层包装器。",
+    "Input.OTP 支持整段粘贴、方向键移动与退格前移（自动忽略空白字符）；Search 与 Password 继承基础输入属性，TextArea 与 OTP 遵循各自原生属性。",
   ]
 },
 {
   "name": "Form",
-  "description": "管理字段值与同步/异步校验，支持受验证的提交回调并保留原生表单用法。",
+  "description": "轻量表单状态与校验容器，支持同步/异步规则校验、受控提交及原生表单行为。",
   "importNames": [
     "Form",
 
@@ -2960,25 +2881,17 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "这是 mtone 的轻量表单 API；支持 Form.Item 和 Form.useForm()，不支持 Form.List、dependencies、嵌套路径、transform 或自动依赖重验证。",
-    "字段 name 是扁平字符串 key；例如 \"user.email\" 只是一个完整 key，不会生成嵌套对象。控件以 Form 接管的值为准，不要同时传 value/defaultValue。",
-    "initialValues 对每个 Form 实例只在初始化时生效，不会随 prop 改变覆盖编辑值；动态加载数据请调用 setFieldsValue。Form.initialValues 优先于字段 initialValue，Select 多选或标签模式的初始值建议在 initialValues 中设为 []。",
-    "无 name 的 Form.Item 保留原有手动 error/受控值用法；没有托管字段、没有传 form/onFinish 的 Form 仍使用原生提交行为。",
-    "规则按顺序执行，每个字段遇到首个错误停止。可选空值跳过内建类型/长度/范围/正则检查，但仍执行自定义 validator；若要求填写请设置 required。required 只判断空值，不等于 Checkbox 必须选中；此类业务约束用自定义 validator。",
-    "异步校验不发送内置网络请求；自定义 validator 可返回错误字符串、抛出错误或返回 Promise。值变化、重置或新校验可能使旧校验失效，validateFields 会拒绝并返回 outOfDate: true；手动调用须 catch，忽略过期结果。",
-    "显式 error 优先于自动错误显示，但仅是展示，不会使 validateFields 失败或阻止 onFinish；阻止提交必须使用 rules。",
-    "组件注入 id、required、aria-invalid、aria-describedby 和校验中的 aria-busy；子控件需将这些属性传递到实际输入元素。内置 Input 和 Select 已适配。",
-    "控件交互触发 onValuesChange；setFieldValue/setFieldsValue/resetFields 不触发该回调，也不会自动重跑校验。set 操作清除对应字段旧错误，若需校验请手动调用 validateFields。",
-    "托管提交会阻止浏览器默认提交并校验；通过后调用 onFinish，失败调用 onFinishFailed。用户 onSubmit 最先执行，若调用 preventDefault 则取消本次内建提交和校验。",
-    "Form 内 type=\"reset\" 按钮恢复初始值与校验状态；onReset 若 preventDefault 则取消内建重置。业务保存/请求、成功状态与提交中的 loading 由应用管理。",
-    "字段卸载后不再参与校验，但值保留在表单数据中。实例读取返回浅拷贝，不要原地修改其中的数组或对象。",
-    "Checkbox 等非 value 控件可设置 valuePropName=\"checked\"、trigger=\"onCheckedChange\"。trigger 负责取值，validateTrigger 负责校验。",
-    "可选空值会跳过内建类型和格式校验，但仍执行自定义 validator。required 仅检查空值；要求勾选 Checkbox 时需使用自定义校验。"
+    "通过 Form.Item 与 Form.useForm() 管理扁平字段（如 \"user.email\" 视为完整键名，不会展开为嵌套对象）；托管字段请勿同时传入 value 或 defaultValue。",
+    "initialValues 仅在表单初始化时生效；动态回填数据请调用 setFieldsValue，多选 Select 建议初始值设为 []。",
+    "校验规则按顺序执行并在首个错误处停止。非必填空值会跳过内建类型与格式检查，但仍会执行自定义 validator；要求勾选 Checkbox 等约束请使用自定义 validator。",
+    "异步 validator 可返回 Promise；值变更或重置会使旧校验失效，手动调用 validateFields 时需捕获并忽略 outOfDate 错误。",
+    "自动向子控件注入 id、required、aria-invalid、aria-describedby 与 aria-busy；Checkbox 等非 value 控件可配置 valuePropName=\"checked\" 与 trigger=\"onCheckedChange\"。",
+    "用户交互触发 onValuesChange，编程式 setFieldValue / resetFields 不触发该回调；type=\"reset\" 按钮可一键恢复初始值与校验状态。",
   ]
 },
   {
     name: "Checkbox",
-    description: "勾选状态切换。",
+    description: "多选复选框，支持选中、未选、半选（indeterminate）与禁用状态。",
     importNames: ["Checkbox"],
     code: 'import { Checkbox } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Checkbox label="自动保存" defaultChecked />\n  );\n}',
     props: [
@@ -3028,11 +2941,13 @@ export default function Demo() {
         description: "不确定状态，适合部分选中。",
       },
     ],
-    notes: ["提供 label 或可读 children，确保控件有名称。"],
+    notes: [
+      "请提供 label 或可读子节点，确保复选框拥有明确的可访问名称。",
+    ],
   },
   {
     name: "Switch",
-    description: "开关式布尔状态控制。",
+    description: "用于开启或关闭单一设置的即时开关控件。",
     importNames: ["Switch"],
     code: 'import { Switch } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Switch label="自动保存" defaultChecked />\n  );\n}',
     props: [
@@ -3077,11 +2992,13 @@ export default function Demo() {
         description: "组件内容。",
       },
     ],
-    notes: ["提供 label 或可读 children，确保控件有名称。"],
+    notes: [
+      "请提供 label 或可读子节点，确保开关拥有明确的可访问名称。",
+    ],
   },
   {
     name: "RadioGroup",
-    description: "从一组选项中选择一个值，可显示为普通单选或分段按钮。",
+    description: "从一组互斥选项中单选其一，支持传统单选列表与分段按钮两种外观。",
     importNames: ["RadioGroup"],
     code: 'import { RadioGroup } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <RadioGroup label="显示方式" defaultValue="list" options={[{value:"list",label:"列表"},{value:"table",label:"表格"}]} />\n  );\n}',
     props: [
@@ -3139,14 +3056,13 @@ export default function Demo() {
       },
     ],
     notes: [
-      "options[].label 可渲染文本或 React 节点；可用 disabled 禁用单项。",
-      "纯图标分段单选应给装饰图标设置 aria-hidden，并通过视觉隐藏的文字为每个选项命名。用 Tab 进入选中的选项，再用方向键切换。",
-      "两种变体沿用同一组选项、值和表单 API。",
+      "普通单选与分段按钮（variant=\"segmented\"）共用同一套 options、value 与表单接口，可按需禁用单项。",
+      "纯图标分段单选应为装饰图标添加 aria-hidden，并提供视觉隐藏的文字名称；支持 Tab 聚焦与方向键切换。",
     ],
   },
   {
     name: "Select",
-    description: "带浮层列表的单选、多选与标签创建控件，支持搜索、分组与清除。",
+    description: "带下拉浮层的选择器，支持单选、多选、自定义标签、框内/浮层搜索与选项分组。",
     importNames: ["Select"],
     code: 'import { Select } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const options = [{value:"design",label:"设计"},{value:"code",label:"开发"}];\n  return (\n    <>\n      <Select label="类别" placeholder="选择类别" options={options} />\n      <Select label="分类" searchable clearable defaultValue="design" options={options} />\n      <Select label="切换分类" searchable="popup" popupTitle="分类" options={options} />\n      <Select mode="multiple" label="标签" clearable defaultValue={["design"]} options={options} />\n    </>\n  );\n}',
     props: [
@@ -3220,19 +3136,16 @@ export default function Demo() {
       },
     ],
     notes: [
-      "不带搜索的普通单选按占位提示和所有选项的最宽文字定宽，不再设 160px 下限。选择或清除不跳宽，空间不足时省略长标签；搜索、多选、标签和浮层搜索的控件宽度不受这条规则影响。",
-      "富标签用可提取的静态文字估算宽度，无文字时用 searchText 或 value。带图标或自定义排版的富内容可通过 className 明确设置宽度。",
-      '浮层搜索适合仓库切换等独立触发器场景；打开聚焦搜索，Enter 或点击确认，Esc 返回触发器，关闭后清空查询。字符串触发器使用下拉预设 Button；自定义按钮须转发 ref 与触发器属性。searchable={true} 的输入框内搜索保持不变。',
-      "保留富文本标签。搜索按 searchText 匹配；未提供时使用字符串或数字标签，再回退到 value。输入搜索不改变已提交的选择；按 Enter 选中高亮选项或点击才提交，Esc、失焦或外部点击撤销搜索。",
-      "默认值和受控值按 mode 区分。空字符串可以作为显式选项值，原生和 Form.Item 的必填检查都将其视为已选；未选择单项用 null，多选未选择用 []。Form.Item 随 mode 集成。",
-      '标签模式（SelectTagsProps）通过 Enter 或点击“创建”添加去掉首尾空白的输入。已有选项的精确 value 或纯文本标签不另建，包括禁用选项；重复输入不会添加。失焦或输入法确认不创建，不按逗号等分隔符拆分批量输入。仅更新已选值数组，不修改 options。外部传入而不在 options 中的已选值显示原字符串。',
-      'Select mode="multiple" 使用 SelectMultipleProps；外框最低 32px，标签可以换行。多选与标签模式都保留已选的禁用标签。下拉列表与控件起始边对齐，按最宽可见内容定宽，无固定最小宽度，最大 320px 且不超过可用空间。文字与对号槽至少间隔 12px，未选项也预留对号槽，长选项可换行。',
-
-      "同组相邻菜单或选项行之间保留 3px 间距；首项、分组标题和分隔线不额外增加间距。","默认单行外框高度为 32px（含边框）；长选中标签在行内省略。可用 className 覆盖尺寸。", "输入表面聚焦时只将现有边框改为 #93B4DC，不加粗、不加外圈；错误与禁用状态保留，强制颜色模式使用系统焦点提示。", "支持键盘选择、禁用选项和焦点恢复。", "选中项使用垂直居中的 16px Lucide Check 细线对号（1.5px 描边），无需新增属性配置。"],
+      "默认单行高度 32px；普通单选按占位符与最长选项自动定宽，切换选项不跳宽；需要固定或铺满宽度时通过 className / style 指定。",
+      "未选择时单选值为 null、多选与标签模式为 []；空字符串可作为合法显式选项值。",
+      "searchable={true} 启用框内搜索，searchable=\"popup\" 启用独立触发器与浮层顶部搜索框；输入搜索不会直接改变已选值，按 Enter 或点击选项后提交。",
+      "mode=\"tags\" 按 Enter 或点击「创建」添加自定义标签（不会按逗号拆分或在失焦时误创建），仅更新已选数组而不修改原 options。",
+      "多选与标签模式的下拉层按内容自适应宽度（上限 320px），并保留已选中的禁用标签。",
+    ],
   },
   {
     name: "TagSelect",
-    description: "将多选选项平铺为标签，空间不足时可展开。",
+    description: "将多选选项平铺为可点击标签，支持全选按钮以及空间不足时的展开/收起。",
     importNames: ["TagSelect"],
     code: `import { TagSelect } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -3255,11 +3168,13 @@ export default function Demo() {
       { name: "onExpandedChange", type: "(expanded: boolean) => void", description: "请求切换展开状态时触发。" },
       { name: "expandLabel / collapseLabel", type: "string", description: "展开与收起按钮文字，默认「展开」与「收起」。" },
     ],
-    notes: ["选项按钮、展开按钮及单行折叠视口统一采用 32px 基准高度。建议用 aria-label 或 aria-labelledby 为整组选项命名。折叠不会清除已选值。"],
+    notes: [
+      "选项按钮与折叠视口均采用 32px 基准高度；收起多余行不会清除已选项，建议为整组提供 aria-label。",
+    ],
   },
   {
     name: "Slider",
-    description: "通过滑轨调整一个数值。",
+    description: "通过拖动滑轨或键盘方向键在连续区间内调整单个数值。",
     importNames: ["Slider"],
     code: 'import { Slider } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Slider label="数量" defaultValue={20} min={0} max={100} step={5} />\n  );\n}',
     props: [
@@ -3309,11 +3224,13 @@ export default function Demo() {
         description: "步进大小。",
       },
     ],
-    notes: ["仅单值，不支持区间滑块。"],
+    notes: [
+      "仅支持单值调节，暂不支持双滑块区间选择。",
+    ],
   },
   {
     name: "NumberInput",
-    description: "带增减按钮的数字输入框。",
+    description: "带增减步进按钮的数字输入框，支持范围限制与步长控制。",
     importNames: ["NumberInput"],
     code: 'import { NumberInput } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <NumberInput label="数量" defaultValue={20} min={0} max={100} step={5} />\n  );\n}',
     props: [
@@ -3368,11 +3285,14 @@ export default function Demo() {
         description: "步进大小。",
       },
     ],
-    notes: ["默认整体外框高度为 32px（含边框），增减按钮位于边框内。可用 className 定制尺寸。", "输入表面聚焦时只将现有边框改为 #93B4DC，不加粗、不加外圈；错误与禁用状态保留，强制颜色模式使用系统焦点提示。", "清空时 value 可为 null；defaultValue 应传 number。"],
+    notes: [
+      "默认外框高度 32px（含边框），增减按钮内嵌在输入框右侧。",
+      "内容清空时 value 为 null；设置初始值时 defaultValue 应传入 number。",
+    ],
   },
   {
     name: "DatePicker",
-    description: "使用浏览器原生日历的单日期选择。",
+    description: "基于浏览器原生日历面板的轻量单日期选择器。",
     importNames: ["DatePicker"],
     code: 'import { DatePicker } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <DatePicker label="完成日期" defaultValue="2026-11-15" min="2026-01-01" max="2026-12-31" />\n  );\n}',
     props: [
@@ -3428,16 +3348,15 @@ export default function Demo() {
         default: "true",
       },
     ],
-    notes: ["默认单行输入外框高度为 32px（含边框），可通过 --mt-height 定制。原生日历弹层尺寸由浏览器决定。", "输入表面聚焦时只将现有边框改为 #93B4DC，不加粗、不加外圈；错误与禁用状态保留，强制颜色模式使用系统焦点提示。",
-      "值为 YYYY-MM-DD，清空返回空字符串，不进行 UTC 转换。",
-      "日历外观和键盘操作由浏览器决定；disabledDate 不会在原生日历中绘制禁用状态。",
-      "仅对支持样式的原生日期指示器使用与 Select 一致的 16px 箭头，不叠加第二个图标；其他浏览器和强制颜色模式保留原生日期界面。",
-      "不支持日期区间、时间或自定义日历面板。",
+    notes: [
+      "默认单行高度 32px（可通过 --mt-height 调整），日期值统一采用 YYYY-MM-DD 字符串且不做时区转换。",
+      "日历弹层外观与交互由浏览器原生提供；disabledDate 会在选择后拦截非法日期，但不会在原生日历内灰显。",
+      "不支持日期区间或时间选择；需要内联月历或自定义日期单元格时请使用 Calendar。",
     ],
   },
   {
     name: "Sidebar",
-    description: "支持顶部标签、展开与图标窄栏切换的侧栏。",
+    description: "应用侧边导航栏，支持顶部标签页切换、展开与 52px 图标窄栏折叠。",
     importNames: ["Sidebar", "NavItem"],
     code: 'import { Sidebar, NavItem } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Sidebar collapsible><NavItem active>我的知识库</NavItem><NavItem>最近访问</NavItem></Sidebar>\n  );\n}',
     props: [
@@ -3506,20 +3425,15 @@ export default function Demo() {
       },
     ],
     notes: [
-      "NavItem 默认行高为 32px，图标与文字垂直居中。相邻项间距不变，分组标题和分隔线不受行高影响。",
-      "收起为 52px 图标窄栏，NavItem 保留可访问名称；NavGroup 隐藏标题与标题操作，保留默认分组分隔（可用 divider={false} 关闭）。建议每个 NavItem 提供 icon，没有图标时显示圆形占位。",
-      "收起时悬停或键盘聚焦显示提示，Escape 可关闭提示。复杂 children 请提供 aria-label 作为提示文字。",
-      "受控用法：const [collapsed, setCollapsed] = useState(false); <Sidebar collapsible collapsed={collapsed} onCollapsedChange={setCollapsed}>…</Sidebar>。",
-      "顶部标签复用小尺寸 32px Tabs 与蓝色下划线，NavItem 的当前项保持灰色。设置有限高度后仅中间面板滚动；收起后隐藏标签栏但保留当前导航，展开恢复。已访问的面板保持挂载，标签不接管路由。AdminLayout.Sider 可直接传 tabs，PageLayout 可在 sidebar 插槽中传入同一个 Sidebar。",
-      "不接管路由、固定定位、持久化或响应式断点。不要用固定 width 覆盖收起宽度；自定义内容需自行适配窄栏。",
-      "版本、部署和包信息等非导航内容，可使用 SectionGroup 分区；示例使用不收起的 Sidebar，不影响导航图标窄栏。",
-      "文档目录可把 Tree 直接放进 Sidebar；见 Tree 的「侧栏文档树」示例，当前文档和异步子节点由应用维护。",
-      "独立侧栏调宽时把 Sidebar 放入 Splitter.Panel；Sidebar 本身不管理拖拽宽度。AdminLayout 与 PageLayout 则可选择启用 sidebarResize。",
+      "收起后转为 52px 图标窄栏：NavItem 自动在悬停或聚焦时以气泡提示名称，NavGroup 隐藏标题文字并保留分组线；建议为每项提供 icon。",
+      "顶部标签页使用紧凑 Tabs；为侧栏设置有限高度后仅中间列表区域滚动，收起时隐藏标签栏并在展开时恢复。",
+      "不内置路由、持久化或响应式断点；需要拖拽调宽时可放入 Splitter.Panel，或使用 AdminLayout / PageLayout 的 sidebarResize。",
+      "非导航信息（如版本、成员）可配合 SectionGroup 分区；层级文档目录可直接嵌入 Tree。",
     ],
   },
   {
     name: "SettingRow",
-    description: "左侧呈现设置标题、快捷键和说明，右侧放置任意设置控件。",
+    description: "设置项行布局：左侧呈现标题、快捷键与说明文字，右侧对齐任意设置控件。",
     importNames: ["SettingRow", "Switch", "NumberInput", "Select"],
     code: "import React from \"react\";\nimport { NumberInput, Select, SettingRow, Switch } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const title = React.useId();\n  return <div style={{ width: \"100%\", maxWidth: 640 }}>\n    <h3 id={title} style={{ margin: \"0 0 12px\" }}>编辑器设置</h3>\n    <SettingRow.Group aria-labelledby={title}>\n      <SettingRow title=\"只读模式\" shortcut=\"Ctrl+Shift+G\"\n        description=\"打开后锁定编辑器，仍可搜索内容。\"\n        control={a11y => <Switch {...a11y} />} />\n      <SettingRow title=\"拼写检查\" description=\"输入时标记可能的拼写错误。\"\n        control={a11y => <Switch {...a11y} defaultChecked />} />\n      <SettingRow title=\"光标上下文行数\" description=\"光标与编辑器边缘之间至少保留的行数。\"\n        control={a11y => <NumberInput {...a11y} defaultValue={3} />} />\n      <SettingRow title=\"Tab 空格数\" description=\"按下 Tab 时插入指定数量的空格。\"\n        control={a11y => <Select {...a11y} defaultValue=\"4\" options={[2, 4, 8].map(value => ({\n          value: String(value),\n          label: `${value} 个空格`,\n        }))} />} />\n    </SettingRow.Group>\n  </div>;\n}\n",
     props: [
@@ -3529,11 +3443,13 @@ export default function Demo() {
       { name: "control", type: "ReactNode | (attributes: SettingRowControlProps) => ReactNode", description: "控件插槽；使用函数时将收到的 aria-labelledby 和 aria-describedby 展开到实际控件。" },
       { name: "SettingRow.Group", type: "HTMLAttributes<HTMLDivElement>", description: "默认 role=group，直接放入多行以共享底色和行间细线；可用 aria-label 或 aria-labelledby 命名。" },
     ],
-    notes: ["窄容器中控件可换到下一行，仍靠行尾对齐。组件不管理设置值；直接传入控件时由调用方提供可访问名称。"],
+    notes: [
+      "窄容器下右侧控件会自动换行并靠尾对齐；组件仅负责排版，设置状态与控件无障碍名称由调用方管理。",
+    ],
   },
   {
     name: "SettingsDialog",
-    description: "带分类导航的设置对话框，可搜索并定位调用方提供的设置项。",
+    description: "带左侧分类导航与关键词检索的设置对话框，支持快速搜索并定位到目标设置项。",
     importNames: ["SettingsDialog", "SettingRow", "Button", "Switch", "NumberInput", "Select"],
     code: "import React from \"react\";\nimport {\n  Button,\n  NumberInput,\n  Select,\n  SettingRow,\n  SettingsDialog,\n  Switch,\n  type SettingsDialogSearchEntry,\n} from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nconst searchIndex = [\n  {\n    category: \"general\",\n    id: \"settings-auto-save\",\n    label: \"自动保存\",\n    keywords: [\"草稿\", \"autosave\"],\n  },\n  {\n    category: \"general\",\n    id: \"settings-notifications\",\n    label: \"通知\",\n    keywords: [\"提醒\"],\n  },\n  {\n    category: \"editor\",\n    id: \"settings-context\",\n    label: \"光标上下文行数\",\n    keywords: [\"光标\", \"cursor\"],\n  },\n  {\n    category: \"editor\",\n    id: \"settings-spaces\",\n    label: \"Tab 空格数\",\n    keywords: [\"缩进\", \"indent\"],\n  },\n  {\n    category: \"privacy\",\n    id: \"settings-analytics\",\n    label: \"使用情况统计\",\n    keywords: [\"匿名\", \"analytics\"],\n  },\n] satisfies readonly SettingsDialogSearchEntry[];\n\nexport default function Demo() {\n  return (\n    <SettingsDialog\n      title=\"应用设置\"\n      trigger={<Button>打开设置</Button>}\n      searchIndex={searchIndex}\n      categories={[\n        {\n          value: \"general\",\n          label: \"常规\",\n          content: (\n            <SettingRow.Group aria-label=\"常规设置\">\n              <SettingRow\n                id=\"settings-auto-save\"\n                title=\"自动保存\"\n                description=\"编辑时自动保存草稿。\"\n                control={(props) => <Switch {...props} defaultChecked />}\n              />\n              <SettingRow\n                id=\"settings-notifications\"\n                title=\"通知\"\n                description=\"在任务完成时发送提醒。\"\n                control={(props) => <Switch {...props} />}\n              />\n            </SettingRow.Group>\n          ),\n        },\n        {\n          value: \"editor\",\n          label: \"编辑器\",\n          content: (\n            <SettingRow.Group aria-label=\"编辑器设置\">\n              <SettingRow\n                id=\"settings-context\"\n                title=\"光标上下文行数\"\n                control={(props) => <NumberInput {...props} defaultValue={3} />}\n              />\n              <SettingRow\n                id=\"settings-spaces\"\n                title=\"Tab 空格数\"\n                control={(props) => (\n                  <Select\n                    {...props}\n                    defaultValue=\"4\"\n                    options={[2, 4, 8].map((value) => ({\n                      value: String(value),\n                      label: `${value} 个空格`,\n                    }))}\n                  />\n                )}\n              />\n            </SettingRow.Group>\n          ),\n        },\n        {\n          value: \"privacy\",\n          label: \"隐私\",\n          content: (\n            <SettingRow\n              id=\"settings-analytics\"\n              title=\"使用情况统计\"\n              description=\"发送匿名使用数据。\"\n              control={(props) => <Switch {...props} />}\n            />\n          ),\n        },\n      ]}\n    />\n  );\n}\n",
     props: [
@@ -3546,15 +3462,13 @@ export default function Demo() {
       { name: "Dialog 属性", type: "Omit<DialogProps, 'children'>", description: "沿用 Dialog 的 title、description、trigger、open、defaultOpen、onOpenChange、footer、modal 和 className。" },
     ],
     notes: [
-      "宽屏分类与详情分别滚动；视口不宽于 600px 时先展示分类，打开详情时聚焦标题，返回时聚焦当前分类。",
-      "弹窗保持打开时，访问过的分类切换后仍保留挂载，可暂存该分类中的界面状态。",
-      "搜索匹配设置名、文本分类名和关键词；自定义分类标签为 React 节点时以分类 value 匹配。上下键选择，Enter 定位，Escape 清空。",
-      "定位后恢复分类导航并在详情内部滚动及短暂高亮目标；请将 ID 放在可聚焦的行或标题（如 SettingRow 上设置 tabIndex={-1}）。设置值、保存逻辑和权限仍由调用方管理。",
+      "宽屏下分类与详情双栏独立滚动；窄屏（≤ 600px）自动切换为分类列表与详情页两级视图。",
+      "窗口打开期间已访问的分类保持挂载，切回时保留未保存状态；为目标行设置 id 与 tabIndex={-1} 即可在搜索命中后自动滚动并短暂高亮。",
     ],
   },
   {
     name: "SectionGroup",
-    description: "用标题、右侧操作和分隔线组织任意内容。",
+    description: "通过区块标题、右侧操作与细分隔线组织结构化内容分组。",
     importNames: ["SectionGroup", "Tag"],
     code: 'import { SectionGroup, Tag } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <SectionGroup>\n      <SectionGroup.Section title="版本发布" actions={<Tag>8</Tag>}>mtone 0.9.0</SectionGroup.Section>\n      <SectionGroup.Section title="部署">文档站已上线</SectionGroup.Section>\n    </SectionGroup>\n  );\n}',
     props: [
@@ -3566,13 +3480,12 @@ export default function Demo() {
       { name: "Section.children", type: "ReactNode", description: "正文区域，可放任意组件。" },
     ],
     notes: [
-      "SectionGroup 是内容布局，不处理导航选中或折叠。导航菜单继续使用 NavGroup。",
-      "用 hidden 属性或条件渲染隐藏区块，分隔线会随之调整。支持 className、style 等原生属性；图标按钮请提供 aria-label。参见 Sidebar 页的「内容分区」示例。",
+      "面向静态或信息展示分区（导航链接请使用 NavGroup）；通过 hidden 或条件渲染隐藏区块时分隔线会自动适配。",
     ],
   },
   {
     name: "NavItem",
-    description: "支持当前状态和图标的导航项，可作为按钮或原生链接，并可添加独立的尾部操作。",
+    description: "侧栏与导航列表的单个条目，支持当前页高亮、图标、原生链接及尾部独立操作。",
     importNames: ["NavItem"],
     code: 'import { NavItem } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <NavItem active onClick={() => console.log("navigation")}>我的知识库</NavItem>\n  );\n}',
     props: [
@@ -3619,15 +3532,13 @@ export default function Demo() {
       },
     ],
     notes: [
-      "当前页使用灰色圆角底和逻辑起始侧蓝色竖标；悬停不显示竖标。",
-      "默认行高 32px，图标和标签垂直居中。长纯文本标签单行省略，仍保留完整的可访问名称；可通过 --mt-height 调整。",
-      "尾部操作不触发导航。建议使用提供可访问名称的 Button iconOnly；Sidebar 的图标窄栏隐藏尾部操作，窄栏子菜单弹层中的完整行仍显示。",
-      "不提供 href 时仍为按钮。ref 指向实际 button 或 a；组件不接管路由。",
+      "当前页采用主题选中态底色（--mt-selected-bg）与起始侧指示竖标，默认行高 32px，长标题单行省略并保留完整可访问名称。",
+      "传入 href 渲染为原生链接，否则为按钮；尾部 actions 按钮独立于导航点击，并在 Sidebar 图标窄栏中自动隐藏。",
     ],
   },
   {
     name: "NavSubmenu",
-    description: "有子项的侧边栏导航；展开时内联，收起时侧向弹出。",
+    description: "带一层子菜单的侧栏导航项：宽栏内联展开，图标窄栏中侧向弹出。",
     importNames: ["NavSubmenu", "NavItem", "Sidebar"],
     code: 'import { NavSubmenu, NavItem, Sidebar } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Sidebar collapsible><NavSubmenu label="账单与许可" defaultExpanded><NavItem active>用量</NavItem><NavItem>许可</NavItem></NavSubmenu></Sidebar>;\n}',
     props: [
@@ -3640,13 +3551,13 @@ export default function Demo() {
       { name: "disabled", type: "boolean", default: "false", description: "禁用分支触发按钮。" },
     ],
     notes: [
-      "只提供一层子导航。静态分组用 NavGroup；当前页状态设置在 NavItem 的 active 上，有当前子项时父项仅加粗标题。",
-      "Sidebar 或 AdminLayout.Sider 收起时，子项在可键盘操作的侧向浮层中展示，选中子项关闭浮层。切回宽栏后还原内联展开状态。",
+      "仅支持一层子导航（静态分组请使用 NavGroup）；当前页状态标记在子 NavItem 的 active 上。",
+      "当外层 Sidebar 或 AdminLayout.Sider 收起时，子项自动转为可键盘操作的侧向浮层。",
     ],
   },
   {
     name: "NavGroup",
-    description: "以可选标题组织导航项，相邻组默认以细线分隔，标题末端可放置独立操作。",
+    description: "以可选分组标题与顶部细分隔线组织一组 NavItem，支持在标题右侧放置操作按钮。",
     importNames: ["NavGroup", "NavItem", "Button"],
     code: `import { useState } from "react";
 import { NavGroup, NavItem, Button } from "@bixlab/mtone";
@@ -3693,14 +3604,13 @@ export default function Demo() {
       },
     ],
     notes: [
-      "同组相邻导航项的默认间距为 3px，可用共享 CSS 变量 --mt-option-row-gap 调整，不影响组前分隔线。组前分隔线是装饰，不会出现在无障碍树中。独立导航和 Sidebar 展开、收起时，分隔线上下留白一致；有其它导航项隔开时不画线。",
-      "组内 NavItem 默认行高 32px，相邻项仍保留 3px 间距。首组不额外加上方空白；后续分组上间距仍为 12px，侧边栏自身的内边距不变。",
-      '标题操作不触发导航项；建议使用 size="sm"、variant="ghost" 的 Button iconOnly 并提供可访问名称。操作区与标题分开布局，过长的标题会截断。',
+      "相邻分组默认以装饰细线分隔（可用 divider={false} 关闭）；同组导航项间距可通过 --mt-option-row-gap 统一调整。",
+      "标题右侧的 actions 按钮与导航项点击相互独立，建议使用 size=\"sm\"、variant=\"ghost\" 的纯图标按钮并提供 aria-label。",
     ],
   },
   {
       "name": "Breadcrumb",
-      "description": "紧凑的层级路径，支持图标、下拉菜单与自定义分隔符。",
+      "description": "紧凑的层级路径导航，支持图标、节点下拉菜单与自定义分隔符。",
       "importNames": [
         "Breadcrumb"
       ],
@@ -3746,16 +3656,14 @@ export default function Demo() {
         }
       ],
       "notes": [
-        "保持 label/href API 与最后一项 aria-current=\"page\" 的行为；无 href/onClick/menu 的祖先项是普通文本，不创建无目标链接。",
-        "链接或操作同时带 menu 时文字与箭头按钮独立；末项带菜单时仍单独保留当前页文本。不要在 label 内嵌入链接或按钮。",
-        "菜单通过点击、Enter/Space 或 ArrowDown 展开，复用 Popover.Menu 的方向键、Esc 和焦点返回。菜单项导航通过 onSelect 交给应用路由；本组件不拼接路由参数。",
-        "灰色 hover、无下划线，保留可见键盘焦点。紧凑图标与正文居中，窄容器自动换行。"
+        "最后一项自动标记 aria-current=\"page\"；未传 href、onClick 或 menu 的祖先项渲染为纯文本。",
+        "节点同时包含链接与 menu 时，文字链接与下拉箭头相互独立；菜单交互复用 Popover.Menu，请勿在 label 内嵌套交互元素。",
       ]
   },
   {
     name: "Tree",
     description:
-      "保持紧凑风格的层级树，支持多选、级联勾选、目录模式、异步加载、拖放事件与虚拟滚动。",
+      "紧凑层级树，支持单/多选、级联勾选、目录模式、搜索高亮、异步加载、拖放与虚拟滚动。",
     importNames: ["Tree", "moveTreeItem", "getTreeNodeInfo"],
     code: 'import { useState } from "react";\nimport { Tree, type TreeKey } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [checked, setChecked] = useState<TreeKey[]>([]);\n  return <Tree label="资料目录" checkable defaultExpandAll\n    checkedKeys={checked}\n    onCheck={keys => setChecked(Array.isArray(keys) ? keys : keys.checked)}\n    items={[{id:"root",label:"知识库",children:[\n      {id:"notes",label:"工作笔记"},{id:"ideas",label:"灵感"}\n    ]}]} />;\n}',
     props: [
@@ -4033,21 +3941,16 @@ export default function Demo() {
       },
     ],
     notes: [
-      "文档首例用工具栏切换连接线、图标、勾选、选择方式及目录模式。更多设置可调整缩进、行间距、可视高度、长标题滚动及整行高亮；重置会恢复初始节点状态。异步加载、虚拟滚动、拖放和节点操作仍有独立示例。",
-      "TreeKey 为 string | number；全树键必须唯一且数字有限，缺失或重复键会报错。保留原有 items / id / label、value、expanded 用法；不要混用新旧受控属性。",
-      "勾选传导在 disabled、disableCheckbox 或 checkable=false 节点停止；严格模式下父子完全独立。disabled 不会隐藏节点或清除外部传入状态。",
-      "支持方向键、Home / End、Enter、Space 和字符首字母定位。Space 在复选模式中切换勾选；目录多选支持 Ctrl / Command 追加、Shift 可见范围选择。",
-      "loadData 只管理异步状态，不负责请求协议或合并数据；叶节点需 isLeaf=true。defaultExpandAll 仅初始化有效，加载后展开由 expandedKeys 控制。",
-      "虚拟化要求标题单行、固定行高；不支持自动测量变高行。长标题省略显示。scrollTo 自动展开只适用于已存在的数据，不能自动加载未知后代。",
-      "侧栏文档树可用 directory + expandAction={false} 分开标题选择与箭头展开，以 selectedKeys 标记当前文档；右方向键仍可展开。items 与 treeData 的每个节点都可分别指定 icon，包括图标组件或 Emoji。已预载分支可通过 defaultLoadedKeys 避免重复请求；加载失败后可重新展开重试。",
-      "拖放使用桌面原生 HTML 拖放事件，不包含触摸拖放或键盘拖动。onDrop 不自动修改树，应用负责不可变移动和持久化数据。",
-      "未实现 JSX TreeNode、Tree.useTree、motion、语义 classNames / styles，以及 showLine / draggable 的对象配置。",
-      "使用 mtone 主题变量与本库复选框视觉风格。",
+      "节点键为全局唯一的 string | number；支持 items 或 treeData 数据结构，但请勿混用受控与非受控属性。",
+      "级联勾选遇到 disabled、disableCheckbox 或 checkable={false} 节点时停止传导；设 checkStrictly 可完全解除父子联动。",
+      "支持方向键、Home / End、Enter、Space 及首字母定位；目录模式多选支持 Ctrl / Cmd 追加与 Shift 范围选择。",
+      "异步分支需标记 isLeaf={false}，由 loadData 返回数据并不可变更新树；拖放通过原生 HTML 事件回调 onDrop，可配合 moveTreeItem 更新节点顺序。",
+      "虚拟滚动适用于固定行高的单行节点；侧栏文档树可组合 directory 与 expandAction={false}，将点击选中标题与点击箭头展开分离。",
     ],
   },
   {
     name: "Tabs",
-    description: "中性风格的标签切换，支持顶部贴合、卡片编辑、多方向布局和溢出导航。",
+    description: "多风格标签页切换控件，支持线型、卡片、可编辑卡片、顶部贴合、多方向排列与溢出导航。",
     importNames: ["Tabs"],
     code: 'import { Tabs } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Tabs items={[{value:"all",label:"全部",content:"全部文档"},{value:"saved",label:"收藏",content:"收藏文档"}]} />;\n}',
     props: [
@@ -4143,22 +4046,15 @@ export default function Demo() {
       },
     ],
     notes: [
-      "溢出菜单中相邻选项保留 3px 间距；横向标签栏间距不变。",
-      "保留旧 items/value/defaultValue/onValueChange；value 必须唯一。",
-      "默认 destroyOnHidden=true 延续旧版隐藏面板卸载行为；false 时仅保留访问过的面板。forceRender 让该面板始终挂载；项目级 destroyOnHidden 可覆盖全局值。",
-      "非受控选中项被删除或禁用时切换到首个可用项；无可用项时不选中且不发送字符串 null。受控模式由应用更新 value，非法或禁用 value 不自动纠正。",
-      "editable-card 的增删只发送回调，不修改 items；应用需更新列表，并在受控模式下选中有效新值。关闭按钮不会选择被关闭标签。",
-      "主题通过 --mt-accent-* 为指示线和其他组件提供共享色；可在 MtoneProvider tokens 内覆盖。强制色彩模式保留系统可见线条。",
-      "顶部 attached 使用淡底导航栏和单条分隔线。选中项保留上边与左右边，悬停仍使用面板底色；未选中项透明无描边。",
-      "线型标签文字两侧各保留 6px 外边距。卡片式与可编辑卡片式的选中标签悬停时保持原背景。",
-      "溢出时保留原生滚动条并提供更多菜单（列出全部标签）；垂直导航默认最大高度320px，可用 --mt-tabs-max-height 调整。",
-      "默认方向键只移动焦点，Enter/Space 激活；activateOnFocus 可改为自动激活。启用排序后 Alt+Shift+方向键请求相邻排序，原生拖放不支持触摸；回调由应用更新 items。",
-      "未实现自定义 tabBar 渲染器、指示线动画引擎或更多菜单搜索。标签 label 请勿嵌入交互控件。",
+      "每项 value 须唯一；默认 destroyOnHidden={true} 隐藏时卸载面板，设为 false 或在单项设置 forceRender 可保留面板状态。",
+      "editable-card 模式的增删与 reorderable 拖拽排序仅发出回调（onEdit / onOrderChange），items 列表需由应用更新。",
+      "线型外观支持通过 indicatorColor 指定共享颜色预设或自定义 CSS 颜色；标签过多时自动提供滚动与「更多」溢出菜单。",
+      "默认方向键仅移动焦点、Enter / Space 激活（可设 activateOnFocus 自动激活）；请勿在标签 label 中嵌套交互按钮。",
     ],
   },
   {
     name: "Pagination",
-    description: "完全受控的分页导航。",
+    description: "完全受控的分页导航控件，自动处理首尾边界禁用与大量页码省略。",
     importNames: ["Pagination"],
     code: 'import { useState } from "react";\nimport { Pagination } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [page, setPage] = useState(1);\n  return (\n    <Pagination total={80} pageSize={10} page={page} onPageChange={setPage} />\n  );\n}',
     props: [
@@ -4189,11 +4085,13 @@ export default function Demo() {
         description: "附加样式类。",
       },
     ],
-    notes: ["不自动加载数据。首尾翻页按钮会禁用；大量页码显示省略。"],
+    notes: [
+      "仅负责页码展示与翻页回调，数据切片或接口拉取由应用在 onPageChange 中处理。",
+    ],
   },
   {
     name: "Menubar",
-    description: "桌面应用式菜单栏，协调多个操作菜单，支持子菜单、分组及键盘导航。",
+    description: "桌面应用式顶部菜单栏，协调多个下拉命令菜单并支持分组、子菜单、复选/单选项与键盘导航。",
     importNames: ["Menubar"],
     code: 'import { Menubar } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Menubar aria-label="编辑器菜单" menus={[{key:"file",label:"文件",items:[{key:"new",label:"新建"},{key:"export",label:"导出",children:[{key:"pdf",label:"PDF"},{key:"md",label:"Markdown"}]}]},{key:"edit",label:"编辑",items:[{key:"undo",label:"撤销"}]}]} onSelect={(itemKey, menuKey) => console.log(menuKey, itemKey)} />;\n}',
     props: [
@@ -4209,18 +4107,14 @@ export default function Demo() {
       { name: "HTML div attributes", type: "HTMLAttributes<HTMLDivElement>", description: "支持 aria-label、className、style 等根元素属性；不接受 children，通过 menus 定义菜单。" },
     ],
     notes: [
-      "同组相邻菜单或选项行之间保留 3px 间距；首项、分组标题和分隔线不额外增加间距。",
-      "Menubar 是多个命令菜单的协调容器，一次打开一个顶层菜单；单一浮层操作入口用 Popover.Menu，页面内操作列表用 Menu，自定义浮层内容用 Popover。Menubar 与 Popover.Menu 保留菜单语义，不嵌套额外 dialog。",
-      "菜单栏作为一个 Tab 停靠点，左右方向键移动顶层焦点；Enter、Space 或向下键进入菜单，Escape 退出并返回触发项。键盘逻辑由 Base UI 管理。快捷键文字仅展示，不注册全局快捷键。",
-      "RTL 同时提供 @base-ui/react/direction-provider 的 DirectionProvider direction=rtl 与 DOM dir=rtl；start/end 和左右方向键按方向上下文工作。",
-      "菜单栏保持单行，窄屏时横向滚动；浮层受可用视口宽高限制。保留 mtone 紧凑高度、灰色背景与淡蓝色细边框。",
-      "复选项 {type:'checkbox', key, label, checked/defaultChecked, onCheckedChange, closeOnClick?} 默认选择后不关闭。单选组 {type:'radio-group', key, label, value/defaultValue, onValueChange, children:[{key,label,...}]} 以子项 key 为值，选择后保持打开。通过各自变更回调处理，不触发 Menubar 的 onSelect。",
-      "菜单 key 在同一栏内唯一，条目 key 在同级内唯一。示例命令仅更新演示状态，不执行保存、删除或剪贴板操作。",
+      "同一时刻仅展开一个顶层菜单，整条菜单栏作为一个 Tab 停靠点，可用左右方向键切换菜单、Enter / 向下键进入、Escape 退出。",
+      "单一按钮下拉菜单请使用 Popover.Menu，页面内常驻列表请使用 Menu。",
+      "支持 type=\"checkbox\" 复选项与 type=\"radio-group\" 单选组，二者通过自身回调处理状态变更且默认不关闭菜单；shortcut 仅作快捷键文案展示。",
     ],
   },
   {
     name: "Menu",
-    description: "不带触发器的内联操作菜单，支持分组、子菜单和方向键导航。",
+    description: "不带触发按钮与外层浮层的内联操作菜单，支持分组、多级子菜单、复选与单选项。",
     importNames: ["Menu"],
     code: 'import { Menu } from "@bixlab/mtone";\nimport { FileText } from "lucide-react";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Menu label="文档操作" items={[{type:"group",key:"files",label:"文档",children:[{key:"open",label:"打开",icon:<FileText />},{key:"export",label:"导出",children:[{key:"pdf",label:"PDF"},{key:"markdown",label:"Markdown"}]}]},{type:"divider",key:"divider"},{key:"delete",label:"移至回收站",danger:true}]} onSelect={(key) => console.log(key)} />\n  );\n}',
     props: [
@@ -4246,17 +4140,14 @@ export default function Demo() {
       },
     ],
     notes: [
-      "Menu 不渲染触发按钮或外层浮层；点击或悬停触发的操作菜单请使用 Popover.Menu。",
-      "可以把 Menu 作为普通 Popover 自定义内容的一部分；选中菜单项不会替应用关闭外层 Popover，需要时在 onSelect 中更新外层的受控 open。",
-      "同组相邻菜单或选项行之间保留 3px 间距；首项、分组标题和分隔线不额外增加间距。",
-      "同一菜单面板任意项渲染左侧图标时，所有项保留 16px 图标列和 8px 间距；全部为空则移除该列。渲染 null 的图标不计入。支持分组、分隔线、多级子菜单及空 children 叶子项。",
-      "快捷键文字仅作提示，不注册全局快捷键；可用 formatShortcut 生成平台标签，并在 ShortcutsProvider 内用 useShortcut 显式绑定同一操作。条目 key 在同级内唯一。子菜单可用鼠标、方向键与 Escape 操作；内联菜单始终可用，不需要先打开。",
-      "复选项支持 checked/defaultChecked、onCheckedChange；在浮层中默认不关闭，可显式设置 closeOnClick。单选组用 value/defaultValue、onValueChange，值对应子项 key；两类选项用各自的回调，不触发外层 onSelect。",
+      "仅渲染菜单列表本身；需要点击或悬停触发的下拉菜单请使用 Popover.Menu。",
+      "同一面板内任一项带有左侧图标时，所有条目自动对齐图标列；全部无图标时自动收起该列。",
+      "支持复选与单选组（通过各自回调更新，不触发外层 onSelect）；shortcut 仅显示提示文本，实际快捷键需配合 ShortcutsProvider 绑定。",
     ],
   },
   {
     name: "ContextMenu",
-    description: "在指定区域右键打开操作菜单。",
+    description: "在指定区域内点击鼠标右键弹出的上下文操作菜单。",
     importNames: ["ContextMenu"],
     code: 'import { ContextMenu } from "@bixlab/mtone";\nimport { Copy } from "lucide-react";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <ContextMenu items={[{key:"copy",label:"复制",icon:<Copy />},{key:"paste",label:"粘贴",shortcut:"⌘V"}]} onSelect={(key) => console.log(key)}><div style={{padding:24}}>在此区域点击右键</div></ContextMenu>\n  );\n}',
     props: [
@@ -4293,11 +4184,13 @@ export default function Demo() {
         description: "开关变化回调。",
       },
     ],
-    notes: ["同一菜单面板任意项渲染左侧 icon 时，所有项保留 16px 图标列和 8px 间距；全部为空则移除该列。动态变化会同步对齐，shortcut 不参与图标判断。支持 children 子菜单、type: group 分组（label + children）与 type: divider 分隔线。icon 渲染为 null 时不占列；若自定义 icon 输出空元素或隐藏元素，仍视作图标内容。", "children 为右键区域；不接受 Popover.Menu 的 trigger 或 triggerMode。"],
+    notes: [
+      "children 即右键触发区域，菜单数据结构（分组、分隔线、子菜单与图标对齐）与 Menu 一致。",
+    ],
   },
   {
     name: "Popover",
-    description: "非模态自定义浮层，另提供 Popover.Menu 操作菜单。",
+    description: "锚定在触发元素旁的非模态浮层，支持自定义内容以及内置的 Popover.Menu 操作菜单。",
     importNames: ["Popover"],
     code: 'import { Popover } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <>\n      <Popover trigger="查看说明" title="提示" content="这里放置相关内容。" />\n      <Popover.Menu trigger="文档操作" items={[{ key: "open", label: "打开文档" }]} onSelect={(key) => console.log(key)} />\n    </>\n  );\n}',
     props: [
@@ -4387,16 +4280,14 @@ export default function Demo() {
       },
     ],
     notes: [
-      "Popover 是非模态 dialog，可使用 Tab 操作自定义内容，Escape 关闭并恢复焦点。自定义触发器需转发 ref 与 DOM props，浮层继承 MtoneProvider 上下文。",
-      "Popover.Menu（PopoverMenuProps）适合纯操作菜单：传 trigger、items 与可选 label / onSelect；保留方向键、分组、子菜单、焦点恢复和叶子选择关闭，不另嵌套 dialog。",
-      "Popover.Menu 的 triggerMode 默认为 click，可选 hover。悬停支持鼠标跨间隙和进入子菜单，不抢占键盘焦点；点击、键盘与触屏仍可用。字符串用内容宽度的下拉预设 Button，也可传自定义元素。",
-      "Popover.Menu 的 width 默认随内容且最小 160px，align 默认 start，可传 start/end（随方向）或 left/right（物理边）；子菜单单独定宽。受控开关用 open / onOpenChange，或用 defaultOpen 设置初始状态。",
-      "普通 Popover 的 content 可组合触发器无关的 Menu 和其他内容；内联 Menu 不改变外层 Popover 的开关，应用可在 onSelect 中控制。",
+      "普通 Popover 渲染为非模态 dialog，支持内部 Tab 操作与 Escape 关闭恢复焦点；自定义触发元素需转发 ref 与事件属性。",
+      "Popover.Menu 专为操作菜单设计，保留标准菜单键盘导航、分组、子菜单与点击关闭，支持点击或悬停触发（triggerMode）。",
+      "Popover.Menu 默认随内容定宽（最小 160px）且左对齐（align=\"start\"）；需要自定义无边框卡片浮层时可在 Popover 上开启 unstyled。",
     ],
   },
   {
     name: "Tooltip",
-    description: "为单个触发元素提供简短说明，支持位置、箭头和不同触发方式；使用 TooltipProvider 共享延迟。",
+    description: "悬停或聚焦触发元素时显示的简短文字说明，支持箭头、多触发方式与 TooltipProvider 共享延迟。",
     importNames: ["Tooltip", "TooltipProvider"],
     code: `import { Button, Tooltip, TooltipProvider } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -4430,14 +4321,13 @@ export default function Demo() {
       { name: "TooltipProvider.delay / closeDelay / timeout", type: "number", description: "可选；共享悬停延迟，timeout 控制相邻提示快速切换的时间窗口，单位毫秒。" },
     ],
     notes: [
-      "图标触发器仍需 aria-label；Tooltip 提供补充说明，不替代控件名称。不要把重要操作、唯一说明或交互控件放在提示里；复杂内容请使用 Popover。",
-      "默认不渲染箭头，保持旧版外观。空间不足时位置可能不同于首选 side 和 align；自定义容器只是改变挂载位置。",
-      "TooltipProvider 只管理同组的悬停延迟，不强制同一时刻仅打开一个提示。单个 Tooltip 可覆盖 delay 和 closeDelay。",
+      "Tooltip 仅用于补充说明，不能替代控件名称（纯图标按钮仍须设置 aria-label），也不应放置交互控件或唯一关键信息。",
+      "默认不显示箭头；空间不足时会自动翻转避让。使用 TooltipProvider 包裹一组提示可在相邻元素间平滑切换。",
     ],
   },
 {
   "name": "CardGroup",
-  "description": "排列多个独立卡片，支持响应式列数与间距、跨列、纵向排列和行列分隔线。",
+  "description": "排列多个独立卡片的网格容器，支持响应式列数、自定义间距、跨列、纵向排列与分隔线。",
   "importNames": [
     "CardGroup",
     "Card"
@@ -4481,16 +4371,14 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "CardGroup 是多个独立 Card 的外层布局；Card.Grid 是一张 Card 内的内容网格，二者不能混作同一个组件。CardGroup.Item 为静态子组件，不是独立命名导出。",
-    "断点按浏览器视口计算：xs 从 0 开始，sm 576px、md 768px、lg 992px、xl 1200px、xxl 1600px；不是容器查询。缩小示例容器不会改变断点。",
-    "默认手机单列；如需手机多列，可显式设置 columns={{ xs: 2, md: 3 }}。内容需适应有限列宽，过长的自定义内容仍须自行约束。",
-    "direction=\"vertical\" 时 Item.span 同样限制为 1；divided 仅显示行间分隔。根 gap=0 时分隔线位于相邻项边缘。",
-    "支持 Fragment 展开；隐藏项使用 CardGroup.Item hidden，不应仅用 CSS display:none 隐藏布局项，否则分隔线的行列推算不会同步。示例只演示本地布局，不读写服务器数据。"
+    "CardGroup 用于排列多张独立 Card；单张 Card 内部划分格子请使用 Card.Grid。CardGroup.Item 为静态子组件。",
+    "响应式断点按浏览器视口宽度生效（xs 0 / sm 576 / md 768 / lg 992 / xl 1200 / xxl 1600px），默认手机单列。",
+    "隐藏单项时请使用 CardGroup.Item 的 hidden 属性（而非仅用 CSS display: none），以便分隔线行列计算保持准确。",
   ]
 },
   {
     "name": "Card",
-    "description": "紧凑的结构化内容卡片，支持封面、操作、加载、标签页、元信息与网格。",
+    "description": "结构化内容卡片容器，支持标题栏、封面图、标签页、折叠收起、底部操作、加载占位与内嵌网格。",
     "importNames": [
       "Card",
       "Button",
@@ -4605,18 +4493,14 @@ export default function Demo() {
       }
     ],
     "notes": [
-      "折叠后标题及 extra 操作保持可见，封面、标签、正文与底部 actions 隐藏但不卸载；子组件状态保留。未设置 collapsible 时 collapsed/defaultCollapsed 不会隐藏内容。",
-      "Card.Grid 是单张 Card 内部的网格项；多个独立 Card 的布局、响应式列数、跨列和分隔线请使用 CardGroup。",
-      "未提供 bordered/bodyStyle/headStyle；使用 variant 与分区 styles。size 使用 medium/small，tabProps 只支持现有 mtone Tabs 的 className。",
-      "迁移提醒：旧 <Card title=\"提示\"> 会改为显示标题栏；原生悬浮提示请改为 <Card htmlTitle=\"提示\">。只有 children、没有新增结构属性的 Card 维持原来的默认视觉。",
-      "Card.Meta 与 Card.Grid 是 Card 的静态子组件，不是单独安装或单独命名导出的组件。",
-      "不要用 hoverable 或 onClick 把普通 div 当作按钮；可交互入口优先用内部 Button 或链接，图标按钮必须有可访问名称。",
-      "title 字符串不自动生成 heading 语义；可传 h2/h3。非受控标签失效时回退首个可用项；无效受控 key 无活动面板。当前演示只使用本地状态，不执行网络保存。主题 token 与兼容范围详见仓库 docs/CARD.md。"
+      "开启 collapsible 后，收起卡片仍保留标题栏与 extra 操作，正文区域隐藏但不卸载以保留内部表单状态。",
+      "Card.Grid 用于单张卡片内部划分网格；多张独立卡片的响应式排列请使用 CardGroup。Card.Meta 与 Card.Grid 均为静态子组件。",
+      "需要原生悬浮提示时请使用 htmlTitle（title 用于渲染可见标题栏）；交互入口请使用卡片内的按钮或链接，避免把整张卡片 div 当作按钮。",
     ]
   },
   {
   "name": "Typography",
-  "description": "统一的标题、正文、段落、链接、引用与代码，按子组件独立演示，支持复制、纯文本编辑及省略展开。",
+  "description": "排版组件集合，包含 Title、Text、Paragraph、Link、Blockquote 与 Code，统一字阶并支持复制、行内编辑、省略展开与代码高亮。",
   "importNames": [
     "Typography"
   ],
@@ -4668,17 +4552,15 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "保持已有 Text 与 muted 用法兼容。文字、标题和段落可单独导入，也可使用 Typography.Text / Typography.Title / Typography.Paragraph / Typography.Link / Typography.Blockquote；Typography 是命名空间对象，不能直接作为 JSX 元素。",
-    "Typography.Code 只从 Typography 命名空间使用，支持原生属性和 ref（指向外层 code 或 pre）；可用 tabIndex 覆盖默认 Tab 顺序。代码块使用 language=\"tsx\"、\"python\"、\"rust\" 等启用 Shiki。支持随依赖安装的所有内置语言及别名（如 py、rs、yml）；从应用部署的本地构建资源按需加载，不访问 Shiki 站点或 CDN。服务端、首次显示、未知语言及加载失败均保留原文。着色随最近主题切换，文本、缩进和换行不变。不内置复制按钮；Typography.Text 的 code 用法保持不变。",
-    "编辑采用纯文本 textarea；Enter 保存、Shift + Enter 换行、Escape 取消、blur 保存，中文输入法组合输入期间不提交。受控 editing 必须配合 onEditingChange 更新；onChange 可用于业务保存。富内容请显式提供 editable.text，编辑结果不保留富文本标记。",
-    "复制使用 Clipboard API，需要安全上下文及浏览器权限；失败有屏幕阅读器提示并调用 onError，不会伪报成功。富组件无法可靠提取文本时请提供 copyable.text。内置操作名称跟随 MtoneProvider 的 zh/en，可自定义 label。",
-    "省略采用 CSS 裁切，不测量是否真的溢出；expandable 的展开/收起按钮始终存在。单行省略需要约束容器宽度；操作按钮位于裁切内容之外，窄容器可能换行。rows 取正整数，非法值回退 1。",
-    "不支持富节点中间/后缀截断、自动溢出提示、shimmer 或 actions/classNames 配置。文字样式与交互优先遵循 mtone。"
+    "Typography 是命名空间对象，不可直接作为 JSX 元素渲染；Title、Text、Paragraph、Link 与 Blockquote 均支持命名空间或独立导入，Code 通过 Typography.Code 使用。",
+    "Typography.Code 默认渲染行内代码，添加 block 后渲染代码块，指定 language 即可按需加载 Shiki 语法高亮并自动随主题切换配色。",
+    "editable 提供纯文本行内编辑（Enter 保存、Shift+Enter 换行、Escape 取消，支持中文输入法）；copyable 使用 Clipboard API，富内容建议显式提供 copyable.text 或 editable.text。",
+    "ellipsis 采用 CSS 裁切且需要容器具备明确宽度；开启 expandable 时始终显示展开/收起按钮。",
   ]
 },
   {
   "name": "Blockquote",
-  "description": "Typography.Blockquote 引用块，支持署名、来源 URL、装饰图标与可选强调色。",
+  "description": "语义化引用块，支持署名、来源链接、装饰图标与可选左侧强调色。",
   "importNames": [
     "Blockquote",
     "Typography"
@@ -4720,15 +4602,12 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "可单独导入 Blockquote 或使用 Typography.Blockquote；渲染语义 blockquote，署名放在 footer 中。不会自动为署名添加破折号。",
-    "无图标或署名时不渲染占位；有图标时上方预留半个图标高度。支持继承 RTL 的逻辑方向边框与图标位置。",
-    "Blockquote 是引用容器，不继承 Text 的 copyable/editable/ellipsis 等属性；需要时可在正文内组合 Typography.Text/Paragraph。",
-    "不要求 Mantine API 兼容；颜色、圆角、字距与默认大小遵循 mtone。"
+    "渲染原生 blockquote 并在底部 footer 中展示署名（不会自动添加破折号）；不继承 Text 的 copyable / editable / ellipsis 属性。",
   ]
 },
   {
   "name": "Text",
-  "description": "兼容原有 muted 的行内文本，支持文字修饰与交互。",
+  "description": "行内文本组件，支持语义颜色、文字修饰（加粗、斜体、标记、行内代码等）、省略、复制与行内编辑。",
   "importNames": [
     "Text"
   ],
@@ -4776,16 +4655,12 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "保持已有 Text 与 muted 用法兼容。文字、标题和段落可单独导入，也可使用 Typography.Text / Typography.Title / Typography.Paragraph / Typography.Link / Typography.Blockquote；Typography 是命名空间对象，不能直接作为 JSX 元素。",
-    "编辑采用纯文本 textarea；Enter 保存、Shift + Enter 换行、Escape 取消、blur 保存，中文输入法组合输入期间不提交。受控 editing 必须配合 onEditingChange 更新；onChange 可用于业务保存。富内容请显式提供 editable.text，编辑结果不保留富文本标记。",
-    "复制使用 Clipboard API，需要安全上下文及浏览器权限；失败有屏幕阅读器提示并调用 onError，不会伪报成功。富组件无法可靠提取文本时请提供 copyable.text。内置操作名称跟随 MtoneProvider 的 zh/en，可自定义 label。",
-    "省略采用 CSS 裁切，不测量是否真的溢出；expandable 的展开/收起按钮始终存在。单行省略需要约束容器宽度；操作按钮位于裁切内容之外，窄容器可能换行。rows 取正整数，非法值回退 1。",
-    "不支持富节点中间/后缀截断、自动溢出提示、shimmer 或 actions/classNames 配置。文字样式与交互优先遵循 mtone。"
+    "支持 muted 与语义 type 颜色，以及 strong、italic、underline、delete、mark、code、keyboard 等修饰属性。",
   ]
 },
   {
   "name": "Title",
-  "description": "遵循 mtone 字号与间距的语义标题，支持 h1 至 h6 与可选整行分隔线。",
+  "description": "语义化标题组件，支持 h1 至 h6 级别与可选底部分隔线。",
   "importNames": [
     "Title"
   ],
@@ -4845,16 +4720,12 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "保持已有 Text 与 muted 用法兼容。文字、标题和段落可单独导入，也可使用 Typography.Text / Typography.Title / Typography.Paragraph / Typography.Link / Typography.Blockquote；Typography 是命名空间对象，不能直接作为 JSX 元素。",
-    "编辑采用纯文本 textarea；Enter 保存、Shift + Enter 换行、Escape 取消、blur 保存，中文输入法组合输入期间不提交。受控 editing 必须配合 onEditingChange 更新；onChange 可用于业务保存。富内容请显式提供 editable.text，编辑结果不保留富文本标记。",
-    "复制使用 Clipboard API，需要安全上下文及浏览器权限；失败有屏幕阅读器提示并调用 onError，不会伪报成功。富组件无法可靠提取文本时请提供 copyable.text。内置操作名称跟随 MtoneProvider 的 zh/en，可自定义 label。",
-    "省略采用 CSS 裁切，不测量是否真的溢出；expandable 的展开/收起按钮始终存在。单行省略需要约束容器宽度；操作按钮位于裁切内容之外，窄容器可能换行。rows 取正整数，非法值回退 1。",
-    "不支持富节点中间/后缀截断、自动溢出提示、shimmer 或 actions/classNames 配置。文字样式与交互优先遵循 mtone。"
+    "通过 level（1–6）控制标题标签与字阶，设置 divider 可在标题下方渲染整行细分隔线。",
   ]
 },
   {
   "name": "Paragraph",
-  "description": "支持复制、编辑和多行省略的语义段落。",
+  "description": "语义化正文段落，支持复制、行内纯文本编辑与多行省略展开。",
   "importNames": [
     "Paragraph"
   ],
@@ -4902,16 +4773,12 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "保持已有 Text 与 muted 用法兼容。文字、标题和段落可单独导入，也可使用 Typography.Text / Typography.Title / Typography.Paragraph / Typography.Link / Typography.Blockquote；Typography 是命名空间对象，不能直接作为 JSX 元素。",
-    "编辑采用纯文本 textarea；Enter 保存、Shift + Enter 换行、Escape 取消、blur 保存，中文输入法组合输入期间不提交。受控 editing 必须配合 onEditingChange 更新；onChange 可用于业务保存。富内容请显式提供 editable.text，编辑结果不保留富文本标记。",
-    "复制使用 Clipboard API，需要安全上下文及浏览器权限；失败有屏幕阅读器提示并调用 onError，不会伪报成功。富组件无法可靠提取文本时请提供 copyable.text。内置操作名称跟随 MtoneProvider 的 zh/en，可自定义 label。",
-    "省略采用 CSS 裁切，不测量是否真的溢出；expandable 的展开/收起按钮始终存在。单行省略需要约束容器宽度；操作按钮位于裁切内容之外，窄容器可能换行。rows 取正整数，非法值回退 1。",
-    "不支持富节点中间/后缀截断、自动溢出提示、shimmer 或 actions/classNames 配置。文字样式与交互优先遵循 mtone。"
+    "适合展示长段说明文字，配合 ellipsis={{ rows: 2, expandable: true }} 实现多行折叠与展开。",
   ]
 },
   {
   "name": "Link",
-  "description": "使用 mtone 中性色和轻量悬停背景的语义链接。",
+  "description": "中性风格的语义化链接，支持次要与语义状态色及禁用态。",
   "importNames": [
     "Link"
   ],
@@ -4935,13 +4802,12 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "Link 只支持原生链接属性及 muted/type/disabled，不支持 Text 的 copyable/editable/ellipsis 或文字修饰布尔属性。",
-    "可通过 Typography.Link 使用。禁用链接内部不要放置其他可交互元素。"
+    "支持原生 a 标签属性及 muted / type / disabled，不继承 Text 的编辑或文字修饰属性；禁用链接内请勿放置其他交互元素。",
   ]
 },
   {
     name: "Divider",
-    description: "水平或垂直分隔线，支持标题、对齐、线型与紧凑间距。",
+    description: "水平或垂直分隔线，支持内嵌标题、对齐位置、实线/虚线/点线样式与间距规格。",
     importNames: ["Divider"],
     code: 'import { Divider } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <div><Divider titlePlacement="start">基本信息</Divider><p>内容</p><Divider variant="dashed" plain>更多</Divider><span>编辑</span><Divider orientation="vertical" /><span>归档</span></div>;\n}',
     props: [
@@ -4992,15 +4858,13 @@ export default function Demo() {
       },
     ],
     notes: [
-      "保留原无参数 Divider 的水平细线及 12px 间距。",
-      "分隔线不参与键盘焦点；请勿在标题中放交互控件。长标题可换行。",
-      "使用 mtone 边框和文字 token；垂直高度默认 1em、左右间距 8px，可用 style 覆盖。",
-      "属性以此处文档和 mtone 类型声明为准。",
+      "仅作视觉与结构分隔，不参与键盘焦点；请勿在分隔线标题中放置交互控件。",
+      "垂直分隔线默认高 1em、左右间距 8px，可通过 style 覆盖。",
     ],
   },
   {
     name: "List",
-    description: "语义化列表，支持数据渲染、虚拟滚动、分组吸顶与滚动定位。",
+    description: "语义化列表容器，支持数据驱动渲染、虚拟滚动、可变行高、分组吸顶、横向滚动与拖拽排序。",
     importNames: ["List", "ListItem"],
     code: 'import { List } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nconst items = Array.from({length: 10000}, (_, id) => ({id, title: `记录 ${id + 1}`}));\nexport default function Demo() {\n  return <List items={items} getKey={item => item.id} renderItem={item => item.title} height={240} virtual />;\n}',
     props: [
@@ -5020,16 +4884,14 @@ export default function Demo() {
       { name: "原生属性", type: "HTMLAttributes<HTMLUListElement>", description: "支持 className、style、aria-label、tabIndex 和 onScroll 等。" },
     ],
     notes: [
-      "List 的数据渲染仍使用 ul/li；renderItem 仅返回条目内容。ListItem 和 DocumentList 既有用法保持不变。",
-      "虚拟列表通过估算未挂载行和测量可见行支持不等高内容；跳到尚未测量的位置是估算定位，滚动过程中总高度可能修正。需要精确定位时使用固定高度或关闭虚拟滚动。",
-      "List 不内置网络请求、分页或选择。可在 renderItem 起始位置放置 List.SortHandle，以鼠标沿列表方向拖动；设定 onReorder 后，只能在同组内相邻的可排序行之间移动，无手柄或禁用手柄的行会阻止越过。仍请提供上移、下移等键盘操作；不支持触屏拖动。",
-      "实时排序尊重系统的减少动态效果设置。手柄 onDragStart 先运行，可用 preventDefault() 取消；活动拖动由 List 根接收，List 的 onDragOver 和 onDrop 也可阻止组件接手。不传 onReorder 时，手柄只提供整行原生拖放预览，应用可继续用原生事件控制排序。",
-      "自定义内容的按钮、链接与拖放可访问性由调用方负责；可为滚动容器设置 aria-label 和 tabIndex。",
+      "数据驱动渲染仍输出语义 ul / li；虚拟滚动支持动态测量不等高内容，跳转至未测量区域时先按估算定位再自动修正。",
+      "在 renderItem 中放置 List.SortHandle 并传入 onReorder 即可启用同组内拖拽排序；建议同时提供上移/下移等键盘操作以兼顾无障碍。",
+      "不包含内置分页、筛选或行选择，数据管理类列表请使用 DataList。",
     ],
   },
   {
     name: "DataList",
-    description: "用于管理记录的列表，支持搜索筛选、分页、跨页选择、批量操作和行详情。",
+    description: "面向数据管理场景的复合列表，集成搜索、筛选、分页、跨页勾选、批量操作与行详情展开。",
     importNames: ["DataList"],
     code: `import { DataList, Text, Toolbar } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -5075,16 +4937,14 @@ export default function Demo() {
       { name: "原生属性", type: "HTMLAttributes<HTMLElement>", description: "转发 section 根元素属性，例如 aria-label、className、style；行由 renderItem 提供。" },
     ],
     notes: [
-      "DataList 用于行内容由应用渲染的数据管理页。仅需基础列表、分组吸顶或虚拟滚动时，使用 List。",
-      "工具栏显式组合：可把 DataList.Search 放进 Toolbar.search，DataList.Selection 放进 Toolbar.start，应用的筛选和操作放进 Toolbar.end。窄容器中搜索可独占一行。两个辅助控件在工具栏外或没有相应配置时不渲染。",
-      "本地搜索与筛选先于分页。输入搜索词会请求回到第 1 页；本地结果缩小时限制页码范围。",
-      "远程模式不会过滤或再次切分 items。应用提供当前页记录、总数、加载及错误状态，管理请求取消；外部筛选变化时由应用重置页码。",
-      "目前不提供卡片网格、内联编辑或虚拟滚动。过滤和翻页后若需批量修改，应按键操作，不以当前页的条目数组为准。",
+      "仅需基础列表、分组吸顶或虚拟滚动时请使用 List；需要结构化多列视图请使用 DataTable。",
+      "可在 toolbar 插槽中自由组合 DataList.Selection、DataList.Search 与自定义筛选/批量操作按钮。",
+      "本地模式下搜索与筛选先于分页并自动重置回第 1 页；远程模式下由应用管理当前页数据、总数、加载与错误状态。",
     ],
   },
   {
     name: "ListItem",
-    description: "包含图标、说明与尾部操作的列表项。",
+    description: "标准列表行组件，内置图标、标题、辅助说明与右侧操作区。",
     importNames: ["ListItem", "List", "Button"],
     code: 'import { ListItem, List, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <List><ListItem description="记录项目过程" actions={<Button size="sm">打开</Button>}>研究笔记</ListItem></List>\n  );\n}',
     props: [
@@ -5116,11 +4976,13 @@ export default function Demo() {
           "支持对应元素的 className、style 与适用的 DOM 属性；以 TypeScript 定义为准。",
       },
     ],
-    notes: ["应放在 List 或 ul 中保持语义正确。"],
+    notes: [
+      "应作为 List 或原生 ul 的子项使用以保持正确的列表语义。",
+    ],
   },
   {
     name: "DocumentList",
-    description: "面向知识库文档的标题与摘要列表。",
+    description: "面向知识库与文档场景的列表容器，集中展示文档标题、摘要与更新时间。",
     importNames: ["DocumentList"],
     code: 'import { DocumentList } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <DocumentList items={[{id:"guide",title:"使用指南",description:"从一个想法开始",updatedAt:"今天",onClick:() => console.log("open guide")}]} />\n  );\n}',
     props: [
@@ -5135,13 +4997,15 @@ export default function Demo() {
         description: "文档记录结构；时间是应用提供的显示字符串。",
       },
     ],
-    notes: ["不提供路由或日期格式化；点击由每项 onClick 处理。"],
+    notes: [
+      "不接管路由或日期格式化，点击跳转由每条记录的 onClick 处理。",
+    ],
   },
   {
     sidebarParent: "DocumentList",
     sidebarSection: "cards",
     name: "DocumentCard",
-    description: "以卡片展示一份文档。",
+    description: "展示单条文档标题、图标、摘要与更新时间的卡片组件。",
     importNames: ["DocumentCard"],
     code: 'import { DocumentCard } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <DocumentCard id="guide" title="使用指南" description="从一个想法开始" updatedAt="今天" onClick={() => console.log("open guide")} />\n  );\n}',
     props: [
@@ -5171,11 +5035,13 @@ export default function Demo() {
         description: "点击标题回调。",
       },
     ],
-    notes: ["该组件不直接执行导航或读取文档内容。"],
+    notes: [
+      "适合在网格或摘要区单独展示文档入口，点击行为通过 onClick 控制。",
+    ],
   },
   {
     name: "Table",
-    description: "使用原生 HTML 表格结构的基础展示表格。",
+    description: "轻量的原生 HTML 表格样式封装，支持边框、隔行条纹与悬停高亮。",
     importNames: ["Table"],
     code: 'import { Table } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Table striped>\n      <caption>本周项目</caption>\n      <thead><tr><th scope="col">项目</th><th scope="col">进度</th></tr></thead>\n      <tbody><tr><th scope="row">组件文档整理</th><td>进行中</td></tr></tbody>\n    </Table>\n  );\n}',
     props: [
@@ -5185,14 +5051,14 @@ export default function Demo() {
       { name: "原生属性 / ref", type: "TableProps / HTMLTableElement", description: "支持原生 table 属性和 ref，根元素就是 table。用 caption、thead、tbody、tfoot、tr、th、td 描述结构。" },
     ],
     notes: [
-      "保持浏览器原生表格语义；需要时用 caption 或 aria-label 命名，并在 th 上指定 scope。组件不内置排序、过滤、分页和选择。",
-      "需要列配置、数据源、选择、筛选、分页、展开或虚拟滚动时，请使用 DataTable。",
+      "直接编写 caption、thead、tbody、tr、th 与 td，保留原生表格语义；建议为表格提供 caption 或 aria-label，并在 th 上标明 scope。",
+      "需要排序、筛选、分页、行选择、固定列或虚拟滚动时，请使用 DataTable。",
     ],
   },
   {
     name: "DataTable",
     description:
-      "保留 mtone 紧凑风格的数据表格，支持高级排序筛选、选择、展开、固定布局与虚拟滚动。",
+      "全功能数据表格，支持多列排序、树形与自定义筛选、行选择、树形展开、固定列、汇总行与虚拟滚动。",
     importNames: ["DataTable"],
     code: 'import { DataTable } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <DataTable dataSource={[{key:1,title:"设计规范",score:90},{key:2,title:"研究笔记",score:75}]} columns={[{key:"title",title:"标题",dataIndex:"title"},{key:"score",title:"完成度",dataIndex:"score",sorter:(a,b)=>a.score-b.score}]} rowSelection={{}} pagination={{defaultPageSize:10}} />;\n}',
     props: [
@@ -5365,21 +5231,16 @@ export default function Demo() {
       },
     ],
     notes: [
-      "需要搜索、筛选或导出时，使用 toolbar={<Toolbar ... />} 放入表格外框。Toolbar 和 title 可以同时使用；示例的交互由应用控制。",
-      "旧 onChange(state)、pagination=false 默认值和文本筛选继续保留；高级事件使用 onTableChange。",
-      "DataTable.EXPAND_COLUMN / DataTable.SELECTION_COLUMN 控制特殊列顺序；DataTable.SELECTION_ALL / SELECTION_INVERT / SELECTION_NONE 可用于选择菜单。",
-      "列 onCell 返回 rowSpan/colSpan 可合并单元格，0 隐藏被合并的单元格；固定列需要合理宽度和足够的横向滚动空间。",
-      "菜单筛选需提供 onFilter 才执行本地匹配；旧 filterable 为不区分大小写的文本包含匹配。多列 sorter.multiple 值较大者优先。",
-      "编辑单元格、整行编辑、行列拖拽和自定义提示通过 render/onCell/onRow/onHeaderCell/components 组合；示例使用本地状态，不包含网络请求、自动保存、校验框架或拖拽库。列宽调整不是内置能力。",
-      "虚拟滚动应提供数字视口尺寸。自定义 body 需要遵守底层 ref 契约；树、展开、合并、固定列与虚拟化的复杂组合应按业务数据验证，不能将单项支持等同于所有组合都已验收。",
-      "filterDropdownProps、loading 与 sorter tooltip 只接受公开类型列出的配置，不透传其他弹层、加载指示器或提示组件属性。",
-      "行键必须稳定唯一；服务端数据使用 manual，并由应用管理请求、分页 total、受控状态和失效选择键。",
-      "组件结构使用无样式 @rc-component/table 引擎，交互、状态与视觉由 mtone 提供。文档站可能领先 npm，使用前核对已安装版本。",
+      "可通过 toolbar 插槽将 Toolbar 嵌入表格外框，并与 title 同时使用；高级交互事件统一通过 onTableChange 获取。",
+      "提供 DataTable.SELECTION_COLUMN / EXPAND_COLUMN 调整特殊列顺序，以及 SELECTION_ALL / SELECTION_INVERT / SELECTION_NONE 快速配置表头选择菜单。",
+      "多列排序时 sorter.multiple 数值越大的列优先级越高；单元格合并通过列 onCell 返回 rowSpan / colSpan（0 表示隐藏被合并格）。",
+      "行内编辑与拖拽排序可通过 render、onRow 与 onHeaderCell 自由组合；虚拟滚动需提供明确的数值 scroll.x 与 scroll.y。",
+      "每行 rowKey 必须稳定唯一；对接服务端分页与排序时请开启 manual，由应用维护请求与总条数。",
     ],
   },
   {
     name: "Tag",
-    description: "紧凑的低饱和标签，支持筛选变体、语义颜色与可选移除操作。",
+    description: "紧凑的低饱和标签，支持多语义色调、筛选样式变体与可选移除操作。",
     importNames: ["Tag"],
     code: 'import { Tag } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Tag tone="green">已完成</Tag>\n  );\n}',
     props: [
@@ -5413,13 +5274,12 @@ export default function Demo() {
       },
     ],
     notes: [
-      "可移除标签的存在状态由应用管理；filter 变体的移除按钮读作「移除筛选」。Tag 不是数字角标或未读计数容器。",
-      "默认筛选标签使用中性色并跟随 --mt-height；使用普通 flex 容器组合多个标签，例如 flex-wrap: wrap 与 gap: 8px。",
+      "标签的增删状态由应用维护；filter 变体高度跟随 32px 控件基准，移除按钮自带无障碍名称。Tag 适用于内容分类与筛选标记，而非未读数字角标。",
     ],
   },
   {
     name: "Status",
-    description: "使用状态点和文字表达进度。",
+    description: "使用彩色状态点与文字共同表达运行或流程状态。",
     importNames: ["Status"],
     code: 'import { Status } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Status tone="green">已完成</Status>\n  );\n}',
     props: [
@@ -5435,11 +5295,13 @@ export default function Demo() {
         description: "组件内容。",
       },
     ],
-    notes: ["状态必须同时有文字，不应仅依赖颜色。"],
+    notes: [
+      "请始终配合清晰文字使用，避免仅依靠颜色区分状态。",
+    ],
   },
 {
   "name": "Avatar",
-  "description": "支持图片、图标、自动缩放文字、响应式尺寸及方形头像。",
+  "description": "支持图片、自动缩放文字、图标、多种形状与响应式尺寸的头像组件。",
   "importNames": [
     "Avatar"
   ],
@@ -5496,16 +5358,15 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "保留 name/src/数字 size 的旧用法和 24px 默认尺寸；src 或 srcSet 改变后会重新尝试图片。",
-    "响应式断点：xs 0、sm 576、md 768、lg 992、xl 1200、xxl 1600px。",
-    "采用 mtone 的中性灰样式；复杂自定义图片元素需自行正确转发属性，建议使用字符串 src。"
+    "默认尺寸 24px，图片加载失败自动回退至姓名首字或图标；src 变化时会重新尝试加载。",
+    "响应式尺寸断点与布局一致（xs 0 / sm 576 / md 768 / lg 992 / xl 1200 / xxl 1600px）。",
   ]
 },
 {
     sidebarParent: "Avatar",
     sidebarSection: "groups",
   "name": "AvatarGroup",
-  "description": "叠放头像，并通过可键盘操作的 +N 按钮查看溢出成员。",
+  "description": "叠放展示多个头像，超出上限时通过可键盘操作的 +N 按钮弹出完整成员列表。",
   "importNames": [
     "AvatarGroup"
   ],
@@ -5546,13 +5407,12 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "保留 items 和数值 max 旧接口。溢出名单点击或键盘打开，Escape 关闭。",
-    "弹层位置与样式使用 side 和 max.style 配置。"
+    "支持 items 数组或子元素写法，通过 max 控制可见数量，side 控制溢出名单弹层方向。",
   ]
 },
 {
   "name": "Progress",
-  "description": "紧凑的线性、圆形与仪表盘进度，支持状态、步骤、成功分段、渐变和自定义信息。",
+  "description": "进度指示器，支持线性条、圆形与仪表盘形态，以及状态、分段步骤、成功分段、渐变与自定义文案。",
   "importNames": [
     "Progress"
   ],
@@ -5655,19 +5515,13 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "保留原有 <Progress value={68} label=\"上传进度\" /> 用法：5px 细线、低饱和绿色、无可见文字。",
-    "导出 ProgressProps、ProgressType、ProgressStatus、ProgressColor 类型。组件不包含交互或自动计时，更新 value 即可改变进度。",
-    "非有限数值安全归一化；圆环直径限制 16–4096px。线性 size 数字同线宽限制 1–100px。",
-    "format 内容只作视觉显示；自定义单位或业务信息应同时设置 aria-valuetext，label 用于说明进度属于什么任务。",
-    "成功分段不是额外加在 value 之外；steps 同样按成功进度四舍五入到整步。",
-    "线性条渐变逐步骤应用；圆形步骤共享同一个画布线性渐变。圆环步骤过密时自动改用 butt 端点，避免圆形或方形端帽重叠。",
-    "active 不应用于步骤、circle 或 dashboard。遵循 prefers-reduced-motion，关闭活动动画及线性宽度过渡。",
-    "文档分别展示基础线性、状态、圆形、仪表盘、尺寸/端点、渐变、成功分段、步骤、自定义信息及动态更新。"
+    "默认渲染 5px 紧凑进度条；使用 format 自定义显示文案时，建议同步设置 label 与 aria-valuetext 方便读屏理解。",
+    "success 分段展示在总进度 value 之内；active 流动动画仅作用于连续线性进度，并自动尊重系统减少动态效果设置。",
   ]
 },
   {
     name: "PropertyList",
-    description: "文档属性的定义列表容器。",
+    description: "基于语义 dl 的键值对属性列表容器，用于展示对象元信息。",
     importNames: ["PropertyList", "PropertyItem"],
     code: 'import { PropertyList, PropertyItem } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <PropertyList><PropertyItem label="类型">文档</PropertyItem><PropertyItem label="状态">进行中</PropertyItem></PropertyList>\n  );\n}',
     props: [
@@ -5677,13 +5531,15 @@ export default function Demo() {
         description: "组件内容。",
       },
     ],
-    notes: ["使用 dl 语义，与本页 PropertyItem 小节中的属性行搭配。"],
+    notes: [
+      "使用原生定义列表语义（dl / dt / dd），适合文档详情、侧栏元信息与摘要面板。",
+    ],
   },
   {
     name: "PropertyItem",
     sidebarParent: "PropertyList",
     sidebarSection: "property-item",
-    description: "展示一行属性名和值。",
+    description: "PropertyList 中的单条属性行，左侧显示属性名，右侧展示文本或任意组件。",
     importNames: ["PropertyItem", "PropertyList"],
     code: 'import { PropertyItem, PropertyList } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <PropertyList><PropertyItem label="负责人">张三</PropertyItem></PropertyList>\n  );\n}',
     props: [
@@ -5698,11 +5554,13 @@ export default function Demo() {
         description: "组件内容。",
       },
     ],
-    notes: ["放在 PropertyList 中；编辑能力通过在 children 中组合控件实现。"],
+    notes: [
+      "应放在 PropertyList 内使用；如需行内编辑，可在 children 中直接组合输入框或选择器。",
+    ],
   },
   {
     name: "Dialog",
-    description: "聚焦当前任务的模态对话框。",
+    description: "聚焦当前任务的模态对话框，支持标题、说明、自定义底部操作与关闭行为控制。",
     importNames: ["Dialog", "Button"],
     code: 'import { Dialog, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Dialog modal={true} title="文档信息" description="编辑当前文档的说明" trigger={<Button>打开 Dialog</Button>}><p>这里是内容区域。</p></Dialog>\n  );\n}',
     props: [
@@ -5754,14 +5612,13 @@ export default function Demo() {
       },
     ],
     notes: [
-      "支持 Esc 关闭、焦点管理与关闭后焦点恢复。",
-      "复杂受控流程由 open/onOpenChange 管理。",
-      "标题与关闭按钮垂直居中；面板顶部内边距 12px、左右 20px，footer 上间隔 16px，footer 内上下留白各 8px。多行标题与窄屏按钮换行均受支持。",
+      "默认 modal={true}（点击遮罩外部不关闭），设为 false 允许点击外部关闭；两种模式均保留遮罩、焦点锁定、Escape 关闭与关闭后焦点恢复。",
+      "复杂表单或异步提交流程可通过 open / onOpenChange 受控管理。",
     ],
   },
   {
     name: "Drawer",
-    description: "支持从左侧或右侧打开的抽屉，默认从右侧打开。",
+    description: "从页面右侧或左侧滑出的抽屉面板，适合在不离开当前页面的情况下查看详情或编辑表单。",
     importNames: ["Drawer", "Button"],
     code: 'import { Drawer, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <>\n      <Drawer placement="left" title="左侧抽屉" trigger={<Button>从左侧打开</Button>}><p>这里是内容区域。</p></Drawer>\n      <Drawer title="右侧抽屉" trigger={<Button>从右侧打开</Button>}><p>这里是内容区域。</p></Drawer>\n    </>\n  );\n}',
     props: [
@@ -5817,12 +5674,12 @@ export default function Demo() {
       },
     ],
     notes: [
-      "支持 Esc 关闭、焦点管理与关闭后焦点恢复。",
+      "默认从右侧打开（placement=\"right\"），支持 Escape 关闭、焦点管理与关闭后焦点恢复。",
     ],
   },
   {
     name: "FloatingWindow",
-    description: "可拖动、调整尺寸并最小化的非模态浮动窗口。",
+    description: "可拖动位置、调整尺寸并最小化为角落图标的非模态浮动窗口。",
     importNames: ["FloatingWindow"],
     code: 'import { Button, FloatingWindow } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <FloatingWindow title="任务速记" trigger={<Button>打开窗口</Button>} initialSize={{ width: 360, height: 235 }}><p>整理本周的任务。</p></FloatingWindow>;\n}',
     props: [
@@ -5839,14 +5696,14 @@ export default function Demo() {
       { name: "children", type: "ReactNode", description: "窗口正文；高度不足时可在窗口内滚动。" },
     ],
     notes: [
-      "窗口非模态，不显示遮罩，不锁定背景滚动或焦点，按 Esc 或点击外部都不关闭。需要阻止用户与背景交互时用 Dialog。",
-      "可用指针拖动标题栏或右下角手柄，也可聚焦“移动窗口”或“调整窗口大小”后用方向键调整，每步 8px，按住 Shift 为 24px。窗口位置和尺寸保持在当前视口内。",
-      "最小化后点击右下角图标恢复；过程保留窗口位置、尺寸和已挂载子组件的状态。关闭会卸载窗口正文，并将焦点还给可用触发器；不提供应用级窗口管理。",
+      "非模态设计：无遮罩、不锁定背景操作，按 Escape 或点击外部不会关闭（需要阻止背景操作请使用 Dialog）。",
+      "支持拖动标题栏移动、拖动右下角缩放，也可聚焦控制按钮后用方向键微调（每步 8px，按住 Shift 为 24px），位置始终约束在视口内。",
+      "最小化后点击角落恢复图标会保留窗口位置、尺寸与内部状态；关闭窗口则会卸载内容并恢复焦点。",
     ],
   },
   {
     name: "ConfirmDialog",
-    description: "可等待异步结果的危险操作确认。",
+    description: "面向删除等重要或危险操作的模态确认框，支持等待异步 onConfirm 完成。",
     importNames: ["ConfirmDialog", "Button"],
     code: 'import { ConfirmDialog, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <ConfirmDialog title="移除文档？" description="这是演示，不会删除任何文件。" danger trigger={<Button danger>移除文档</Button>} onConfirm={async () => { console.log("confirmed"); }} />\n  );\n}',
     props: [
@@ -5902,12 +5759,12 @@ export default function Demo() {
       },
     ],
     notes: [
-      "异步执行时禁用按钮。当前实现不使用 footer、className；请勿依赖这些继承类型属性定制确认框。",
+      "onConfirm 返回 Promise 时自动进入处理中状态并禁用按钮，避免重复提交；操作完成后自动关闭。",
     ],
   },
   {
     name: "Alert",
-    description: "显示信息、成功、警告或错误反馈。",
+    description: "页面内联提示横幅，支持信息、成功、警告与错误四种状态及可选关闭按钮。",
     importNames: ["Alert"],
     code: 'import { Alert } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Alert tone="success" title="已保存">你的更改已保存。</Alert>\n  );\n}',
     props: [
@@ -5933,11 +5790,13 @@ export default function Demo() {
         description: "提供后显示关闭按钮，应用负责隐藏。",
       },
     ],
-    notes: ["错误使用 alert 语义，其余类型使用 status。"],
+    notes: [
+      "error 状态使用 role=\"alert\" 立即播报，其余状态使用 role=\"status\" 礼貌播报。",
+    ],
   },
   {
     name: "GlobalNotice",
-    description: "持续可见的全局警示通知，可独立使用或通过 AdminLayout 的 notice 插槽跨页面展示。",
+    description: "持续可见的全局顶部警示横幅，可独立使用或嵌入 AdminLayout 的 notice 插槽跨页面展示。",
     importNames: ["GlobalNotice"],
     code: `import { GlobalNotice } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -5959,13 +5818,12 @@ export default function Demo() {
       { name: "原生 div 属性和 ref", type: "HTMLAttributes<HTMLDivElement>", description: "支持 className、style 与 DOM 属性，title 使用通知标题。" },
     ],
     notes: [
-      "通知不会自动关闭，不执行权限、导航或网络操作。成功后由应用移除通知，并把焦点恢复到仍存在的控件。",
-      "用于持续全局状态；局部反馈使用 Alert。警示颜色沿用语义警告样式，不是装饰性颜色预设。",
+      "用于需要持续提醒的全局状态（局部静态提示请使用 Alert）；不会自动关闭，移除通知后应由应用将焦点恢复至合理控件。",
     ],
   },
   {
     name: "Empty",
-    description: "为空数据提供说明与下一步入口。",
+    description: "数据为空或无搜索结果时的占位引导组件，支持标题、说明与下一步操作按钮。",
     importNames: ["Empty", "Button"],
     code: 'import { Empty, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Empty title="暂无文档" description="创建第一份文档开始记录。" action={<Button>新建文档</Button>} />\n  );\n}',
     props: [
@@ -5989,7 +5847,7 @@ export default function Demo() {
   },
   {
     name: "Skeleton",
-    description: "加载期间用于占位的轻量骨架。",
+    description: "内容加载期间用于稳定页面布局的轻量骨架占位块。",
     importNames: ["Skeleton"],
     code: 'import { Skeleton } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Skeleton style={{width:240,height:16}} />\n  );\n}',
     props: [
@@ -6000,11 +5858,13 @@ export default function Demo() {
           "支持对应元素的 className、style 与适用的 DOM 属性；以 TypeScript 定义为准。",
       },
     ],
-    notes: ["默认 aria-hidden，真实加载状态应由可访问文字或 Spinner 说明。"],
+    notes: [
+      "默认标记 aria-hidden；真实加载状态请通过可读文案或 Spinner 向辅助技术说明。",
+    ],
   },
   {
     name: "Spinner",
-    description: "带状态语义的小型加载图标。",
+    description: "带无障碍状态语义的紧凑加载旋转图标。",
     importNames: ["Spinner"],
     code: 'import { Spinner } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Spinner label="正在加载文档" />\n  );\n}',
     props: [
@@ -6015,11 +5875,13 @@ export default function Demo() {
         default: "Loading",
       },
     ],
-    notes: ["不会阻塞父区域交互；需要禁用操作时由应用设置。"],
+    notes: [
+      "本身不阻塞周边元素交互；需要阻止局部操作时请使用 LoadingOverlay 或禁用对应按钮。",
+    ],
   },
   {
     name: "Upload",
-    description: "支持选择、拖拽、进度、取消与重试的上传组件。",
+    description: "文件上传控件，支持点击选择、自定义拖拽区、上传进度、取消与失败重试。",
     importNames: ["Upload"],
     code: 'import { Upload } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Upload accept=".txt,.md" maxSize={1024 * 1024} upload={async (_file, {signal, onProgress}) => {\n      // 仅演示：不会发送文件到服务器\n      if (signal.aborted) throw new DOMException("Aborted", "AbortError");\n      onProgress(100);\n    }}>模拟上传：文件不会发送到服务器。</Upload>\n  );\n}',
     props: [
@@ -6066,14 +5928,13 @@ export default function Demo() {
       },
     ],
     notes: [
-      "实际上传需应用提供服务器接口，示例明确为模拟上传。",
-      "适配器应使用 signal 取消请求；进度通过 onProgress(0–100) 更新。",
-      "文件类型/大小检查只是客户端便利检查，服务端仍需校验。",
+      "实际文件上传需由应用通过 upload 回调接入后端服务，并在回调中使用 AbortSignal 响应取消、调用 onProgress(0–100) 上报进度。",
+      "accept 与 maxSize 仅提供客户端前置校验，服务端仍须独立验证文件类型、大小与权限。",
     ],
   },
   {
     name: "ToastProvider",
-    description: "支持预设状态、标题正文与多位置的通知上下文。",
+    description: "全局轻提示通知上下文，配合 useToast 支持多状态、多位置弹出、动态更新与 Promise 跟踪。",
     importNames: ["ToastProvider", "Button", "useToast"],
     code: 'import { ToastProvider, Button, useToast } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nfunction Action() {\n  const toast = useToast();\n  return <Button onClick={() => toast.success({\n    title: "更改已保存",\n    body: "文档已同步，可以继续编辑。",\n    position: "top-right",\n  })}>显示成功通知</Button>;\n}\n\nexport default function Demo() {\n  return <ToastProvider position="bottom-right" timeout={5000} limit={3}>\n    <Action />\n  </ToastProvider>;\n}',
     props: [
@@ -6168,16 +6029,14 @@ export default function Demo() {
       },
     ],
     notes: [
-      "必须在 ToastProvider 后代调用 useToast；建议把 ToastProvider 放在 MtoneProvider 内。",
-      "单一队列管理所有位置，改变位置不会创建第二条通知；多位置会占用同一 limit。数量较多时请关闭旧通知或适当调整上限。",
-      "center / center-top 是非模态提示，不是 Dialog，不锁定焦点或阻止背景操作。",
-      "默认使用 Base UI 的礼貌播报、自动关闭、悬停/焦点暂停与关闭行为。保留优先级、actionProps、data、update、close 和 promise API。",
-      "持续通知（timeout: 0）必须留有关闭方式；不要仅用颜色传达状态，预设图标与文字共同表达含义。",
+      "须在 ToastProvider 子树内调用 useToast()，建议将 ToastProvider 放在 MtoneProvider 内部以继承主题。",
+      "所有位置共享同一通知队列与 limit 上限；center 与 center-top 仍为非模态提示，不会阻断页面操作。",
+      "设 timeout: 0 的常驻通知请提供关闭或操作按钮；不要仅依赖颜色表达状态。",
     ],
   },
   {
     name: "MtoneProvider",
-    description: "为组件及其浮层配置颜色模式、语言和主题变量。",
+    description: "应用级配置上下文，统一设置明暗主题、主题预设（澄蓝 / 原调 / 自定义）、界面语言与 CSS 变量。",
     importNames: ["MtoneProvider", "mtoneAzureTheme", "mtoneOriginalTheme", "Button"],
     code: 'import { MtoneProvider, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <MtoneProvider locale="zh" theme="system" tokens={{"--mt-primary":"#446c52"}}><Button variant="solid">保存</Button></MtoneProvider>\n  );\n}',
     props: [
@@ -6212,14 +6071,14 @@ export default function Demo() {
       },
     ],
     notes: [
-      "未配置 Provider 时默认使用浅色澄蓝。选中导航和列表使用浅蓝背景、深蓝文字，开启状态使用深蓝；深色模式提供对应的高对比色。主题指南可预览澄蓝、原调和自定义预设。",
-      "库分发预编译 CSS，不要求宿主安装 Tailwind。浮层继承 Provider 上下文。",
-      "主题通过 CSS 变量传播，不是 Shadow DOM 隔离；自定义层级请检查 z-index 1200–1300。",
+      "默认采用浅色「澄蓝」主题与中文界面；传入 theme=\"system\" 可实时跟随操作系统明暗模式。",
+      "组件库内置预编译 CSS，无需宿主配置 Tailwind；弹窗与下拉浮层会自动继承所在 Provider 的主题上下文。",
+      "主题通过 CSS 变量生效（非 Shadow DOM 隔离）；浮层默认 z-index 为 1200–1300。",
     ],
   },
   {
     name: "MtoneScope",
-    description: "把当前 Provider 的主题变量应用到一个 div，可局部覆盖颜色模式和设计预设。",
+    description: "在页面局部区域覆盖明暗模式或主题预设的作用域容器，内部浮层自动继承该作用域。",
     importNames: ["MtoneScope", "MtoneProvider", "Button"],
     code: 'import { MtoneScope, MtoneProvider, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <MtoneProvider tokens={{"--mt-primary":"#446c52"}}><MtoneScope theme="dark"><Button variant="solid">主题作用域</Button></MtoneScope></MtoneProvider>\n  );\n}',
     props: [
@@ -6248,12 +6107,12 @@ export default function Demo() {
       },
     ],
     notes: [
-      "通常无需手动使用；库内部用它让 Portal 浮层继承主题。可覆盖颜色模式，仍继承语言和主题变量。",
+      "适合在浅色页面中嵌入深色预览区或局部换肤；未显式覆盖的语言与主题变量仍自动继承外层 MtoneProvider。",
     ],
   },
   {
     name: "ShortcutsProvider",
-    description: "按需注册全局键盘快捷键：用 useShortcut 绑定操作、ShortcutScope 控制作用域、formatShortcut 生成平台标签。",
+    description: "全局键盘快捷键管理方案，配合 useShortcut 绑定操作、ShortcutScope 控制作用域优先级、formatShortcut 生成平台按键标签。",
     importNames: ["ShortcutsProvider", "ShortcutScope", "useShortcut", "formatShortcut"],
     code: `import { Button, ShortcutsProvider, useShortcut, formatShortcut } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -6284,16 +6143,14 @@ export default function Demo() {
       { name: "formatShortcut(shortcut, platform?)", type: "(shortcut: string, platform?: 'mac' | 'other') => string", description: "生成平台对应的显示文字，不注册事件。可指定平台给 SSR 或测试使用。" },
     ],
     notes: [
-      "Mod+K 在苹果平台匹配 Meta+K，其他平台匹配 Ctrl+K。也可明确写 Ctrl、Meta、Alt、Shift；用 + 分隔同时按下的键，不支持多步序列。",
-      "默认忽略输入法组合和长按产生的重复事件。Provider 外的 useShortcut 不注册监听；应用只应显式绑定确有用途的快捷键，并保留等价的可点击操作。",
-      "同一作用域重复注册同一组合时，开发环境会提示；同一个 Provider 的注册表每次按键至多调用一个匹配动作。",
-      "Menu 条目的 shortcut 只显示标签。把 formatShortcut 的结果赋给 shortcut，再用 useShortcut 为同一操作显式注册，菜单本身不会重复绑定。",
-      'Spotlight 加入 Provider 的监听，但继续接受 shortcut="k" 或 false；不要把 useShortcut 的组合表达式直接传给 Spotlight。',
+      "Mod+K 在 macOS 自动映射为 Meta+K，在其他平台映射为 Ctrl+K；也支持显式指定 Ctrl、Meta、Alt、Shift 组合键（不支持多步按键序列）。",
+      "默认忽略输入框、中文输入法组合及长按重复事件；绑定快捷键时请同时保留可见的等价点击入口。",
+      "同一作用域重复注册同一快捷键时会在开发环境提示；Menu 的 shortcut 仅作文案展示，可结合 formatShortcut 与 useShortcut 统一管理。",
     ],
   },
   {
     name: "AiChat",
-    description: "容纳滚动消息和固定输入区域，可跟随最新消息。",
+    description: "AI 对话主容器，内置可滚动消息区、固定底部输入插槽与自动跟随最新消息能力。",
     importNames: ["AiChat"],
     code: 'import { AiChat, AiMessage } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiChat style={{ height: 180, width: "100%" }} aria-label="项目讨论">\n      <AiMessage from="user">下一步做什么？</AiMessage>\n      <AiMessage from="assistant">先把待确认事项列出来。</AiMessage>\n    </AiChat>\n  );\n}',
     props: [
@@ -6326,13 +6183,13 @@ export default function Demo() {
       },
     ],
     notes: [
-      "给容器设置合适的可用高度，才能在消息区内部滚动。应用负责消息和流式请求；组件不连接模型。",
+      "为容器指定明确高度后消息区即可内部滚动；消息请求与流式状态由应用管理。",
     ],
     demoLabel: "对话容器",
   },
   {
     name: "AiMessage",
-    description: "展示用户、助手或系统消息及生成状态、附件内容和可选操作。",
+    description: "展示用户、助手或系统角色的消息气泡，支持流式生成态、附件与操作按钮。",
     importNames: ["AiMessage"],
     code: 'import { AiMessage, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiMessage\n      from="assistant"\n      status="streaming"\n      actions={<Button size="sm">复制（示例）</Button>}\n    >\n      正在整理记录。\n    </AiMessage>\n  );\n}',
     props: [
@@ -6354,14 +6211,14 @@ export default function Demo() {
       },
     ],
     notes: [
-      "应用提供内容及其渲染策略；不会将字符串自动解析为 Markdown 或执行 HTML。",
+      "消息正文由调用方控制渲染，不会自动把纯字符串解析为 Markdown 或执行 HTML。",
     ],
     demoLabel: "消息气泡",
     sidebarParent: "AiChat",
   },
   {
     name: "AiPromptInput",
-    description: "提供消息输入、提交、停止、附件选择和错误展示。",
+    description: "对话输入框，集成 Enter 发送、Shift+Enter 换行、停止生成、附件选择与错误提示。",
     importNames: ["AiPromptInput"],
     code: 'import { useState } from "react";\nimport { AiPromptInput } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [text, setText] = useState("");\n  const [sent, setSent] = useState("");\n  return (\n    <div style={{ width: "100%" }}>\n      <AiPromptInput\n        aria-label="演示消息"\n        value={text}\n        onValueChange={setText}\n        onSubmit={(submission) => {\n          setSent(submission.text);\n          setText("");\n        }}\n      />\n      <p role="status">{sent}</p>\n    </div>\n  );\n}',
     props: [
@@ -6406,14 +6263,14 @@ export default function Demo() {
       },
     ],
     notes: [
-      "Enter 发送，Shift+Enter 换行；输入法组合期间不会误发送。文件只交给应用，不自动上传。",
+      "输入法组合期间按 Enter 不会误发送；选择的附件文件会直接交给应用，不自动上传。",
     ],
     demoLabel: "输入与附件",
     sidebarParent: "AiChat",
   },
   {
     name: "AiSuggestion",
-    description: "点击后把建议提示词交给应用，用于填入输入框或其他交互。",
+    description: "快捷建议提示词按钮，点击后将预设文本回传给应用用于填充或发送。",
     importNames: ["AiSuggestion"],
     code: 'import { useState } from "react";\nimport { AiSuggestion } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [text, setText] = useState("");\n  return (\n    <div>\n      <AiSuggestion prompt="整理项目要点" onSelect={setText}>\n        建议：整理项目\n      </AiSuggestion>\n      <p role="status">{text}</p>\n    </div>\n  );\n}',
     props: [
@@ -6428,13 +6285,15 @@ export default function Demo() {
         description: "可替换显示内容，其余按钮属性照常使用。",
       },
     ],
-    notes: ["不会自动调用模型。应用可在 onClick 阻止默认行为以取消 onSelect。"],
+    notes: [
+      "仅回传提示词文本，不会自动触发模型请求。",
+    ],
     demoLabel: "建议提示词",
     sidebarParent: "AiChat",
   },
   {
     name: "AiModelSelector",
-    description: "用受控选择器展示应用提供的模型和可选推理强度。",
+    description: "受控的模型与推理强度选择器，用于切换对话配置。",
     importNames: ["AiModelSelector"],
     code: 'import { useState } from "react";\nimport { AiModelSelector } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [model, setModel] = useState("fast");\n  const [effort, setEffort] = useState("normal");\n  return (\n    <AiModelSelector\n      models={[\n        { value: "fast", label: "快速（模拟）" },\n        { value: "review", label: "审阅（模拟）" },\n      ]}\n      value={model}\n      onValueChange={setModel}\n      efforts={[\n        { value: "normal", label: "常规" },\n        { value: "deep", label: "深入" },\n      ]}\n      effort={effort}\n      onEffortChange={setEffort}\n    />\n  );\n}',
     props: [
@@ -6454,13 +6313,15 @@ export default function Demo() {
         description: "禁用选择器，或覆盖模型及推理强度的可访问名称。",
       },
     ],
-    notes: ["显示的选项由应用定义，不代表实际可用模型或服务权限。"],
+    notes: [
+      "展示的模型与推理强度列表完全由应用传入，组件本身不连接模型服务。",
+    ],
     demoLabel: "模型与强度",
     sidebarParent: "AiChat",
   },
   {
     name: "AiPlan",
-    description: "用步骤列表和完成进度展示应用提供的任务计划。",
+    description: "以可折叠步骤列表和完成进度展示多步任务计划。",
     importNames: ["AiPlan"],
     code: 'import { AiPlan } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiPlan\n      title="整理文档"\n      status="running"\n      items={[\n        { id: "read", title: "读取目录", status: "completed" },\n        { id: "write", title: "整理提纲", status: "running" },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6491,12 +6352,14 @@ export default function Demo() {
         description: "额外内容及根 div 属性。",
       },
     ],
-    notes: ["计划默认展开。进度只计入 completed 步骤；不调度或执行任务。"],
+    notes: [
+      "默认展开，顶部进度统计基于 status=\"completed\" 的步骤数。",
+    ],
     demoLabel: "执行计划",
   },
   {
     name: "AiReasoning",
-    description: "以可折叠区域展示应用提供的公开文字说明。",
+    description: "可折叠的思考与说明展示面板，用于呈现应用提供的推理摘要。",
     importNames: ["AiReasoning"],
     code: 'import { AiReasoning } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiReasoning\n      defaultOpen\n      status="completed"\n      text="只比较发布时间和记录编号，结果仍需人工核对。"\n    />\n  );\n}',
     props: [
@@ -6527,13 +6390,15 @@ export default function Demo() {
         description: "额外内容及根 div 属性。",
       },
     ],
-    notes: ["公开说明按文本呈现；不会获取模型隐含推理。默认收起。"],
+    notes: [
+      "默认收起，按纯文本呈现传入内容。",
+    ],
     demoLabel: "公开说明",
     sidebarParent: "AiPlan",
   },
   {
     name: "AiTask",
-    description: "展示任务状态、可选步骤和由应用提供的过程摘要。",
+    description: "展示单个任务的状态、过程摘要与可选子步骤明细。",
     importNames: ["AiTask"],
     code: 'import { AiTask } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiTask\n      title="核对版本"\n      defaultOpen\n      status="running"\n      steps={[\n        { id: "tag", title: "查看发布标签", status: "completed" },\n        { id: "file", title: "比对内容", status: "running" },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6564,13 +6429,15 @@ export default function Demo() {
         description: "额外内容及根 div 属性。",
       },
     ],
-    notes: ["默认收起；不会执行任务。用 title 自定义摘要标题，例如“过程摘要”。只显示调用方提供的公开说明和步骤。"],
+    notes: [
+      "默认收起，可通过 title 自定义折叠标题。",
+    ],
     demoLabel: "子任务",
     sidebarParent: "AiPlan",
   },
   {
     name: "AiQueue",
-    description: "根据状态展示待完成事项与已结束事项。",
+    description: "按执行状态分类展示待处理与已完成的任务队列。",
     importNames: ["AiQueue"],
     code: 'import { AiQueue } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiQueue\n      items={[\n        { id: "first", title: "整理目录", status: "completed" },\n        { id: "second", title: "检查引用", status: "pending" },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6602,13 +6469,15 @@ export default function Demo() {
         description: "额外内容及根 div 属性。",
       },
     ],
-    notes: ["默认展开；只呈现状态，不负责排队或重试。"],
+    notes: [
+      "默认展开，仅负责展示队列状态。",
+    ],
     demoLabel: "任务队列",
     sidebarParent: "AiPlan",
   },
   {
     name: "AiSubagent",
-    description: "展示应用提供的代理名称、工作描述及结果。",
+    description: "展示子代理的名称、运行状态、任务描述与执行结果。",
     importNames: ["AiSubagent"],
     code: 'import { AiSubagent } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiSubagent\n      name="文档校对"\n      status="completed"\n      defaultOpen\n      description="核对目录和页码"\n      result="发现一处需要核实的页码。"\n    />\n  );\n}',
     props: [
@@ -6639,13 +6508,15 @@ export default function Demo() {
         description: "额外内容及根 div 属性。",
       },
     ],
-    notes: ["不创建、联系或控制代理。默认收起。"],
+    notes: [
+      "默认收起，纯展示组件。",
+    ],
     demoLabel: "子代理状态",
     sidebarParent: "AiPlan",
   },
   {
     name: "AiTool",
-    description: "按纯文本展示工具输入、输出及状态。",
+    description: "以纯文本折叠面板展示工具调用的输入参数、输出结果与执行状态。",
     importNames: ["AiTool"],
     code: 'import { AiTool } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiTool\n      name="检索示例"\n      defaultOpen\n      status="completed"\n      input={JSON.stringify({ keyword: "目录" })}\n      output="匹配到 2 条示例记录"\n    />\n  );\n}',
     props: [
@@ -6676,13 +6547,15 @@ export default function Demo() {
         description: "额外内容及根 div 属性。",
       },
     ],
-    notes: ["不调用工具或执行输入、输出中的文本。默认收起。"],
+    notes: [
+      "默认收起，仅安全展示文本内容，不执行输入或输出。",
+    ],
     demoLabel: "工具调用记录",
     sidebarParent: "AiPlan",
   },
   {
     name: "AiCheckpoint",
-    description: "展示检查点信息，并把恢复请求交给应用。",
+    description: "标记对话或任务中的历史检查点，提供恢复操作回调。",
     importNames: ["AiCheckpoint"],
     code: 'import { useState } from "react";\nimport { AiCheckpoint } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [restored, setRestored] = useState(false);\n  return (\n    <div>\n      <AiCheckpoint\n        label="整理前"\n        description="演示检查点"\n        onRestore={() => setRestored(true)}\n      />\n      {restored && <p role="status">已收到恢复请求（模拟）。</p>}\n    </div>\n  );\n}',
     props: [
@@ -6697,13 +6570,15 @@ export default function Demo() {
         description: "点击时通知应用；未提供回调时按钮禁用。",
       },
     ],
-    notes: ["不会自行保存或恢复应用状态。"],
+    notes: [
+      "点击恢复仅触发 onRestore 回调，状态回滚由应用实现。",
+    ],
     demoLabel: "检查点",
     sidebarParent: "AiPlan",
   },
   {
     name: "AiConfirmation",
-    description: "展示待确认事项、受控决定和按钮状态。",
+    description: "展示需要人工审批的操作卡片，支持待处理、已批准、已拒绝与处理中状态。",
     importNames: ["AiConfirmation"],
     code: 'import { useState } from "react";\nimport { AiConfirmation } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [state, setState] = useState<"pending" | "approved" | "rejected">(\n    "pending",\n  );\n  return (\n    <AiConfirmation\n      title="保存示例摘要？"\n      description="仅演示确认界面，不会保存文件。"\n      state={state}\n      onConfirm={() => setState("approved")}\n      onReject={() => setState("rejected")}\n    />\n  );\n}',
     props: [
@@ -6729,13 +6604,15 @@ export default function Demo() {
         description: "覆盖确认或拒绝的按钮文字。",
       },
     ],
-    notes: ["不替应用授权、执行或保存决定；示例的点击仅改变本地显示。"],
+    notes: [
+      "受控展示审批状态，实际授权与执行逻辑由应用在回调中处理。",
+    ],
     demoLabel: "确认请求",
     sidebarParent: "AiPlan",
   },
   {
     name: "AiSources",
-    description: "集中展示引文来源和说明，可折叠并显示数量。",
+    description: "集中展示回答引用的资料来源列表，默认折叠并标注数量。",
     importNames: ["AiSources"],
     code: 'import { AiSources } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiSources\n      defaultOpen\n      sources={[\n        { id: "one", title: "项目准备说明", description: "示例来源一" },\n        { id: "two", title: "当前文档", url: "#/components/AiSources" },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6757,13 +6634,13 @@ export default function Demo() {
       },
     ],
     notes: [
-      "仅将有效的 HTTP(S)、站内根路径或锚点显示为可点链接；无效 URL 显示为纯文本。组件不会访问或验证来源内容。",
+      "仅将合法的 HTTP(S)、站内路径或锚点渲染为可点击链接，其余 URL 自动降级为纯文本。",
     ],
     demoLabel: "来源列表",
   },
   {
     name: "AiInlineCitation",
-    description: "在句子中插入来源编号或标题。",
+    description: "嵌入正文句子中的行内引用角标，悬停或点击查看来源。",
     importNames: ["AiInlineCitation"],
     code: 'import { AiInlineCitation } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <p>\n      整理前请核对原始记录。{" "}\n      <AiInlineCitation\n        index={1}\n        source={{\n          id: "one",\n          title: "查看来源示例",\n          url: "#/components/AiSources?section=ai-sources",\n        }}\n      />\n    </p>\n  );\n}',
     props: [
@@ -6784,14 +6661,14 @@ export default function Demo() {
       },
     ],
     notes: [
-      "仅有效的 HTTP(S)、站内根路径或锚点会渲染为链接；无效或缺省 URL 显示为文本。",
+      "仅合法链接可点击跳转，无效或缺省 URL 显示为普通文本。",
     ],
     demoLabel: "行内引用",
     sidebarParent: "AiSources",
   },
   {
     name: "AiContext",
-    description: "展示调用方报告的词元使用量和预格式化费用。",
+    description: "展示上下文窗口的词元（Token）用量进度、分项统计与费用信息。",
     importNames: ["AiContext"],
     code: 'import { AiContext } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiContext\n      usedTokens={4200}\n      maxTokens={8000}\n      inputTokens={3200}\n      outputTokens={1000}\n      cost="¥0.08（模拟）"\n    />\n  );\n}',
     props: [
@@ -6811,13 +6688,15 @@ export default function Demo() {
         description: "可覆盖显示名称及局部样式。",
       },
     ],
-    notes: ["不估算词元或价格，不读取计费账户。"],
+    notes: [
+      "直接展示调用方传入的统计数值与格式化费用文本。",
+    ],
     demoLabel: "上下文用量",
     sidebarParent: "AiSources",
   },
   {
     name: "AiFileTree",
-    description: "从应用数据展示文件和目录，并回传选择。",
+    description: "面向 AI 工作区的文件与目录树展示控件，支持展开与文件选中回调。",
     importNames: ["AiFileTree"],
     code: 'import { useState } from "react";\nimport { AiFileTree } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [selected, setSelected] = useState<string | null>(null);\n  return (\n    <div>\n      <AiFileTree\n        items={[\n          {\n            id: "src",\n            name: "src",\n            kind: "folder",\n            children: [\n              { id: "main", name: "main.tsx" },\n              { id: "test", name: "main.test.tsx" },\n            ],\n          },\n        ]}\n        defaultExpandedIds={["src"]}\n        selectedId={selected}\n        onSelect={setSelected}\n      />\n      <p role="status">{selected ? "已选：" + selected : "请选择文件"}</p>\n    </div>\n  );\n}',
     props: [
@@ -6843,14 +6722,14 @@ export default function Demo() {
       },
     ],
     notes: [
-      "不读取本地文件、检查权限或自动打开文件。为节点提供稳定唯一的 id。",
+      "请为每个文件节点提供稳定唯一的 id；组件不访问本地文件系统。",
     ],
     demoLabel: "文件树",
     sidebarParent: "AiSources",
   },
   {
     name: "AiStackTrace",
-    description: "展示错误文本和可折叠的堆栈帧。",
+    description: "展示错误摘要与可折叠的代码堆栈帧列表。",
     importNames: ["AiStackTrace"],
     code: 'import { AiStackTrace } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiStackTrace\n      defaultOpen\n      message="Error: Missing project name"\n      frames={[\n        {\n          file: "src/project.ts",\n          line: 24,\n          column: 8,\n          functionName: "readProject",\n        },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6871,13 +6750,15 @@ export default function Demo() {
         description: "可覆盖显示名称及局部样式。",
       },
     ],
-    notes: ["不捕获错误、不解释异常或打开文件。"],
+    notes: [
+      "纯展示组件，不捕获全局异常。",
+    ],
     demoLabel: "堆栈信息",
     sidebarParent: "AiSources",
   },
   {
     name: "AiTerminal",
-    description: "以可聚焦的纯文本区域展示命令输出及状态。",
+    description: "以等宽纯文本区域展示命令执行输出及运行状态。",
     importNames: ["AiTerminal"],
     code: 'import { AiTerminal } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <AiTerminal status="success" output={"$ npm test\\nPASS 3 tests"} />;\n}',
     props: [
@@ -6894,13 +6775,15 @@ export default function Demo() {
         description: "可覆盖显示名称及局部样式。",
       },
     ],
-    notes: ["不是交互式终端，不接收命令，也不创建进程。"],
+    notes: [
+      "用于只读展示命令日志，并非交互式终端。",
+    ],
     demoLabel: "终端输出",
     sidebarParent: "AiSources",
   },
   {
     name: "AiTestResults",
-    description: "可折叠查看测试结果和状态汇总。",
+    description: "可折叠的测试结果汇总面板，展示通过、失败、跳过与运行中的用例明细。",
     importNames: ["AiTestResults"],
     code: 'import { AiTestResults } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiTestResults\n      defaultOpen\n      results={[\n        { id: "one", name: "保存标题", status: "passed", durationMs: 15 },\n        {\n          id: "two",\n          name: "空记录提示",\n          status: "failed",\n          details: "期望看到空状态提示",\n        },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6922,7 +6805,9 @@ export default function Demo() {
         description: "可覆盖显示名称及局部样式。",
       },
     ],
-    notes: ["状态为 passed、failed、skipped 或 running；组件不执行测试。"],
+    notes: [
+      "支持 passed、failed、skipped 与 running 四种状态，失败用例可展示详情信息。",
+    ],
     demoLabel: "测试结果",
     sidebarParent: "AiSources",
   },

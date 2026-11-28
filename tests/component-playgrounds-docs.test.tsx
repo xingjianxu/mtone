@@ -73,13 +73,17 @@ test.each(pages.map(({ name }) => name))(
 
 test("changing danger affects the preview Button and reset reverses it", () => {
   const Demo = docSections.Button[0].Demo!;
-  render(<Demo />);
+  const { container } = render(<Demo />);
   const button = () => screen.getByRole("button", { name: "保存" });
+  const code = () => container.querySelector(".component-demo-source code")?.textContent ?? "";
+  expect(code()).toContain("<Button>");
   fireEvent.click(screen.getByRole("button", { name: "危险操作" }));
   expect(button()).toHaveClass("mt-danger");
+  expect(code()).toContain("danger");
   fireEvent.click(screen.getByRole("button", { name: "重置" }));
   expect(button()).toHaveClass("mt-size-md");
   expect(button()).not.toHaveClass("mt-danger");
+  expect(code()).not.toContain("danger");
 });
 
 test("NavGroup divider is shown between actual adjacent groups", () => {

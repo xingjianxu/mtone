@@ -30,7 +30,7 @@ test("sidebar keeps semantic neighbors together and renders each component and g
     namesByGroup.set(category, names);
   }
   expect(namesByGroup.get("基础组件")?.slice(0, 2)).toEqual(["Button", "ButtonGroup"]);
-  expect(namesByGroup.get("弹层与菜单")?.slice(0, 3)).toEqual(["Popover", "Menu", "ContextMenu"]);
+  expect(namesByGroup.get("弹层与菜单")?.slice(0, 4)).toEqual(["Tooltip", "HoverCard", "Popover", "Popconfirm"]);
   const formNames = namesByGroup.get("表单输入")!;
   expect(formNames.slice(formNames.indexOf("Select"), formNames.indexOf("Select") + 2)).toEqual([
     "Select", "TreeSelect",

@@ -17,18 +17,16 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const base = server.resolvedUrls.local[0];
 
-  await page.goto(new URL("#/components/GlobalNotice?section=usage", base).href);
-  const standalone = page.getByRole("region", { name: "维护提醒", exact: true });
-  await standalone.getByRole("button", { name: "关闭通知" }).click();
-  await expect(standalone).toHaveCount(0);
-  const show = page.getByRole("button", { name: "重新显示通知" });
-  await expect(show).toBeFocused();
-  await show.press("Enter");
-  await expect(standalone).toBeVisible();
+  await page.goto(new URL("#/components/GlobalNotice", base).href);
+  const standalone = page.locator('[data-playground="GlobalNotice"] .docs-playground-preview');
+  await standalone.getByRole("button", { name: "退出管理员模式" }).click();
+  await expect(standalone.getByRole("button", { name: "重新进入管理模式" })).toBeVisible();
+  await standalone.getByRole("button", { name: "重新进入管理模式" }).click();
+  await expect(standalone.getByRole("button", { name: "退出管理员模式" })).toBeVisible();
 
   await page.goto(new URL("#/components/AdminLayout?section=global-notice", base).href);
   const example = page.locator(".component-doc-section").filter({
-    has: page.getByRole("heading", { name: "管理模式与退出重试", exact: true }),
+    has: page.getByRole("heading", { name: "跨页面全局通知与退出重试", exact: true }),
   }).locator(".component-demo-stage");
   const notice = example.getByRole("region", { name: "管理员模式", exact: true });
   const status = example.getByRole("status");

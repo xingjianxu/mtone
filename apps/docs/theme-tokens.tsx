@@ -174,20 +174,19 @@ export function ThemeTokens() {
       <section aria-labelledby="selection-surfaces-heading">
         <h2 id="selection-surfaces-heading">语义颜色</h2>
         <p>
-          根据用途而非颜色值使用这些变量。数字相同不代表用途相同：换选中背景，不应该连带改掉键盘焦点或信息提示。
+          按界面用途而非色值选用变量，修改选中背景不会连带影响键盘焦点或信息提示。
         </p>
         <SemanticColorTable label="常用语义颜色" rows={semanticColors} />
         <p>
-          色块展示默认澄蓝主题。设置 <code>--mt-selected-bg</code> 和{" "}
-          <code>--mt-selected-text</code>
-          可一起调整导航项、树节点和选择列表的选中样式，不影响键盘焦点或开关开启态。
-          原调未覆盖时仍保留灰底导航。
+          上方色块对应默认「澄蓝」主题。同时覆盖 <code>--mt-selected-bg</code> 和{" "}
+          <code>--mt-selected-text</code>{" "}
+          可统一调整导航、树节点与选择列表的选中态，不影响焦点环和开关状态。
         </p>
         <details className="theme-token-advanced">
           <summary>高级颜色覆盖</summary>
           <SemanticColorTable label="高级语义颜色" rows={advancedColors} />
           <p>
-            旧变量仍可用于原组件的局部覆盖。迁移后，直接读取颜色或编写新主题请使用新名称。
+            未设置高级变量时，组件会自动回退至基础语义色。编写新主题时建议直接使用上述角色名称。
           </p>
         </details>
       </section>
@@ -227,18 +226,13 @@ export function ThemeTokens() {
           </table>
         </div>
         <p>
-          间距变量尾数指默认像素值，主题可以替换它。只想改选项之间的距离时，优先覆盖
-          <code>--mt-option-row-gap</code>
-          ，不用改整个间距档位。组件显式传入的尺寸、拖动几何和响应式断点保持各自控制。
+          仅需调整选项行间距时，优先覆盖 <code>--mt-option-row-gap</code>，无需改动全局间距档位。
         </p>
       </section>
       <section aria-labelledby="role-overrides-heading">
-        <h2 id="role-overrides-heading">只覆盖一个用途</h2>
+        <h2 id="role-overrides-heading">按用途局部覆盖</h2>
         <p>
-          这里仅覆盖强调按钮的底色，不改变共享的蓝色、键盘焦点和信息提示。用{" "}
-          <code>tokens</code> 可以让 mtone 的浮层也收到相同覆盖。
-          未设置新的角色变量时，组件仍按原先的方式读取 <code>--mt-blue</code>、
-          <code>--mt-indicator</code> 等旧变量。
+          在 <code>MtoneProvider</code> 的 <code>tokens</code> 中仅覆盖特定角色变量，即可只改变对应控件的外观（含所属浮层），不影响其他组件。
         </p>
         <div className="theme-samples">
           <div className="theme-sample">

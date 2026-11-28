@@ -3,7 +3,9 @@ import { Search, Star } from "lucide-react";
 import * as M from "../../../packages/mtone/src";
 import {
   choice as c,
+  demoCode,
   flag as f,
+  jsxAttrs,
   number as n,
   playground as p,
   sizes,
@@ -97,6 +99,226 @@ function FormPreview({
   );
 }
 
+function InputSearchPreview({
+  searchButton,
+  status,
+  ...props
+}: {
+  variant: "outlined" | "filled" | "borderless" | "underlined";
+  controlSize: "sm" | "md" | "lg";
+  searchButton: boolean;
+  loading: boolean;
+  allowClear: boolean;
+  disabled: boolean;
+  status: "default" | "warning" | "error";
+}) {
+  const [submitted, setSubmitted] = useState("");
+  return (
+    <div style={{ display: "grid", gap: 8, maxWidth: 340 }}>
+      <M.Input.Search
+        {...props}
+        aria-label="搜索文档"
+        placeholder="输入关键词后按 Enter"
+        searchButton={searchButton}
+        status={status === "default" ? undefined : status}
+        onSearch={(value) => setSubmitted(value || "（空）")}
+      />
+      {submitted && <output>最近搜索：{submitted}</output>}
+    </div>
+  );
+}
+
+function InputOTPPreview({
+  length,
+  mask,
+  controlSize,
+  disabled,
+  readOnly,
+}: {
+  length: number;
+  mask: boolean;
+  controlSize: "sm" | "md" | "lg";
+  disabled: boolean;
+  readOnly: boolean;
+}) {
+  const [value, setValue] = useState("");
+  const [done, setDone] = useState("");
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      <M.Input.OTP
+        aria-label="验证码"
+        length={length}
+        mask={mask}
+        controlSize={controlSize}
+        disabled={disabled}
+        readOnly={readOnly}
+        value={value}
+        onValueChange={setValue}
+        onComplete={setDone}
+      />
+      {done && <output>已完成输入：{done}</output>}
+    </div>
+  );
+}
+
+export const inputSubPlaygrounds = {
+  search: p(
+    "Input.Search",
+    {
+      variant,
+      controlSize: formSize,
+      searchButton: f("搜索按钮", true),
+      loading: f("加载中"),
+      allowClear: f("可清空", true, true),
+      disabled: f("禁用", false, true),
+      status: state,
+    },
+    (props) => <InputSearchPreview {...props} />,
+    {
+      code: ({
+        variant: v,
+        controlSize,
+        searchButton,
+        loading,
+        allowClear,
+        disabled,
+        status,
+      }) =>
+        demoCode(
+          ["Input"],
+          `return (\n  <Input.Search${jsxAttrs({
+            "aria-label": "搜索文档",
+            placeholder: "输入关键词",
+            variant: v === "outlined" ? undefined : v,
+            controlSize: controlSize === "md" ? undefined : controlSize,
+            searchButton,
+            loading,
+            allowClear,
+            disabled,
+            status: status === "default" ? undefined : status,
+          })} onSearch={(value) => console.log(value)} />\n);`,
+        ),
+    },
+  ),
+  password: p(
+    "Input.Password",
+    {
+      variant,
+      controlSize: formSize,
+      defaultVisible: f("初始可见"),
+      allowClear: f("可清空", true, true),
+      disabled: f("禁用", false, true),
+      status: state,
+    },
+    ({ status, ...props }) => (
+      <div style={{ maxWidth: 320 }}>
+        <M.Input.Password
+          aria-label="访问密码"
+          defaultValue="mtone-2026"
+          {...props}
+          status={status === "default" ? undefined : status}
+        />
+      </div>
+    ),
+    {
+      remountOn: ["defaultVisible"],
+      code: ({
+        variant: v,
+        controlSize,
+        defaultVisible,
+        allowClear,
+        disabled,
+        status,
+      }) =>
+        demoCode(
+          ["Input"],
+          `return <Input.Password${jsxAttrs({
+            "aria-label": "访问密码",
+            variant: v === "outlined" ? undefined : v,
+            controlSize: controlSize === "md" ? undefined : controlSize,
+            defaultVisible,
+            allowClear,
+            disabled,
+            status: status === "default" ? undefined : status,
+          })} />;`,
+        ),
+    },
+  ),
+  textarea: p(
+    "Input.TextArea",
+    {
+      variant,
+      autoSize: f("自动增高", true),
+      showCount: f("字数统计", true),
+      disabled: f("禁用", false, true),
+      readOnly: f("只读", false, true),
+      maxLength: n("最大字符数", 120, 20, 300, true, 10),
+      status: state,
+    },
+    ({ status, autoSize, ...props }) => (
+      <div style={{ maxWidth: 420 }}>
+        <M.Input.TextArea
+          aria-label="项目说明"
+          defaultValue="支持随内容自动调整高度与实时字数统计。"
+          {...props}
+          autoSize={autoSize ? { minRows: 2, maxRows: 5 } : false}
+          status={status === "default" ? undefined : status}
+        />
+      </div>
+    ),
+    {
+      code: ({
+        variant: v,
+        autoSize,
+        showCount,
+        disabled,
+        readOnly,
+        maxLength,
+        status,
+      }) =>
+        demoCode(
+          ["Input"],
+          `return (\n  <Input.TextArea${jsxAttrs({
+            "aria-label": "项目说明",
+            variant: v === "outlined" ? undefined : v,
+            autoSize: autoSize ? "{{ minRows: 2, maxRows: 5 }}" : undefined,
+            showCount,
+            maxLength,
+            disabled,
+            readOnly,
+            status: status === "default" ? undefined : status,
+          })} />\n);`,
+        ),
+    },
+  ),
+  otp: p(
+    "Input.OTP",
+    {
+      length: n("位数", 6, 4, 8),
+      controlSize: formSize,
+      mask: f("隐藏输入"),
+      disabled: f("禁用", false, true),
+      readOnly: f("只读", false, true),
+    },
+    (props) => <InputOTPPreview {...props} />,
+    {
+      remountOn: ["length"],
+      code: ({ length, controlSize, mask, disabled, readOnly }) =>
+        demoCode(
+          ["Input"],
+          `return <Input.OTP${jsxAttrs({
+            "aria-label": "验证码",
+            length: length === 6 ? undefined : length,
+            controlSize: controlSize === "md" ? undefined : controlSize,
+            mask,
+            disabled,
+            readOnly,
+          })} />;`,
+        ),
+    },
+  ),
+};
+
 export const formPlaygrounds = {
   Input: p(
     "Input",
@@ -121,6 +343,41 @@ export const formPlaygrounds = {
         prefix={withIcon && <Search size={14} />}
       />
     ),
+    {
+      code: ({
+        variant: v,
+        controlSize,
+        allowClear,
+        status,
+        showCount,
+        disabled,
+        readOnly,
+        withIcon,
+        placeholder,
+        maxLength,
+      }) => {
+        const extra = withIcon ? 'import { Search } from "lucide-react";' : "";
+        const attrs = jsxAttrs({
+          "aria-label": "项目名称",
+          placeholder,
+          variant: v === "outlined" ? undefined : v,
+          controlSize: controlSize === "md" ? undefined : controlSize,
+          allowClear,
+          status: status === "default" ? undefined : status,
+          showCount,
+          maxLength: showCount ? maxLength : undefined,
+          disabled,
+          readOnly,
+          prefix: withIcon ? "{<Search size={14} />}" : undefined,
+        });
+        return demoCode(
+          ["Input"],
+          `return <Input${attrs} />;`,
+          "@bixlab/mtone",
+          extra,
+        );
+      },
+    },
   ),
   Form: p(
     "Form",
@@ -152,6 +409,18 @@ export const formPlaygrounds = {
         </div>
       </M.Fieldset>
     ),
+    {
+      code: ({ variant: v, disabled, radius, legend }) =>
+        demoCode(
+          ["Checkbox", "Fieldset", "Input"],
+          `return (\n  <Fieldset${jsxAttrs({
+            legend,
+            variant: v === "default" ? undefined : v,
+            radius: radius === 6 ? undefined : radius,
+            disabled,
+          })}>\n    <Input aria-label="邮箱地址" placeholder="邮箱地址" />\n    <Checkbox label="启用通知" />\n  </Fieldset>\n);`,
+        ),
+    },
   ),
   Checkbox: p(
     "Checkbox",
@@ -164,7 +433,14 @@ export const formPlaygrounds = {
     ({ initial, ...props }) => (
       <M.Checkbox {...props} defaultChecked={initial} />
     ),
-    { remountOn: ["initial"] },
+    {
+      remountOn: ["initial"],
+      code: ({ initial, indeterminate, disabled, label }) =>
+        demoCode(
+          ["Checkbox"],
+          `return <Checkbox${jsxAttrs({ label, defaultChecked: initial, indeterminate, disabled })} />;`,
+        ),
+    },
   ),
   Switch: p(
     "Switch",
@@ -174,7 +450,14 @@ export const formPlaygrounds = {
       label: t("标签", "自动保存", true),
     },
     ({ initial, ...props }) => <M.Switch {...props} defaultChecked={initial} />,
-    { remountOn: ["initial"] },
+    {
+      remountOn: ["initial"],
+      code: ({ initial, disabled, label }) =>
+        demoCode(
+          ["Switch"],
+          `return <Switch${jsxAttrs({ label, defaultChecked: initial, disabled })} />;`,
+        ),
+    },
   ),
   RadioGroup: p(
     "RadioGroup",
@@ -193,14 +476,29 @@ export const formPlaygrounds = {
       ),
     },
     ({ initial, ...props }) => (
-      <M.RadioGroup
-        label="工作类别"
-        options={choices}
-        {...props}
-        defaultValue={initial}
-      />
+      <div style={{ display: "inline-flex", maxWidth: "100%" }}>
+        <M.RadioGroup
+          label="工作类别"
+          options={choices}
+          {...props}
+          defaultValue={initial}
+        />
+      </div>
     ),
-    { remountOn: ["initial"] },
+    {
+      remountOn: ["initial"],
+      code: ({ variant: v, orientation, disabled, initial }) =>
+        demoCode(
+          ["RadioGroup"],
+          `return (\n  <RadioGroup${jsxAttrs({
+            label: "工作类别",
+            variant: v === "default" ? undefined : v,
+            orientation: orientation === "horizontal" ? undefined : orientation,
+            disabled,
+            defaultValue: initial,
+          })}\n    options={[\n      { value: "design", label: "设计" },\n      { value: "development", label: "开发" },\n      { value: "release", label: "发布" },\n    ]}\n  />\n);`,
+        ),
+    },
   ),
   Select: p(
     "Select",
@@ -260,6 +558,32 @@ export const formPlaygrounds = {
         );
       return <M.Select key={mode} mode={mode} {...common} />;
     },
+    {
+      code: ({ mode, search, clearable, disabled, required, popupWidth, placeholder }) => {
+        const attrs = jsxAttrs({
+          label: "工作类别",
+          placeholder,
+          mode: mode === "single" ? undefined : mode,
+          searchable:
+            mode === "single"
+              ? search === "popup"
+                ? "popup"
+                : search === "inline"
+              : false,
+          popupWidth:
+            mode === "single" && search === "popup" && popupWidth > 0
+              ? popupWidth
+              : undefined,
+          clearable,
+          disabled,
+          required,
+        });
+        return demoCode(
+          ["Select"],
+          `return (\n  <Select${attrs}\n    options={[\n      { value: "design", label: "设计" },\n      { value: "development", label: "开发" },\n      { value: "release", label: "发布" },\n    ]}\n  />\n);`,
+        );
+      },
+    },
   ),
   TagSelect: p(
     "TagSelect",
@@ -282,6 +606,19 @@ export const formPlaygrounds = {
         />
       </div>
     ),
+    {
+      code: ({ selectAll, expandable, disabled, selectAllLabel }) =>
+        demoCode(
+          ["TagSelect"],
+          `return (\n  <TagSelect${jsxAttrs({
+            selectAll,
+            expandable,
+            disabled,
+            selectAllLabel:
+              selectAll && selectAllLabel !== "全部" ? selectAllLabel : undefined,
+          })}\n    options={[\n      { value: "design", label: "设计" },\n      { value: "development", label: "开发" },\n      { value: "docs", label: "文档编写" },\n    ]}\n  />\n);`,
+        ),
+    },
   ),
   Slider: p(
     "Slider",
@@ -301,7 +638,21 @@ export const formPlaygrounds = {
         />
       </div>
     ),
-    { remountOn: ["initial", "max", "min"] },
+    {
+      remountOn: ["initial", "max", "min"],
+      code: ({ initial, step, min, max, disabled }) =>
+        demoCode(
+          ["Slider"],
+          `return <Slider${jsxAttrs({
+            label: "完成度",
+            defaultValue: Math.max(min, Math.min(max, initial)),
+            min: min === 0 ? undefined : min,
+            max: max === 100 ? undefined : max,
+            step: step === 1 ? undefined : step,
+            disabled,
+          })} />;`,
+        ),
+    },
   ),
   NumberInput: p(
     "NumberInput",
@@ -319,7 +670,21 @@ export const formPlaygrounds = {
         {...props}
       />
     ),
-    { remountOn: ["initial", "min", "max"] },
+    {
+      remountOn: ["initial", "min", "max"],
+      code: ({ initial, step, min, max, disabled }) =>
+        demoCode(
+          ["NumberInput"],
+          `return <NumberInput${jsxAttrs({
+            label: "成员数",
+            defaultValue: Math.max(min, Math.min(max, initial)),
+            min,
+            max,
+            step: step === 1 ? undefined : step,
+            disabled,
+          })} />;`,
+        ),
+    },
   ),
   DatePicker: p(
     "DatePicker",
@@ -343,6 +708,23 @@ export const formPlaygrounds = {
         }
       />
     ),
+    {
+      code: ({ clearable, disabled, limit, weekdays }) =>
+        demoCode(
+          ["DatePicker"],
+          `return <DatePicker${jsxAttrs({
+            label: "日期",
+            defaultValue: "2026-11-18",
+            clearable,
+            disabled,
+            min: limit ? "2026-11-01" : undefined,
+            max: limit ? "2026-11-30" : undefined,
+            disabledDate: weekdays
+              ? '{(d) => [0, 6].includes(new Date(d + "T12:00:00").getDay())}'
+              : undefined,
+          })} />;`,
+        ),
+    },
   ),
   Rate: p(
     "Rate",
@@ -351,7 +733,9 @@ export const formPlaygrounds = {
       size: c("尺寸", "medium", ["small", "medium", "large"]),
       allowHalf: f("半颗星", true),
       allowClear: f("可清空", true),
-      disabled: f("禁用", false, true),
+      tooltips: f("悬浮提示", false, true),
+      disabled: f("只读禁用", false, true),
+      rtl: f("从右向左", false, true),
       keyboard: f("键盘操作", true, true),
       character: c(
         "符号",
@@ -363,13 +747,45 @@ export const formPlaygrounds = {
         true,
       ),
     },
-    ({ character, ...props }) => (
+    ({ character, tooltips, rtl, ...props }) => (
       <M.Rate
-        defaultValue={2}
+        defaultValue={3.5}
         {...props}
+        dir={rtl ? "rtl" : undefined}
+        tooltips={
+          tooltips ? ["极差", "较差", "一般", "不错", "满意"] : undefined
+        }
         character={character === "heart" ? "♥" : undefined}
       />
     ),
+    {
+      code: ({
+        count,
+        size,
+        allowHalf,
+        allowClear,
+        tooltips,
+        disabled,
+        rtl,
+        keyboard,
+        character,
+      }) =>
+        demoCode(
+          ["Rate"],
+          `return <Rate${jsxAttrs({
+            defaultValue: 3.5,
+            count: count === 5 ? undefined : count,
+            size: size === "medium" ? undefined : size,
+            allowHalf,
+            allowClear: allowClear ? undefined : "{false}",
+            tooltips: tooltips ? '{["极差", "较差", "一般", "不错", "满意"]}' : undefined,
+            disabled,
+            dir: rtl ? "rtl" : undefined,
+            keyboard: keyboard ? undefined : "{false}",
+            character: character === "heart" ? "♥" : undefined,
+          })} />;`,
+        ),
+    },
   ),
   Mentions: p(
     "Mentions",
@@ -381,12 +797,14 @@ export const formPlaygrounds = {
       loading: f("加载中", false, true),
       disabled: f("禁用", false, true),
       readOnly: f("只读", false, true),
+      status: state,
     },
-    ({ prefix, ...props }) => (
+    ({ prefix, status, ...props }) => (
       <M.Mentions
         {...props}
         aria-label="提及成员"
         placeholder="输入 @ 或 # 试试"
+        status={status === "default" ? undefined : status}
         prefix={prefix === "@ + #" ? ["@", "#"] : prefix}
         options={[
           { value: "Lin", label: "林同学" },
@@ -406,6 +824,7 @@ export const formPlaygrounds = {
       placement: c("弹出位置", "bottom", ["top", "bottom"], true),
       popupWidth: n("浮层宽度（0 为自动）", 0, 0, 340, true, 20),
       disabled: f("禁用", false, true),
+      readOnly: f("只读", false, true),
       status: state,
     },
     ({ popupWidth, status, ...props }) => (
@@ -430,15 +849,28 @@ export const formPlaygrounds = {
       searchable: f("可搜索", true),
       expandTrigger: c("展开方式", "click", ["click", "hover"]),
       changeOnSelect: f("任意层可选", false, true),
+      size: { ...formSize, advanced: true },
+      status: state,
       disabled: f("禁用", false, true),
       readOnly: f("只读", false, true),
       allowClear: f("可清空", true, true),
     },
-    ({ multiple, ...props }) =>
+    ({ multiple, status, ...props }) =>
       multiple ? (
-        <M.Cascader key="multiple" multiple options={cities} {...props} />
+        <M.Cascader
+          key="multiple"
+          multiple
+          options={cities}
+          {...props}
+          status={status === "default" ? undefined : status}
+        />
       ) : (
-        <M.Cascader key="single" options={cities} {...props} />
+        <M.Cascader
+          key="single"
+          options={cities}
+          {...props}
+          status={status === "default" ? undefined : status}
+        />
       ),
   ),
   CascaderPanel: p(
@@ -474,6 +906,8 @@ export const formPlaygrounds = {
         ...n("最多显示标签数", 2, 0, 5, true),
         when: (o) => !!o.multiple,
       },
+      showLine: f("树连接线", false, true),
+      status: state,
       disabled: f("禁用", false, true),
     },
     ({
@@ -481,6 +915,7 @@ export const formPlaygrounds = {
       checkStrictly,
       showCheckedStrategy,
       maxTagCount,
+      status,
       ...props
     }) =>
       multiple ? (
@@ -489,12 +924,18 @@ export const formPlaygrounds = {
           multiple
           items={treeItems}
           {...props}
+          status={status === "default" ? undefined : status}
           checkStrictly={checkStrictly}
           showCheckedStrategy={showCheckedStrategy}
           maxTagCount={maxTagCount}
         />
       ) : (
-        <M.TreeSelect key="single" items={treeItems} {...props} />
+        <M.TreeSelect
+          key="single"
+          items={treeItems}
+          {...props}
+          status={status === "default" ? undefined : status}
+        />
       ),
   ),
   Transfer: p(
@@ -552,6 +993,20 @@ export const formPlaygrounds = {
           ]}
         />
       ),
+    {
+      code: ({ size, multiple, bordered, disabled, loading }) =>
+        demoCode(
+          ["CheckCard"],
+          `return (\n  <CheckCard.Group${jsxAttrs({
+            legend: "工作类别",
+            size: size === "md" ? undefined : size,
+            multiple,
+            bordered: bordered ? undefined : "{false}",
+            disabled,
+            loading,
+          })}\n    options={[\n      { value: "design", title: "设计", description: "组件与交互" },\n      { value: "review", title: "评审", description: "可访问性与一致性" },\n    ]}\n  />\n);`,
+        ),
+    },
   ),
   Upload: p(
     "Upload",
@@ -568,5 +1023,17 @@ export const formPlaygrounds = {
         upload={async (file) => ({ name: file.name })}
       />
     ),
+    {
+      code: ({ multiple, disabled, accept, max }) =>
+        demoCode(
+          ["Upload"],
+          `return (\n  <Upload${jsxAttrs({
+            multiple,
+            disabled,
+            accept: accept || undefined,
+            maxSize: max * 1024 * 1024,
+          })} upload={async (file) => ({ name: file.name })} />\n);`,
+        ),
+    },
   ),
 };

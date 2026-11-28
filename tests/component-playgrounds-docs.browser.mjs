@@ -116,18 +116,10 @@ try {
       await expect(preview.locator('[contenteditable="true"]')).toHaveCount(0);
     }
   }
-  await go("AdminLayout?section=usage");
-  const usage = page.locator(".component-demo-stage .mt-layout[aria-label='布局交互示例']");
-  await expect(usage).toBeVisible();
-  const frames = await usage.evaluate((el) => {
-    const widths = [];
-    for (let node = el; node && !node.classList.contains("component-demo-stage"); node = node.parentElement) {
-      widths.push(getComputedStyle(node).borderTopWidth);
-    }
-    return widths.filter((width) => width !== "0px");
-  });
-  assert.deepEqual(frames, ["1px"], "AdminLayout usage paints one demo frame");
-  await expect(usage.locator(".mt-layout-header")).toHaveCSS("border-bottom-width", "1px");
+  await go("AdminLayout?section=sidebar-resize");
+  const resizeDemo = page.locator(".component-doc-section").filter({ has: page.locator("#sidebar-resize") }).locator(".mt-layout").first();
+  await expect(resizeDemo).toBeVisible();
+  await expect(resizeDemo.locator(".mt-layout-header")).toHaveCSS("border-bottom-width", "1px");
 
   for (const width of [1360, 390]) {
     await page.setViewportSize({ width, height: 860 });

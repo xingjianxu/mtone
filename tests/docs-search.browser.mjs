@@ -70,8 +70,8 @@ try {
       assert.deepEqual(await popupGroup.locator(":scope > a").evaluateAll((anchors) =>
         anchors.slice(0, 4).map((anchor) => [anchor.textContent, anchor.getAttribute("href")])
       ), [
-        ["Popover", "#/components/Popover"], ["Menu", "#/components/Menu"],
-        ["ContextMenu", "#/components/ContextMenu"], ["Menubar", "#/components/Menubar"],
+        ["Tooltip", "#/components/Tooltip"], ["HoverCard", "#/components/HoverCard"],
+        ["Popover", "#/components/Popover"], ["Popconfirm", "#/components/Popconfirm"],
       ]);
       if (mobile) {
         await popupGroup.getByRole("link", { name: "Menu", exact: true }).click();
@@ -206,7 +206,7 @@ try {
     await currentLink("Tree").waitFor();
     assert.equal(await scrollTop(), before, "manual sidebar navigation does not recenter it");
 
-    await openDirect("#/components/AdminLayout", "AdminLayout");
+    await openDirect("#/components/Button", "Button");
     assert.equal(await scrollTop(), 0, "the first component clamps to the top");
     assert.equal(await direct.evaluate(() => scrollY), 0);
     assert(await direct.evaluate(() => document.activeElement === document.body));
@@ -310,7 +310,7 @@ try {
     await radiosPage.goto(`${base}#/components/RadioGroup?section=icon-only`);
     for (const width of [1280, 320]) {
       await radiosPage.setViewportSize({ width, height: 740 });
-      for (const name of ["文档分类", "视图模式", "显示布局"]) {
+      for (const name of ["工作类别", "显示布局"]) {
         const group = radiosPage.getByRole("radiogroup", { name, exact: true });
         await group.waitFor();
         const size = await group.evaluate((node) => {

@@ -17,8 +17,8 @@ const componentSection = (doc: (typeof docs)[number]): DocSection => ({
 });
 const integrated: DocSection = {
   id: "integrated-chat",
-  title: "模拟对话",
-  note: "展示本地模拟的流式回复、停止、模型选择、建议提示词和来源。不会调用模型、读取或上传文件内容。",
+  title: "完整对话流组合",
+  note: "组合 AiChat、AiMessage、AiPromptInput、AiModelSelector、AiSuggestion 与 AiSources，演示流式回复与停止生成。",
   Demo: IntegratedChat,
   source: integratedSource.replace(
     'from "../../../packages/mtone/src";',
@@ -28,14 +28,15 @@ const integrated: DocSection = {
 
 export const aiDocSections: Record<string, readonly DocSection[]> =
   Object.fromEntries(
-    docs.map((doc) => [
-      doc.name,
-      [
-        ...(doc.name === "AiChat" ? [integrated] : []),
-        componentSection(doc),
-        ...docs
-          .filter((child) => child.sidebarParent === doc.name)
-          .map(componentSection),
-      ],
-    ]),
+    docs
+      .filter((doc) => !doc.sidebarParent)
+      .map((doc) => [
+        doc.name,
+        [
+          ...(doc.name === "AiChat" ? [integrated] : []),
+          ...docs
+            .filter((child) => child.sidebarParent === doc.name)
+            .map(componentSection),
+        ],
+      ]),
   );

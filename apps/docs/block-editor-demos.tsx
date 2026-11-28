@@ -3,12 +3,6 @@ import mentionsSource from "./block-editor-mentions-example.tsx?raw";
 import editorSource from "./block-editor-example.tsx?raw";
 import type { DocSection } from "./doc-section";
 
-const BlockEditorExample = lazy(() => import("./block-editor-example"));
-const FillHeightExample = lazy(() =>
-  import("./block-editor-example").then(({ BlockEditorFillHeightExample }) => ({
-    default: BlockEditorFillHeightExample,
-  })),
-);
 const FormatsExample = lazy(() =>
   import("./block-editor-example").then(({ BlockEditorFormatsExample }) => ({
     default: BlockEditorFormatsExample,
@@ -35,28 +29,9 @@ const MentionsExample = lazy(() =>
 
 export const blockEditorDocSections: readonly DocSection[] = [
   {
-    id: "usage",
-    title: "编辑与只读",
-    Demo: () => (
-      <Suspense fallback={<p role="status">正在加载编辑器…</p>}>
-        <BlockEditorExample />
-      </Suspense>
-    ),
-    source: editorSource,
-  },
-  {
-    id: "fill-height",
-    title: "填满父容器",
-    Demo: () => (
-      <Suspense fallback={<p role="status">正在加载编辑器…</p>}>
-        <FillHeightExample />
-      </Suspense>
-    ),
-    source: editorSource,
-  },
-  {
     id: "formats",
     title: "表格、代码与内容块",
+    note: "展示表格行列菜单、Shiki 代码语法高亮、折叠块与提示块等富文本结构。",
     Demo: () => (
       <Suspense fallback={<p role="status">正在加载编辑器…</p>}>
         <FormatsExample />
@@ -76,7 +51,8 @@ export const blockEditorDocSections: readonly DocSection[] = [
   },
   {
     id: "upload",
-    title: "上传与嵌入链接",
+    title: "文件上传与嵌入链接",
+    note: "传入 uploadFile 回调后开启文件上传、正文粘贴与拖放上传。",
     Demo: () => (
       <Suspense fallback={<p role="status">正在加载编辑器…</p>}>
         <UploadExample />
@@ -87,7 +63,7 @@ export const blockEditorDocSections: readonly DocSection[] = [
   {
     id: "native-extensions",
     title: "原生扩展：异步 @ 提及",
-    note: "在正文中输入 @lin，使用方向键和回车，或点击候选。只读预览仍显示已插入的提及。",
+    note: "在正文中输入 @lin，使用方向键和回车选择候选，只读模式也会保留已插入的提及节点。",
     Demo: () => (
       <Suspense fallback={<p role="status">正在加载编辑器…</p>}>
         <MentionsExample />

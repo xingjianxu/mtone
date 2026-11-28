@@ -1,9 +1,11 @@
 import { lazy, Suspense, useState } from "react";
-import { FileText, Plus, Save, Star } from "lucide-react";
+import { ArrowRight, Save } from "lucide-react";
 import * as M from "../../../packages/mtone/src";
 import {
   choice as c,
+  demoCode,
   flag as f,
+  jsxAttrs,
   number as n,
   playground as p,
   sizes,
@@ -33,18 +35,38 @@ const typographyFields = {
 function TypographyPreview({
   type,
   kind,
+  level,
+  divider,
+  codeBlock,
+  language,
+  quoteAccent,
   ...props
 }: {
   type: "default" | "secondary" | "success" | "warning" | "danger";
   kind: "text" | "title" | "paragraph" | "link" | "quote" | "code";
+  level: string;
+  divider: boolean;
+  codeBlock: boolean;
+  language: "tsx" | "json" | "bash";
+  quoteAccent: "none" | "blue" | "green" | "orange";
 } & Omit<React.ComponentProps<typeof M.Typography.Text>, "type" | "ref">) {
   const tone = type === "default" ? undefined : type;
-  const message = "为每个组件提供一个可以直接调整配置的交互示例。";
+  const message = "通过统一字阶与行高呈现标题、正文、链接、引用和代码。";
+  const samples: Record<"tsx" | "json" | "bash", string> = {
+    tsx: 'const title = <Button variant="solid">保存</Button>;',
+    json: '{\n  "name": "@bixlab/mtone",\n  "theme": "azure"\n}',
+    bash: "npm install @bixlab/mtone",
+  };
   return (
-    <div style={{ inlineSize: "min(100%, 24rem)" }}>
+    <div style={{ inlineSize: "min(100%, 28rem)" }}>
       {kind === "title" ? (
-        <M.Typography.Title {...props} type={tone} level={2}>
-          组件交互示例
+        <M.Typography.Title
+          {...props}
+          type={tone}
+          level={Number(level) as 1 | 2 | 3 | 4 | 5 | 6}
+          divider={divider}
+        >
+          组件排版标题
         </M.Typography.Title>
       ) : kind === "paragraph" ? (
         <M.Typography.Paragraph {...props} type={tone}>
@@ -55,15 +77,18 @@ function TypographyPreview({
           href="#/components/Typography?section=Link"
           type={tone}
         >
-          阅读组件文档
+          查看链接样式
         </M.Typography.Link>
       ) : kind === "quote" ? (
-        <M.Typography.Blockquote cite="mtone">
+        <M.Typography.Blockquote
+          cite="mtone 设计规范"
+          color={quoteAccent === "none" ? undefined : `var(--mt-accent-${quoteAccent})`}
+        >
           {message}
         </M.Typography.Blockquote>
       ) : kind === "code" ? (
-        <M.Typography.Code block language="ts">
-          {"const label = '组件文档';"}
+        <M.Typography.Code block={codeBlock} language={codeBlock ? language : undefined}>
+          {codeBlock ? samples[language] : "npm install @bixlab/mtone"}
         </M.Typography.Code>
       ) : (
         <M.Typography.Text {...props} type={tone}>
@@ -124,7 +149,7 @@ function ShortcutTarget({
       }}
     >
       <p>
-        聚焦示例输入框，按 <kbd>{keyName}</kbd>。
+        聚焦下方输入框后，按 <kbd>{keyName}</kbd> 测试触发。
       </p>
       <M.Input aria-label="快捷键示例输入框" />
       <output aria-live="polite">已触发 {count} 次</output>
@@ -152,14 +177,14 @@ function Survey({
           {
             id: "topic",
             type: "single",
-            title: "你想了解什么？",
+            title: "你最常使用哪类组件？",
             required,
             choices: [
               { value: "layout", label: "页面布局" },
               { value: "data", label: "数据展示" },
             ],
             other: showOther
-              ? { label: "其他主题", placeholder: "输入主题" }
+              ? { label: "其他", placeholder: "输入其他组件" }
               : undefined,
           },
           ...(showNotes
@@ -167,7 +192,51 @@ function Survey({
             : []),
         ]}
       />
-      {submitted && <p role="status">示例已提交，未发送数据。</p>}
+      {submitted && <p role="status">已提交问卷。</p>}
+    </div>
+  );
+}
+function ButtonGroupPreview({
+  connected,
+  size,
+  danger,
+  dropdown,
+}: {
+  connected: boolean;
+  size: "sm" | "md" | "lg";
+  danger: boolean;
+  dropdown: boolean;
+}) {
+  const [status, setStatus] = useState("");
+  return (
+    <div style={{ display: "grid", gap: 8, justifyItems: "start" }}>
+      <M.ButtonGroup connected={connected} size={size}>
+        <M.Button
+          danger={danger}
+          onClick={() => setStatus(danger ? "已触发删除" : "已保存")}
+        >
+          {danger ? "删除" : "保存"}
+        </M.Button>
+        {dropdown ? (
+          <M.Popover.Menu
+            trigger={
+              <M.Button danger={danger} preset="dropdown">
+                更多
+              </M.Button>
+            }
+            items={[
+              { key: "draft", label: "保存草稿" },
+              { key: "copy", label: "另存为副本" },
+            ]}
+            onSelect={(key) =>
+              setStatus(key === "draft" ? "已保存草稿" : "已另存为副本")
+            }
+          />
+        ) : (
+          <M.Button onClick={() => setStatus("已取消")}>取消</M.Button>
+        )}
+      </M.ButtonGroup>
+      {status && <output>{status}</output>}
     </div>
   );
 }
@@ -193,9 +262,13 @@ export const basicPlaygrounds = {
       iconOnly: f("纯图标", false, true),
       arrow: { ...f("下拉箭头", false, true), disabled: (o) => !!o.iconOnly },
       leading: { ...f("左侧图标", false, true), disabled: (o) => !!o.iconOnly },
+      trailing: {
+        ...f("右侧图标", false, true),
+        disabled: (o) => !!o.iconOnly || !!o.arrow,
+      },
       label: t("按钮文字", "保存", true),
     },
-    ({ label, arrow, leading, ...props }) => (
+    ({ label, arrow, leading, trailing, ...props }) => (
       <M.Button
         {...props}
         aria-label={props.iconOnly ? label || "保存" : undefined}
@@ -203,10 +276,60 @@ export const basicPlaygrounds = {
         leftSection={
           leading && !props.iconOnly ? <Save size={14} /> : undefined
         }
+        rightSection={
+          trailing && !props.iconOnly && !arrow ? (
+            <ArrowRight size={14} />
+          ) : undefined
+        }
       >
         {props.iconOnly ? <Save size={14} /> : label}
       </M.Button>
     ),
+    {
+      code: ({
+        variant,
+        size,
+        danger,
+        disabled,
+        loading,
+        toggle,
+        iconOnly,
+        arrow,
+        leading,
+        trailing,
+        label,
+      }) => {
+        const icons: string[] = [];
+        if (iconOnly || leading) icons.push("Save");
+        if (trailing && !iconOnly && !arrow) icons.push("ArrowRight");
+        const extra = icons.length
+          ? `import { ${icons.join(", ")} } from "lucide-react";`
+          : "";
+        const attrs = jsxAttrs({
+          variant: variant === "outline" ? undefined : variant,
+          size: size === "md" ? undefined : size,
+          danger,
+          disabled,
+          loading,
+          toggle,
+          iconOnly,
+          "aria-label": iconOnly ? label || "保存" : undefined,
+          preset: arrow && !iconOnly ? "dropdown" : undefined,
+          leftSection: leading && !iconOnly ? "{<Save size={14} />}" : undefined,
+          rightSection:
+            trailing && !iconOnly && !arrow
+              ? "{<ArrowRight size={14} />}"
+              : undefined,
+        });
+        const content = iconOnly ? "<Save size={14} />" : label;
+        return demoCode(
+          ["Button"],
+          `return <Button${attrs}>${content}</Button>;`,
+          "@bixlab/mtone",
+          extra,
+        );
+      },
+    },
   ),
   ButtonGroup: p(
     "ButtonGroup",
@@ -216,24 +339,31 @@ export const basicPlaygrounds = {
       danger: f("危险操作", false, true),
       dropdown: f("分割菜单", false, true),
     },
-    ({ danger, dropdown, ...props }) => (
-      <M.ButtonGroup {...props}>
-        <M.Button danger={danger}>{danger ? "删除" : "保存"}</M.Button>
-        {dropdown ? (
-          <M.Popover.Menu
-            trigger={<M.Button preset="dropdown">更多</M.Button>}
-            items={[{ key: "draft", label: "保存草稿" }]}
-          />
-        ) : (
-          <M.Button>取消</M.Button>
-        )}
-      </M.ButtonGroup>
-    ),
+    (props) => <ButtonGroupPreview {...props} />,
+    {
+      code: ({ connected, size, danger, dropdown }) => {
+        const attrs = jsxAttrs({
+          connected,
+          size: size === "md" ? undefined : size,
+        });
+        const imports = dropdown
+          ? ["Button", "ButtonGroup", "Popover"]
+          : ["Button", "ButtonGroup"];
+        const first = `<Button${jsxAttrs({ danger })}>${danger ? "删除" : "保存"}</Button>`;
+        const second = dropdown
+          ? `<Popover.Menu\n      trigger={<Button${jsxAttrs({ danger })} preset="dropdown">更多</Button>}\n      items={[{ key: "draft", label: "保存草稿" }, { key: "copy", label: "另存为副本" }]}\n    />`
+          : "<Button>取消</Button>";
+        return demoCode(
+          imports,
+          `return (\n  <ButtonGroup${attrs}>\n    ${first}\n    ${second}\n  </ButtonGroup>\n);`,
+        );
+      },
+    },
   ),
   Typography: p(
     "Typography",
     {
-      kind: c("组件", "text", [
+      kind: c("子组件", "text", [
         ["text", "Text"],
         ["title", "Title"],
         ["paragraph", "Paragraph"],
@@ -241,6 +371,31 @@ export const basicPlaygrounds = {
         ["quote", "Blockquote"],
         ["code", "Code"],
       ]),
+      level: {
+        ...c("标题级别", "2", ["1", "2", "3", "4", "5", "6"]),
+        when: (o) => o.kind === "title",
+      },
+      divider: {
+        ...f("底部分隔线"),
+        when: (o) => o.kind === "title",
+      },
+      codeBlock: {
+        ...f("代码块", true),
+        when: (o) => o.kind === "code",
+      },
+      language: {
+        ...c("语言", "tsx", ["tsx", "json", "bash"]),
+        when: (o) => o.kind === "code" && !!o.codeBlock,
+      },
+      quoteAccent: {
+        ...c("强调色", "none", [
+          ["none", "默认"],
+          ["blue", "蓝色"],
+          ["green", "绿色"],
+          ["orange", "橙色"],
+        ]),
+        when: (o) => o.kind === "quote",
+      },
       ...(Object.fromEntries(
         Object.entries(typographyFields).map(([key, field]) => [
           key,
@@ -255,6 +410,78 @@ export const basicPlaygrounds = {
       ) as typeof typographyFields),
     },
     (props) => <TypographyPreview {...props} />,
+    {
+      code: ({
+        kind,
+        level,
+        divider,
+        codeBlock,
+        language,
+        quoteAccent,
+        type,
+        strong,
+        italic,
+        underline,
+        mark,
+        delete: del,
+        code,
+        keyboard,
+        muted,
+        copyable,
+        editable,
+        ellipsis,
+      }) => {
+        const tone = type === "default" ? undefined : type;
+        const common = {
+          type: tone,
+          strong,
+          italic,
+          underline,
+          mark,
+          delete: del,
+          code,
+          keyboard,
+          muted,
+          copyable,
+          editable,
+          ellipsis,
+        };
+        if (kind === "title") {
+          return demoCode(
+            ["Typography"],
+            `return <Typography.Title${jsxAttrs({ level: Number(level), divider, ...common })}>组件排版标题</Typography.Title>;`,
+          );
+        }
+        if (kind === "paragraph") {
+          return demoCode(
+            ["Typography"],
+            `return <Typography.Paragraph${jsxAttrs(common)}>通过统一字阶与行高呈现段落正文。</Typography.Paragraph>;`,
+          );
+        }
+        if (kind === "link") {
+          return demoCode(
+            ["Typography"],
+            `return <Typography.Link${jsxAttrs({ href: "#/components/Typography", type: tone })}>查看链接样式</Typography.Link>;`,
+          );
+        }
+        if (kind === "quote") {
+          return demoCode(
+            ["Typography"],
+            `return (\n  <Typography.Blockquote${jsxAttrs({ cite: "mtone 设计规范", color: quoteAccent === "none" ? undefined : `var(--mt-accent-${quoteAccent})` })}>\n    通过统一字阶与行高呈现引用内容。\n  </Typography.Blockquote>\n);`,
+          );
+        }
+        if (kind === "code") {
+          return demoCode(
+            ["Typography"],
+            `return <Typography.Code${jsxAttrs({ block: codeBlock, language: codeBlock ? language : undefined })}>{"npm install @bixlab/mtone"}</Typography.Code>;`,
+          );
+        }
+        return demoCode(
+          ["Typography"],
+          `return <Typography.Text${jsxAttrs(common)}>通过统一字阶与行高呈现行内文本。</Typography.Text>;`,
+        );
+      },
+    },
   ),
   HoverMarquee: p(
     "HoverMarquee",
@@ -271,6 +498,13 @@ export const basicPlaygrounds = {
         <M.HoverMarquee {...props}>{label}</M.HoverMarquee>
       </div>
     ),
+    {
+      code: ({ mode, width, label }) =>
+        demoCode(
+          ["HoverMarquee"],
+          `return (\n  <div style={{ width: ${width} }}>\n    <HoverMarquee${jsxAttrs({ mode: mode === "loop" ? undefined : mode })}>${label}</HoverMarquee>\n  </div>\n);`,
+        ),
+    },
   ),
   SettingRow: p(
     "SettingRow",
@@ -302,6 +536,27 @@ export const basicPlaygrounds = {
         />
       </M.SettingRow.Group>
     ),
+    {
+      code: ({ type, description, shortcut, title }) => {
+        const ctrlName =
+          type === "switch" ? "Switch" : type === "input" ? "Input" : "Button";
+        const ctrlJsx =
+          type === "switch"
+            ? "<Switch {...attrs} defaultChecked />"
+            : type === "input"
+              ? '<Input {...attrs} defaultValue="每 5 分钟" />'
+              : "<Button {...attrs}>配置</Button>";
+        const attrs = jsxAttrs({
+          title,
+          description: description ? "定期保存未提交的草稿。" : undefined,
+          shortcut: shortcut ? "{<kbd>⇧ F2</kbd>}" : undefined,
+        });
+        return demoCode(
+          ["SettingRow", ctrlName],
+          `return (\n  <SettingRow.Group aria-label="设置项">\n    <SettingRow${attrs} control={(attrs) => ${ctrlJsx}} />\n  </SettingRow.Group>\n);`,
+        );
+      },
+    },
   ),
   Questionnaire: p(
     "Questionnaire",
@@ -317,13 +572,20 @@ export const basicPlaygrounds = {
     "MtoneProvider",
     {
       theme: c("外观", "light", ["light", "dark", "system"]),
+      preset: c("主题预设", "azure", [
+        ["azure", "澄蓝"],
+        ["original", "原调"],
+      ]),
       locale: c("语言", "zh", ["zh", "en"]),
-      tokens: f("预览自定义圆角", false, true),
+      tokens: f("自定义圆角", false, true),
     },
-    ({ tokens, ...props }) => (
+    ({ tokens, preset, ...props }) => (
       <M.MtoneProvider
         {...props}
-        tokens={tokens ? { "--mt-radius": "16px" } : undefined}
+        themePreset={
+          preset === "original" ? M.mtoneOriginalTheme : M.mtoneAzureTheme
+        }
+        tokens={tokens ? { "--mt-radius": "12px" } : undefined}
       >
         <div
           className="docs-playground-box"
@@ -333,15 +595,44 @@ export const basicPlaygrounds = {
         </div>
       </M.MtoneProvider>
     ),
+    {
+      code: ({ theme, preset, locale, tokens }) => {
+        const imports = [
+          "DatePicker",
+          "MtoneProvider",
+          ...(preset === "original" ? ["mtoneOriginalTheme"] : []),
+        ];
+        const attrs = jsxAttrs({
+          theme: theme === "light" ? undefined : theme,
+          locale: locale === "zh" ? undefined : locale,
+          themePreset:
+            preset === "original" ? "{mtoneOriginalTheme}" : undefined,
+          tokens: tokens ? '{{ "--mt-radius": "12px" }}' : undefined,
+        });
+        return demoCode(
+          imports,
+          `return (\n  <MtoneProvider${attrs}>\n    <DatePicker label="选择日期" defaultValue="2026-11-18" clearable />\n  </MtoneProvider>\n);`,
+        );
+      },
+    },
   ),
   MtoneScope: p(
     "MtoneScope",
     {
       theme: c("局部外观", "dark", ["light", "dark", "system"]),
-      withOverlay: f("浮层", true),
+      preset: c("主题预设", "azure", [
+        ["azure", "澄蓝"],
+        ["original", "原调"],
+      ]),
+      withOverlay: f("包含浮层", true),
     },
-    ({ withOverlay, ...props }) => (
-      <M.MtoneScope {...props}>
+    ({ withOverlay, preset, ...props }) => (
+      <M.MtoneScope
+        {...props}
+        themePreset={
+          preset === "original" ? M.mtoneOriginalTheme : M.mtoneAzureTheme
+        }
+      >
         <div
           className="docs-playground-box"
           style={{ background: "var(--mt-bg)", color: "var(--mt-fg)" }}
@@ -349,11 +640,32 @@ export const basicPlaygrounds = {
           {withOverlay ? (
             providerSample
           ) : (
-            <M.Button>仅当前区域应用主题</M.Button>
+            <M.Button variant="solid">仅当前区域应用主题</M.Button>
           )}
         </div>
       </M.MtoneScope>
     ),
+    {
+      code: ({ theme, preset, withOverlay }) => {
+        const imports = [
+          withOverlay ? "DatePicker" : "Button",
+          "MtoneScope",
+          ...(preset === "original" ? ["mtoneOriginalTheme"] : []),
+        ];
+        const attrs = jsxAttrs({
+          theme,
+          themePreset:
+            preset === "original" ? "{mtoneOriginalTheme}" : undefined,
+        });
+        const child = withOverlay
+          ? '<DatePicker label="选择日期" defaultValue="2026-11-18" clearable />'
+          : '<Button variant="solid">仅当前区域应用主题</Button>';
+        return demoCode(
+          imports,
+          `return (\n  <MtoneScope${attrs}>\n    ${child}\n  </MtoneScope>\n);`,
+        );
+      },
+    },
   ),
   ShortcutsProvider: p(
     "ShortcutsProvider",
@@ -381,5 +693,23 @@ export const basicPlaygrounds = {
         </Suspense>
       </div>
     ),
+    {
+      code: ({ readOnly, borderless, fillHeight, locale }) => {
+        const attrs = jsxAttrs({
+          documentKey: "meeting-draft",
+          label: "会议笔记",
+          readOnly,
+          borderless,
+          fillHeight,
+          locale: locale === "zh" ? undefined : locale,
+        });
+        return demoCode(
+          ["BlockEditor"],
+          `return <BlockEditor${attrs} />;`,
+          "@bixlab/mtone-blockeditor",
+          'import "@bixlab/mtone/styles.css";\nimport "@bixlab/mtone-blockeditor/styles.css";',
+        );
+      },
+    },
   ),
 };

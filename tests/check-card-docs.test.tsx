@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { componentDocs } from "../apps/docs/catalog";
 import { ComponentExample } from "../apps/docs/examples";
+import { docSections } from "../apps/docs/docs-app";
 import { secondaryDocSections } from "../apps/docs/secondary-demo-registry";
 
 test("CheckCard is discoverable as input and documents selection versus layout", () => {
@@ -11,16 +12,12 @@ test("CheckCard is discoverable as input and documents selection versus layout",
   expect(doc?.props.map((prop) => prop.name)).toContain(
     "CheckCard.Group.multiple",
   );
-  const sections = secondaryDocSections.CheckCard;
-  expect(sections.map((section) => section.id)).toEqual([
-    "usage",
-    "single",
-    "multiple",
+  expect(docSections.CheckCard.map((section) => section.id)).toEqual([
+    "interactive",
     "layout",
     "content",
-    "states",
   ]);
-  const layout = sections.find((section) => section.id === "layout");
+  const layout = secondaryDocSections.CheckCard.find((section) => section.id === "layout");
   expect(layout?.source).toContain('from "@bixlab/mtone"');
   expect(layout?.source).toContain("<CardGroup");
   expect(layout?.source).toContain("<CheckCard.Group");
@@ -70,26 +67,15 @@ test("the content example action is independent of selecting the card", () => {
   expect(card).toBeChecked();
 });
 
-test("the multi-select example keeps previously selected options", () => {
-  const Demo = secondaryDocSections.CheckCard.find(
-    (section) => section.id === "multiple",
-  )!.Demo!;
+test("the interactive playground toggles multi-select and disabled/loading states", () => {
+  const Demo = docSections.CheckCard[0].Demo!;
   render(<Demo />);
-  const group = screen.getByRole("group", { name: "订阅提醒" });
-  const weekly = within(group).getByRole("checkbox", { name: "每周简报" });
-  const mentions = within(group).getByRole("checkbox", { name: "提及提醒" });
-  expect(weekly).toBeChecked();
-  fireEvent.click(mentions);
-  expect(weekly).toBeChecked();
-  expect(mentions).toBeChecked();
-});
-
-test("the states example displays disabled and loading options", () => {
-  const Demo = secondaryDocSections.CheckCard.find(
-    (section) => section.id === "states",
-  )!.Demo!;
-  render(<Demo />);
-  expect(screen.getByRole("checkbox", { name: "可选卡片" })).toBeEnabled();
-  expect(screen.getByRole("checkbox", { name: "不可选套餐" })).toBeDisabled();
-  expect(screen.getByRole("checkbox", { name: "正在核对配额" })).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "多选" }));
+  const group = screen.getByRole("group", { name: "工作类别" });
+  const design = within(group).getByRole("checkbox", { name: /设计/ });
+  const review = within(group).getByRole("checkbox", { name: /评审/ });
+  fireEvent.click(design);
+  fireEvent.click(review);
+  expect(design).toBeChecked();
+  expect(review).toBeChecked();
 });

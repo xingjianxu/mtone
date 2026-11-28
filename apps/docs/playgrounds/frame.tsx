@@ -7,11 +7,47 @@ import {
   Switch,
 } from "../../../packages/mtone/src";
 
+import { DemoSource } from "../code-block";
 import { PlaygroundFrame } from "./toolbar-frame";
 
 type Value = boolean | number | string;
 type Settings = Record<string, Value>;
 type Choice = readonly [string, string];
+
+export type PlaygroundComponent = React.ComponentType<{ defaultCode?: string }>;
+
+/** Format JSX attributes cleanly, skipping undefined / false / default values. */
+export function jsxAttrs(
+  props: Record<string, boolean | number | string | undefined>,
+): string {
+  const parts: string[] = [];
+  for (const [key, val] of Object.entries(props)) {
+    if (val === undefined || val === false) continue;
+    if (val === true) parts.push(key);
+    else if (typeof val === "number") parts.push(`${key}={${val}}`);
+    else if (val.startsWith("{") && val.endsWith("}")) parts.push(`${key}=${val}`);
+    else parts.push(`${key}=${JSON.stringify(val)}`);
+  }
+  return parts.length ? " " + parts.join(" ") : "";
+}
+
+/** Wrap a JSX snippet into a standalone copyable example. */
+export function demoCode(
+  imports: readonly string[],
+  body: string,
+  pkg = "@bixlab/mtone",
+  extraImports = "",
+): string {
+  const lines = [
+    `import { ${imports.join(", ")} } from "${pkg}";`,
+    ...(extraImports ? [extraImports] : []),
+    "",
+    "export default function Demo() {",
+    ...body.split("\n").map((line) => `  ${line}`),
+    "}",
+  ];
+  return lines.join("\n");
+}
 
 interface Field<T extends Value, C extends Settings = Settings> {
   label: string;
@@ -151,13 +187,14 @@ export function playground<F extends Fields>(
   options?: {
     remountOn?: readonly (keyof F)[];
     actions?: (apply: (patch: Partial<Inferred<F>>) => void) => ReactNode;
+    code?: (config: Inferred<F>) => string;
   },
-) {
+): PlaygroundComponent {
   const entries = Object.entries(fields);
   const defaults = Object.fromEntries(
     entries.map(([key, field]) => [key, field.initial]),
   ) as Settings;
-  return function Playground() {
+  return function Playground({ defaultCode }: { defaultCode?: string }) {
     const [values, setValues] = useState(defaults);
     const [resetCount, setResetCount] = useState(0);
     const controls = (advanced: boolean) =>
@@ -189,27 +226,31 @@ export function playground<F extends Fields>(
       resetCount,
       ...(options?.remountOn?.map((k) => values[String(k)]) ?? []),
     ]);
+    const liveCode = options?.code?.(values as Inferred<F>) ?? defaultCode;
     return (
-      <PlaygroundFrame
-        name={name}
-        start={controls(false)}
-        advanced={
-          advanced.length || extraActions ? (
-            <>
-              {advanced}
-              {extraActions}
-            </>
-          ) : undefined
-        }
-        onReset={() => {
-          setValues(defaults);
-          setResetCount((n) => n + 1);
-        }}
-      >
-        <div className="docs-playground-sample" key={key}>
-          {render(values as Inferred<F>)}
-        </div>
-      </PlaygroundFrame>
+      <>
+        <PlaygroundFrame
+          name={name}
+          start={controls(false)}
+          advanced={
+            advanced.length || extraActions ? (
+              <>
+                {advanced}
+                {extraActions}
+              </>
+            ) : undefined
+          }
+          onReset={() => {
+            setValues(defaults);
+            setResetCount((n) => n + 1);
+          }}
+        >
+          <div className="docs-playground-sample" key={key}>
+            {render(values as Inferred<F>)}
+          </div>
+        </PlaygroundFrame>
+        {liveCode && <DemoSource code={liveCode} />}
+      </>
     );
   };
 }

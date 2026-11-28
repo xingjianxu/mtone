@@ -85,22 +85,20 @@ try {
     assert.equal(await page.getByRole("heading", { level: 1, name: "Input", exact: true }).count(), 1);
   }
   await page.setViewportSize({ width: 1440, height: 800 });
-  await page.goto("http://127.0.0.1:" + port + "/#/components/Table?section=basic");
+  await page.goto("http://127.0.0.1:" + port + "/#/components/Table");
   await page.getByRole("heading", { level: 1, name: "Table", exact: true }).waitFor();
-  const preview = page.locator(".component-doc-section").filter({ has: page.locator("#basic") }).locator(".component-demo-card");
+  const preview = page.locator('[data-playground="Table"]');
   const nativeTable = preview.locator("table.mt-native-table");
   await nativeTable.getByRole("columnheader").first().waitFor();
   assert(await nativeTable.locator("tbody > tr > td").count());
   assert.equal(await page.locator(".mt-table-wrap").count(), 0);
   const body = nativeTable.locator("tbody");
-  const cellBackground = (row) => body.locator("tr").nth(row).locator("td").evaluate((cell) => getComputedStyle(cell).backgroundColor);
-  const baseline = await cellBackground(0);
-  await preview.getByRole("checkbox", {name: "网格边框"}).click();
+  const cellBackground = (row) => body.locator("tr").nth(row).locator("td").first().evaluate((cell) => getComputedStyle(cell).backgroundColor);
   assert.equal(await nativeTable.evaluate((table) => getComputedStyle(table).borderTopWidth), "1px");
-  await preview.getByRole("checkbox", {name: "隔行底色"}).click();
+  const baseline = await cellBackground(1);
+  await preview.getByRole("button", { name: "条纹", exact: true }).click();
   assert.notEqual(await cellBackground(1), baseline);
-  await preview.getByRole("checkbox", {name: "悬停高亮"}).click();
-  await body.locator("tr").first().locator("td").hover();
+  await body.locator("tr").first().locator("td").first().hover();
   assert.notEqual(await cellBackground(0), baseline);
 
   console.log("Component docs: desktop/mobile outline, deep links, keyboard code disclosure, exact clipboard source and Input section links passed");

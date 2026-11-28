@@ -6,40 +6,43 @@ import { inlineDocSections } from "../apps/docs/inline-demo-registry";
 import { componentDocHref, DocsApp, parseRoute, searchDocs } from "../apps/docs/docs-app";
 // Independent expected taxonomy. Within each group names are in reading order.
 const expected: Record<string, string[]> = {
-  "布局容器": [
-    "AdminLayout", "AppLayout", "PageLayout", "Topbar", "Container", "Toolbar", "SectionGroup", "Panel", "Splitter", "Affix", "Divider",
-  ],
   "基础组件": [
     "Button", "ButtonGroup", "Typography", "Title", "Text",
     "Paragraph", "Link", "Blockquote", "HoverMarquee",
   ],
+  "布局容器": [
+    "AppLayout", "AdminLayout", "PageLayout", "Container",
+    "Topbar", "Toolbar", "SectionGroup", "Panel", "Splitter",
+    "Divider", "Affix",
+  ],
   "导航切换": [
-    "Sidebar", "NavGroup", "NavItem", "NavSubmenu", "Breadcrumb",
-    "TableOfContents", "Tabs", "Pagination",
+    "Sidebar", "NavGroup", "NavItem", "NavSubmenu",
+    "Tabs", "Breadcrumb", "Pagination", "TableOfContents",
   ],
   "表单输入": [
-    "Form", "Fieldset", "SettingRow", "SettingsDialog", "Input", "BlockEditor",
-    "Mentions", "NumberInput", "AutoComplete", "Select",
-    "TreeSelect", "Cascader", "CascaderPanel", "Transfer",
+    "Input", "NumberInput", "AutoComplete", "Mentions",
+    "Select", "TreeSelect", "Cascader", "CascaderPanel", "Transfer",
     "Checkbox", "RadioGroup", "Switch", "TagSelect", "CheckCard",
-    "Slider", "Rate", "DatePicker",
-    "Upload", "Questionnaire",
+    "Slider", "Rate", "DatePicker", "Upload",
+    "Form", "Fieldset", "SettingRow", "Questionnaire", "BlockEditor",
   ],
   "数据展示": [
-    "Card", "CardGroup", "List", "ListItem", "DataList",
-    "DocumentList", "DocumentCard", "Table", "DataTable", "Tree",
-    "PropertyList", "PropertyItem", "Image", "ImageGroup", "ImagePreview",
-    "Avatar", "AvatarGroup", "Tag", "Calendar", "Timeline",
+    "Card", "CardGroup", "PropertyList", "PropertyItem",
+    "List", "ListItem", "DataList", "DocumentList", "DocumentCard",
+    "Table", "DataTable", "Tree",
+    "Timeline", "Calendar",
+    "Image", "ImageGroup", "ImagePreview", "Avatar", "AvatarGroup", "Tag",
   ],
   "弹层与菜单": [
-    "Popover", "Menu", "ContextMenu", "Menubar", "HoverCard",
-    "Tooltip", "Spotlight", "Dialog", "ConfirmDialog", "Popconfirm",
-    "Drawer", "FloatingWindow",
+    "Tooltip", "HoverCard", "Popover", "Popconfirm",
+    "Menu", "ContextMenu", "Menubar",
+    "Dialog", "ConfirmDialog", "Drawer", "SettingsDialog",
+    "FloatingWindow", "Spotlight",
   ],
   "状态反馈": [
-    "Alert", "GlobalNotice", "ToastProvider", "Status",
-    "Progress", "Spinner", "LoadingOverlay", "Skeleton", "Empty",
-    "Result",
+    "Alert", "GlobalNotice", "ToastProvider",
+    "Status", "Progress", "Spinner", "LoadingOverlay", "Skeleton",
+    "Empty", "Result",
   ],
   "AI 界面": [
     "AiChat", "AiMessage", "AiPromptInput", "AiSuggestion", "AiModelSelector",
@@ -93,7 +96,7 @@ describe("documentation taxonomy", () => {
       "AiFileTree", "AiStackTrace", "AiTerminal", "AiTestResults",
     ]);
     const expectedLinks = [
-      ["快速开始", "Component gallery", "应用示例", "主题与样式", "颜色预设", "llms.txt"],
+      ["快速开始", "组件总览", "应用示例", "主题与样式", "颜色预设", "llms.txt"],
       ...categories.map((category) =>
         expected[category].filter((name) => !sectionOnly.has(name)),
       ),
@@ -137,7 +140,7 @@ describe("documentation taxonomy", () => {
   });
   it.each([
     ["Dropzone", "Upload", "drag-and-drop", "<M.Upload"],
-    ["Segmented", "RadioGroup", "segmented", 'variant="segmented"'],
+    ["Segmented", "RadioGroup", "icon-only", 'variant="segmented"'],
   ])("replaces %s with an example under %s", (removed, owner, id, snippet) => {
     expect(parseRoute(`#/components/${removed}`)).toEqual({ kind: "not-found" });
     expect(parseRoute(`#/components/${removed}?section=usage`)).toEqual({ kind: "not-found" });
@@ -150,9 +153,9 @@ describe("documentation taxonomy", () => {
     expect(parseRoute("#/components/Badge?section=removable")).toEqual({ kind: "not-found" });
     expect(searchDocs("Badge").map((doc) => doc.name)).not.toContain("Badge");
     expect(inlineDocSections.Badge).toBeUndefined();
-    expect(inlineDocSections.Tag?.find((section) => section.id === "removable")?.source)
+    expect(inlineDocSections.Tag?.find((section) => section.id === "filter")?.source)
       .toContain("<M.Tag");
-    window.location.hash = "#/components/Tag?section=removable";
+    window.location.hash = "#/components/Tag?section=filter";
     render(<DocsApp />);
     expect(screen.getByRole("heading", { name: "Tag", level: 1 })).toBeInTheDocument();
   });
@@ -171,7 +174,7 @@ describe("documentation taxonomy", () => {
       .toEqual(["AiChat", "AiPlan", "AiSources"]);
     expect(within(group).getByRole("link", { name: "AiChat" }))
       .toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("heading", { name: "模拟对话", level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "完整对话流组合", level: 2 })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "AiPromptInput · 输入与附件", level: 2 }))
       .toHaveAttribute("id", "ai-prompt-input");
     expect(searchDocs("AI 界面")).toHaveLength(20);
@@ -189,6 +192,6 @@ describe("documentation taxonomy", () => {
 });
 
 it("offers an independent SectionGroup guide and a dedicated Sidebar composition demo", () => {
-  expect(inlineDocSections.SectionGroup.map((section) => section.id)).toContain("usage");
+  expect(parseRoute("#/components/SectionGroup")).toEqual({ kind: "component", name: "SectionGroup" });
   expect(inlineDocSections.Sidebar.find((section) => section.id === "section-group")?.source).toContain("<M.SectionGroup.Section");
 });

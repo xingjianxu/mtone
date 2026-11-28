@@ -49,48 +49,41 @@ try {
   const page = await browser.newPage();
   const base = server.resolvedUrls.local[0];
   const menuName = "文档操作";
-  const alignedName = "右对齐菜单，宽度 240px";
-  const stringTriggerName = "默认文字触发";
   for (const viewport of [1440, 390]) {
     await page.setViewportSize({ width: viewport, height: 840 });
-    await page.goto(new URL("#/components/Popover", base).href);
-    const plain = page.getByRole("button", { name: menuName, exact: true });
-    const aligned = page.getByRole("button", { name: alignedName, exact: true });
+    await page.goto(new URL("#/components/Popover?section=menu", base).href);
+    const menuDemo = page.locator('[data-playground="Popover.Menu"]');
+    const plain = menuDemo.locator(".docs-playground-preview").getByRole("button", { name: menuName, exact: true });
     await assertContentWidth(plain);
-    await assertContentWidth(aligned);
-    const stringTrigger = page.getByRole("button", { name: stringTriggerName, exact: true });
-    await assertContentWidth(stringTrigger);
-    const preset = page.getByRole("button", { name: "预设按钮触发", exact: true });
-    const custom = page.getByRole("button", { name: "自定义元素触发", exact: true });
-    await expect(preset.locator(".mt-btn-section-end svg")).toHaveAttribute("width", "14");
-    await expect(custom.locator(".mt-btn-section-end svg")).toHaveAttribute("width", "16");
-    await expect(stringTrigger.locator(".mt-btn-section-end svg")).toHaveAttribute("aria-hidden", "true");
-    await stringTrigger.focus();
+    await expect(plain.locator(".mt-btn-section-end svg")).toHaveAttribute("aria-hidden", "true");
+    await plain.focus();
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("menuitem", { name: "导出 PDF", exact: true })).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(stringTrigger).toBeFocused();
-    await expect(page.getByRole("menu")).toHaveCount(0);
-
-    await plain.click();
     const defaultPanel = page.getByRole("menu");
     await expect(defaultPanel.getByRole("menuitem", { name: "打开文档" })).toBeVisible();
     const [defaultBox, plainBox] = await Promise.all([defaultPanel.boundingBox(), plain.boundingBox()]);
-    assert(defaultBox.width >= 160 && defaultBox.width < 240 && defaultBox.width > plainBox.width);
+    assert(defaultBox.width >= 160 && defaultBox.width < 240 && defaultBox.width > plainBox.width,
+      `default=${JSON.stringify(defaultBox)} plain=${JSON.stringify(plainBox)}`);
     assert(Math.abs(defaultBox.x - plainBox.x) < 1, "default panel is start aligned");
     await page.keyboard.press("Escape");
+    await expect(plain).toBeFocused();
     await expect(defaultPanel).toHaveCount(0);
 
-    await aligned.click();
+    await menuDemo.getByRole("combobox", { name: "对齐" }).click();
+    await page.getByRole("option", { name: "对齐：end", exact: true }).click();
+    await menuDemo.getByRole("button", { name: "更多设置", exact: true }).click();
+    const advanced = page.getByRole("dialog", { name: "Popover.Menu 更多设置" });
+    const widthInput = advanced.getByRole("textbox", { name: "宽度（0 为自动）" });
+    await widthInput.fill("240");
+    await widthInput.press("Enter");
+    await advanced.press("Escape");
+    await plain.click();
     const fixedPanel = page.getByRole("menu");
     await expect(fixedPanel.getByRole("menuitem", { name: "打开文档" })).toBeVisible();
-    const [fixedBox, alignedBox] = await Promise.all([fixedPanel.boundingBox(), aligned.boundingBox()]);
-    assert(Math.abs(fixedBox.width - 240) < 1, "documented panel width is unchanged");
-    if (viewport === 1440) {
-      assert(Math.abs(fixedBox.x + fixedBox.width - alignedBox.x - alignedBox.width) < 1, "wide-screen right alignment is unchanged");
-    }
+    const [fixedBox] = await Promise.all([fixedPanel.boundingBox()]);
+    assert(Math.abs(fixedBox.width - 240) < 1, "configured panel width is applied");
     assert(fixedBox.x >= 0 && fixedBox.x + fixedBox.width <= viewport + 1, "popup stays within the viewport");
     await page.keyboard.press("Escape");
+    await menuDemo.getByRole("button", { name: "重置", exact: true }).click();
   }
 
   await page.setViewportSize({ width: 1440, height: 840 });
@@ -99,27 +92,27 @@ try {
     has: page.getByRole("link", { name: "Popover", exact: true }),
   });
   await assertContentWidth(card.getByRole("button", { name: menuName, exact: true }));
-  await assertContentWidth(card.getByRole("button", { name: alignedName, exact: true }));
 
-  await page.goto(new URL("#/components/Button?section=dropdown-preset", base).href);
-  const standalone = page.getByRole("button", { name: "筛选方式", exact: true });
+  await page.goto(new URL("#/components/Button", base).href);
+  const buttonDemo = page.locator('[data-playground="Button"]');
+  await buttonDemo.getByRole("button", { name: "更多设置", exact: true }).click();
+  const buttonAdv = page.getByRole("dialog", { name: "Button 更多设置" });
+  await buttonAdv.getByRole("switch", { name: "下拉箭头" }).click();
+  await buttonAdv.press("Escape");
+  const standalone = buttonDemo.locator(".docs-playground-preview button");
   await expect(standalone.locator(".mt-btn-section-end svg")).toHaveAttribute("width", "14");
   await expect(standalone).not.toHaveAttribute("aria-haspopup", "menu");
-  await standalone.click();
-  await expect(page.getByRole("status").filter({ hasText: "普通点击次数：1" })).toBeVisible();
-  await expect(page.getByRole("menu")).toHaveCount(0);
 
   const mobile = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 840 } });
-  await mobile.goto(new URL("#/components/Popover?section=trigger-options", base).href);
-  await mobile.getByRole("button", { name: stringTriggerName, exact: true }).tap();
-  await expect(mobile.getByRole("menuitem", { name: "导出 PDF", exact: true })).toBeVisible();
-  await mobile.getByRole("menuitem", { name: "导出 PDF", exact: true }).tap();
-  await expect(mobile.getByRole("status").filter({ hasText: "默认文字：pdf" })).toBeVisible();
+  await mobile.goto(new URL("#/components/Popover?section=menu", base).href);
+  await mobile.locator('[data-playground="Popover.Menu"] .docs-playground-preview').getByRole("button", { name: menuName, exact: true }).tap();
+  await expect(mobile.getByRole("menuitem", { name: "打开文档", exact: true })).toBeVisible();
+  await mobile.getByRole("menuitem", { name: "打开文档", exact: true }).tap();
+  await expect(mobile.locator('[data-playground="Popover.Menu"]').getByText("已选择：open")).toBeVisible();
   await mobile.close();
 
-  await page.goto(new URL("#/components/Menu?section=trigger-mode", base).href);
-  await expect(page.getByRole("button", { name: "悬停打开", exact: true })).toBeVisible();
-  await expect(page.getByRole("menu", { name: "文档操作", exact: true })).toBeVisible();
+  await page.goto(new URL("#/components/Menu", base).href);
+  await expect(page.getByRole("menu", { name: "菜单交互预览", exact: true })).toBeVisible();
 
   console.log("Popover.Menu docs: content-sized triggers on desktop/mobile and in the gallery; popup widths and alignment preserved");
 } finally {

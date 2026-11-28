@@ -20,7 +20,7 @@ describe("documentation", () => {
     expect(componentDocs.filter((d) => !d.packageName).map((d) => d.name).sort()).toEqual(names.sort());
     expect(componentDocs.filter((d) => d.packageName).map((d) => [d.name,d.packageName])).toEqual([["BlockEditor","@bixlab/mtone-blockeditor"]]);
     expect(M).not.toHaveProperty("BlockEditor");
-    expect(docSections.BlockEditor.find((d) => d.id === "usage")?.source).toContain('from "@bixlab/mtone-blockeditor"');
+    expect(docSections.BlockEditor.find((d) => d.id === "formats")?.source).toContain('from "@bixlab/mtone-blockeditor"');
     const blockEditorDoc = componentDocs.find(({ name }) => name === "BlockEditor")!;
     expect(blockEditorDoc.code).toContain('import "@bixlab/mtone-blockeditor/styles.css"');
     expect(blockEditorDoc.notes.join(" ")).toContain("npm install @bixlab/mtone @bixlab/mtone-blockeditor");
@@ -59,9 +59,8 @@ describe("documentation", () => {
     expect(parseRoute("#/components/DataTable?section=sorting")).toEqual({
       kind: "component", name: "DataTable", section: "sorting",
     });
-    const native = docSections.Table.find(({ id }) => id === "basic");
-    expect(native?.source).toContain("<thead>");
-    expect(native?.source).not.toMatch(/dataSource=|columns=/);
+    const native = docSections.Table.find(({ id }) => id === "interactive");
+    expect(native?.playground).toBe(true);
     expect(docSections.Table.map(({ id }) => id)).not.toContain("sort-filter");
     expect(docSections.DataTable.map(({ id }) => id)).toContain("sort-filter");
     expect(docSections.DataTable.find(({ id }) => id === "toolbar")?.source).toContain("<DataTable");
@@ -112,21 +111,18 @@ describe("documentation", () => {
     expect(remote).toContain("search={<DataList.Search");
   });
   it("documents default gray borderless Toolbar controls and an explicit white alternative", () => {
-    const demo = docSections.Toolbar.find(({ id }) => id === "borderless-controls");
-    expect(demo?.source).not.toMatch(/background=|controlStyle=/);
     const appearance = componentDocs.find(({ name }) => name === "Toolbar")?.props;
     expect(appearance?.find(({ name }) => name === "background")?.default).toBe('"gray"');
     expect(appearance?.find(({ name }) => name === "controlStyle")?.default).toBe('"borderless"');
-    expect(docSections.Toolbar.find(({ id }) => id === "page")?.source).toContain('background="white"');
-    expect(demo?.source).toContain("<Select");
-    expect(demo?.source).toContain("<ButtonGroup connected");
-    expect(docSections.Toolbar.find(({ id }) => id === "standalone")?.source).not.toContain("controlStyle");
+    expect(docSections.Toolbar[0]?.playground).toBe(true);
+    expect(docSections.Toolbar.find(({ id }) => id === "table")?.source).toContain("<Toolbar");
+    expect(docSections.Toolbar.find(({ id }) => id === "narrow")?.source).toContain("toolbar={");
   });
-  it("keeps Tooltip usage and publishes copyable advanced examples", () => {
+  it("keeps Tooltip interactive playground and publishes copyable advanced examples", () => {
     const sections = docSections.Tooltip;
     expect(searchDocs("TooltipProvider")).toContainEqual(expect.objectContaining({ name: "Tooltip" }));
     expect(sections.map(({ id }) => id)).toEqual([
-      "interactive", "usage", "placement", "triggers", "appearance", "disabled", "container",
+      "interactive", "triggers", "disabled", "container",
     ]);
     for (const { id, Demo, source } of sections.filter(({ playground }) => !playground)) {
       expect(parseRoute(`#/components/Tooltip?section=${id}`)).toEqual({

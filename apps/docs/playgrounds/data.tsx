@@ -1,10 +1,12 @@
-import { useState, type ReactNode } from "react";
-import { BookOpen, FileText, Folder, Plus } from "lucide-react";
+import { useState } from "react";
+import { BookOpen, FileText, Folder } from "lucide-react";
 import * as M from "../../../packages/mtone/src";
 import photo from "../block-editor-image.svg";
 import {
   choice as c,
+  demoCode,
   flag as f,
+  jsxAttrs,
   number as n,
   playground as p,
   sizes,
@@ -67,7 +69,20 @@ const milestones = [
   { title: "交付", content: "发布项目文档" },
 ];
 const samplePhoto = { src: photo, alt: "几何图形示意" };
+const galleryPhotos = [
+  { src: photo, alt: "几何构图一" },
+  { src: photo, alt: "几何构图二" },
+  { src: photo, alt: "几何构图三" },
+];
+const avatarMembers = [
+  { name: "徐行健" },
+  { name: "林知夏" },
+  { name: "陈思远" },
+  { name: "周宁" },
+  { name: "顾安" },
+];
 const date = "2026-11-18";
+
 function RemovableTag(props: {
   name: string;
   tone: M.Tone;
@@ -156,7 +171,37 @@ function Documents({
       ) : (
         <M.DocumentList items={items} />
       )}
-      <output>{chosen}</output>
+      {chosen && <output>已点击：{chosen}</output>}
+    </div>
+  );
+}
+function ImagePreviewDemo({
+  closeOnBackdrop,
+  startIndex,
+}: {
+  closeOnBackdrop: boolean;
+  startIndex: number;
+}) {
+  const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState(startIndex);
+  return (
+    <div className="docs-playground-actions">
+      <M.Button
+        onClick={() => {
+          setCurrent(startIndex);
+          setOpen(true);
+        }}
+      >
+        打开第 {startIndex + 1} 张预览
+      </M.Button>
+      <M.ImagePreview
+        items={galleryPhotos}
+        open={open}
+        onOpenChange={setOpen}
+        current={current}
+        onCurrentChange={setCurrent}
+        closeOnBackdrop={closeOnBackdrop}
+      />
     </div>
   );
 }
@@ -277,6 +322,50 @@ export const treePlayground = p(
         </M.Button>
       </div>
     ),
+    code: ({
+      showLine,
+      showIcon,
+      checkable,
+      mode,
+      directory,
+      itemHeight,
+      gap,
+      indent,
+      height,
+      blockNode,
+      labelMarquee,
+      checkStrictly,
+      disabled,
+      expandAction,
+    }) => {
+      const attrs = jsxAttrs({
+        label: "项目目录",
+        showLine,
+        showIcon,
+        checkable,
+        checkStrictly: checkable ? checkStrictly : false,
+        multiple: mode === "multiple",
+        selectable: mode === "none" ? "{false}" : undefined,
+        directory: directory === "directory",
+        expandAction:
+          directory === "directory" && expandAction !== "click"
+            ? expandAction === "arrow"
+              ? "{false}"
+              : expandAction
+            : undefined,
+        itemHeight: itemHeight === 32 ? undefined : itemHeight,
+        gap: gap === 2 ? undefined : gap,
+        indent: indent === 20 ? undefined : indent,
+        height,
+        blockNode: blockNode ? undefined : "{false}",
+        labelMarquee: labelMarquee ? undefined : "{false}",
+        disabled,
+      });
+      return demoCode(
+        ["Tree"],
+        `const items = [\n  { id: "docs", label: "项目文档", children: [{ id: "start", label: "快速开始" }] },\n  { id: "release", label: "发布记录" },\n];\nreturn <Tree${attrs} items={items} defaultExpandedKeys={["docs"]} />;`,
+      );
+    },
   },
 );
 
@@ -322,6 +411,23 @@ export const dataPlaygrounds = {
         </M.ListItem>
       </M.List>
     ),
+    {
+      code: ({ description, icon, actions }) => {
+        const imports = ["List", "ListItem", ...(actions ? ["Button"] : [])];
+        const extra = icon ? 'import { FileText } from "lucide-react";' : "";
+        const attrs = jsxAttrs({
+          description: description ? "组件规范与设计令牌" : undefined,
+          icon: icon ? "{<FileText size={16} />}" : undefined,
+          actions: actions ? '{<Button size="sm">详情</Button>}' : undefined,
+        });
+        return demoCode(
+          imports,
+          `return (\n  <List>\n    <ListItem${attrs}>设计文档</ListItem>\n  </List>\n);`,
+          "@bixlab/mtone",
+          extra,
+        );
+      },
+    },
   ),
   DocumentList: p(
     "DocumentList",
@@ -382,11 +488,11 @@ export const dataPlaygrounds = {
       highlightOnHover: f("悬停高亮", true),
     },
     (props) => (
-      <M.Table {...props}>
+      <M.Table aria-label="本周项目" {...props}>
         <thead>
           <tr>
-            <th>文档</th>
-            <th>更新</th>
+            <th scope="col">项目</th>
+            <th scope="col">更新</th>
           </tr>
         </thead>
         <tbody>
@@ -399,24 +505,59 @@ export const dataPlaygrounds = {
         </tbody>
       </M.Table>
     ),
+    {
+      code: ({ bordered, striped, highlightOnHover }) =>
+        demoCode(
+          ["Table"],
+          `return (\n  <Table aria-label="本周项目"${jsxAttrs({ bordered, striped, highlightOnHover })}>\n    <thead>\n      <tr><th scope="col">项目</th><th scope="col">更新</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>快速开始</td><td>今天</td></tr>\n      <tr><td>组件设计</td><td>昨天</td></tr>\n    </tbody>\n  </Table>\n);`,
+        ),
+    },
   ),
   DataTable: p(
     "DataTable",
     {
       size: c("密度", "middle", ["small", "middle", "large"]),
       bordered: f("边框", true),
-      selectable: f("行选择"),
+      selection: c("行选择", "none", [
+        ["none", "关闭"],
+        ["checkbox", "多选"],
+        ["radio", "单选"],
+      ]),
+      filterable: f("列筛选", true, true),
+      expandable: f("展开详情", false, true),
       paginate: f("分页", true, true),
       rowHoverable: f("悬停高亮", true, true),
       loading: f("加载中", false, true),
       toolbar: f("工具栏", false, true),
       length: n("示例行数", 4, 0, 4, true),
     },
-    ({ paginate, toolbar, length, ...props }) => (
-      <M.DataTable
+    ({
+      selection,
+      filterable,
+      expandable,
+      paginate,
+      toolbar,
+      length,
+      ...props
+    }) => (
+      <M.DataTable<(typeof rows)[number]>
         {...props}
         data={rows.slice(0, length)}
         rowKey="id"
+        rowSelection={
+          selection === "none" ? undefined : { type: selection }
+        }
+        expandable={
+          expandable
+            ? {
+                expandedRowRender: (row) => (
+                  <p>
+                    {row.title}：{row.description}（{row.type}）
+                  </p>
+                ),
+              }
+            : undefined
+        }
         pagination={paginate ? { pageSize: 3 } : false}
         toolbar={
           toolbar ? (
@@ -425,6 +566,19 @@ export const dataPlaygrounds = {
         }
         columns={[
           { title: "文档", dataIndex: "title" },
+          {
+            title: "分类",
+            dataIndex: "type",
+            ...(filterable
+              ? {
+                  filters: [
+                    { text: "设计", value: "设计" },
+                    { text: "维护", value: "维护" },
+                  ],
+                  onFilter: (value, row) => row.type === value,
+                }
+              : {}),
+          },
           { title: "更新", dataIndex: "updatedAt" },
           {
             title: "优先级",
@@ -445,7 +599,7 @@ export const dataPlaygrounds = {
       owner: f("负责人", true),
       date: f("更新时间", true),
     },
-    ({ kind, owner, date }) => (
+    ({ kind, owner, date: showDate }) => (
       <M.PropertyList>
         <M.PropertyItem label="类型">文档</M.PropertyItem>
         <M.PropertyItem label="状态">
@@ -456,9 +610,34 @@ export const dataPlaygrounds = {
             {kind === "mixed" ? <M.Avatar name="徐行健" /> : "徐行健"}
           </M.PropertyItem>
         )}
-        {date && <M.PropertyItem label="更新">今天</M.PropertyItem>}
+        {showDate && <M.PropertyItem label="更新">今天</M.PropertyItem>}
       </M.PropertyList>
     ),
+    {
+      code: ({ kind, owner, date: showDate }) => {
+        const imports = [
+          "PropertyList",
+          "PropertyItem",
+          ...(kind === "mixed" ? ["Tag", ...(owner ? ["Avatar"] : [])] : []),
+        ];
+        const lines = [
+          '  <PropertyItem label="类型">文档</PropertyItem>',
+          `  <PropertyItem label="状态">${kind === "mixed" ? '<Tag tone="green">已完成</Tag>' : "已完成"}</PropertyItem>`,
+          ...(owner
+            ? [
+                `  <PropertyItem label="负责人">${kind === "mixed" ? '<Avatar name="徐行健" />' : "徐行健"}</PropertyItem>`,
+              ]
+            : []),
+          ...(showDate
+            ? ['  <PropertyItem label="更新">今天</PropertyItem>']
+            : []),
+        ];
+        return demoCode(
+          imports,
+          `return (\n  <PropertyList>\n${lines.join("\n")}\n  </PropertyList>\n);`,
+        );
+      },
+    },
   ),
   Card: p(
     "Card",
@@ -494,6 +673,39 @@ export const dataPlaygrounds = {
         {!showTabs && "本周进展与文档更新"}
       </M.Card>
     ),
+    {
+      code: ({
+        size,
+        variant: v,
+        hoverable,
+        collapsible,
+        loading,
+        inner,
+        actions,
+        showTabs,
+      }) => {
+        const imports = ["Card", ...(actions ? ["Button"] : [])];
+        const attrs = jsxAttrs({
+          title: "项目文档",
+          size: size === "medium" ? undefined : size,
+          variant: v === "outlined" ? undefined : v,
+          type: inner ? "inner" : undefined,
+          hoverable,
+          collapsible,
+          loading,
+          tabList: showTabs
+            ? '{[{ key: "overview", label: "概览", content: "本周进展" }, { key: "records", label: "记录", content: "已更新目录" }]}'
+            : undefined,
+          actions: actions ? '{[<Button key="open">打开</Button>]}' : undefined,
+        });
+        return demoCode(
+          imports,
+          showTabs
+            ? `return <Card${attrs} />;`
+            : `return <Card${attrs}>本周进展与文档更新</Card>;`,
+        );
+      },
+    },
   ),
   CardGroup: p(
     "CardGroup",
@@ -513,6 +725,18 @@ export const dataPlaygrounds = {
         ))}
       </M.CardGroup>
     ),
+    {
+      code: ({ direction, columns, divided, gap, span }) =>
+        demoCode(
+          ["Card", "CardGroup"],
+          `return (\n  <CardGroup${jsxAttrs({
+            direction: direction === "horizontal" ? undefined : direction,
+            columns: direction === "horizontal" ? columns : undefined,
+            divided,
+            gap: gap === 12 ? undefined : gap,
+          })}>\n    <CardGroup.Item${jsxAttrs({ span: span ? 2 : undefined })}><Card title="快速开始">安装与导入</Card></CardGroup.Item>\n    <CardGroup.Item><Card title="组件设计">交互与视觉规范</Card></CardGroup.Item>\n  </CardGroup>\n);`,
+        ),
+    },
   ),
   Tag: p(
     "Tag",
@@ -526,11 +750,29 @@ export const dataPlaygrounds = {
       name: t("文字", "设计评审", true),
     },
     (props) => <RemovableTag {...props} />,
+    {
+      code: ({ tone: tVal, variant: v, removable, name }) =>
+        demoCode(
+          ["Tag"],
+          `return <Tag${jsxAttrs({
+            tone: tVal === "neutral" ? undefined : tVal,
+            variant: v === "default" ? undefined : v,
+            onRemove: removable ? "{() => {}}" : undefined,
+          })}>${name}</Tag>;`,
+        ),
+    },
   ),
   Status: p(
     "Status",
     { tone, label: t("文字", "进行中") },
     ({ label, ...props }) => <M.Status {...props}>{label}</M.Status>,
+    {
+      code: ({ tone: tVal, label }) =>
+        demoCode(
+          ["Status"],
+          `return <Status${jsxAttrs({ tone: tVal === "neutral" ? undefined : tVal })}>${label}</Status>;`,
+        ),
+    },
   ),
   Avatar: p(
     "Avatar",
@@ -542,16 +784,68 @@ export const dataPlaygrounds = {
         ["photo", "图片"],
         ["icon", "图标"],
       ]),
+      broken: {
+        ...f("模拟图片失败", false, true),
+        when: (o) => o.content === "photo",
+      },
       name: t("姓名", "徐行健", true),
       gap: n("文字内边距", 4, 0, 14, true),
     },
-    ({ content, ...props }) => (
+    ({ content, broken, ...props }) => (
       <M.Avatar
         {...props}
-        src={content === "photo" ? photo : undefined}
+        src={
+          content === "photo"
+            ? broken
+              ? "data:image/png;base64,"
+              : photo
+            : undefined
+        }
         icon={content === "icon" ? <BookOpen size={16} /> : undefined}
       />
     ),
+    {
+      code: ({ size, shape, content, name, gap }) => {
+        const extra =
+          content === "icon" ? 'import { BookOpen } from "lucide-react";' : "";
+        const attrs = jsxAttrs({
+          size: size === "md" ? undefined : size,
+          shape: shape === "circle" ? undefined : shape,
+          name: content !== "icon" ? name : undefined,
+          src: content === "photo" ? "/avatar.png" : undefined,
+          icon: content === "icon" ? "{<BookOpen size={16} />}" : undefined,
+          gap: gap === 4 ? undefined : gap,
+        });
+        return demoCode(
+          ["Avatar"],
+          `return <Avatar${attrs} />;`,
+          "@bixlab/mtone",
+          extra,
+        );
+      },
+    },
+  ),
+  AvatarGroup: p(
+    "AvatarGroup",
+    {
+      max: n("最多显示", 3, 1, 5),
+      size: c("尺寸", "md", sizes),
+      shape: c("形状", "circle", ["circle", "square"]),
+      side: c("溢出浮层方向", "top", ["top", "bottom", "left", "right"], true),
+    },
+    (props) => <M.AvatarGroup {...props} items={avatarMembers} />,
+    {
+      code: ({ max, size, shape, side }) =>
+        demoCode(
+          ["AvatarGroup"],
+          `return (\n  <AvatarGroup${jsxAttrs({
+            max: max === 4 ? undefined : max,
+            size: size === "md" ? undefined : size,
+            shape: shape === "circle" ? undefined : shape,
+            side: side === "top" ? undefined : side,
+          })}\n    items={[{ name: "徐行健" }, { name: "林知夏" }, { name: "陈思远" }, { name: "周宁" }, { name: "顾安" }]}\n  />\n);`,
+        ),
+    },
   ),
   Image: p(
     "Image",
@@ -562,15 +856,53 @@ export const dataPlaygrounds = {
       broken: f("模拟加载失败", false, true),
       height: n("高度（px）", 150, 80, 220, true, 10),
     },
-    ({ width, broken, ...props }) => (
+    ({ width: w, broken, ...props }) => (
       <M.Image
         {...samplePhoto}
         {...props}
-        width={width === "narrow" ? 130 : width === "normal" ? 240 : 300}
+        width={w === "narrow" ? 130 : w === "normal" ? 240 : 300}
         src={broken ? "data:image/png;base64," : photo}
         errorContent="图片暂不可用"
       />
     ),
+    {
+      code: ({ preview, width: w, fit, height }) =>
+        demoCode(
+          ["Image"],
+          `return <Image src="/sample.png" alt="示例图片"${jsxAttrs({
+            width: w === "narrow" ? 130 : w === "normal" ? 240 : 300,
+            height,
+            fit: fit === "cover" ? undefined : fit,
+            preview: preview ? undefined : "{false}",
+          })} />;`,
+        ),
+    },
+  ),
+  ImageGroup: p(
+    "ImageGroup",
+    {
+      thumbnailWidth: n("缩略图宽（px）", 120, 72, 180, false, 12),
+      thumbnailHeight: n("缩略图高（px）", 90, 60, 140, false, 10),
+    },
+    (props) => <M.ImageGroup {...props} items={galleryPhotos} />,
+    {
+      code: ({ thumbnailWidth, thumbnailHeight }) =>
+        demoCode(
+          ["ImageGroup"],
+          `return (\n  <ImageGroup${jsxAttrs({
+            thumbnailWidth: thumbnailWidth === 120 ? undefined : thumbnailWidth,
+            thumbnailHeight: thumbnailHeight === 90 ? undefined : thumbnailHeight,
+          })}\n    items={[\n      { src: "/photo-1.png", alt: "图一" },\n      { src: "/photo-2.png", alt: "图二" },\n    ]}\n  />\n);`,
+        ),
+    },
+  ),
+  ImagePreview: p(
+    "ImagePreview",
+    {
+      startIndex: n("起始图片序号", 0, 0, 2),
+      closeOnBackdrop: f("点击遮罩关闭", true),
+    },
+    (props) => <ImagePreviewDemo {...props} />,
   ),
   Calendar: p(
     "Calendar",
@@ -578,6 +910,7 @@ export const dataPlaygrounds = {
       mode: c("视图", "month", ["month", "year"]),
       fullscreen: f("全屏样式", false),
       showWeek: f("周数"),
+      limitRange: f("限制本月范围", false, true),
       locale: c("语言", "zh", ["zh", "en"], true),
       week: c(
         "每周开始",
@@ -591,11 +924,12 @@ export const dataPlaygrounds = {
       disabled: f("禁用", false, true),
       events: f("标记事件", false, true),
     },
-    ({ week, events, ...props }) => (
+    ({ week, events, limitRange, ...props }) => (
       <M.Calendar
         {...props}
         defaultValue={date}
         weekStartsOn={week === "mon" ? 1 : 0}
+        validRange={limitRange ? ["2026-11-05", "2026-11-25"] : undefined}
         cellRender={
           events
             ? (value) => (value === date ? <span>评审</span> : null)
@@ -610,16 +944,32 @@ export const dataPlaygrounds = {
       orientation: c("方向", "vertical", ["vertical", "horizontal"]),
       mode: c("排列", "start", ["start", "end", "alternate"]),
       variant: c("圆点", "outlined", ["outlined", "filled"]),
+      titleSpan: n("标题列宽（0 为自动）", 0, 0, 160, true, 20),
       reverse: f("倒序", false, true),
       pending: f("进行中节点", false, true),
     },
-    ({ pending, ...props }) => (
+    ({ pending, titleSpan, ...props }) => (
       <M.Timeline
         {...props}
+        titleSpan={titleSpan || undefined}
         items={milestones}
         pending={pending ? "等待回访" : undefined}
       />
     ),
+    {
+      code: ({ orientation, mode, variant: v, titleSpan, reverse, pending }) =>
+        demoCode(
+          ["Timeline"],
+          `return (\n  <Timeline${jsxAttrs({
+            orientation: orientation === "vertical" ? undefined : orientation,
+            mode: mode === "start" ? undefined : mode,
+            variant: v === "outlined" ? undefined : v,
+            titleSpan: titleSpan || undefined,
+            reverse,
+            pending: pending ? "等待回访" : undefined,
+          })}\n    items={[\n      { title: "启动项目", content: "明确范围" },\n      { title: "完成设计", content: "评审组件规范" },\n      { title: "交付", content: "发布项目文档" },\n    ]}\n  />\n);`,
+        ),
+    },
   ),
   Progress: p(
     "Progress",
@@ -627,19 +977,90 @@ export const dataPlaygrounds = {
       type: c("样式", "line", ["line", "circle", "dashboard"]),
       value: n("进度", 66, 0, 100),
       status: state,
+      size: c("尺寸", "medium", ["small", "medium"], true),
       showInfo: f("显示数值", true, true),
       strokeWidth: n("线宽", 6, 2, 12, true),
       strokeLinecap: c("线帽", "round", ["round", "butt", "square"], true),
       steps: n("步数（0 为连续）", 0, 0, 12, true),
+      gapPosition: {
+        ...c("缺口方向", "bottom", ["top", "bottom", "left", "right"], true),
+        when: (o) => o.type === "dashboard",
+      },
+      showSuccess: f("成功分段", false, true),
+      gradient: f("渐变色", false, true),
+      customFormat: f("自定义文案", false, true),
     },
-    ({ steps, ...props }) => (
-      <M.Progress {...props} steps={steps || undefined} />
+    ({ steps, showSuccess, gradient, customFormat, ...props }) => (
+      <M.Progress
+        {...props}
+        steps={steps || undefined}
+        success={
+          showSuccess ? { value: Math.min(35, props.value) } : undefined
+        }
+        color={gradient ? { from: "#3b82f6", to: "#10b981" } : undefined}
+        format={customFormat ? (v) => `${v} 分` : undefined}
+      />
     ),
+    {
+      actions: (apply) => (
+        <div className="docs-playground-actions docs-playground-advanced-actions">
+          <M.Button variant="ghost" onClick={() => apply({ value: 0 })}>
+            归零
+          </M.Button>
+          <M.Button variant="ghost" onClick={() => apply({ value: 100 })}>
+            满格
+          </M.Button>
+        </div>
+      ),
+      code: ({
+        type,
+        value,
+        status,
+        size,
+        showInfo,
+        strokeWidth,
+        strokeLinecap,
+        steps,
+        gapPosition,
+        showSuccess,
+        gradient,
+        customFormat,
+      }) =>
+        demoCode(
+          ["Progress"],
+          `return <Progress${jsxAttrs({
+            value,
+            type: type === "line" ? undefined : type,
+            status: status === "normal" ? undefined : status,
+            size: size === "medium" ? undefined : size,
+            showInfo,
+            strokeWidth: strokeWidth === 6 ? undefined : strokeWidth,
+            strokeLinecap: strokeLinecap === "round" ? undefined : strokeLinecap,
+            steps: steps || undefined,
+            gapPosition:
+              type === "dashboard" && gapPosition !== "bottom"
+                ? gapPosition
+                : undefined,
+            success: showSuccess ? `{{ value: ${Math.min(35, value)} }}` : undefined,
+            color: gradient ? '{{ from: "#3b82f6", to: "#10b981" }}' : undefined,
+            format: customFormat ? '{(v) => `${v} 分`}' : undefined,
+          })} />;`,
+        ),
+    },
   ),
   Pagination: p(
     "Pagination",
     { total: n("总条数", 84, 0, 200), pageSize: n("每页条数", 10, 1, 30) },
     (props) => <PagingPreview {...props} />,
+    {
+      code: ({ total, pageSize }) =>
+        demoCode(
+          ["Pagination"],
+          `const [page, setPage] = useState(1);\nreturn <Pagination page={page} total={${total}} pageSize={${pageSize}} onPageChange={setPage} />;`,
+          "@bixlab/mtone",
+          'import { useState } from "react";',
+        ),
+    },
   ),
 };
 

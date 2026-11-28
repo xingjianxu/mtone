@@ -24,7 +24,7 @@ test.each([
   ["#/components/Title", "Title", "typography-title"],
   ["#/components/Avatar?section=groups", "AvatarGroup", "groups"],
   ["#/components/AiChat?section=ai-message", "AiMessage", "ai-message"],
-  ["#/components/Input?section=input-search-submit", "Input", undefined],
+  ["#/components/Input?section=input-search", "Input", undefined],
 ] as const)("links to the proper AI reference on %s", (hash, name, anchor) => {
   window.location.hash = hash;
   const { container } = render(<DocsApp />);
@@ -129,21 +129,21 @@ test("every canonical doc link lands on a labeled page or nested section with so
 });
 
 test("docs use one library TOC with nested links and refocus the same routed section", async () => {
-  window.location.hash = "#/components/Input?section=input-search-submit";
+  window.location.hash = "#/components/DataTable?section=sorting";
   render(<DocsApp />);
   const outline = screen.getByRole("navigation", { name: "本页目录" });
   expect(outline).toHaveAttribute("data-mt-toc");
-  const target = document.getElementById("input-search-submit")!;
+  const target = document.getElementById("sorting")!;
   expect(document.activeElement).toBe(target);
-  const searchLink = outline.querySelector('a[href="#/components/Input?section=input-search-submit"]')!;
-  expect(searchLink.closest("li")?.parentElement?.closest("li")).not.toBeNull();
+  const sortLink = outline.querySelector('a[href="#/components/DataTable?section=sorting"]')!;
+  expect(sortLink.closest("li")?.parentElement?.closest("li")).not.toBeNull();
 
   screen.getByRole("link", { name: "快速开始" }).focus();
-  fireEvent.click(searchLink, { ctrlKey: true });
+  fireEvent.click(sortLink, { ctrlKey: true });
   expect(document.activeElement).not.toBe(target);
-  fireEvent.click(searchLink);
+  fireEvent.click(sortLink);
   await waitFor(() => expect(document.activeElement).toBe(target));
-  expect(window.location.hash).toBe("#/components/Input?section=input-search-submit");
+  expect(window.location.hash).toBe("#/components/DataTable?section=sorting");
 });
 
 test("PageLayout sidebar demo uses NavGroup for the category links", () => {

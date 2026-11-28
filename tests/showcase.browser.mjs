@@ -20,11 +20,11 @@ try {
   await appTab.reload();
   await appTab.getByRole("heading", { name: "团队知识库", exact: true }).waitFor();
   await appTab.getByRole("link", { name: "返回组件文档" }).click();
-  await appTab.getByRole("heading", { name: "为内容留出空间。", exact: true }).waitFor();
+  await appTab.getByRole("heading", { name: "组件总览", exact: true }).waitFor();
   await appTab.goBack();
   await appTab.getByRole("heading", { name: "团队知识库", exact: true }).waitFor();
   await appTab.goForward();
-  await appTab.getByRole("heading", { name: "为内容留出空间。", exact: true }).waitFor();
+  await appTab.getByRole("heading", { name: "组件总览", exact: true }).waitFor();
   await appTab.close();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -71,7 +71,7 @@ try {
   await page.goto("http://127.0.0.1:5189/#/components/Button");
   await page.getByRole("heading", { name: "Button", exact: true }).waitFor();
   await page.goto("http://127.0.0.1:5189/#/gallery");
-  await page.getByRole("heading", { name: "为内容留出空间。", exact: true }).waitFor();
+  await page.getByRole("heading", { name: "组件总览", exact: true }).waitFor();
   await page.goto("http://127.0.0.1:5189/showcase.html");
   await page.getByRole("heading", { name: "团队知识库", exact: true }).waitFor();
   assert.equal(await page.getByRole("button", { name: "编辑文档：仅本页临时数据" }).count(), 0, "Leaving the example resets local demo state");
