@@ -34,6 +34,8 @@ jobs:
             BROWSER=$browser node tests/theme-docs.browser.mjs
           done
       - run: node tests/tag-select.browser.mjs
+      - run: node tests/radio-group.browser.mjs
+      - run: node tests/playground-stability.browser.mjs
       - run: node tests/tree-select.browser.mjs
       - run: node tests/date-picker.browser.mjs
       - run: node tests/select-layout.browser.mjs
