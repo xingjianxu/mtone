@@ -42,7 +42,7 @@ try {
     </div>
     <div class="mt-scope" data-mt-theme="system" id="system"><input class="mt-input">${selectionSurfaces}</div>
     <div class="mt-scope" style="--mt-selected: #143556" id="selection-override">${selectionSurfaces}</div>
-    <div class="mt-scope" style="--mt-select-surface: initial" id="selection-fallback">${selectionSurfaces}</div>
+    <div class="mt-scope" style="--mt-selected-bg: initial" id="selection-fallback">${selectionSurfaces}</div>
     <div class="mt-popup" id="global">Browser-level overlay</div>
     <div class="mt-scope" id="custom-geometry"
       style="--mt-height: 34px; --mt-control-height-sm: 26px; --mt-control-height-lg: 40px; --mt-space-8: 11px; --mt-option-row-gap: 5px">

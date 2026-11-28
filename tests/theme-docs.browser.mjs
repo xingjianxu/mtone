@@ -137,7 +137,7 @@ try {
   await expect(semantic.getByRole("columnheader", { name: "浅色" })).toBeVisible({ timeout: 3000 });
   await expect(semantic.getByRole("columnheader", { name: "深色" })).toBeVisible();
   const semanticRows = semantic.locator("tbody tr");
-  expect(await semanticRows.count()).toBeGreaterThan(20);
+  await expect(semanticRows).toHaveCount(18);
   for (const row of await semanticRows.all()) {
     const colors = await row.locator(".semantic-swatch").evaluateAll((samples) =>
       samples.map((sample) => {
@@ -156,8 +156,8 @@ try {
   }
 
   for (const [token, light, dark] of [
-    ["--mt-nav-selected", "#E9F2FF", "#24384F"],
-    ["--mt-nav-current-text", "#2561AD", "#BCD9FF"],
+    ["--mt-selected-bg", "#E9F2FF", "#24384F"],
+    ["--mt-selected-text", "#2561AD", "#BCD9FF"],
     ["--mt-toggle-on-bg", "#2561AD", "#4D87CC"],
   ]) {
     const row = semantic.getByRole("row").filter({ has: page.getByRole("cell", { name: token, exact: true }) });
@@ -178,7 +178,9 @@ try {
     expect(inks[2]).toBe(inks[0]);
   }
   await mode(page, "跟随系统").click();
-  const emphasisRow = semantic.getByRole("row").filter({ hasText: "强调操作底色" });
+  await page.getByText("高级颜色覆盖", { exact: true }).click();
+  const advanced = page.getByRole("table", { name: "高级语义颜色" });
+  const emphasisRow = advanced.getByRole("row").filter({ hasText: "强调操作底色" });
   await expect(emphasisRow.getByRole("cell", { name: "#2783DE" })).toHaveCount(2);
 
   await page.goto(base + "#/theme/color-presets");

@@ -24,10 +24,10 @@
   height: 34px;
 }
 .mt-auto-complete[data-status="error"] {
-  border-color: var(--mt-danger, var(--mt-error-border, #dc2626));
+  border-color: var(--mt-danger, var(--mt-error-border, var(--mt-field-error-border, #c66660)));
 }
 .mt-auto-complete[data-status="warning"] {
-  border-color: var(--mt-warning-border, #b7791f);
+  border-color: var(--mt-warning-border, var(--mt-field-warning-border, #b68b46));
 }
 .mt-auto-complete[data-disabled] {
   opacity: 0.5;
@@ -124,7 +124,7 @@
   font-size: 12px;
 }
 .mt-auto-complete:has(input[aria-invalid="true"]) {
-  border-color: var(--mt-input-error, #c66660);
+  border-color: var(--mt-input-error, var(--mt-field-error-border, #c66660));
 }
 @media (forced-colors: active) {
   .mt-auto-complete:focus-within {

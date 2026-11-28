@@ -18,7 +18,7 @@
 .mt-spotlight-list { overflow-y: auto; min-height: 0; padding: 0 var(--mt-space-6, 6px); }
 .mt-spotlight-group { padding: var(--mt-space-10, 10px) var(--mt-space-10, 10px) var(--mt-space-4, 4px); font-size: 11px; color: var(--mt-muted, #787774); }
 .mt-spotlight-option { display: flex; align-items: center; gap: var(--mt-space-10, 10px); padding: var(--mt-space-8, 8px) var(--mt-space-10, 10px); border-radius: 5px; cursor: pointer; min-height: 36px; font-size: 13px; }
-.mt-spotlight-option[aria-selected="true"] { background: var(--mt-hover, #f1f1ef); }
+.mt-spotlight-option[aria-selected="true"] { background: var(--mt-option-hover-bg, var(--mt-hover, #f1f1ef)); }
 .mt-spotlight-option[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .mt-spotlight-text { display: flex; flex-direction: column; gap: var(--mt-space-2, 2px); min-width: 0; overflow-wrap: anywhere; }
 .mt-spotlight-text small { font-size: 12px; color: var(--mt-muted, #787774); }

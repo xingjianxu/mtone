@@ -117,11 +117,11 @@
 }
 .mt-input-wrap[data-status="error"],
 .mt-input-wrap[data-status="error"] > .mt-input {
-  border-color: var(--mt-input-error, #c66660);
+  border-color: var(--mt-input-error, var(--mt-field-error-border, #c66660));
 }
 .mt-input-wrap[data-status="warning"],
 .mt-input-wrap[data-status="warning"] > .mt-input {
-  border-color: var(--mt-input-warning, #b68b46);
+  border-color: var(--mt-input-warning, var(--mt-field-warning-border, #b68b46));
 }
 .mt-search.mt-input-search {
   position: relative;
@@ -201,7 +201,7 @@
   box-shadow: inset 0 -1px var(--mt-focus, #93b4dc);
 }
 .mt-input-wrap[data-status="warning"] > .mt-input:focus {
-  border-color: var(--mt-input-warning, #b68b46) !important;
+  border-color: var(--mt-input-warning, var(--mt-field-warning-border, #b68b46)) !important;
 }
 .mt-input-variant-underlined[data-status="warning"] > .mt-input:focus {
   border-top-color: transparent !important;
@@ -210,11 +210,11 @@
 }
 .mt-input-variant-borderless[data-status="warning"] > .mt-input:focus {
   border-color: transparent !important;
-  box-shadow: inset 0 -1px var(--mt-input-warning, #b68b46);
+  box-shadow: inset 0 -1px var(--mt-input-warning, var(--mt-field-warning-border, #b68b46));
 }
 .mt-input-variant-borderless[data-status="error"]:focus-within > .mt-input,
-.mt-input-variant-borderless.mt-input-decorated[data-status="error"]:focus-within { box-shadow: inset 0 -1px var(--mt-input-error, #c66660); }
-.mt-input-variant-borderless.mt-input-decorated[data-status="warning"]:focus-within { box-shadow: inset 0 -1px var(--mt-input-warning, #b68b46); }
+.mt-input-variant-borderless.mt-input-decorated[data-status="error"]:focus-within { box-shadow: inset 0 -1px var(--mt-input-error, var(--mt-field-error-border, #c66660)); }
+.mt-input-variant-borderless.mt-input-decorated[data-status="warning"]:focus-within { box-shadow: inset 0 -1px var(--mt-input-warning, var(--mt-field-warning-border, #b68b46)); }
 /* The decorated surface owns the indicator, never its inner input too. */
 .mt-input-variant-borderless.mt-input-decorated > .mt-input:focus { box-shadow: none; }
 .mt-input-variant-underlined > .mt-input,

@@ -58,22 +58,15 @@ test("theme guide consolidates role colors and documents shared geometry separat
   window.location.hash = "#/theme";
   render(<DocsApp />);
   const table = within(screen.getByRole("table", { name: "常用语义颜色" }));
-  const roles = [
-    ["导航选中背景", "--mt-nav-selected"],
-    ["导航选中文字", "--mt-nav-current-text"],
-    ["侧栏当前项标记", "--mt-nav-current-indicator"],
-  ];
-  const rows = table.getAllByRole("row");
-  const first = rows.indexOf(table.getByText(roles[0][1]).closest("tr")!);
-  expect(first).toBeGreaterThan(0);
-  roles.forEach(([label, token], offset) => {
-    const row = within(rows[first + offset]);
-    expect(row.getByRole("cell", { name: label })).toBeVisible();
-    expect(row.getByRole("cell", { name: token })).toBeVisible();
-  });
-  for (const token of ["--mt-bg", "--mt-focus", "--mt-select-surface", "--mt-media-stage-bg"]) {
+  expect(table.getAllByRole("row")).toHaveLength(19);
+  for (const token of ["--mt-bg", "--mt-focus", "--mt-selected-bg", "--mt-selected-text", "--mt-field-error-border", "--mt-option-hover-bg"]) {
     expect(table.getByText(token)).toBeVisible();
   }
+  for (const legacy of ["--mt-nav-selected", "--mt-nav-current-text", "--mt-select-surface", "--mt-select-ink"]) {
+    expect(table.queryByText(legacy)).not.toBeInTheDocument();
+  }
+  expect(screen.getByText("高级颜色覆盖").closest("details")).not.toHaveAttribute("open");
+  expect(screen.getByText("--mt-media-stage-bg").closest("details")).toBeTruthy();
   expect(screen.queryByRole("list", { name: "共享颜色预设" })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "局部主操作" })).toBeVisible();
   const geometry = within(screen.getByRole("table", { name: "尺寸与间距变量" }));
@@ -92,7 +85,7 @@ test("switches only the demo's named design and mode", () => {
   fireEvent.click(presetGroup.getByRole("button", { name: "苔绿（自定义示例）" }));
   expect(preview.style.getPropertyValue("--mt-height")).toBe("36px");
   fireEvent.click(modeGroup.getByRole("button", { name: "深色" }));
-  expect(preview.style.getPropertyValue("--mt-nav-selected")).toBe("#31463a");
+  expect(preview.style.getPropertyValue("--mt-selected-bg")).toBe("#31463a");
   expect(document.documentElement.getAttribute("data-mt-theme-preset")).toBeNull();
   fireEvent.click(presetGroup.getByRole("button", { name: "原调（Original）" }));
   expect(preview).toHaveAttribute("data-mt-theme-preset", "original");

@@ -1,6 +1,6 @@
 # Color roles and palette
 
-mtone distinguishes **an explicit choice of hue** from **the purpose of a component's paint**. The same numerical color is not by itself a reason to share a token. Defaults and old override paths are unchanged. The documentation separates [semantic colors](https://xingjianxu.github.io/mtone/#/theme) from [the shared hue palette](https://xingjianxu.github.io/mtone/#/theme/color-presets).
+mtone distinguishes **an explicit choice of hue** from **the purpose of a component's paint**. The same numerical color is not by itself a reason to share a token. Azure selection defaults are unchanged; components sharing a validation or feedback role now use one default. The documentation separates [semantic colors](https://xingjianxu.github.io/mtone/#/theme) from [the shared hue palette](https://xingjianxu.github.io/mtone/#/theme/color-presets).
 
 ## Where color comes from
 
@@ -8,8 +8,8 @@ mtone distinguishes **an explicit choice of hue** from **the purpose of a compon
 | --- | --- |
 | Shared accents | The eight `MtoneAccent` keys and `--mt-accent-*` stay hue-named. Examples: Tabs and Tooltip opt in to preset colors. Passing a CSS color or palette key is still supported where documented. |
 | Named color variants | Existing Tag tones, Timeline color keys and `Button variant="blue"` remain public as before. Tag's blue/green/orange/red/purple paint pairs are choices, not Alert or validation states. The fixed paints used to render the blue Button now have action-role keys. |
-| Shared UI roles | Text, muted text, surfaces, borders and primary actions already have semantic variables. `--mt-select-surface` is the shared pale-blue surface. `--mt-nav-selected` is a distinct navigation role (pale blue in Azure and neutral in Original). Use `--mt-select-ink` for the optional selected text role; switches, checkboxes and background-mode toggle buttons use `--mt-toggle-on-bg` / `--mt-toggle-on-ink` when configured. Neither replaces `--mt-select-highlight` in the legacy Upload drag state. |
-| Feedback and focus | Keep keyboard focus (`--mt-focus`), input validation, Alert, Toast, Result, and other status families separate. Similar shades, including values that are equal only in one theme, are not aliases. Forced-color system names such as `Highlight` and `CanvasText` are still used in their accessibility rules. |
+| Shared UI roles | Text uses `--mt-fg`. Use `--mt-hover` for generic surface hover and `--mt-option-hover-bg` for option rows, which fall back to general hover. `--mt-selected-bg` and `--mt-selected-text` unify navigation and choice selection. The Original preset retains neutral navigation as its default when neither shared role is overridden. Toggle colors, the legacy Upload drag surface and focus stay distinct. |
+| Feedback and focus | Use `--mt-field-warning-border` and `--mt-field-error-border` for field validation, `--mt-status-success-icon` and `--mt-status-error-icon` for feedback icons, and `--mt-status-error-text` for failure messages. They do not replace Alert surfaces, destructive controls or `--mt-focus`. Forced-color system names such as `Highlight` and `CanvasText` are retained. |
 | Component-owned effects | Image preview is deliberately dark independent of page theme; dialog backdrop, marked text, shadows, progress paints, and AI status colors preserve the original values and have separate roles. Transparent/currentColor, CSS fallback literals, brand/media artwork, Shiki syntax-theme output, and user-provided paint are not alternate theme palettes. |
 | Documentation | The site shell has its own `--docs-*` roles in `theme-preference.css`. The Gallery uses package variables where it renders package components. Custom demo color/gradient arguments and embedded SVG artwork are deliberate examples rather than library defaults. |
 
@@ -39,6 +39,20 @@ Set a specific token in CSS or in `MtoneProvider tokens` to change only the list
 | `--mt-image-preview-{backdrop,ink,chrome,control-hover}` | Preview scrim, text, bars, and hover fill | `#000b`, `#fff`, `#202020`, `#ffffff24` |
 | `--mt-list-drag-outline` | Dragged List item boundary | Existing muted/border mix, with `#a6a6a0` for older browsers |
 
-`--mt-select-surface` and older scoped overrides (such as the Tree, DataTable and Panel override `--mt-selected`) are not renamed. If both a new role override and a legacy override are set, the new role wins for that role only. Keeping fallback resolution at the component also preserves legacy overrides on a descendant of a provider. Stock light and dark palettes still reset at nested theme boundaries; optional new overrides follow normal CSS inheritance and can be reset to `initial` in a child scope. Use Provider `tokens` when a React-scoped override needs to follow a mtone portal as well.
+### Migrating older theme overrides
+
+| Prefer | Older component overrides still read at the paint site |
+| --- | --- |
+| `--mt-fg` | `--mt-text` |
+| `--mt-option-hover-bg` | `--mt-nav-hover` (navigation only) |
+| `--mt-selected-bg` | `--mt-nav-selected`, `--mt-select-surface`, `--mt-choice-selected-bg`, `--mt-selected` |
+| `--mt-selected-text` | `--mt-nav-current-text`, `--mt-select-ink` |
+| `--mt-field-warning-border` | `--mt-input-warning`, `--mt-warning-border`, `--mt-mentions-warning` |
+| `--mt-field-error-border` | `--mt-input-error`, `--mt-error-border`; Mentions also accepts its previous `--mt-error-text` override |
+| `--mt-status-success-icon` | `--mt-result-success`, `--mt-toast-success-icon` |
+| `--mt-status-error-icon` | `--mt-result-error`; Toast no longer reads destructive-action text for its error icon |
+| `--mt-status-error-text` | `--mt-error-tree`, `--mt-error-list` |
+
+The older names are optional overrides, not a second set of published default values. At a component that accepts both, an explicitly set old override takes precedence over the shared value so local customization is retained. Use the shared names when authoring new CSS or reading theme values. Theme roles defined as optional may need a CSS fallback outside their consumer. Provider `tokens` can carry React-scoped overrides into mtone portals.
 
 The default CSS, component examples, and generated reference are tied to the current branch; installed npm versions may lag the documentation. New paints remain subject to readable contrast when overridden.

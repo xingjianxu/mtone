@@ -23,7 +23,7 @@ const mention = createReactInlineContentSpec(
           paddingInline: 4,
           borderRadius: 4,
           color: "var(--mt-accent-blue)",
-          background: "var(--mt-select-surface)",
+          background: "var(--mt-selected-bg, #e9eef4)",
           whiteSpace: "nowrap",
         }}
       >

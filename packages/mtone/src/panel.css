@@ -104,8 +104,8 @@
   border: 0;
 }
 .mt-ide-panel[data-side-rail] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab[aria-selected="true"] {
-  color: var(--mt-panel-current-ink, var(--mt-select-ink, var(--mt-accent-blue, #2383e2)));
-  background: var(--mt-selected, var(--mt-select-surface, #e9eef4));
+  color: var(--mt-panel-current-ink, var(--mt-select-ink, var(--mt-selected-text, var(--mt-accent-blue, #2383e2))));
+  background: var(--mt-selected, var(--mt-select-surface, var(--mt-selected-bg, var(--_mt-original-selected-bg, #e9eef4))));
 }
 .mt-ide-panel[data-side-rail] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab > .mt-tab-label {
   overflow: hidden;

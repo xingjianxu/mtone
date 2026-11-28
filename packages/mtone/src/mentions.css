@@ -23,10 +23,10 @@
   padding: var(--mt-space-8, 8px) 30px var(--mt-space-8, 8px) 11px;
 }
 .mt-mentions-error .mt-mentions-input {
-  border-color: var(--mt-error-text, #d44c47);
+  border-color: var(--mt-error-text, var(--mt-field-error-border, #c66660));
 }
 .mt-mentions-warning .mt-mentions-input {
-  border-color: var(--mt-mentions-warning, #c28c32);
+  border-color: var(--mt-mentions-warning, var(--mt-field-warning-border, #b68b46));
 }
 .mt-mentions-clear {
   position: absolute;
@@ -68,7 +68,7 @@
 }
 .mt-mentions-option[aria-selected="true"],
 .mt-mentions-option:not(.is-disabled):hover {
-  background: var(--mt-hover, #f1f1ef);
+  background: var(--mt-option-hover-bg, var(--mt-hover, #f1f1ef));
   outline: none;
   box-shadow: none;
 }

@@ -1577,7 +1577,7 @@ export default function Demo() {
   "notes": [
     "Result 是静态反馈布局，不会自动抢焦点或宣读。动态状态可显式设置 role=\"status\" 或 aria-live；错误详情需由业务提供。",
     "title 默认是 div，不假定页面标题层级；可传入合适的 h1/h2。",
-    "状态色可用 --mt-result-success/error/info/warning 覆盖。",
+    "成功和失败图标使用 --mt-status-success-icon / --mt-status-error-icon，信息和警告仍可用 --mt-result-info / --mt-result-warning 覆盖。",
     "默认图标为装饰性 SVG；自定义图标的无障碍标签由调用者负责。"
   ]
 },

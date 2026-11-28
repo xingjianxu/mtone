@@ -90,7 +90,7 @@ try {
     const paletteMatches = () => activeRow.evaluate((anchor) => {
       const probe = document.createElement("span");
       anchor.append(probe);
-      probe.style.backgroundColor = "var(--mt-nav-selected)";
+      probe.style.backgroundColor = "var(--mt-selected-bg)";
       const bg = getComputedStyle(probe).backgroundColor;
       probe.style.backgroundColor = "var(--mt-blue)";
       const marker = getComputedStyle(probe).backgroundColor;

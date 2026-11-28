@@ -131,7 +131,7 @@
 /* Persistent pressed state is distinct from navigation selection. Explicit
  * danger fills keep their red affordance. */
 .mt-btn[data-toggle-mode="background"][aria-pressed="true"] {
-  background: var(--mt-toggle-on-bg, var(--mt-nav-selected, #e5e5e5));
+  background: var(--mt-toggle-on-bg, var(--mt-nav-selected, var(--_mt-original-nav-bg, #e5e5e5)));
   color: var(--mt-toggle-on-ink, var(--mt-text, var(--mt-fg, #37352f)));
 }
 .mt-btn.mt-btn-solid[data-toggle-mode="background"][aria-pressed="true"] {
@@ -150,7 +150,7 @@
   color: var(--mt-toggle-on-ink, var(--mt-danger-text, #b6403b));
 }
 .mt-btn:not(.mt-btn-solid, .mt-btn-blue, .mt-danger)[data-toggle-mode="icon"][aria-pressed="true"] > .mt-btn-section-start {
-  color: var(--mt-select-ink, inherit);
+  color: var(--mt-select-ink, var(--mt-selected-text, inherit));
 }
 @media (forced-colors: active) {
   .mt-btn:is(.mt-btn, .mt-btn-solid.mt-danger)[data-toggle-mode="background"][aria-pressed="true"] {
@@ -261,7 +261,7 @@
   opacity: 0.6;
 }
 .mt-input[aria-invalid="true"] {
-  border-color: var(--mt-input-error, #c66660);
+  border-color: var(--mt-input-error, var(--mt-field-error-border, #c66660));
 }
 .mt-textarea {
   min-height: 72px;
@@ -654,11 +654,11 @@
   white-space: nowrap;
 }
 .mt-nav-item:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--mt-nav-hover, #efefef);
+  background: var(--mt-nav-hover, var(--mt-option-hover-bg, var(--mt-hover, #f1f1ef)));
 }
 .mt-nav-item.mt-active {
-  background: var(--mt-nav-selected, #e5e5e5);
-  color: var(--mt-nav-current-text, #262626);
+  background: var(--mt-nav-selected, var(--mt-selected-bg, var(--_mt-original-nav-bg, #e5e5e5)));
+  color: var(--mt-nav-current-text, var(--mt-selected-text, var(--_mt-original-nav-text, #262626)));
 }
 .mt-nav-item.mt-active::before {
   content: "";
@@ -696,11 +696,11 @@ a.mt-nav-item {
   border-radius: 6px;
 }
 .mt-nav-item-row:hover:has(> .mt-nav-item:not(:disabled):not([aria-disabled="true"])) {
-  background: var(--mt-nav-hover, #efefef);
+  background: var(--mt-nav-hover, var(--mt-option-hover-bg, var(--mt-hover, #f1f1ef)));
 }
 .mt-nav-item-row[data-active="true"] {
-  background: var(--mt-nav-selected, #e5e5e5);
-  color: var(--mt-nav-current-text, #262626);
+  background: var(--mt-nav-selected, var(--mt-selected-bg, var(--_mt-original-nav-bg, #e5e5e5)));
+  color: var(--mt-nav-current-text, var(--mt-selected-text, var(--_mt-original-nav-text, #262626)));
 }
 .mt-nav-item-row > .mt-nav-item {
   inline-size: auto;
@@ -896,7 +896,7 @@ button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open]
   outline-offset: -1px;
 }
 
-.mt-select[aria-invalid="true"], .mt-select-multiple[aria-invalid="true"] { border-color: var(--mt-input-error, #c66660); }
+.mt-select[aria-invalid="true"], .mt-select-multiple[aria-invalid="true"] { border-color: var(--mt-input-error, var(--mt-field-error-border, #c66660)); }
 
 /* Result: quiet status feedback, with content-sized actions and readable details. */
 .mt-result {
@@ -911,8 +911,8 @@ button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open]
 .mt-result > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .mt-result-icon { color: var(--mt-muted, #787774); margin-bottom: var(--mt-space-16, 16px); font-size: 48px; line-height: 1; }
 .mt-result-icon > svg { width: 48px; height: 48px; stroke-width: 1.5; }
-.mt-result[data-status="success"] .mt-result-icon { color: var(--mt-result-success, #448361); }
-.mt-result[data-status="error"] .mt-result-icon { color: var(--mt-result-error, #b44c4c); }
+.mt-result[data-status="success"] .mt-result-icon { color: var(--mt-result-success, var(--mt-status-success-icon, #448361)); }
+.mt-result[data-status="error"] .mt-result-icon { color: var(--mt-result-error, var(--mt-status-error-icon, #b44c4c)); }
 .mt-result[data-status="warning"] .mt-result-icon { color: var(--mt-result-warning, #a47629); }
 .mt-result[data-status="info"] .mt-result-icon { color: var(--mt-result-info, #5378aa); }
 .mt-result-title { font-size: 20px; font-weight: 600; line-height: 1.4; }
@@ -932,7 +932,7 @@ button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open]
 :is(.mt-number-group, .mt-select-multiple):not(:has(input:disabled)):not([aria-invalid="true"]):not([data-invalid]):not(:has([aria-invalid="true"], [data-invalid])):focus-within {
   border-color: var(--mt-focus, #93b4dc);
 }
-.mt-number-group:has([aria-invalid="true"], [data-invalid]) { border-color: var(--mt-input-error, #c66660); }
+.mt-number-group:has([aria-invalid="true"], [data-invalid]) { border-color: var(--mt-input-error, var(--mt-field-error-border, #c66660)); }
 @media (forced-colors: active) {
   .mt-option[data-highlighted]:not([data-disabled]) {
     background: Highlight;

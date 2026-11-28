@@ -51,7 +51,7 @@
   color: var(--mt-warning, #9f6b2e);
 }
 .mt-typography-danger {
-  color: var(--mt-error-text, #d44c47);
+  color: var(--mt-error-text, var(--_mt-error-text-default, #d44c47));
 }
 .mt-typography-disabled {
   color: var(--mt-muted, #787774);
@@ -197,7 +197,7 @@
   color: var(--mt-warning, #9f6b2e);
 }
 .mt-typography-link.mt-typography-danger {
-  color: var(--mt-error-text, #d44c47);
+  color: var(--mt-error-text, var(--_mt-error-text-default, #d44c47));
 }
 .mt-typography-link.mt-typography-disabled {
   color: var(--mt-muted, #787774);

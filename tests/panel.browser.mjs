@@ -285,7 +285,7 @@ try {
   const selectedPaint = await settingsTab.evaluate(button => {
     const probe = document.createElement("span");
     button.append(probe);
-    probe.style.background = "var(--mt-select-surface)";
+    probe.style.background = "var(--mt-selected-bg)";
     const sameThemePaint = getComputedStyle(button).backgroundColor === getComputedStyle(probe).backgroundColor;
     probe.remove();
     return sameThemePaint;

@@ -18,8 +18,8 @@ const reading: MtoneThemePreset = {
   id: "reading",
   name: "Reading",
   tokens: { "--mt-height": "36px", "--mt-radius": "6px", "--mt-option-row-gap": "4px" },
-  light: { "--mt-nav-selected": "#e3eff8", "--mt-nav-current-text": "#244d6d" },
-  dark: { "--mt-nav-selected": "#293d4e", "--mt-nav-current-text": "#cee5f7" },
+  light: { "--mt-selected-bg": "#e3eff8", "--mt-selected-text": "#244d6d" },
+  dark: { "--mt-selected-bg": "#293d4e", "--mt-selected-text": "#cee5f7" },
 };
 
 <MtoneProvider themePreset={reading} theme="system">
@@ -60,6 +60,4 @@ navigation indicator to their inherited Original defaults if the new preset
 doesn't override them. Other optional component-specific or consumer-defined
 variables follow ordinary CSS inheritance. If a custom preset overrides one
 of those differently by mode, define it in both modes or use `initial` in the
-mode that should fall back. Keep navigation selected background, navigation
-selected text, selection indicator and shared Tree/DataTable selection
-background separately configurable. Check foreground contrast in each mode.
+mode that should fall back. Use the shared selected background and text roles across navigation, Tree and DataTable; keep the selection indicator and toggle state independent. Original retains its neutral navigation defaults unless you override the shared selection roles. Check foreground contrast in each mode.

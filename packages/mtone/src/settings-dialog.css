@@ -115,7 +115,7 @@
 }
 .mt-settings-dialog-results [role="option"]:hover,
 .mt-settings-dialog-results [aria-selected="true"] {
-  background: var(--mt-hover);
+  background: var(--mt-option-hover-bg, var(--mt-hover));
 }
 .mt-settings-dialog-results [aria-selected="true"] {
   box-shadow: inset 0 0 0 1px var(--mt-focus);
@@ -131,7 +131,7 @@
   overflow: hidden;
 }
 .mt-settings-dialog-detail [data-mt-settings-highlight] {
-  background: var(--mt-select-surface, #e9eef4);
+  background: var(--mt-select-surface, var(--mt-selected-bg, var(--_mt-original-selected-bg, #e9eef4)));
   outline: 1px solid var(--mt-focus);
   outline-offset: -1px;
 }

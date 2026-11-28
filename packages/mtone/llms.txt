@@ -23,8 +23,8 @@ This file describes this package checkout, not necessarily the latest published 
 - Pair controlled values/open state with the documented change callbacks; defaultValue/defaultOpen are for uncontrolled initial state.
 - Give controls accessible labels and icon-only buttons aria-label. Keep keyboard/focus behavior intact. Focus uses --mt-focus (#93B4DC): existing input borders change color only; other controls use a single 1px inset edge without changing layout. Select option highlights remain background-only in all modes.
 - Shared theme accents: use --mt-accent-neutral/blue/green/orange/red/purple/teal/coral with CSS var() or override the matching keys via MtoneProvider tokens. Tabs indicatorColor accepts these preset names or a CSS color for the selected line only.
-- Semantic colors select a purpose, not a hue: --mt-select-surface for selected surfaces, --mt-focus for keyboard focus, --mt-alert-info-bg for an info surface. New role overrides limit changes to that purpose and preserve legacy CSS fallbacks when unset; existing hue presets remain public.
-- Selected surfaces: use --mt-select-surface for pale-blue selected items and located settings rows. It is #E9EEF4 in light and #293746 in dark mode, not an accent color or focus-border token.
+- Semantic colors select a purpose, not a hue: --mt-selected-bg for selected surfaces, --mt-focus for keyboard focus, --mt-alert-info-bg for an info surface. New role overrides limit changes to that purpose and preserve legacy CSS fallbacks when unset; existing hue presets remain public.
+- Selected surfaces: use --mt-selected-bg and --mt-selected-text together for selected navigation and choice items. Azure defaults are #E9F2FF / #2561AD in light mode and #24384F / #BCD9FF in dark mode. Original still defaults to neutral navigation when not overridden. These are separate from focus and toggle state. Legacy selection names still work as component-scoped overrides.
 - Dialog modal defaults true: outside clicks do not close; false allows outside dismissal. Both retain focus trapping, backdrop and scroll lock. Escape and close button remain available.
 - Use Tag for content labels with optional removal, and Status for a state indicator. BlockEditor is documented separately and belongs to the optional @bixlab/mtone-blockeditor package, not this npm package. Upload requires an application service; examples are not backend persistence. DatePicker uses native browser date UI.
 - Toast notifications need ToastProvider; useToast exposes add, success, error, info, update, promise and close (verify installed declarations before use).
@@ -707,7 +707,7 @@ export default function Demo() { return <Affix offsetTop={16}><Button>保存</Bu
 - ref / 原生 div 属性: Ref<HTMLDivElement> / HTMLAttributes<HTMLDivElement>. 转发 ref、id、aria-*、role 等；原生 title 属性由 ReactNode 标题取代。className 与 root 类合并，style 覆盖 styles.root。
 - Result 是静态反馈布局，不会自动抢焦点或宣读。动态状态可显式设置 role="status" 或 aria-live；错误详情需由业务提供。
 - title 默认是 div，不假定页面标题层级；可传入合适的 h1/h2。
-- 状态色可用 --mt-result-success/error/info/warning 覆盖。
+- 成功和失败图标使用 --mt-status-success-icon / --mt-status-error-icon，信息和警告仍可用 --mt-result-info / --mt-result-warning 覆盖。
 - 默认图标为装饰性 SVG；自定义图标的无障碍标签由调用者负责。
 
 ```tsx

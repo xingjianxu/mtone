@@ -246,7 +246,7 @@ try {
     assert(await destination.locator(".mt-nav-item-label").evaluate((label) => label.scrollWidth > label.clientWidth));
     const activePaint = await row.evaluate((element) => {
       const probe = document.createElement("span");
-      probe.style.background = "var(--mt-nav-selected)";
+      probe.style.background = "var(--mt-selected-bg)";
       element.append(probe);
       const matches = getComputedStyle(element).backgroundColor === getComputedStyle(probe).backgroundColor;
       probe.remove();

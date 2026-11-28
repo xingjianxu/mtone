@@ -93,13 +93,13 @@
   border-color: var(--mt-toast-success-border, #c8dfce);
 }
 .mt-toast[data-type="success"] .mt-toast-icon {
-  color: var(--mt-toast-success-icon, #34834b);
+  color: var(--mt-toast-success-icon, var(--mt-status-success-icon, #448361));
 }
 .mt-toast[data-type="error"] {
   border-color: var(--mt-toast-error-border, #edc9c6);
 }
 .mt-toast[data-type="error"] .mt-toast-icon {
-  color: var(--mt-danger-text, #b6403b);
+  color: var(--mt-status-error-icon, #b44c4c);
 }
 .mt-toast-title {
   margin: 0;

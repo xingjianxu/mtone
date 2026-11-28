@@ -4,6 +4,8 @@ import { CodeBlock } from "./code-block";
 
 // Some role-specific variables are optional overrides. Match the component
 // paint expressions so the samples also show their effective defaults.
+type ColorRole = readonly [label: string, token: string, fallback?: string];
+
 const semanticColors = [
   ["正文", "--mt-fg"],
   ["次要文字", "--mt-muted"],
@@ -11,23 +13,28 @@ const semanticColors = [
   ["轻底色", "--mt-subtle"],
   ["边框", "--mt-border"],
   ["普通悬停底色", "--mt-hover"],
+  ["选项悬停底色", "--mt-option-hover-bg", "var(--mt-hover, #f1f1ef)"],
   ["主操作底色", "--mt-primary"],
   ["主操作前景", "--mt-on-primary"],
   ["键盘焦点", "--mt-focus"],
+  ["选中背景", "--mt-selected-bg"],
+  ["选中文字", "--mt-selected-text"],
+  ["开启状态底色", "--mt-toggle-on-bg", "var(--mt-primary, #37352f)"],
+  ["开启状态前景", "--mt-toggle-on-ink", "var(--mt-on-primary, #fff)"],
+  ["表单警告边框", "--mt-field-warning-border"],
+  ["表单错误边框", "--mt-field-error-border"],
+  ["成功反馈图标", "--mt-status-success-icon"],
+  ["失败反馈图标", "--mt-status-error-icon"],
+] satisfies readonly ColorRole[];
+
+const advancedColors = [
   ["信息提示底色", "--mt-alert-info-bg"],
   ["成功提示底色", "--mt-alert-success-bg"],
   ["警告提示底色", "--mt-alert-warning-bg"],
   ["错误提示底色", "--mt-alert-error-bg"],
-  ["表单警告边框", "--mt-input-warning"],
-  ["表单错误边框", "--mt-input-error"],
   ["危险操作文字", "--mt-danger-text"],
-  ["导航选中背景", "--mt-nav-selected"],
-  ["导航选中文字", "--mt-nav-current-text"],
+  ["加载或操作失败的提示文字", "--mt-status-error-text"],
   ["侧栏当前项标记", "--mt-nav-current-indicator", "var(--mt-blue, #2383e2)"],
-  ["列表选中与设置定位底色", "--mt-select-surface"],
-  ["选中文字", "--mt-select-ink", "var(--mt-fg, #37352f)"],
-  ["开启状态底色", "--mt-toggle-on-bg", "var(--mt-primary, #37352f)"],
-  ["开启状态前景", "--mt-toggle-on-ink", "var(--mt-on-primary, #fff)"],
   ["日历当天文字", "--mt-calendar-today-ink", "var(--mt-blue, #2383e2)"],
   ["拖放目标边缘", "--mt-drop-target-edge", "var(--mt-indicator, #5378aa)"],
   [
@@ -47,7 +54,7 @@ const semanticColors = [
     "--mt-media-playback-accent",
     "var(--mt-accent-blue, #4c75a1)",
   ],
-] as const;
+] satisfies readonly ColorRole[];
 
 function SemanticSwatch({
   paint,
@@ -83,6 +90,49 @@ function SemanticSwatch({
       />
       <code>{value}</code>
     </span>
+  );
+}
+
+function SemanticColorTable({
+  label,
+  rows,
+}: {
+  label: string;
+  rows: readonly ColorRole[];
+}) {
+  return (
+    <div className="props-scroll">
+      <table className="props-table" aria-label={label}>
+        <thead>
+          <tr>
+            <th scope="col">用途</th>
+            <th scope="col">变量</th>
+            <th scope="col">浅色</th>
+            <th scope="col">深色</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([usage, token, fallback]) => {
+            const paint = fallback
+              ? `var(${token}, ${fallback})`
+              : `var(${token})`;
+            return (
+              <tr key={token}>
+                <td>{usage}</td>
+                <td>
+                  <code>{token}</code>
+                </td>
+                {(["light", "dark"] as const).map((theme) => (
+                  <td key={theme}>
+                    <SemanticSwatch paint={paint} theme={theme} />
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -126,42 +176,20 @@ export function ThemeTokens() {
         <p>
           根据用途而非颜色值使用这些变量。数字相同不代表用途相同：换选中背景，不应该连带改掉键盘焦点或信息提示。
         </p>
-        <div className="props-scroll">
-          <table className="props-table" aria-label="常用语义颜色">
-            <thead>
-              <tr>
-                <th scope="col">用途</th>
-                <th scope="col">变量</th>
-                <th scope="col">浅色</th>
-                <th scope="col">深色</th>
-              </tr>
-            </thead>
-            <tbody>
-              {semanticColors.map(([label, token, fallback]) => {
-                const paint = fallback
-                  ? `var(${token}, ${fallback})`
-                  : `var(${token})`;
-                return (
-                  <tr key={token}>
-                    <td>{label}</td>
-                    <td>
-                      <code>{token}</code>
-                    </td>
-                    {(["light", "dark"] as const).map((theme) => (
-                      <td key={theme}>
-                        <SemanticSwatch paint={paint} theme={theme} />
-                      </td>
-                    ))}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <SemanticColorTable label="常用语义颜色" rows={semanticColors} />
         <p>
-          色块展示默认澄蓝主题。选中背景、选中文字、键盘焦点和操作开启态可各自覆盖；
-          视频播放区域默认保持深色，不跟随页面底色。
+          色块展示默认澄蓝主题。设置 <code>--mt-selected-bg</code> 和{" "}
+          <code>--mt-selected-text</code>
+          可一起调整导航项、树节点和选择列表的选中样式，不影响键盘焦点或开关开启态。
+          原调未覆盖时仍保留灰底导航。
         </p>
+        <details className="theme-token-advanced">
+          <summary>高级颜色覆盖</summary>
+          <SemanticColorTable label="高级语义颜色" rows={advancedColors} />
+          <p>
+            旧变量仍可用于原组件的局部覆盖。迁移后，直接读取颜色或编写新主题请使用新名称。
+          </p>
+        </details>
       </section>
 
       <section aria-labelledby="geometry-heading">

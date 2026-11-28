@@ -63,12 +63,12 @@
       }
 
       &[aria-pressed="true"]:not([data-toggle-mode="icon"]) {
-        background-color: var(--mt-nav-selected, #e5e5e5);
-        color: var(--mt-select-ink, var(--mt-text, var(--mt-fg, #37352f)));
+        background-color: var(--mt-nav-selected, var(--mt-selected-bg, var(--_mt-original-nav-bg, #e5e5e5)));
+        color: var(--mt-select-ink, var(--mt-selected-text, var(--mt-text, var(--mt-fg, #37352f))));
 
         &:hover:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
           background-color: color-mix(
-            in srgb, var(--mt-nav-selected, #e5e5e5) 95%, var(--mt-fg, #37352f)
+            in srgb, var(--mt-nav-selected, var(--mt-selected-bg, var(--_mt-original-nav-bg, #e5e5e5))) 95%, var(--mt-fg, #37352f)
           );
         }
 
@@ -88,12 +88,12 @@
       }
 
       &[data-toggle-mode="background"][aria-pressed="true"] {
-        background-color: var(--mt-toggle-on-bg, var(--mt-nav-selected, #e5e5e5));
+        background-color: var(--mt-toggle-on-bg, var(--mt-nav-selected, var(--_mt-original-nav-bg, #e5e5e5)));
         color: var(--mt-toggle-on-ink, var(--mt-text, var(--mt-fg, #37352f)));
 
         &:hover:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
           background-color: color-mix(
-            in srgb, var(--mt-toggle-on-bg, var(--mt-nav-selected, #e5e5e5)) 95%, var(--mt-fg, #37352f)
+            in srgb, var(--mt-toggle-on-bg, var(--mt-nav-selected, var(--_mt-original-nav-bg, #e5e5e5))) 95%, var(--mt-fg, #37352f)
           );
         }
 

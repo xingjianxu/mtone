@@ -7,8 +7,8 @@ it('uses neutral gray sidebar states while preserving focus indicators', () => {
   const libraryRule = library.slice(library.indexOf('.mt-nav-item.mt-active')).split('}')[0];
   expect(docs).not.toContain('.docs-sidebar nav a[aria-current="page"]');
   expect(library).toContain('.mt-nav-item.mt-active::before');
-  expect(libraryRule).toContain('background: var(--mt-nav-selected, #e5e5e5)');
-  expect(libraryRule).toContain('color: var(--mt-nav-current-text, #262626)');
+  expect(libraryRule).toContain('background: var(--mt-nav-selected, var(--mt-selected-bg, var(--_mt-original-nav-bg, #e5e5e5)))');
+  expect(libraryRule).toContain('color: var(--mt-nav-current-text, var(--mt-selected-text, var(--_mt-original-nav-text, #262626)))');
   expect(library).toContain('.mt-nav-item:focus-visible');
   expect(docs).toContain('a:focus-visible');
 });
@@ -51,7 +51,7 @@ it('keeps shared focus tokens and allows the Input forced-colors fallback', () =
 it('keeps semantic error borders separate from the blue focus ring', () => {
   const css = readFileSync('packages/mtone/src/styles.css', 'utf8');
   const errorRule = css.slice(css.indexOf('.mt-input[aria-invalid="true"]')).split('}')[0];
-  expect(errorRule).toContain('border-color: var(--mt-input-error, #c66660)');
+  expect(errorRule).toContain('border-color: var(--mt-input-error, var(--mt-field-error-border, #c66660))');
   expect(errorRule).not.toContain('--mt-focus');
   expect(readFileSync('packages/mtone/src/theme.css', 'utf8')).toContain('--mt-focus: #93b4dc');
 });
