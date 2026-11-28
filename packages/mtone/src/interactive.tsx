@@ -89,11 +89,76 @@ export function Switch({
     </label>
   );
 }
+/**
+ * Measure the checked Base UI radio instead of maintaining a second value.
+ * The checked radio paints its own background until this layer is positioned.
+ */
+function SegmentIndicator() {
+  const indicator = React.useRef<HTMLSpanElement>(null);
+  React.useLayoutEffect(() => {
+    const highlight = indicator.current;
+    const root = highlight?.parentElement;
+    if (!root || !highlight) return;
+
+    const measure = () => {
+      const checked = root.querySelector<HTMLElement>(
+        ":scope > .mt-segment[data-checked]",
+      );
+      if (!checked || !checked.offsetWidth || !checked.offsetHeight) {
+        root.removeAttribute("data-segment-positioned");
+        return;
+      }
+      highlight.style.transform = `translate(${checked.offsetLeft}px, ${checked.offsetTop}px)`;
+      highlight.style.width = `${checked.offsetWidth}px`;
+      highlight.style.height = `${checked.offsetHeight}px`;
+      highlight.toggleAttribute("data-disabled", checked.hasAttribute("data-disabled"));
+      root.setAttribute("data-segment-positioned", "");
+    };
+
+    const resize =
+      typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
+    const observe = () => {
+      resize?.disconnect();
+      resize?.observe(root);
+      for (const segment of root.querySelectorAll(":scope > .mt-segment")) {
+        resize?.observe(segment);
+      }
+    };
+    measure();
+    observe();
+    const mutation = new MutationObserver((records) => {
+      if (records.some(({ type, target }) => type === "childList" && target === root)) {
+        observe();
+      }
+      if (records.some(({ target }) =>
+        target === root ||
+        (target instanceof HTMLElement && target.parentElement === root && target.matches(".mt-segment")),
+      )) {
+        measure();
+      }
+    });
+    mutation.observe(root, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["class", "dir", "data-checked", "data-disabled"],
+    });
+    return () => {
+      mutation.disconnect();
+      resize?.disconnect();
+      root.removeAttribute("data-segment-positioned");
+    };
+  }, []);
+  return <span ref={indicator} className="mt-segment-indicator" aria-hidden="true" />;
+}
+
 export interface RadioGroupProps extends Common, ValueProps<string> {
   options: Option[];
   /** Visual treatment; both modes use the same radio semantics and form behavior. */
   variant?: "default" | "segmented";
-  /** Animate selection changes unless the user prefers reduced motion. Defaults to true. */
+  /** Use a sliding highlight, a cross-fade, or immediate selection. Standard radios use fade instead of slide. */
+  animation?: "slide" | "fade" | "none";
+  /** Set to false to disable animation regardless of the chosen mode. Defaults to true. */
   animated?: boolean;
   size?: ControlSize;
   /** Defaults to vertical for standard radios and horizontal for segments. */
@@ -104,6 +169,7 @@ export function RadioGroup({
   label,
   className,
   variant = "default",
+  animation = variant === "segmented" ? "slide" : "fade",
   animated = true,
   size = "md",
   orientation = variant === "segmented" ? "horizontal" : "vertical",
@@ -111,14 +177,17 @@ export function RadioGroup({
 }: RadioGroupProps) {
   props = { ...props, disabled: useFieldsetDisabled(props.disabled) };
   const segmented = variant === "segmented";
+  const motion = !animated ? "none" : !segmented && animation === "slide" ? "fade" : animation;
   return (
     <BRadioGroup
       aria-label={label}
-      data-animated={animated ? "" : undefined}
+      data-animation={motion}
+      data-animated={motion !== "none" ? "" : undefined}
       data-size={size}
       className={cn(segmented ? "mt-segmented" : "mt-radio-group", `mt-${orientation}`, className)}
       {...props}
     >
+      {motion === "slide" && <SegmentIndicator />}
       {options.map((option) => {
         const radio = (
           <BRadio.Root

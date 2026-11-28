@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FileText } from "lucide-react";
 import { createRoot } from "react-dom/client";
-import { Tabs, Card, MtoneProvider } from "../../packages/mtone/src";
+import { Tabs, Card, MtoneProvider, Panel } from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
 function App() {
   const [items, setItems] = useState(
@@ -122,6 +122,42 @@ function SizeFixture() {
 }]}/>
   </main></MtoneProvider>;
 }
+function MotionFixture() {
+  const [size, setSize] = useState<"sm" | "lg">("sm");
+  const [wide, setWide] = useState(false);
+  const [gap, setGap] = useState(6);
+  const [placement, setPlacement] = useState<"top" | "bottom" | "start" | "end">("top");
+  const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
+  const items = [
+    { value: "a", label: "A", content: "First" },
+    { value: "b", label: wide ? "New much wider label" : "Wide label", content: "Second" },
+    ...Array.from({ length: 15 }, (_, index) => ({
+      value: `tab-${index}`,
+      label: `Extra tab ${index}`,
+      content: `Extra contents ${index}`,
+    })),
+  ];
+  return <MtoneProvider locale="en">
+    <main style={{ maxWidth: 660, margin: "auto" }}>
+      <label>Motion placement <select value={placement} onChange={(event) =>
+        setPlacement(event.target.value as typeof placement)}>
+        {["top", "bottom", "start", "end"].map((position) => <option key={position}>{position}</option>)}
+      </select></label>
+      <label>Motion direction <select value={dir} onChange={(event) =>
+        setDir(event.target.value as typeof dir)}>
+        <option>ltr</option><option>rtl</option>
+      </select></label>
+      <button onClick={() => setWide(true)}>Widen tab</button>
+      <button onClick={() => setGap(18)}>Increase gap</button>
+      <button onClick={() => setSize("lg")}>Enlarge tab</button>
+      <Tabs label="Motion" dir={dir} items={items} size={size} gap={gap} placement={placement} indicatorColor="blue" />
+      <Panel label="Top panel motion" items={items.slice(0, 2)} />
+      <Panel label="Bottom panel motion" tabPlacement="bottom" items={items.slice(0, 2)} />
+      <Panel label="Side panel motion" tabPlacement="left" items={items.slice(0, 2)} />
+    </main>
+  </MtoneProvider>;
+}
 createRoot(document.getElementById("root")!).render(
-  new URLSearchParams(location.search).has("sizes") ? <SizeFixture /> : <App />,
+  new URLSearchParams(location.search).has("sizes") ? <SizeFixture />
+    : new URLSearchParams(location.search).has("motion") ? <MotionFixture /> : <App />,
 );

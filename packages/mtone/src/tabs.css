@@ -120,6 +120,7 @@
 }
 .mt-tabs[data-variant="line"] > .mt-tab-bar > .mt-tab-list {
   gap: var(--mt-tabs-gap, var(--mt-space-6, 6px));
+  position: relative;
 }
 /* Reserve the same 1px for the baseline inside the scrollport, so the
    selected underline can overlap it without moving the tab or being clipped. */
@@ -141,8 +142,76 @@
   background: var(--mt-tabs-indicator-color, currentColor);
   pointer-events: none;
 }
+/* Base UI measures the selected trigger in scroll-content coordinates. Keep
+   this one layer inside that scrollport, and preserve all selected borders as
+   a fallback before measurement (and in forced colors). */
+.mt-tab-indicator {
+  --_mt-tab-line-x: var(--active-tab-left);
+  --_mt-tab-line-y: calc(var(--active-tab-top) + var(--active-tab-height) - 1px);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: var(--active-tab-width);
+  height: 2px;
+  transform: translate(var(--_mt-tab-line-x), var(--_mt-tab-line-y));
+  background: var(--mt-tabs-indicator-color, var(--mt-text, var(--mt-fg, #37352f)));
+  pointer-events: none;
+}
+.mt-tabs[data-placement="bottom"] > .mt-tab-bar > .mt-tab-list > .mt-tab-indicator {
+  --_mt-tab-line-y: var(--active-tab-top);
+}
+.mt-tabs:is([data-placement="start"], [data-placement="end"]) > .mt-tab-bar > .mt-tab-list > .mt-tab-indicator {
+  --_mt-tab-line-y: var(--active-tab-top);
+  width: 2px;
+  height: var(--active-tab-height);
+}
+/* The physical edge of the inner border flips in RTL, but Base UI provides
+   physical, scroll-aware coordinates for both directions. */
+:is(.mt-tabs[dir="ltr"][data-placement="start"], .mt-tabs[dir="rtl"][data-placement="end"])
+  > .mt-tab-bar > .mt-tab-list > .mt-tab-indicator {
+  --_mt-tab-line-x: calc(var(--active-tab-left) + var(--active-tab-width) - 2px);
+}
+.mt-tab-list:has(> .mt-tab-item > .mt-tab[data-active]:is(:disabled, [data-disabled])) > .mt-tab-indicator {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .mt-tab-indicator {
+    transition: transform 200ms ease, width 200ms ease, height 200ms ease;
+  }
+  :is(.mt-tabs:is([data-variant="card"], [data-variant="editable-card"], [data-variant="attached"]), .mt-ide-panel[data-side-rail])
+    > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab {
+    transition: color 150ms ease-out, background-color 150ms ease-out;
+  }
+  .mt-tabs:is([data-variant="card"], [data-variant="editable-card"]) > .mt-tab-bar > .mt-tab-list > .mt-tab-item {
+    transition: background-color 150ms ease-out;
+  }
+}
+@media (forced-colors: none) {
+  .mt-tabs[data-variant="line"][data-placement="top"]
+    > .mt-tab-bar > .mt-tab-list:has(> .mt-tab-indicator:not([hidden]))
+    > .mt-tab-item > .mt-tab[data-active]::after {
+    visibility: hidden;
+  }
+  .mt-tabs[data-variant="line"][data-placement="bottom"]
+    > .mt-tab-bar > .mt-tab-list:has(> .mt-tab-indicator:not([hidden]))
+    > .mt-tab-item > .mt-tab[data-active] {
+    border-top-color: transparent;
+  }
+  .mt-tabs[data-variant="line"][data-placement="start"]
+    > .mt-tab-bar > .mt-tab-list:has(> .mt-tab-indicator:not([hidden]))
+    > .mt-tab-item > .mt-tab[data-active] {
+    border-inline-end-color: transparent;
+  }
+  .mt-tabs[data-variant="line"][data-placement="end"]
+    > .mt-tab-bar > .mt-tab-list:has(> .mt-tab-indicator:not([hidden]))
+    > .mt-tab-item > .mt-tab[data-active] {
+    border-inline-start-color: transparent;
+  }
+}
 /* Forced colors removes shadows; keep the native divider and selection stroke. */
 @media (forced-colors: active) {
+  .mt-tab-indicator { display: none; }
   .mt-tabs[data-variant="line"] {
     --mt-tabs-indicator-color: currentColor !important;
   }

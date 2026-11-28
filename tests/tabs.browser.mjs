@@ -237,6 +237,7 @@ try {
         }
         const inactiveTab = inactiveFrame.getByRole("tab");
         await inactiveTab.hover();
+        await expect.poll(() => inactiveFrame.evaluate(frame => frame.getAnimations({subtree: true}).length)).toBe(0);
         const list = region.getByRole("tablist");
         // A horizontal scroller must never pick up a one-pixel vertical range.
         // WebKit scrolls that extra pixel into view on hover, exposing a seam.
@@ -281,6 +282,7 @@ try {
       const adjacent = topList.getByRole("tab", {name:"Plain tab", exact:true});
       await expect(topList).toHaveCSS("height", "33px");
       await expect(selected).toHaveCSS("height", "32px");
+      await expect(topList.locator(".mt-tab-indicator")).toBeVisible();
       const firstBox = await selected.boundingBox();
       const nextBox = await adjacent.boundingBox();
       const barBox = await topList.boundingBox();
@@ -304,18 +306,19 @@ try {
         await expect(topList).toHaveCSS("border-bottom-width", "1px");
         await expect(topList).toHaveCSS("height", "33px");
         await expect(selected).toHaveCSS("border-bottom-width", "2px");
+        await expect(topList.locator(".mt-tab-indicator")).toBeHidden();
         expect(await selected.evaluate(el => getComputedStyle(el, "::after").content)).toBe("none");
         await page.emulateMedia({forcedColors:"none"});
       }
       const colored = (name) => page.getByRole("tablist", {name, exact:true});
-      const topAccent = async (name) => colored(name).getByRole("tab").evaluate(tab => ({
-        indicator: getComputedStyle(tab, "::after").backgroundColor,
-        text: getComputedStyle(tab).color,
+      const topAccent = async (name) => colored(name).evaluate(list => ({
+        indicator: getComputedStyle(list.querySelector(".mt-tab-indicator")).backgroundColor,
+        text: getComputedStyle(list.querySelector('[role="tab"]')).color,
       }));
       const defaultBlue = "rgb(37, 99, 173)";
-      for (const [placement, property] of [["bottom","border-top-color"],["start","border-inline-end-color"],["end","border-inline-start-color"]]) {
+      for (const placement of ["bottom", "start", "end"]) {
         const list = colored(`Color ${placement}`);
-        await expect(list.getByRole("tab")).toHaveCSS(property, defaultBlue);
+        await expect(list.locator(".mt-tab-indicator")).toHaveCSS("background-color", defaultBlue);
         await expect(list.getByRole("tab")).not.toHaveCSS("color", defaultBlue);
       }
       expect((await topAccent("Color top")).indicator).toBe(defaultBlue);
@@ -336,6 +339,116 @@ try {
         await expect(colored("Color top")).toHaveCSS("border-bottom-width", "1px");
         await page.emulateMedia({forcedColors:"none"});
       }
+      await page.setViewportSize({ width: 780, height: 800 });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.goto("http://127.0.0.1:5212/tests/fixtures/tabs.html?motion");
+      const motion = colored("Motion");
+      const moving = motion.locator(".mt-tab-indicator");
+      const a = motion.getByRole("tab", { name: "A", exact: true });
+      const b = motion.getByRole("tab", { name: "Wide label", exact: true });
+      const measure = async (locator) => {
+        const bounds = await locator.boundingBox();
+        if (!bounds) throw Error(`Missing bounds for ${locator}`);
+        return bounds;
+      };
+      const fits = async (indicator, option, placement, direction = "ltr") => {
+        await expect.poll(async () => {
+          const { x, y, width, height } = await measure(option);
+          const view = await measure(indicator);
+          const rightEdge = placement === "start" ? direction === "ltr" : direction === "rtl";
+          const horizontal = placement === "top" || placement === "bottom";
+          const expected = horizontal
+            ? { x, y: placement === "top" ? y + height - 1 : y, width, height: 2 }
+            : { x: rightEdge ? x + width - 2 : x, y, width: 2, height };
+          return Math.max(...Object.keys(expected).map(key => Math.abs(expected[key] - view[key])));
+        }).toBeLessThan(1.01);
+      };
+      await expect(moving).toBeVisible();
+      await fits(moving, a, "top");
+      expect(await moving.evaluate(el => el.getAnimations().length)).toBe(0);
+      const from = await measure(moving);
+      const target = await measure(b);
+      await moving.evaluate(el => {
+        el.addEventListener("transitionrun", () => {
+          for (const animation of el.getAnimations()) {
+            animation.pause();
+            animation.currentTime = 100;
+          }
+        }, { once: true });
+      });
+      await a.press("ArrowRight");
+      await expect(b).toBeFocused();
+      await b.press("Enter");
+      await expect(b).toHaveAttribute("aria-selected", "true");
+      await expect.poll(() => moving.evaluate(el => el.getAnimations().length)).toBeGreaterThanOrEqual(2);
+      const halfway = await measure(moving);
+      expect(halfway.x).toBeGreaterThan(from.x);
+      expect(halfway.x).toBeLessThan(target.x);
+      expect(halfway.width).toBeGreaterThan(from.width);
+      expect(halfway.width).toBeLessThan(target.width);
+      expect(await measure(b)).toEqual(target);
+      await moving.evaluate(el => { for (const animation of el.getAnimations()) animation.play(); });
+      await fits(moving, b, "top");
+      await page.getByRole("button", { name: "Widen tab" }).click();
+      const renamed = motion.getByRole("tab", { name: "New much wider label" });
+      await fits(moving, renamed, "top");
+      await page.getByRole("button", { name: "Increase gap" }).click();
+      await fits(moving, renamed, "top");
+      await page.getByRole("button", { name: "Enlarge tab" }).click();
+      await fits(moving, renamed, "top");
+      for (const direction of ["ltr", "rtl"]) {
+        await page.getByLabel("Motion direction").selectOption(direction);
+        for (const placement of ["bottom", "start", "end"]) {
+          await page.getByLabel("Motion placement").selectOption(placement);
+          await fits(moving, renamed, placement, direction);
+        }
+      }
+      await fits(moving, renamed, "end", "rtl");
+      const yFrom = (await measure(moving)).y;
+      const yTarget = (await measure(a)).y;
+      await moving.evaluate(el => {
+        el.addEventListener("transitionrun", () => {
+          for (const animation of el.getAnimations()) {
+            animation.pause();
+            animation.currentTime = 100;
+          }
+        }, { once: true });
+      });
+      await renamed.press("ArrowUp");
+      await expect(a).toBeFocused();
+      await a.press("Enter");
+      await expect.poll(() => moving.evaluate(el => el.getAnimations().length)).toBeGreaterThanOrEqual(1);
+      const middleY = (await measure(moving)).y;
+      expect(middleY).toBeGreaterThan(yTarget);
+      expect(middleY).toBeLessThan(yFrom);
+      await moving.evaluate(el => { for (const animation of el.getAnimations()) animation.play(); });
+      await fits(moving, a, "end", "rtl");
+      await page.getByLabel("Motion placement").selectOption("top");
+      const end = motion.getByRole("tab", { name: "Extra tab 14", exact: true });
+      await motion.locator("..").getByRole("button", { name: "More tabs" }).click();
+      await page.getByRole("menuitem", { name: "Extra tab 14", exact: true }).click();
+      await expect(end).toBeFocused();
+      await expect.poll(() => motion.evaluate(el => el.scrollLeft)).toBeLessThan(0);
+      await fits(moving, end, "top", "rtl");
+
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(moving).toHaveCSS("transition-duration", "0s");
+      await a.focus();
+      await a.press("Enter");
+      await fits(moving, a, "top", "rtl");
+      expect(await moving.evaluate(el => el.getAnimations().length)).toBe(0);
+
+      for (const [edge, label] of [["top", "Top panel motion"], ["bottom", "Bottom panel motion"]]) {
+        const panelList = colored(label);
+        const panelLine = panelList.locator(".mt-tab-indicator");
+        const next = panelList.getByRole("tab", { name: "New much wider label" });
+        await next.click();
+        await fits(panelLine, next, edge);
+        await next.click();
+        await expect(panelList.locator("xpath=../..").getByRole("tabpanel")).toHaveCount(0);
+        await fits(panelLine, next, edge);
+      }
+      await expect(colored("Side panel motion").locator(".mt-tab-indicator")).toHaveCount(0);
       if (errors.length) throw Error(errors.join("\n"));
       console.log(`${name}: Tabs passed`);
     } catch (e) {

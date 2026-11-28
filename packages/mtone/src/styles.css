@@ -129,6 +129,27 @@
 .mt-btn-blue.mt-danger:hover:not(:disabled) {
   background: var(--mt-action-danger-filled-hover-bg, #9e3632);
 }
+/* Keep selection feedback local to the button; only fade paint properties. */
+.mt-btn[data-toggle-mode="background"] {
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+.mt-btn[data-toggle-mode="icon"] > .mt-btn-section-start {
+  transition: color 120ms ease-out;
+}
+.mt-btn[data-toggle-mode="icon"] .mt-btn-toggle-preset {
+  fill: transparent;
+  transition: fill 120ms ease-out;
+}
+.mt-btn[data-toggle-mode="icon"][aria-pressed="true"] .mt-btn-toggle-preset {
+  fill: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-btn[data-toggle-mode],
+  .mt-btn[data-toggle-mode="icon"] > .mt-btn-section-start,
+  .mt-btn[data-toggle-mode="icon"] .mt-btn-toggle-preset {
+    transition: none;
+  }
+}
 /* Persistent pressed state is distinct from navigation selection. Explicit
  * danger fills keep their red affordance. */
 .mt-btn[data-toggle-mode="background"][aria-pressed="true"] {

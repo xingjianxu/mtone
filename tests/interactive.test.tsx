@@ -1,4 +1,5 @@
 import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, it, expect, vi } from "vitest";
 const { readFileSync } = await vi.importActual<{
   readFileSync: (path: string, encoding: string) => string;
@@ -61,6 +62,38 @@ describe("styled interactive controls", () => {
       expect(next).toBeChecked();
     },
   );
+
+  it("uses one decorative slide indicator, honors fade and none, and keeps normal radios fading", () => {
+    const radio = (variant: "default" | "segmented", animation?: "slide" | "fade" | "none", animated?: boolean) => (
+      <UI.RadioGroup variant={variant} animation={animation} animated={animated}
+        options={options} defaultValue="a" label="Motion choices" />
+    );
+    const { rerender } = render(radio("segmented"));
+    const group = screen.getByRole("radiogroup", { name: "Motion choices" });
+    expect(group).toHaveAttribute("data-animation", "slide");
+    expect(group.querySelectorAll(".mt-segment-indicator")).toHaveLength(1);
+    expect(group.querySelector(".mt-segment-indicator")).toHaveAttribute("aria-hidden", "true");
+    for (const [animation, animated, resolved] of [
+      ["fade", true, "fade"], ["none", true, "none"], ["slide", false, "none"],
+    ] as const) {
+      rerender(radio("segmented", animation, animated));
+      expect(group).toHaveAttribute("data-animation", resolved);
+      expect(group.querySelector(".mt-segment-indicator")).not.toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Alpha" })).toBeChecked();
+    }
+    rerender(radio("default", "slide"));
+    expect(group).toHaveAttribute("data-animation", "fade");
+    expect(group.querySelector(".mt-segment-indicator")).not.toBeInTheDocument();
+  });
+
+  it("keeps the selected segment marked in the server markup before measuring", () => {
+    const doc = new DOMParser().parseFromString(renderToStaticMarkup(
+      <UI.RadioGroup variant="segmented" defaultValue="a" options={options} label="Server motion" />,
+    ), "text/html");
+    expect(doc.querySelector(".mt-segmented")?.hasAttribute("data-segment-positioned")).toBe(false);
+    expect(doc.querySelector(".mt-segment[data-checked]")?.textContent).toBe("Alpha");
+    expect(doc.querySelector(".mt-segment-indicator")?.getAttribute("aria-hidden")).toBe("true");
+  });
 
   it("uses the old segmented styles under an accessible RadioGroup without exporting Segmented", async () => {
     const user = userEvent.setup();

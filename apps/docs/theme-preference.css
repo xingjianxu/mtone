@@ -189,6 +189,8 @@
 
 .docs-theme-options.mt-segmented {
   flex: none;
+  box-sizing: border-box;
+  block-size: var(--mt-height, 32px);
   padding: 2px;
   gap: 1px;
   border: 1px solid var(--mt-border, #e9e9e7);
@@ -197,7 +199,8 @@
 
 .docs-theme-options.mt-segmented > .mt-segment {
   inline-size: 24px;
-  min-block-size: 22px;
+  min-block-size: 0;
+  block-size: 100%;
   padding: 0;
 }
 .docs-theme-options .mt-segment:not([data-checked]) {

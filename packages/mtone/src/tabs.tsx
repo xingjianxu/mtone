@@ -198,7 +198,7 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         ? null
         : new ResizeObserver(measure);
     observer?.observe(list, attachedRail ? { box: "border-box" } : undefined);
-    Array.from(list.children).forEach((child) => observer?.observe(child));
+    list.querySelectorAll(":scope > .mt-tab-item").forEach((child) => observer?.observe(child));
     window.addEventListener("resize", measure);
     return () => {
       observer?.disconnect();
@@ -394,6 +394,9 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
                 )}
               </div>
             ))}
+            {appliedVariant === "line" && !sideRail && (
+              <BTabs.Indicator className="mt-tab-indicator" aria-hidden="true" />
+            )}
           </BTabs.List>
           {overflow && (
             <Menu.Root>

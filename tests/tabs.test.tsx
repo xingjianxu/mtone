@@ -14,6 +14,19 @@ const items = [
   { value: "c", label: "Closed", content: "C", disabled: true },
 ];
 describe("Tabs extensions", () => {
+  it("renders a single decorative moving indicator only for effective line styling", () => {
+    const { rerender } = render(<Tabs items={items} label="Motion" />);
+    const list = screen.getByRole("tablist", { name: "Motion" });
+    const indicator = () => list.querySelectorAll(".mt-tab-indicator");
+    expect(indicator()).toHaveLength(1);
+    expect(indicator()[0]).toHaveAttribute("aria-hidden", "true");
+    for (const variant of ["card", "editable-card", "attached"] as const) {
+      rerender(<Tabs items={items} label="Motion" variant={variant} />);
+      expect(indicator()).toHaveLength(0);
+    }
+    rerender(<Tabs items={items} label="Motion" variant="attached" placement="end" />);
+    expect(indicator()).toHaveLength(1);
+  });
   it("renders placement, variant, icons and extra content", () => {
     const { container } = render(
       <Tabs

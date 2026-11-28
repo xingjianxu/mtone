@@ -282,15 +282,14 @@ try {
   await page.keyboard.press("Enter");
   await expect(rtl.getByRole("tabpanel", { name: "Settings" })).toHaveText("Settings content");
   await expect(settingsTab).toHaveAttribute("aria-selected", "true");
-  const selectedPaint = await settingsTab.evaluate(button => {
+  await expect.poll(() => settingsTab.evaluate(button => {
     const probe = document.createElement("span");
     button.append(probe);
     probe.style.background = "var(--mt-selected-bg)";
     const sameThemePaint = getComputedStyle(button).backgroundColor === getComputedStyle(probe).backgroundColor;
     probe.remove();
     return sameThemePaint;
-  });
-  assert(selectedPaint, "The rail's selected tab uses the active theme token");
+  }), { message: "The rail's selected tab settles on the active theme token" }).toBe(true);
   assert.deepEqual(errors, []);
   console.log("Panel SSR companion browser: compact and dark header, focus recovery, four docks, keyboard resize and restore passed");
 } finally {

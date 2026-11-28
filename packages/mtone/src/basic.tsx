@@ -229,7 +229,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <LoaderCircle className="mt-spin" size={14} aria-hidden="true" />
     ) : iconToggle ? (
       Preset ? (
-        <Preset size={14} fill={isPressed ? "currentColor" : "none"} />
+        <Preset className="mt-btn-toggle-preset" size={14} fill={isPressed ? "currentColor" : "none"} />
       ) : isPressed ? (
         iconToggle.onIcon
       ) : (

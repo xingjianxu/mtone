@@ -28,6 +28,9 @@ try {
   await pressed(page, "跟随系统");
   await expect(root).toHaveAttribute("data-mt-theme", "system");
   const header = page.locator(".topbar");
+  const themeSwitch = page.getByRole("radiogroup", { name: "颜色主题" });
+  await expect(themeSwitch).toHaveCSS("height", "32px");
+  await expect(header.getByRole("button", { name: "搜索组件", exact: true })).toHaveCSS("height", "32px");
   const lightBackground = await header.evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(root).toHaveCSS("color-scheme", "dark");
@@ -118,6 +121,7 @@ try {
   await page.goto(base + "#/start");
 
   await page.setViewportSize({ width: 320, height: 740 });
+  await expect(themeSwitch).toHaveCSS("height", "32px");
   await expect(mode(page, "跟随系统")).toBeVisible();
   expect(await header.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.getByRole("button", { name: "打开导航" }).click();

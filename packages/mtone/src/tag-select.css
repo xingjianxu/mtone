@@ -40,6 +40,7 @@
   white-space: nowrap;
   border-style: dashed;
   border-color: var(--mt-border, #e0dfdb);
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
 }
 .mt-tag-toggle-group-label {
   min-inline-size: 0;
@@ -54,10 +55,11 @@
 }
 .mt-tag-toggle-group-indicator {
   flex: none;
-  visibility: hidden;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
 }
 .mt-tag-toggle-group-option:not([data-overflow]):is([aria-pressed="true"], [aria-pressed="mixed"]) .mt-tag-toggle-group-indicator {
-  visibility: visible;
+  opacity: 1;
 }
 .mt-tag-toggle-group-option[data-overflow] {
   visibility: hidden;
@@ -99,5 +101,12 @@
   .mt-tag-toggle-group-option[aria-pressed="mixed"],
   .mt-tag-toggle-group-option[aria-pressed="true"] {
     border-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-tag-toggle-group-option,
+  .mt-tag-toggle-group-indicator {
+    transition: none;
   }
 }

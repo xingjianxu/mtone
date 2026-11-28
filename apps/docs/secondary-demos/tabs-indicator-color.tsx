@@ -2,7 +2,7 @@ import { MtoneProvider, Tabs, type TabItem } from "../../../packages/mtone/src";
 
 const items: TabItem[] = [
   { value: "overview", label: "概览", content: "项目概览" },
-  { value: "history", label: "历史", content: "变更记录" },
+  { value: "history", label: "历史记录", content: "变更记录" },
 ];
 
 export default function Demo() {

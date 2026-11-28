@@ -17,11 +17,19 @@ try {
         name === "chromium" ? process.env.CHROMIUM_PATH : undefined,
     });
     try {
-      const page = await browser.newPage({ reducedMotion: "reduce" });
+      const page = await browser.newPage({ reducedMotion: "no-preference" });
       await page.goto(
         "http://127.0.0.1:5237/tests/fixtures/button-toggle.html",
       );
       await expect(page.getByRole("group", { name: "dark" })).toBeVisible();
+      const pressedBackground = page.getByRole("button", { name: "Filter", exact: true }).first();
+      const presetIcon = page.getByRole("button", { name: "Star", exact: true }).first().locator("svg");
+      const properties = (node) => node.evaluate((el) => getComputedStyle(el).transitionProperty);
+      await expect.poll(() => properties(pressedBackground)).toContain("background-color");
+      await expect.poll(() => properties(presetIcon)).toContain("fill");
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(pressedBackground).toHaveCSS("transition-duration", "0s");
+      await expect(presetIcon).toHaveCSS("transition-duration", "0s");
       // Do not measure in-flight transitions after pointer or keyboard input.
       await page.addStyleTag({
         content: ".mt-btn { transition: none !important }",

@@ -4,6 +4,7 @@ import { createServer } from "vite";
 const server = await createServer({ server: { host: "127.0.0.1", port: 0 }, logLevel: "error" });
 await server.listen();
 async function checkSeam(page, lists, selected, panel, colors, { overflow = false } = {}) {
+  await expect.poll(() => selected.evaluate(el => el.getAnimations().length)).toBe(0);
   const box = await selected.boundingBox();
   const panelBox = await panel.boundingBox();
   const railBox = await lists.locator("..").boundingBox();

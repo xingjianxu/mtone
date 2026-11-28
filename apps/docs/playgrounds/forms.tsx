@@ -497,13 +497,17 @@ export const formPlaygrounds = {
     "RadioGroup",
     {
       size: c("尺寸", "md", ["sm", "md", "lg"]),
-      variant: c("外观", "default", [
+      variant: c("外观", "segmented", [
         ["default", "单选"],
         ["segmented", "分段"],
       ]),
       orientation: c("方向", "horizontal", ["horizontal", "vertical"]),
       disabled: f("禁用"),
-      animated: f("切换动画", true),
+      animation: c("切换动画", "slide", [
+        ["slide", "滑动"],
+        ["fade", "淡入淡出"],
+        ["none", "关闭"],
+      ]),
       initial: c(
         "默认选项",
         "design",
@@ -523,7 +527,7 @@ export const formPlaygrounds = {
     ),
     {
       remountOn: ["initial"],
-      code: ({ variant: v, orientation, disabled, animated, initial, size }) =>
+      code: ({ variant: v, orientation, disabled, animation, initial, size }) =>
         demoCode(
           ["RadioGroup"],
           `return (\n  <RadioGroup${jsxAttrs({
@@ -532,7 +536,7 @@ export const formPlaygrounds = {
             size: size === "md" ? undefined : size,
             orientation: orientation === "horizontal" ? undefined : orientation,
             disabled,
-            animated: animated ? undefined : "{false}",
+            animation: animation === (v === "segmented" ? "slide" : "fade") ? undefined : animation,
             defaultValue: initial,
           })}\n    options={[\n      { value: "design", label: "设计" },\n      { value: "development", label: "开发" },\n      { value: "release", label: "发布" },\n    ]}\n  />\n);`,
         ),
