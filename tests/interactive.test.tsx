@@ -9,7 +9,7 @@ const interactiveStyles = readFileSync(
 );
 import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MtoneProvider } from "../packages/mtone/src/basic";
+import { Input, MtoneProvider } from "../packages/mtone/src/basic";
 import * as UI from "../packages/mtone/src/interactive";
 // jsdom does not provide PointerEvent; Base UI dispatches synthetic pointer clicks.
 if (!window.PointerEvent)
@@ -146,7 +146,7 @@ describe("styled interactive controls", () => {
     ).toBeVisible();
   });
   it("number input increments", async () => {
-    render(<UI.NumberInput label="Count" defaultValue={2} />);
+    render(<Input.Number label="Count" defaultValue={2} />);
     await userEvent.click(
       screen.getByRole("button", { name: /Increase|增加/ }),
     );
@@ -359,7 +359,7 @@ describe("styled interactive controls", () => {
 });
 
 it('keeps disabled compound inputs unfocusable', async () => {
-  render(<><UI.NumberInput label="Disabled count" disabled /><UI.Select mode="multiple" label="Disabled tags" options={options} disabled /></>);
+  render(<><Input.Number label="Disabled count" disabled /><UI.Select mode="multiple" label="Disabled tags" options={options} disabled /></>);
   const number = screen.getByLabelText('Disabled count');
   const combo = screen.getByRole('combobox', {name: 'Disabled tags'});
   expect(number).toBeDisabled();
@@ -452,4 +452,9 @@ it("checkbox uses thin vector checked and indeterminate indicators", () => {
   expect(screen.getByRole("checkbox")).toHaveAttribute("aria-checked", "mixed");
   marker = screen.getByRole("checkbox").querySelector(".mt-check-indicator");
   expect(marker?.querySelector("svg")).toHaveClass("lucide-minus");
+});
+
+it("uses the theme activation token for the Slider indicator and thumb border", () => {
+  expect(interactiveStyles).toMatch(/\.mt-slider-indicator\s*\{[^}]*background:\s*var\(--mt-toggle-on-bg,/);
+  expect(interactiveStyles).toMatch(/\.mt-slider-thumb\s*\{[^}]*border:\s*2px solid var\(--mt-toggle-on-bg,/);
 });

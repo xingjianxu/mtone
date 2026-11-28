@@ -18,10 +18,10 @@
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-.mt-rate-small {
+.mt-rate-sm {
   --mt-rate-character-size: var(--mt-rate-size, 16px);
 }
-.mt-rate-large {
+.mt-rate-lg {
   --mt-rate-character-size: var(--mt-rate-size, 24px);
 }
 .mt-rate:focus-visible {
@@ -58,8 +58,14 @@
   inset-inline-start: 0;
   display: block;
   overflow: hidden;
-  color: var(--mt-rate-color, var(--mt-primary, #37352f));
+  color: var(--mt-rate-color, #ffbd00);
   pointer-events: none;
+}
+.mt-rate-empty .mt-rate-default-star {
+  color: var(--mt-rate-empty-color, var(--mt-muted, #787774));
+}
+.mt-rate-fill .mt-rate-default-star {
+  stroke: var(--mt-rate-stroke-color, var(--mt-rate-color, #916100));
 }
 .mt-rate-filled-character {
   position: absolute;
@@ -89,6 +95,10 @@
   }
   .mt-rate-fill {
     color: Highlight;
+  }
+  .mt-rate-character .mt-rate-default-star {
+    color: inherit;
+    stroke: currentColor;
   }
   .mt-rate:focus-visible {
     outline-color: Highlight;

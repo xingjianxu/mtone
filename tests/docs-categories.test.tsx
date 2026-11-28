@@ -20,7 +20,7 @@ const expected: Record<string, string[]> = {
     "Tabs", "Breadcrumb", "Pagination", "TableOfContents",
   ],
   "表单输入": [
-    "Input", "NumberInput", "AutoComplete", "MentionInput",
+    "Input", "Input.Number", "AutoComplete", "MentionInput",
     "Select", "TreeSelect", "Cascader", "CascaderPanel", "Transfer",
     "Checkbox", "RadioGroup", "Switch", "TagToggleGroup", "CheckCard",
     "Slider", "Rate", "DatePicker", "Upload",
@@ -71,6 +71,10 @@ describe("documentation taxonomy", () => {
       ).toEqual([...names].sort());
     }
   });
+  it("documents the numeric input only under the Input family", () => {
+    expect(componentDocHref("Input.Number")).toBe("#/components/Input?section=input-number");
+    expect(parseRoute("#/components/NumberInput").kind).toBe("not-found");
+  });
   it("renders sidebar groups in declared order with no duplicate component links", () => {
     window.location.hash = "#/components/Button";
     const { container } = render(<DocsApp />);
@@ -88,7 +92,7 @@ describe("documentation taxonomy", () => {
       groupLinks!.push(link);
     }
     const sectionOnly = new Set([
-      "Title", "Text", "Paragraph", "Link", "Blockquote", "Textarea",
+      "Title", "Text", "Paragraph", "Link", "Blockquote", "Textarea", "Input.Number",
       "ImageGroup", "ImagePreview", "CascaderPanel", "AvatarGroup", "DocumentCard", "PropertyItem",
       "AiMessage", "AiPromptInput", "AiSuggestion", "AiModelSelector",
       "AiReasoning", "AiTask", "AiQueue", "AiSubagent",

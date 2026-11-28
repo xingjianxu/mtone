@@ -829,8 +829,8 @@ section:not(:where(.example-stage *)) > p {
   min-inline-size: 0;
   font-size: 13px;
 }
-.docs-playground-control :is(.mt-number-input, .mt-input-wrap, input) { min-inline-size: 0; }
-.docs-playground-control :is(.mt-number, .mt-input-wrap) { inline-size: 7rem; }
+.docs-playground-control :is(.mt-input-wrap, input:not(.mt-number-input)) { min-inline-size: 0; }
+.docs-playground-control .mt-input-wrap { inline-size: 7rem; }
 .docs-playground-preview { padding: var(--mt-space-16, 16px); min-inline-size: 0; }
 .docs-playground-sample { min-inline-size: 0; }
 /* A checked indicator can change an inline control's baseline without

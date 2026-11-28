@@ -1,3 +1,4 @@
+import type { ControlSize } from "./size";
 import { useFieldsetDisabled } from "./fieldset-context";
 import React, { useId, useState } from "react";
 import { Check, ChevronDown, ChevronRight, Minus, X } from "lucide-react";
@@ -6,7 +7,6 @@ import { Switch as BSwitch } from "@base-ui/react/switch";
 import { Radio as BRadio } from "@base-ui/react/radio";
 import { RadioGroup as BRadioGroup } from "@base-ui/react/radio-group";
 import { Slider as BSlider } from "@base-ui/react/slider";
-import { NumberField } from "@base-ui/react/number-field";
 import { Menubar as BMenubar } from "@base-ui/react/menubar";
 import { Menu as BMenu } from "@base-ui/react/menu";
 import { useDirection } from "@base-ui/react/direction-provider";
@@ -95,6 +95,7 @@ export interface RadioGroupProps extends Common, ValueProps<string> {
   variant?: "default" | "segmented";
   /** Animate selection changes unless the user prefers reduced motion. Defaults to true. */
   animated?: boolean;
+  size?: ControlSize;
   /** Defaults to vertical for standard radios and horizontal for segments. */
   orientation?: "horizontal" | "vertical";
 }
@@ -104,6 +105,7 @@ export function RadioGroup({
   className,
   variant = "default",
   animated = true,
+  size = "md",
   orientation = variant === "segmented" ? "horizontal" : "vertical",
   ...props
 }: RadioGroupProps) {
@@ -113,6 +115,7 @@ export function RadioGroup({
     <BRadioGroup
       aria-label={label}
       data-animated={animated ? "" : undefined}
+      data-size={size}
       className={cn(segmented ? "mt-segmented" : "mt-radio-group", `mt-${orientation}`, className)}
       {...props}
     >
@@ -158,41 +161,6 @@ export function Slider({ label, className, ...props }: SliderProps) {
         </BSlider.Track>
       </BSlider.Control>
     </BSlider.Root>
-  );
-}
-export interface NumberInputProps
-  extends Common, Omit<ValueProps<number | null>, "defaultValue">,
-    Pick<React.AriaAttributes, "aria-labelledby" | "aria-describedby"> {
-  defaultValue?: number;
-  min?: number;
-  max?: number;
-  step?: number;
-}
-export function NumberInput({
-  label, className, "aria-labelledby": labelledBy, "aria-describedby": describedBy, ...props
-}: NumberInputProps) {
-  props = { ...props, disabled: useFieldsetDisabled(props.disabled) };
-  const { locale } = useMtone();
-  return (
-    <NumberField.Root className={cn("mt-number", className)} {...props}>
-      <NumberField.Group className="mt-number-group">
-        <NumberField.Decrement
-          aria-label={locale === "zh" ? "减少" : "Decrease"}
-          className="mt-number-step"
-        >
-          −
-        </NumberField.Decrement>
-        <NumberField.Input className="mt-number-input" aria-label={label}
-          {...(labelledBy === undefined ? {} : { "aria-labelledby": labelledBy })}
-          aria-describedby={describedBy} />
-        <NumberField.Increment
-          aria-label={locale === "zh" ? "增加" : "Increase"}
-          className="mt-number-step"
-        >
-          +
-        </NumberField.Increment>
-      </NumberField.Group>
-    </NumberField.Root>
   );
 }
 export { Tabs } from "./tabs";

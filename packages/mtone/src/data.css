@@ -119,14 +119,13 @@
     var(--mt-hover, #f1f1ef)
   );
 }
-.mt-table-size-small {
+.mt-table-size-sm {
   --mt-table-cell-padding: 5px 8px;
 }
-.mt-table-size-large {
+.mt-table-size-lg {
   --mt-table-cell-padding: 12px 16px;
 }
-.mt-table-size-middle,
-.mt-table-size-medium {
+.mt-table-size-md {
   --mt-table-cell-padding: 8px 12px;
 }
 .mt-table-bordered
@@ -657,16 +656,6 @@
   flex-shrink: 0;
   align-items: center;
 }
-.mt-date-picker {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--mt-space-4, 4px);
-}
-.mt-date-picker > .mt-error {
-  flex-basis: 100%;
-  font-size: 12px;
-}
 .mt-dropzone {
   border: 1px dashed var(--mt-border, #d5d5d2);
   border-radius: 4px;
@@ -741,32 +730,4 @@
 }
 .mt-pagination-pages [aria-current="page"] {
   font-weight: 600;
-}
-
-/* Keep the browser's native date-picker hit target and keyboard behavior.
-   Only replace its visual indicator where styling that indicator is supported. */
-.mt-date-field {
-  position: relative;
-  display: inline-flex;
-  width: 100%;
-  min-width: 0;
-}
-.mt-date-field > input::-webkit-calendar-picker-indicator {
-  background: center / 16px 16px no-repeat
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23787774' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-}
-.mt-date-field > input:disabled::-webkit-calendar-picker-indicator {
-  cursor: not-allowed;
-}
-/* Do not overlay another icon: engines without this pseudo-element keep their
-   native date UI. Forced colors must also retain the platform's indicator. */
-@media (forced-colors: active) {
-  .mt-date-field > input::-webkit-calendar-picker-indicator {
-    background: revert;
-  }
 }

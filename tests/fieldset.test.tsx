@@ -14,7 +14,6 @@ import {
   MentionInput,
   Transfer,
   Slider,
-  NumberInput,
   Checkbox,
   Switch,
   RadioGroup,
@@ -173,7 +172,7 @@ it("propagates state to compound form controls and removes it when enabled", () 
       <RadioGroup label="Radio" options={options} />
       <RadioGroup variant="segmented" label="Segment" options={options} />
       <Slider label="Volume" />
-      <NumberInput label="Count" />
+      <Input.Number label="Count" />
       <AutoComplete options={options} aria-label="Suggest" />
       <MentionInput options={options} aria-label="Mention" />
       <Cascader options={options} aria-label="Cascade" />

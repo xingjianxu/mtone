@@ -46,6 +46,7 @@ jobs:
       - run: node tests/field-focus.browser.mjs
       - run: node tests/focus-unify.browser.mjs
       - run: node tests/control-height.browser.mjs
+      - run: node tests/control-sizes.browser.mjs
       - run: node tests/sidebar-navigation.browser.mjs
       - run: node tests/layout-persistence.browser.mjs
       - run: node tests/admin-layout-header.browser.mjs

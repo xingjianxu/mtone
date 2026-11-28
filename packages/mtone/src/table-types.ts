@@ -1,3 +1,4 @@
+import type { ControlSize } from "./size";
 import type * as React from "react";
 import type {
   TableProps as RcTableProps,
@@ -256,7 +257,7 @@ export type DataTableProps<T> = Omit<
   toolbar?: React.ReactNode;
   empty?: React.ReactNode;
   locale?: DataTableLocale;
-  size?: "small" | "middle" | "medium" | "large";
+  size?: ControlSize | "small" | "middle" | "medium" | "large";
   bordered?: boolean;
   sortDirections?: Exclude<DataTableSortOrder, null>[];
   showSorterTooltip?: DataTableColumn<T>["showSorterTooltip"];

@@ -819,7 +819,7 @@ export const layoutPlaygrounds = {
     {
       orientation: c("方向", "horizontal", ["horizontal", "vertical"]),
       variant: c("线型", "solid", ["solid", "dashed", "dotted"]),
-      size: c("粗细", "medium", ["small", "medium", "large"]),
+      size: c("间距", "md", ["sm", "md", "lg"]),
       titlePlacement: {
         ...c("标题位置", "center", ["start", "center", "end"], true),
         when: (o) => o.orientation === "horizontal",
@@ -850,7 +850,7 @@ export const layoutPlaygrounds = {
         const attrs = jsxAttrs({
           orientation: orientation === "horizontal" ? undefined : orientation,
           variant: variant === "solid" ? undefined : variant,
-          size: size === "medium" ? undefined : size,
+          size: size === "md" ? undefined : size,
           titlePlacement:
             orientation === "horizontal" && titlePlacement !== "center"
               ? titlePlacement

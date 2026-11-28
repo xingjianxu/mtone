@@ -6,6 +6,7 @@ import { Combobox } from "@base-ui/react/combobox";
 import { Button, MtoneScope, cn, useMtone } from "./basic";
 import { Input } from "./input";
 import { useFieldsetDisabled } from "./fieldset-context";
+import type { ControlSize } from "./size";
 import type { OpenProps, Option } from "./interactive";
 
 export interface SelectOption extends Option {
@@ -18,6 +19,7 @@ export interface SelectOptionGroup {
 }
 interface SelectCommonProps extends OpenProps {
   options: readonly (SelectOption | SelectOptionGroup)[];
+  size?: ControlSize;
   /** Overrides option row content, not its selected display or search text. */
   renderOption?: (option: SelectOption) => React.ReactNode;
   placeholder?: string;
@@ -186,7 +188,7 @@ function ClearSelection({ locale, focus, clear, className = "mt-select-clear" }:
 
 const marker = <Check size={16} strokeWidth={1.5} aria-hidden="true" />;
 function SelectSingle({ options, clearable, emptyContent, renderOption,
-  placeholder, className, name, form, label, id, onBlur, required,
+  placeholder, className, size = "md", name, form, label, id, onBlur, required,
   "aria-invalid": invalid, "aria-busy": busy,
   "aria-describedby": describedBy, "aria-labelledby": labelledBy, ...props
 }: SelectSingleProps) {
@@ -209,6 +211,7 @@ function SelectSingle({ options, clearable, emptyContent, renderOption,
     id, ref: triggerRef, "aria-label": label, "aria-invalid": invalid, "aria-busy": busy,
     "aria-describedby": describedBy, "aria-labelledby": labelledBy, "aria-required": required || undefined,
     className: cn("mt-select mt-select-intrinsic", className),
+    "data-size": size,
   };
   const clear = clearable && !disabled && selection.value !== null && (
     <ClearSelection locale={locale} focus={() => triggerRef.current?.focus()} clear={() => selection.change(null)} />
@@ -237,7 +240,7 @@ function SelectSingle({ options, clearable, emptyContent, renderOption,
       <BSelect.Portal>
         <MtoneScope>
           <BSelect.Positioner className="mt-positioner" sideOffset={4} alignItemWithTrigger={false}>
-            <BSelect.Popup className="mt-popup">
+            <BSelect.Popup className="mt-popup mt-select-popup" data-size={size}>
               {!optionData.items.length && <div className="mt-combobox-empty" role="status">{empty}</div>}
               <BSelect.List>
                 {optionData.sections.map((section, index) => section.grouped ? (
@@ -256,7 +259,7 @@ function SelectSingle({ options, clearable, emptyContent, renderOption,
 }
 
 function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent, renderOption,
-  placeholder, className, name, form, label, id, onBlur, required,
+  placeholder, className, size = "md", name, form, label, id, onBlur, required,
   "aria-invalid": invalid, "aria-busy": busy,
   "aria-describedby": describedBy, "aria-labelledby": labelledBy, ...props
 }: SelectSingleProps) {
@@ -324,7 +327,7 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
         popup.change(open);
       }}>
       <Combobox.InputGroup ref={surface} aria-invalid={invalid}
-        className={cn("mt-select mt-select-inline-search", className)}
+        className={cn("mt-select mt-select-inline-search", className)} data-size={size}
         onBlur={(event) => {
           if (surface.current?.contains(event.relatedTarget) || popupRef.current?.contains(event.relatedTarget)) return;
           composingRef.current = false;
@@ -370,14 +373,14 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
           )}
         </span>
       </Combobox.InputGroup>
-      <ComboboxPopup data={data} empty={emptyContent ?? (locale === "zh" ? "无匹配结果" : "No results")}
+      <ComboboxPopup size={size} data={data} empty={emptyContent ?? (locale === "zh" ? "无匹配结果" : "No results")}
         popupRef={popupRef} label={label} searchable renderOption={renderOption} />
     </Combobox.Root>
   );
 }
 
 function SelectPopupSearch({ options, renderOption, trigger, popupWidth = 320, popupTitle, searchPlaceholder,
-  clearable, emptyContent, placeholder, className, name, form, label, id, onBlur, required,
+  clearable, emptyContent, placeholder, className, size = "md", name, form, label, id, onBlur, required,
   "aria-invalid": invalid, "aria-busy": busy, "aria-describedby": describedBy, "aria-labelledby": labelledBy,
   ...props
 }: SelectPopupSearchProps) {
@@ -440,7 +443,7 @@ function SelectPopupSearch({ options, renderOption, trigger, popupWidth = 320, p
         <Combobox.Trigger render={renderTrigger} ref={triggerRef} id={id} role="button"
           aria-label={label} aria-invalid={invalid} aria-busy={busy}
           aria-describedby={describedBy} aria-labelledby={labelledBy} aria-required={undefined}
-          className={cn(!renderTrigger && "mt-select", className)}>
+          className={cn(!renderTrigger && "mt-select", className)} data-size={renderTrigger ? undefined : size}>
           {!renderTrigger && <>
             <span className="mt-select-value">{selectedLabel}</span>
             <Combobox.Icon className="mt-select-icon"><ChevronDown size={16} aria-hidden="true" /></Combobox.Icon>
@@ -448,7 +451,7 @@ function SelectPopupSearch({ options, renderOption, trigger, popupWidth = 320, p
         </Combobox.Trigger>
         {clear}
       </span>
-      <ComboboxPopup data={data} empty={emptyContent ?? (locale === "zh" ? "无匹配结果" : "No results")}
+      <ComboboxPopup size={size} data={data} empty={emptyContent ?? (locale === "zh" ? "无匹配结果" : "No results")}
         popupRef={popupRef} label={label} renderOption={renderOption}
         searchPanel={{ width: popupWidth, titleId: headingId, initialFocus: search, content: <>
           <h2 id={headingId} className="mt-popup-title">{title}</h2>
@@ -474,7 +477,8 @@ function SelectPopupSearch({ options, renderOption, trigger, popupWidth = 320, p
 
 type OptionData = ReturnType<typeof useOptions>;
 type ComboGroup = { items: string[]; section: OptionSection; index: number };
-function ComboboxPopup({ data, empty, popupRef, label, searchable, renderOption, searchPanel, createOption, chipsAnchor }: {
+function ComboboxPopup({ size, data, empty, popupRef, label, searchable, renderOption, searchPanel, createOption, chipsAnchor }: {
+  size: ControlSize;
   data: OptionData;
   empty: React.ReactNode;
   popupRef?: React.Ref<HTMLDivElement>;
@@ -535,7 +539,7 @@ function ComboboxPopup({ data, empty, popupRef, label, searchable, renderOption,
         <Combobox.Positioner className="mt-positioner" sideOffset={4} anchor={chipsAnchor}
           align={searchPanel || chipsAnchor ? "start" : undefined}>
           <Combobox.Popup ref={popupRef}
-            className={cn("mt-popup", searchable && "mt-select-inline-popup",
+            data-size={size} className={cn("mt-popup", "mt-select-popup", searchable && "mt-select-inline-popup",
               searchPanel && "mt-select-popup-search", chipsAnchor && "mt-select-multiple-popup")}
             aria-labelledby={searchPanel?.titleId}
             initialFocus={searchPanel?.initialFocus}
@@ -548,7 +552,7 @@ function ComboboxPopup({ data, empty, popupRef, label, searchable, renderOption,
   );
 }
 
-function SelectMultiple({ mode, options, clearable, emptyContent, renderOption, placeholder, className, name, form, label, id, onBlur,
+function SelectMultiple({ mode, options, clearable, emptyContent, renderOption, placeholder, className, size = "md", name, form, label, id, onBlur,
   required, "aria-invalid": invalid, "aria-busy": busy,
   "aria-describedby": describedBy, "aria-labelledby": labelledBy, ...props
 }: SelectMultipleProps | SelectTagsProps) {
@@ -620,7 +624,7 @@ function SelectMultiple({ mode, options, clearable, emptyContent, renderOption, 
         } else selection.change(next);
       }}
       open={popup.open} onOpenChange={popup.change}>
-      <Combobox.Chips ref={chips} aria-invalid={invalid} className={cn("mt-select-multiple", className)}>
+      <Combobox.Chips ref={chips} aria-invalid={invalid} className={cn("mt-select-multiple", className)} data-size={size}>
         {selection.value.map((value) => {
           const option = optionData.byValue.get(value);
           return (
@@ -671,7 +675,7 @@ function SelectMultiple({ mode, options, clearable, emptyContent, renderOption, 
           </Combobox.Trigger>
         </span>
       </Combobox.Chips>
-      <ComboboxPopup data={optionData} chipsAnchor={chips} renderOption={renderOption} empty={emptyContent ?? (locale === "zh" ? "无匹配结果" : "No results")}
+      <ComboboxPopup size={size} data={optionData} chipsAnchor={chips} renderOption={renderOption} empty={emptyContent ?? (locale === "zh" ? "无匹配结果" : "No results")}
         createOption={createValue === undefined ? undefined : {
           value: createValue, label: locale === "zh" ? `创建“${createValue}”` : `Create “${createValue}”`,
         }} />

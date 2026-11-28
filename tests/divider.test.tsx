@@ -50,7 +50,7 @@ describe("Divider", () => {
       "data-variant",
       "dotted",
     );
-    expect(screen.getByRole("separator")).toHaveAttribute("data-size", "large");
+    expect(screen.getByRole("separator")).toHaveAttribute("data-size", "lg");
     expect(screen.getByRole("separator")).toHaveAttribute("data-plain", "true");
     expect(screen.getByText("Title")).toHaveClass("custom-title");
     expect(screen.getByText("Title")).toHaveStyle({ color: "rgb(255, 0, 0)" });

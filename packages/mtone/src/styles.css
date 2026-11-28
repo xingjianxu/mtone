@@ -34,6 +34,7 @@
 @import "./container.css";
 @import "./interactive.css";
 @import "./data.css";
+@import "./date-picker.css";
 @import "./data-list.css";
 @import "./toolbar.css";
 @import "./floating-window.css";
@@ -396,8 +397,8 @@
   margin: var(--mt-divider-spacing) 0;
   min-width: 0;
 }
-.mt-divider[data-size="small"] { --mt-divider-spacing: 8px; }
-.mt-divider[data-size="large"] { --mt-divider-spacing: 20px; }
+.mt-divider[data-size="sm"] { --mt-divider-spacing: 8px; }
+.mt-divider[data-size="lg"] { --mt-divider-spacing: 20px; }
 .mt-divider[data-variant="dashed"] { --mt-divider-line-style: dashed; }
 .mt-divider[data-variant="dotted"] { --mt-divider-line-style: dotted; }
 .mt-divider-with-title {

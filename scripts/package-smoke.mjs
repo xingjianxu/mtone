@@ -100,7 +100,7 @@ try {
     join(dir, "smoke.mjs"),
     `import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { moveTreeItem, MtoneProvider, MtoneScope, Input, ShortcutsProvider, ShortcutScope, useShortcut, formatShortcut, TreeSelect, TagToggleGroup, List, ListItem, Progress, LoadingOverlay, HoverCard, Menubar, Popover, Typography, Text, Title, Paragraph, Link, Menu, Transfer, Cascader, CascaderPanel, AutoComplete, Divider, Tabs, TableOfContents, Image, ImageGroup, ImagePreview, Tree, Affix, Result, Button, Container, PageLayout, AdminLayout, Dialog, AiTask, ToastProvider, NumberInput, Select, Spotlight, Tooltip, TooltipProvider, Form, DataList, Toolbar, Card, CardGroup, Splitter, Table, DataTable, Calendar, Timeline, Rate, Avatar, AvatarGroup, Popconfirm, MentionInput, getMentions, Questionnaire, NavSubmenu, NavItem } from '@bixlab/mtone';
+import { moveTreeItem, MtoneProvider, MtoneScope, Input, ShortcutsProvider, ShortcutScope, useShortcut, formatShortcut, TreeSelect, TagToggleGroup, List, ListItem, Progress, LoadingOverlay, HoverCard, Menubar, Popover, Typography, Text, Title, Paragraph, Link, Menu, Transfer, Cascader, CascaderPanel, AutoComplete, Divider, Tabs, TableOfContents, Image, ImageGroup, ImagePreview, Tree, Affix, Result, Button, Container, PageLayout, AdminLayout, Dialog, AiTask, ToastProvider, Select, Spotlight, Tooltip, TooltipProvider, Form, DataList, Toolbar, Card, CardGroup, Splitter, Table, DataTable, Calendar, Timeline, Rate, Avatar, AvatarGroup, Popconfirm, MentionInput, getMentions, Questionnaire, NavSubmenu, NavItem } from '@bixlab/mtone';
 import assert from 'node:assert/strict';
 assert(!Object.hasOwn(await import('@bixlab/mtone'), 'IconButton'));
 assert.equal(formatShortcut('Mod+K', 'other'), 'Ctrl+K');
@@ -209,7 +209,7 @@ assert(renderToStaticMarkup(createElement(Card, {title:"Card title",htmlTitle:"T
 assert(!Object.hasOwn(await import('@bixlab/mtone'), 'Layout'));
 assert(renderToStaticMarkup(createElement(Container, { maxWidth: "xl" }, "Content")).includes("--mt-container-max-width:1440px"));
 assert(renderToStaticMarkup(createElement(PageLayout, { title: "Project", headingLevel: 2 })).includes('<h2 class="mt-page-layout-title">Project</h2>'));
-assert(TagToggleGroup && AdminLayout.Sider && Dialog && ToastProvider && NumberInput && Select && Spotlight && Form.useForm && Form.Item);
+assert(TagToggleGroup && AdminLayout.Sider && Dialog && ToastProvider && Input.Number && Select && Spotlight && Form.useForm && Form.Item);
 const submenuHtml = renderToStaticMarkup(createElement(NavSubmenu, { label: 'Billing', defaultExpanded: true }, createElement(NavItem, { active: true }, 'Usage')));
 assert(submenuHtml.includes('aria-expanded="true"') && submenuHtml.includes('aria-current="page"'));
 assert(import.meta.resolve('@bixlab/mtone/styles.css').endsWith('/dist/styles.css'));

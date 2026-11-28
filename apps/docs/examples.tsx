@@ -355,10 +355,10 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
           <M.Text muted>{number}%</M.Text>
         </div>
       );
-    case "NumberInput":
+    case "Input.Number":
       return (
         <div style={stackStyle}>
-          <M.NumberInput
+          <M.Input.Number
             label="每页数量"
             min={1}
             max={100}
@@ -548,8 +548,8 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
           <M.Divider variant="dotted" titlePlacement="end" plain>
             更多内容
           </M.Divider>
-          <M.Divider size="small" />
-          <M.Divider size="large" />
+          <M.Divider size="sm" />
+          <M.Divider size="lg" />
           <span>编辑</span>
           <M.Divider orientation="vertical" />
           <span>归档</span>

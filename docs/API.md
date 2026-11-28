@@ -135,8 +135,8 @@ Pass `defaultAnswers` for initial drafts or `answers` and `onAnswersChange` for 
 - `renderOption(option)` customizes Select option content without changing selection, disabled state, keyboard behavior, search matching, or the selected display. Use `label` and optional `searchText` independently of the row markup, and avoid nested buttons or links inside an option.
 - `Select mode="tags"` (`SelectTagsProps`) uses the same searchable chip field, `string[]` state, disabled options, clear, and native or `Form.Item` array integration as multiple mode. Select an option or press Enter/click the accessible “Create” option to add a trimmed custom string. Blank and repeated inputs do not create values; an exact option value or plain string/number label routes to existing choices, never bypassing a disabled option. Confirming text with an IME or leaving the field does not create a tag. Commas and pasted text are not split into tokens. Only the selected value changes; the options array stays unchanged. A selected value absent from the options displays its own string.
 - `Slider`: number value/defaultValue/onValueChange, min/max/step, label, disabled.
-- `NumberInput`: number/null value/defaultValue/onValueChange, min/max/step, label, disabled.
-- `DatePicker`: single ISO `YYYY-MM-DD` value/defaultValue/onValueChange, min/max, disabledDate, label, disabled, name, clearable. **Uses the browser's native date calendar**: appearance and keyboard controls vary by platform; custom disabledDate is rejected on selection, not painted as disabled in the native calendar. No date range/time support.
+- `Input.Number`: number/null value/defaultValue/onValueChange, min/max/step, label, disabled.
+- `DatePicker`: mtone-styled calendar popup for single, range or multiple selection; date, ISO week, month, quarter, year or local minute precision. Values are date-only anchors or `YYYY-MM-DDTHH:mm` for minute precision. See the component page for constraints, confirmation, presets and keyboard controls.
 
 ## Navigation
 
@@ -345,6 +345,9 @@ width. `variant` is `outlined` (default), `filled`, `borderless` or `underlined`
   visibility toggle while retaining the native input contract.
 - `Input.TextArea` keeps native textarea events and an `HTMLTextAreaElement` ref,
   plus appearance/count options and `autoSize` (boolean or `{ minRows?, maxRows? }`).
+- `Input.Number` exposes the numeric stepper. Use `min`, `max`, and `step` for values;
+  `minDigits` (default 2) sets the numeric area’s minimum width. Longer displayed
+  values expand it; the width setting does not limit the value. Clearing yields `null`.
 - `Input.OTP` uses a string `value` / `defaultValue`, `onValueChange(text)` and
   `onComplete(text)`, not a native change event. `length` defaults to 6 and is
   clamped to 1–32. It supports paste, arrows, Backspace/Delete, `mask`, `separator`,
@@ -661,7 +664,7 @@ current declaration-backed API.
 ## Calendar
 
 `Calendar` displays a month/date grid or a year/month grid using mtone styles.
-It is a date-display component, separate from the native-input `DatePicker`.
+It is a date-display component, separate from the popup `DatePicker`.
 All date values are ISO `YYYY-MM-DD` **strings**, not Dayjs or Date instances.
 Supported years are `0001`–`9999`; year `0000` is invalid. Grid cells overflowing
 these endpoints are empty.

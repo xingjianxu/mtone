@@ -191,7 +191,7 @@ test("supports per-character rendering, sizes and an imperative DOM ref", () => 
       onBlur={blur}
     />,
   );
-  expect(screen.getByRole("slider")).toHaveClass("mt-rate-small");
+  expect(screen.getByRole("slider")).toHaveClass("mt-rate-sm");
   expect(character(2)).toHaveTextContent("3");
   ref.current!.focus();
   expect(screen.getByRole("slider")).toHaveFocus();

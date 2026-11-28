@@ -14,6 +14,7 @@ test.each([
   ["Textarea", mtone.Input.TextArea],
   ["FormField", mtone.Form.Item],
   ["MultiSelect", mtone.Select],
+  ["NumberInput", mtone.Input.Number],
 ] as const)("keeps the canonical component without exporting %s", (removed, replacement) => {
   expect(replacement).toBeTruthy();
   expect(mtone).not.toHaveProperty(removed);

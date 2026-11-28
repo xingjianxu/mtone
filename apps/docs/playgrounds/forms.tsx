@@ -162,6 +162,40 @@ function InputOTPPreview({
 }
 
 export const inputSubPlaygrounds = {
+  number: p(
+    "Input.Number",
+    {
+      initial: n("起始值", 3, 0, 100),
+      step: n("步长", 1, 1, 10),
+      disabled: f("禁用"),
+      max: n("上限", 1000, 1, 100000, true),
+      min: n("下限", 0, -1000, 1, true),
+      minDigits: n("最少位宽", 2, 1, 9, true),
+    },
+    ({ initial, ...props }) => (
+      <M.Input.Number
+        label="成员数"
+        defaultValue={Math.max(props.min, Math.min(props.max, initial))}
+        {...props}
+      />
+    ),
+    {
+      remountOn: ["initial", "min", "max"],
+      code: ({ initial, step, min, max, disabled, minDigits }) =>
+        demoCode(
+          ["Input"],
+          `return <Input.Number${jsxAttrs({
+            label: "成员数",
+            defaultValue: Math.max(min, Math.min(max, initial)),
+            min,
+            max,
+            minDigits: minDigits === 2 ? undefined : minDigits,
+            step: step === 1 ? undefined : step,
+            disabled,
+          })} />;`,
+        ),
+    },
+  ),
   search: p(
     "Input.Search",
     {
@@ -462,6 +496,7 @@ export const formPlaygrounds = {
   RadioGroup: p(
     "RadioGroup",
     {
+      size: c("尺寸", "md", ["sm", "md", "lg"]),
       variant: c("外观", "default", [
         ["default", "单选"],
         ["segmented", "分段"],
@@ -488,12 +523,13 @@ export const formPlaygrounds = {
     ),
     {
       remountOn: ["initial"],
-      code: ({ variant: v, orientation, disabled, animated, initial }) =>
+      code: ({ variant: v, orientation, disabled, animated, initial, size }) =>
         demoCode(
           ["RadioGroup"],
           `return (\n  <RadioGroup${jsxAttrs({
             label: "工作类别",
             variant: v === "default" ? undefined : v,
+            size: size === "md" ? undefined : size,
             orientation: orientation === "horizontal" ? undefined : orientation,
             disabled,
             animated: animated ? undefined : "{false}",
@@ -505,6 +541,7 @@ export const formPlaygrounds = {
   Select: p(
     "Select",
     {
+      size: c("尺寸", "md", ["sm", "md", "lg"]),
       mode: c("选择模式", "single", [
         ["single", "单选"],
         ["multiple", "多选"],
@@ -561,11 +598,12 @@ export const formPlaygrounds = {
       return <M.Select key={mode} mode={mode} {...common} />;
     },
     {
-      code: ({ mode, search, clearable, disabled, required, popupWidth, placeholder }) => {
+      code: ({ mode, search, clearable, disabled, required, popupWidth, placeholder, size }) => {
         const attrs = jsxAttrs({
           label: "工作类别",
           placeholder,
           mode: mode === "single" ? undefined : mode,
+          size: size === "md" ? undefined : size,
           searchable:
             mode === "single"
               ? search === "popup"
@@ -660,83 +698,47 @@ export const formPlaygrounds = {
         ),
     },
   ),
-  NumberInput: p(
-    "NumberInput",
-    {
-      initial: n("起始值", 3, 0, 100),
-      step: n("步长", 1, 1, 10),
-      disabled: f("禁用"),
-      max: n("上限", 12, 1, 100, true),
-      min: n("下限", 0, 0, 1, true),
-    },
-    ({ initial, ...props }) => (
-      <M.NumberInput
-        label="成员数"
-        defaultValue={Math.max(props.min, Math.min(props.max, initial))}
-        {...props}
-      />
-    ),
-    {
-      remountOn: ["initial", "min", "max"],
-      code: ({ initial, step, min, max, disabled }) =>
-        demoCode(
-          ["NumberInput"],
-          `return <NumberInput${jsxAttrs({
-            label: "成员数",
-            defaultValue: Math.max(min, Math.min(max, initial)),
-            min,
-            max,
-            step: step === 1 ? undefined : step,
-            disabled,
-          })} />;`,
-        ),
-    },
-  ),
   DatePicker: p(
     "DatePicker",
     {
+      mode: c("选择方式", "single", [["single", "单选"], ["range", "范围"], ["multiple", "多选"]]),
+      precision: c("粒度", "date", [["date", "日期"], ["week", "周"], ["month", "月"], ["quarter", "季度"], ["year", "年"], ["datetime", "日期时间"]]),
+      confirm: f("确认后提交"),
       clearable: f("可清空", true),
-      disabled: f("禁用"),
-      limit: f("限制日期范围", false, true),
-      weekdays: f("禁用周末", false, true),
+      disabled: f("禁用", false, true),
+      limit: f("限 2026 年 11 月", false, true),
     },
-    ({ limit, weekdays, ...props }) => (
-      <M.DatePicker
-        label="日期"
-        {...props}
-        defaultValue="2026-11-18"
-        min={limit ? "2026-11-01" : undefined}
-        max={limit ? "2026-11-30" : undefined}
-        disabledDate={
-          weekdays
-            ? (date) => [0, 6].includes(new Date(date + "T12:00:00").getDay())
-            : undefined
-        }
-      />
-    ),
+    ({ mode, limit, ...props }) => {
+      const shared = { ...props, panelDate:"2026-11-18", min:limit ? "2026-11-01" : undefined, max:limit ? "2026-11-30" : undefined };
+      return <div style={{maxWidth:380}}>
+        {mode === "range" ? <M.DatePicker {...shared} mode="range" label="日期范围" /> :
+          mode === "multiple" ? <M.DatePicker {...shared} mode="multiple" label="选多个日期" /> :
+            <M.DatePicker {...shared} label="日期" />}
+      </div>;
+    },
     {
-      code: ({ clearable, disabled, limit, weekdays }) =>
-        demoCode(
-          ["DatePicker"],
-          `return <DatePicker${jsxAttrs({
-            label: "日期",
-            defaultValue: "2026-11-18",
-            clearable,
-            disabled,
-            min: limit ? "2026-11-01" : undefined,
-            max: limit ? "2026-11-30" : undefined,
-            disabledDate: weekdays
-              ? '{(d) => [0, 6].includes(new Date(d + "T12:00:00").getDay())}'
-              : undefined,
-          })} />;`,
-        ),
+      remountOn: ["mode","precision"],
+      code: ({mode, precision, confirm, clearable, disabled, limit}) => demoCode(
+        ["DatePicker"],
+        `return <DatePicker${jsxAttrs({
+          label: "日期",
+          mode: mode === "single" ? undefined : mode,
+          precision: precision === "date" ? undefined : precision,
+          confirm: confirm ? true : precision === "datetime" ? "{false}" : undefined,
+          clearable: clearable ? undefined : "{false}",
+          disabled,
+          min: limit ? "2026-11-01" : undefined,
+          max: limit ? "2026-11-30" : undefined,
+          panelDate: "2026-11-18",
+        })} />;`,
+      ),
     },
   ),
   Rate: p(
     "Rate",
     {
       count: n("星标数", 5, 2, 10),
-      size: c("尺寸", "medium", ["small", "medium", "large"]),
+      size: c("尺寸", "md", ["sm", "md", "lg"]),
       allowHalf: f("半颗星", true),
       allowClear: f("可清空", true),
       tooltips: f("悬浮提示", false, true),
@@ -781,7 +783,7 @@ export const formPlaygrounds = {
           `return <Rate${jsxAttrs({
             defaultValue: 3.5,
             count: count === 5 ? undefined : count,
-            size: size === "medium" ? undefined : size,
+            size: size === "md" ? undefined : size,
             allowHalf,
             allowClear: allowClear ? undefined : "{false}",
             tooltips: tooltips ? '{["极差", "较差", "一般", "不错", "满意"]}' : undefined,

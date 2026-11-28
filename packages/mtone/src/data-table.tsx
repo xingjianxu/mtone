@@ -1,3 +1,4 @@
+import { normalizeControlSize } from "./size";
 import * as React from "react";
 import RcTableImport, {
   VirtualTable,
@@ -275,7 +276,7 @@ function DataTableInner<T>(
     loading = false,
     empty,
     locale = {},
-    size = "middle",
+    size = "md",
     bordered = false,
     className,
     style,
@@ -830,7 +831,7 @@ function DataTableInner<T>(
     <div
       className={cn(
         "mt-table-wrap",
-        `mt-table-size-${size}`,
+        `mt-table-size-${normalizeControlSize(size)}`,
         bordered && "mt-table-bordered",
         resolvedClasses.root,
         className,

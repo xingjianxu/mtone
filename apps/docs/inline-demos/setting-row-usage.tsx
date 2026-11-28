@@ -1,5 +1,5 @@
 import React from "react";
-import { NumberInput, Select, SettingRow, Switch } from "../../../packages/mtone/src";
+import { Input, Select, SettingRow, Switch } from "../../../packages/mtone/src";
 
 export default function Demo() {
   const title = React.useId();
@@ -12,7 +12,7 @@ export default function Demo() {
       <SettingRow title="拼写检查" description="输入时标记可能的拼写错误。"
         control={a11y => <Switch {...a11y} defaultChecked />} />
       <SettingRow title="光标上下文行数" description="光标与编辑器边缘之间至少保留的行数。"
-        control={a11y => <NumberInput {...a11y} defaultValue={3} />} />
+        control={a11y => <Input.Number {...a11y} defaultValue={3} />} />
       <SettingRow title="Tab 空格数" description="按下 Tab 时插入指定数量的空格。"
         control={a11y => <Select {...a11y} defaultValue="4" options={[2, 4, 8].map(value => ({
           value: String(value),

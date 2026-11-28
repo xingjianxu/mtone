@@ -33,6 +33,13 @@ export const inputDocSections: readonly DocSection[] = [
     playground: true,
   },
   {
+    id: "input-number",
+    title: "Input.Number · 数字输入",
+    note: "默认给数字留两位的宽度，较长的值会撑开输入区。min 和 max 控制数值范围。",
+    Demo: inputSubPlaygrounds.number,
+    playground: true,
+  },
+  {
     id: "input-form",
     title: "表单集成",
     note: "配合 Form 管理校验状态与提交值。",

@@ -12,7 +12,7 @@ export default function Demo() {
 
   return (
     <div style={stackStyle}>
-      <M.NumberInput
+      <M.Input.Number
         label="每页数量"
         min={1}
         max={100}

@@ -1,3 +1,4 @@
+import { normalizeControlSize, type ControlSize } from "./size";
 import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
 import { Star } from "lucide-react";
@@ -27,7 +28,7 @@ export interface RateProps extends Omit<
   disabled?: boolean;
   keyboard?: boolean;
   autoFocus?: boolean;
-  size?: "small" | "medium" | "large";
+  size?: ControlSize | "small" | "medium" | "large";
   /** Display-only content; do not supply links, inputs or other interactive nodes. */
   character?: React.ReactNode | ((info: RateCharacterInfo) => React.ReactNode);
   tooltips?: readonly string[];
@@ -55,7 +56,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
     disabled = false,
     keyboard = true,
     autoFocus = false,
-    size = "medium",
+    size = "md",
     character,
     tooltips,
     onHoverChange,
@@ -218,7 +219,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
           {...rest}
           ref={setRoot}
           role="slider"
-          className={cn("mt-rate", `mt-rate-${size}`, className)}
+          className={cn("mt-rate", `mt-rate-${normalizeControlSize(size)}`, className)}
           style={style}
           dir={dir}
           tabIndex={disabled ? -1 : tabIndex}
@@ -281,7 +282,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
                     count,
                     disabled,
                   })
-                : (character ?? <Star fill="currentColor" strokeWidth={0} />);
+                : character;
             return (
               <span
                 key={index}
@@ -314,12 +315,20 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
                   commit(allowClear && next === selected ? 0 : next);
                 }}
               >
-                <span className="mt-rate-empty">{content}</span>
+                <span className="mt-rate-empty">
+                  {content ?? (typeof character !== "function" && character == null
+                    ? <Star className="mt-rate-default-star" strokeWidth={1.5} />
+                    : null)}
+                </span>
                 <span
                   className="mt-rate-fill"
                   style={{ width: `${fill * 100}%` }}
                 >
-                  <span className="mt-rate-filled-character">{content}</span>
+                  <span className="mt-rate-filled-character">
+                    {content ?? (typeof character !== "function" && character == null
+                      ? <Star className="mt-rate-default-star" fill="currentColor" strokeWidth={1.5} />
+                      : null)}
+                  </span>
                 </span>
               </span>
             );

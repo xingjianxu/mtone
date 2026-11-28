@@ -17,7 +17,9 @@ describe("documentation", () => {
     const names = Object.keys(M).filter(
       (k) => !nonStandaloneExports.includes(k),
     );
-    expect(componentDocs.filter((d) => !d.packageName).map((d) => d.name).sort()).toEqual(names.sort());
+    expect(M.Input.Number).toBeTypeOf("function");
+    expect(componentDocs.filter((d) => !d.packageName).map((d) => d.name).sort())
+      .toEqual([...names, "Input.Number"].sort());
     expect(componentDocs.filter((d) => d.packageName).map((d) => [d.name,d.packageName])).toEqual([["BlockEditor","@bixlab/mtone-blockeditor"]]);
     expect(M).not.toHaveProperty("BlockEditor");
     expect(docSections.BlockEditor.find((d) => d.id === "formats")?.source).toContain('from "@bixlab/mtone-blockeditor"');

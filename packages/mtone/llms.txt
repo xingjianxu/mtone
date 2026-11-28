@@ -26,7 +26,7 @@ This file describes this package checkout, not necessarily the latest published 
 - Semantic colors select a purpose, not a hue: --mt-selected-bg for selected surfaces, --mt-focus for keyboard focus, --mt-alert-info-bg for an info surface. New role overrides limit changes to that purpose and preserve legacy CSS fallbacks when unset; existing hue presets remain public.
 - Selected surfaces: use --mt-selected-bg and --mt-selected-text together for selected navigation and choice items. Azure defaults are #E9F2FF / #2561AD in light mode and #24384F / #BCD9FF in dark mode. Original still defaults to neutral navigation when not overridden. These are separate from focus and toggle state. Legacy selection names still work as component-scoped overrides.
 - Dialog modal defaults true: outside clicks do not close; false allows outside dismissal. Both retain focus trapping, backdrop and scroll lock. Escape and close button remain available.
-- Use Tag for content labels with optional removal, and Status for a state indicator. BlockEditor is documented separately and belongs to the optional @bixlab/mtone-blockeditor package, not this npm package. Upload requires an application service; examples are not backend persistence. DatePicker uses native browser date UI.
+- Use Tag for content labels with optional removal, and Status for a state indicator. BlockEditor is documented separately and belongs to the optional @bixlab/mtone-blockeditor package, not this npm package. Upload requires an application service; examples are not backend persistence. DatePicker uses a theme-aware calendar popup and date strings; it does not convert time zones.
 - Toast notifications need ToastProvider; useToast exposes add, success, error, info, update, promise and close (verify installed declarations before use).
 - Do not assume the live docs match an older npm package. Type-check generated code and run interaction tests.
 
@@ -703,14 +703,14 @@ export default function Demo() {
 - allowClear: boolean (default: true). 再次点击相同分数或用 Home/Delete/Backspace 清零；false 时交互最低分为一个步长，但允许初始或受控值为 0。
 - disabled: boolean (default: false). 只读展示，禁用点击、悬停预览、键盘与自动聚焦，并移出 Tab 序列。
 - keyboard: boolean (default: true). 方向键增减，Home/End 跳到边界，Delete/Backspace 在允许时清除。false 仅关闭内置快捷键，不影响指针操作或 Tab 聚焦。
-- size: 'small' | 'medium' | 'large' (default: 'medium'). 字符尺寸分别为 16 / 20 / 24px。窄容器中按完整字符换行，不压缩命中区域。
+- size: 'sm' | 'md' | 'lg' (default: 'md'). 字符尺寸分别为 16 / 20 / 24px，仍接受 small / medium / large 别名。窄容器中按完整字符换行，不压缩命中区域。
 - character: React.ReactNode | ((info: RateCharacterInfo) => React.ReactNode). 替换默认实心星形；info 包括从 0 开始的 index、已提交 value、包含悬停的 displayValue、count、disabled。仅放纯展示内容。
 - tooltips: readonly string[]. 按字符顺序对应提示文案，悬停或聚焦时显示，Escape 可关闭；浮层复用本库定位，传送到 portal 并避让视口边缘。当前已选项文案加入 aria-valuetext。半星使用对应整颗字符的文案。
 - onHoverChange: (value: number | undefined) => void. 预览分数改变时触发；离开、取消、失焦或提交后回调 undefined。触屏不产生悬停预览。
 - autoFocus: boolean (default: false). 启用时聚焦根元素（disabled 时不聚焦）。
 - ref: React.Ref<HTMLSpanElement>. 根元素引用，支持 focus()、blur() 和 DOM 测量。
 - dir / tabIndex / onFocus / onBlur / onKeyDown: 原生 span 属性与事件. 支持继承 RTL；消费者 onKeyDown.preventDefault() 可阻止内置快捷键。aria-label、aria-labelledby、aria-valuetext 可自定义。
-- className / style: string / React.CSSProperties. 根元素样式。可设置 --mt-rate-color、--mt-rate-empty-color、--mt-rate-size、--mt-rate-gap；默认填充为 mtone 中性主色，焦点为单层细线。
+- className / style: string / React.CSSProperties. 根元素样式。可设置 --mt-rate-color、--mt-rate-empty-color、--mt-rate-stroke-color、--mt-rate-size、--mt-rate-gap；默认已选及悬停预览为亮黄色，未选星星为中性描边，支持半星。
 - 以单个 slider 控件支持键盘方向键与 0 分/半星调节；同一页面有多个评分控件时建议分别设置 aria-label。
 - 自定义 character 应为纯展示图标或字符，避免嵌入可交互元素；接入表单时通过 value / onChange 绑定。
 
@@ -1256,6 +1256,7 @@ export default function Demo() {
     <Input.Search placeholder="搜索" aria-label="搜索" searchButton="搜索" onSearch={value => console.log(value)} />
     <Input.Password aria-label="密码" autoComplete="new-password" />
     <Input.TextArea aria-label="备注" autoSize={{ minRows: 2, maxRows: 5 }} />
+    <Input.Number label="数量" min={0} max={1000} />
     <Input.OTP aria-label="验证码" length={6} />
   </div>;
 }
@@ -1389,6 +1390,7 @@ export default function Demo() {
 
 - [RadioGroup](https://xingjianxu.github.io/mtone/#/components/RadioGroup): 从一组互斥选项中单选其一，支持传统单选列表与分段按钮两种外观。
 - Import: RadioGroup from @bixlab/mtone
+- size: "sm" | "md" | "lg" (default: "md"). 普通模式调整圆点和文字尺寸，分段模式调整按钮高度；不改变选中行为。
 - label: string. 提供可访问名称。
 - disabled: boolean. 禁用交互。
 - name: string. 表单字段名称。
@@ -1418,6 +1420,7 @@ export default function Demo() {
 
 - [Select](https://xingjianxu.github.io/mtone/#/components/Select): 带下拉浮层的选择器，支持单选、多选、自定义标签、框内/浮层搜索与选项分组。
 - Import: Select from @bixlab/mtone
+- size: "sm" | "md" | "lg" (default: "md"). 触发器高度分别为 28 / 32 / 36px；多选、标签模式可因换行增高。浮层选项随尺寸调整；自定义触发器自行定义尺寸。
 - label: string. 提供可访问名称。
 - disabled: boolean. 禁用交互。
 - name: string. 表单字段名称。
@@ -1501,6 +1504,7 @@ export default function Demo() {
 - onValueChange: (value: number) => void. 值变化回调。
 - min / max: number. 数值下限与上限。
 - step: number. 步进大小。
+- 澄蓝主题以蓝色表示已滑动段和滑块描边；原调主题保留中性色，未滑动轨道保持不变。
 - 仅支持单值调节，暂不支持双滑块区间选择。
 
 ```tsx
@@ -1514,51 +1518,56 @@ export default function Demo() {
 }
 ```
 
-### NumberInput
+### Input.Number
 
-- [NumberInput](https://xingjianxu.github.io/mtone/#/components/NumberInput): 带增减步进按钮的数字输入框，支持范围限制与步长控制。
-- Import: NumberInput from @bixlab/mtone
+- [Input.Number](https://xingjianxu.github.io/mtone/#/components/Input?section=input-number): 带增减步进按钮的数字输入框，支持范围限制、步长控制和随数字内容调宽。
+- Import: Input from @bixlab/mtone
 - label: string. 提供可访问名称。
 - aria-labelledby / aria-describedby: string / string. 转发到实际数字输入框，可关联外部标题和说明。
 - disabled: boolean. 禁用交互。
 - name: string. 表单字段名称。
 - className: string. 附加样式类。
 - value: number | null. 受控值；提供后需在回调中更新。
-- defaultValue: number | null. 非受控初始值。
+- defaultValue: number. 非受控初始值。
 - onValueChange: (value: number | null) => void. 值变化回调。
 - min / max: number. 数值下限与上限。
+- minDigits: number (default: 2). 数字区至少保留多少位数字的宽度；内容更长时自动扩大，不限制数值位数。
 - step: number. 步进大小。
-- 默认外框高度 32px（含边框），增减按钮内嵌在输入框右侧。
-- 内容清空时 value 为 null；设置初始值时 defaultValue 应传入 number。
+- 默认外框高度 32px（含边框），减号与加号分列两侧。
+- 内容清空时 value 为 null；最小值和最大值独立于显示宽度。
 
 ```tsx
-import { NumberInput } from "@bixlab/mtone";
+import { Input } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   return (
-    <NumberInput label="数量" defaultValue={20} min={0} max={100} step={5} />
+    <Input.Number label="数量" defaultValue={20} min={0} max={100} step={5} />
   );
 }
 ```
 
 ### DatePicker
 
-- [DatePicker](https://xingjianxu.github.io/mtone/#/components/DatePicker): 基于浏览器原生日历面板的轻量单日期选择器。
+- [DatePicker](https://xingjianxu.github.io/mtone/#/components/DatePicker): mtone 主题下的浮层日历，支持单选、范围、多选和多种日期粒度。
 - Import: DatePicker from @bixlab/mtone
-- label: string. 提供可访问名称。
-- disabled: boolean. 禁用交互。
-- name: string. 表单字段名称。
-- className: string. 附加样式类。
-- value: string. 受控值；提供后需在回调中更新。
-- defaultValue: string. 非受控初始值。
-- onValueChange: (value: string) => void. 值变化回调。
-- min / max: string. ISO YYYY-MM-DD 日期边界。
-- disabledDate: (date: string) => boolean. 返回 true 的日期在选择后被拒绝。
-- clearable: boolean (default: true). 显示清除按钮。
-- 默认单行高度 32px（可通过 --mt-height 调整），日期值统一采用 YYYY-MM-DD 字符串且不做时区转换。
-- 日历弹层外观与交互由浏览器原生提供；disabledDate 会在选择后拦截非法日期，但不会在原生日历内灰显。
-- 不支持日期区间或时间选择；需要内联月历或自定义日期单元格时请使用 Calendar。
+- mode: "single" | "range" | "multiple" (default: single). 单选、选择起止端点或多选。范围与多选通过日历面板完成。
+- precision: "date" | "week" | "month" | "quarter" | "year" | "datetime" (default: date). 选择的粒度；日期时间精确到分钟。
+- value / defaultValue: string | readonly [string, string] | readonly string[] | null. 受控或初始值。单选为空字符串，范围为空时使用 null，多选为空数组。
+- onValueChange: mode-dependent callback. 用户提交值时调用。范围返回排序后的两个端点，多选返回排序后的数组。
+- min / max: string. 含端点的日历日期边界（YYYY-MM-DD）。周、月、季度和年只要与边界相交即可选中。
+- disabledDate: (date: string, info: { from?: string; precision: DatePickerPrecision }) => boolean. 禁用具体日期或某个粒度的起始日期；范围的第二次选择可读取此前选定的端点。
+- confirm: boolean. 开启后，面板中的选择须按确定才提交。日期时间默认开启。单选文本输入仍可直接提交。
+- presets: readonly DatePickerPreset<T>[]. 快捷选项，值形状与模式一致，可用函数按点击时计算。
+- format / parse: (value: string) => string / (text: string) => string | null. 自定义显示与单选文本解析；回调仍使用标准字符串。
+- cellRender / footer: ((value: string, defaultLabel: ReactNode) => ReactNode) / ReactNode. 自定义单元格内容和附加页脚。
+- panelDate: string. 无选中值时的初始面板日期，默认今天。
+- label / placeholder / name / className: string. 可访问名称、占位文案、表单名称或根样式类。范围与多选用 JSON 序列化提交。
+- clearable / disabled / readOnly: boolean. 清除按钮默认启用；禁用继承 Fieldset，只读不提交变更。
+- size / status / placement: "sm" | "md" | "lg" / "error" | "warning" / "top" | "bottom". 默认中号 32px，支持校验色和浮层方向。
+- 日期为 YYYY-MM-DD。周、月、季度和年使用该周期的开始日期（周从周一开始）。日期时间使用 YYYY-MM-DDTHH:mm，不做时区转换。
+- 支持方向键、Home/End、PageUp/PageDown 浏览，Enter/空格选择，Esc 关闭面板；单选可以直接键入显示格式。
+- 范围是完整的起止对，使用同一面板依次选择两个端点；不包含半开区间、秒级时间或非公历支持。
 
 ```tsx
 import { DatePicker } from "@bixlab/mtone";
@@ -1566,7 +1575,12 @@ import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   return (
-    <DatePicker label="完成日期" defaultValue="2026-11-15" min="2026-01-01" max="2026-12-31" />
+    <div style={{ display: "grid", gap: 12, maxWidth: 360 }}>
+      <DatePicker label="交付日期" defaultValue="2026-11-18" />
+      <DatePicker mode="range" label="项目周期" confirm
+        presets={[{ label: "11 月", value: ["2026-11-01", "2026-11-30"] }]} />
+      <DatePicker precision="datetime" label="预约时间" />
+    </div>
   );
 }
 ```
@@ -1606,7 +1620,7 @@ export default function Demo() {
 ### SettingRow
 
 - [SettingRow](https://xingjianxu.github.io/mtone/#/components/SettingRow): 设置项行布局：左侧呈现标题、快捷键与说明文字，右侧对齐任意设置控件。
-- Import: SettingRow, Switch, NumberInput, Select from @bixlab/mtone
+- Import: SettingRow, Switch, Input, Select from @bixlab/mtone
 - title: ReactNode. 设置标题，作为控件可访问名称的来源。
 - description: ReactNode. 标题下方的可选说明。
 - shortcut: ReactNode. 标题旁的可选快捷键提示，只展示、不注册快捷键。
@@ -1616,7 +1630,7 @@ export default function Demo() {
 
 ```tsx
 import React from "react";
-import { NumberInput, Select, SettingRow, Switch } from "@bixlab/mtone";
+import { Input, Select, SettingRow, Switch } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
@@ -1630,7 +1644,7 @@ export default function Demo() {
       <SettingRow title="拼写检查" description="输入时标记可能的拼写错误。"
         control={a11y => <Switch {...a11y} defaultChecked />} />
       <SettingRow title="光标上下文行数" description="光标与编辑器边缘之间至少保留的行数。"
-        control={a11y => <NumberInput {...a11y} defaultValue={3} />} />
+        control={a11y => <Input.Number {...a11y} defaultValue={3} />} />
       <SettingRow title="Tab 空格数" description="按下 Tab 时插入指定数量的空格。"
         control={a11y => <Select {...a11y} defaultValue="4" options={[2, 4, 8].map(value => ({
           value: String(value),
@@ -1645,7 +1659,7 @@ export default function Demo() {
 ### SettingsDialog
 
 - [SettingsDialog](https://xingjianxu.github.io/mtone/#/components/SettingsDialog): 带左侧分类导航与关键词检索的设置对话框，支持快速搜索并定位到目标设置项。
-- Import: SettingsDialog, SettingRow, Button, Switch, NumberInput, Select from @bixlab/mtone
+- Import: SettingsDialog, SettingRow, Button, Switch, Input, Select from @bixlab/mtone
 - categories: readonly SettingsDialogCategory[]. 依次传入各分类的唯一 value、label、可选 icon 和 content。
 - value / defaultValue: string. 受控或非受控的当前分类；未提供或找不到对应分类时使用第一项。
 - onValueChange: (value: string) => void. 请求切换到另一分类时触发。
@@ -1660,7 +1674,7 @@ export default function Demo() {
 import React from "react";
 import {
   Button,
-  NumberInput,
+  Input,
   Select,
   SettingRow,
   SettingsDialog,
@@ -1737,7 +1751,7 @@ export default function Demo() {
               <SettingRow
                 id="settings-context"
                 title="光标上下文行数"
-                control={(props) => <NumberInput {...props} defaultValue={3} />}
+                control={(props) => <Input.Number {...props} defaultValue={3} />}
               />
               <SettingRow
                 id="settings-spaces"
@@ -2446,7 +2460,7 @@ export default function Demo() {
 - children: ReactNode. 水平分隔线的标题，支持文字和图标；垂直模式忽略。
 - titlePlacement: "start" | "center" | "end" (default: "center"). 标题的逻辑位置，支持 RTL。
 - variant: "solid" | "dashed" | "dotted" (default: "solid"). 线型。
-- size: "small" | "medium" | "large" (default: "medium"). 水平上下间距分别为 8、12、20px，不影响垂直模式。
+- size: "sm" | "md" | "lg" (default: "md"). 水平上下间距分别为 8、12、20px，不影响垂直模式；仍接受 small / medium / large 别名。
 - plain: boolean (default: false). 标题使用普通字重和次要文字色。
 - titleClassName / titleStyle: string / CSSProperties. 标题样式。
 - className / style / ref: DOM 属性 / CSSProperties / Ref<HTMLHRElement | HTMLDivElement>. 根元素属性与引用，无标题为 hr，有标题为 div。
@@ -2640,6 +2654,7 @@ export default function Demo() {
 
 - [DataTable](https://xingjianxu.github.io/mtone/#/components/DataTable): 全功能数据表格，支持多列排序、树形与自定义筛选、行选择、树形展开、固定列、汇总行与虚拟滚动。
 - Import: DataTable from @bixlab/mtone
+- size: "sm" | "md" | "lg" (default: "md"). 单元格内边距依次为 5px 8px、8px 12px、12px 16px；仍接受 small / middle / medium / large 别名。
 - data / dataSource: T[] (default: []). 数据源，dataSource 优先；保留旧 data 用法。
 - columns / children: DataTableColumn<T>[] / ReactNode. 列定义或 DataTable.Column / DataTable.ColumnGroup JSX。列支持嵌套 dataIndex、children 分组、render、width/minWidth、align、hidden、responsive、ellipsis、fixed、rowScope、shouldCellUpdate 和 onCell/onHeaderCell。
 - rowKey: string | ((record: T) => React.Key) (default: key). 稳定且唯一的行键，保留数字键类型。

@@ -1,9 +1,10 @@
+import { normalizeControlSize, type ControlSize } from "./size";
 import * as React from "react";
 
 export interface DividerProps extends React.HTMLAttributes<HTMLElement> {
   orientation?: "horizontal" | "vertical";
   variant?: "solid" | "dashed" | "dotted";
-  size?: "small" | "medium" | "large";
+  size?: ControlSize | "small" | "medium" | "large";
   titlePlacement?: "start" | "center" | "end";
   plain?: boolean;
   titleClassName?: string;
@@ -18,7 +19,7 @@ export const Divider = React.forwardRef<
   {
     orientation = "horizontal",
     variant = "solid",
-    size = "medium",
+    size = "md",
     titlePlacement = "center",
     plain = false,
     children,
@@ -41,7 +42,7 @@ export const Divider = React.forwardRef<
       .join(" "),
     "data-orientation": orientation,
     "data-variant": variant,
-    "data-size": size,
+    "data-size": normalizeControlSize(size),
     "data-placement": titlePlacement,
     "data-plain": plain,
   } as const;

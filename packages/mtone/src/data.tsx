@@ -1,8 +1,8 @@
-import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
 import { Button, cn, useMtone } from "./basic";
 import { ChevronDown, ChevronRight, Upload as UploadIcon } from "lucide-react";
 import { PaginationControls } from "./pagination-controls";
+import { useFieldsetDisabled } from "./fieldset-context";
 
 export type PaginationProps = {
   total: number;
@@ -47,87 +47,8 @@ export { getTreeNodeInfo, moveTreeItem } from "./tree-model";
 export type { TreeNodeLocation } from "./tree-model";
 export type { TreeProps, TreeItem, TreeKey, TreeNode, TreeRef, TreeNodeInfo, TreeAction, TreeCheckedKeys, TreeDropInfo } from "./tree";
 
-export type DatePickerProps = {
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (value: string) => void;
-  min?: string;
-  max?: string;
-  disabledDate?: (date: string) => boolean;
-  disabled?: boolean;
-  label?: string;
-  clearable?: boolean;
-  className?: string;
-  name?: string;
-};
-/** Native single-date calendar. Calendar presentation/keyboard follow the browser; custom disabledDate is enforced on selection rather than drawn in the native calendar. Values are ISO YYYY-MM-DD. */
-export function DatePicker({
-  value,
-  defaultValue = "",
-  onValueChange,
-  min,
-  max,
-  disabledDate,
-  disabled,
-  label,
-  clearable = true,
-  className,
-  name,
-}: DatePickerProps) {
-  disabled = useFieldsetDisabled(disabled);
-  const zh = useMtone().locale === "zh";
-  const [local, setLocal] = React.useState(defaultValue);
-  const [error, setError] = React.useState(false);
-  const current = value ?? local;
-  const id = React.useId();
-  const change = (next: string) => {
-    const valid =
-      !next ||
-      (/^\d{4}-\d{2}-\d{2}$/.test(next) &&
-        (!min || next >= min) &&
-        (!max || next <= max) &&
-        !disabledDate?.(next));
-    setError(!valid);
-    if (valid) {
-      setLocal(next);
-      onValueChange?.(next);
-    }
-  };
-  return (
-    <div className={cn("mt-date-picker", className)}>
-      <span className="mt-date-field">
-      <input
-        className="mt-input"
-        type="date"
-        name={name}
-        value={current}
-        min={min}
-        max={max}
-        disabled={disabled}
-        aria-label={label ?? (zh ? "选择日期" : "Choose date")}
-        aria-invalid={error || undefined}
-        aria-describedby={error ? id : undefined}
-        onChange={(e) => change(e.target.value)}
-      />
-      </span>
-      {clearable && current && (
-        <Button
-          variant="ghost"
-          disabled={disabled}
-          aria-label={zh ? "清除日期" : "Clear date"}
-          onClick={() => change("")}
-        >
-          ×
-        </Button>
-      )}
-      {error && (
-        <span id={id} role="alert" className="mt-error">
-          {zh ? "此日期不可选" : "This date is unavailable"}
-        </span>
-      )}
-    </div>
-  );
-}
+export { DatePicker } from "./date-picker";
+export type { DatePickerCommonProps, DatePickerPrecision, DatePickerPreset, DatePickerProps, DatePickerRange } from "./date-picker";
 
 export type UploadContext = {
   signal: AbortSignal;

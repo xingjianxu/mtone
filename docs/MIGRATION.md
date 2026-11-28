@@ -1,5 +1,11 @@
 # Unreleased
 
+## Input.Number
+
+Import `Input` and use `<Input.Number />` instead of the former `NumberInput` export.
+Use `InputNumberProps` for the type. The numeric field now fits its content and
+`minDigits` sets its minimum width (default 2).
+
 ## TagToggleGroup
 
 Use `TagToggleGroup`, `TagToggleGroupProps`, and `TagToggleGroupOption` in place

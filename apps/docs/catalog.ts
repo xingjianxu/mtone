@@ -24,7 +24,7 @@ const taxonomy = {
     "Tabs", "Breadcrumb", "Pagination", "TableOfContents",
   ],
   "表单输入": [
-    "Input", "NumberInput", "AutoComplete", "MentionInput",
+    "Input", "Input.Number", "AutoComplete", "MentionInput",
     "Select", "TreeSelect", "Cascader", "CascaderPanel", "Transfer",
     "Checkbox", "RadioGroup", "Switch", "TagToggleGroup", "CheckCard",
     "Slider", "Rate", "DatePicker", "Upload",
@@ -1672,9 +1672,9 @@ export default function Demo() {
     },
     {
       "name": "size",
-      "type": "'small' | 'medium' | 'large'",
-      "default": "'medium'",
-      "description": "字符尺寸分别为 16 / 20 / 24px。窄容器中按完整字符换行，不压缩命中区域。"
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "'md'",
+      "description": "字符尺寸分别为 16 / 20 / 24px，仍接受 small / medium / large 别名。窄容器中按完整字符换行，不压缩命中区域。"
     },
     {
       "name": "character",
@@ -1710,7 +1710,7 @@ export default function Demo() {
     {
       "name": "className / style",
       "type": "string / React.CSSProperties",
-      "description": "根元素样式。可设置 --mt-rate-color、--mt-rate-empty-color、--mt-rate-size、--mt-rate-gap；默认填充为 mtone 中性主色，焦点为单层细线。"
+      "description": "根元素样式。可设置 --mt-rate-color、--mt-rate-empty-color、--mt-rate-stroke-color、--mt-rate-size、--mt-rate-gap；默认已选及悬停预览为亮黄色，未选星星为中性描边，支持半星。"
     }
   ],
   "notes": [
@@ -2586,7 +2586,7 @@ export default function Demo() {
   "importNames": [
     "Input"
   ],
-  "code": "import { Input } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return <div style={{ display: \"grid\", gap: 12 }}>\n    <Input placeholder=\"标题\" aria-label=\"标题\" allowClear showCount maxLength={40} />\n    <Input.Search placeholder=\"搜索\" aria-label=\"搜索\" searchButton=\"搜索\" onSearch={value => console.log(value)} />\n    <Input.Password aria-label=\"密码\" autoComplete=\"new-password\" />\n    <Input.TextArea aria-label=\"备注\" autoSize={{ minRows: 2, maxRows: 5 }} />\n    <Input.OTP aria-label=\"验证码\" length={6} />\n  </div>;\n}",
+  "code": "import { Input } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return <div style={{ display: \"grid\", gap: 12 }}>\n    <Input placeholder=\"标题\" aria-label=\"标题\" allowClear showCount maxLength={40} />\n    <Input.Search placeholder=\"搜索\" aria-label=\"搜索\" searchButton=\"搜索\" onSearch={value => console.log(value)} />\n    <Input.Password aria-label=\"密码\" autoComplete=\"new-password\" />\n    <Input.TextArea aria-label=\"备注\" autoSize={{ minRows: 2, maxRows: 5 }} />\n    <Input.Number label=\"数量\" min={0} max={1000} />\n    <Input.OTP aria-label=\"验证码\" length={6} />\n  </div>;\n}",
   "props": [
     {
       "name": "value / defaultValue",
@@ -3002,6 +3002,7 @@ export default function Demo() {
     importNames: ["RadioGroup"],
     code: 'import { RadioGroup } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <RadioGroup label="显示方式" defaultValue="list" options={[{value:"list",label:"列表"},{value:"table",label:"表格"}]} />\n  );\n}',
     props: [
+      { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "普通模式调整圆点和文字尺寸，分段模式调整按钮高度；不改变选中行为。" },
       {
         name: "label",
         type: "string",
@@ -3072,6 +3073,7 @@ export default function Demo() {
     importNames: ["Select"],
     code: 'import { Select } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const options = [{value:"design",label:"设计"},{value:"code",label:"开发"}];\n  return (\n    <>\n      <Select label="类别" placeholder="选择类别" options={options} />\n      <Select label="分类" searchable clearable defaultValue="design" options={options} />\n      <Select label="切换分类" searchable="popup" popupTitle="分类" options={options} />\n      <Select mode="multiple" label="标签" clearable defaultValue={["design"]} options={options} />\n    </>\n  );\n}',
     props: [
+      { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "触发器高度分别为 28 / 32 / 36px；多选、标签模式可因换行增高。浮层选项随尺寸调整；自定义触发器自行定义尺寸。" },
       {
         name: "label",
         type: "string",
@@ -3231,14 +3233,17 @@ export default function Demo() {
       },
     ],
     notes: [
+      "澄蓝主题以蓝色表示已滑动段和滑块描边；原调主题保留中性色，未滑动轨道保持不变。",
       "仅支持单值调节，暂不支持双滑块区间选择。",
     ],
   },
   {
-    name: "NumberInput",
-    description: "带增减步进按钮的数字输入框，支持范围限制与步长控制。",
-    importNames: ["NumberInput"],
-    code: 'import { NumberInput } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <NumberInput label="数量" defaultValue={20} min={0} max={100} step={5} />\n  );\n}',
+    name: "Input.Number",
+    sidebarParent: "Input",
+    sidebarSection: "input-number",
+    description: "带增减步进按钮的数字输入框，支持范围限制、步长控制和随数字内容调宽。",
+    importNames: ["Input"],
+    code: 'import { Input } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Input.Number label="数量" defaultValue={20} min={0} max={100} step={5} />\n  );\n}',
     props: [
       {
         name: "label",
@@ -3272,7 +3277,7 @@ export default function Demo() {
       },
       {
         name: "defaultValue",
-        type: "number | null",
+        type: "number",
         description: "非受控初始值。",
       },
       {
@@ -3286,78 +3291,59 @@ export default function Demo() {
         description: "数值下限与上限。",
       },
       {
+        name: "minDigits",
+        type: "number",
+        default: "2",
+        description: "数字区至少保留多少位数字的宽度；内容更长时自动扩大，不限制数值位数。",
+      },
+      {
         name: "step",
         type: "number",
         description: "步进大小。",
       },
     ],
     notes: [
-      "默认外框高度 32px（含边框），增减按钮内嵌在输入框右侧。",
-      "内容清空时 value 为 null；设置初始值时 defaultValue 应传入 number。",
+      "默认外框高度 32px（含边框），减号与加号分列两侧。",
+      "内容清空时 value 为 null；最小值和最大值独立于显示宽度。",
     ],
   },
   {
     name: "DatePicker",
-    description: "基于浏览器原生日历面板的轻量单日期选择器。",
+    description: "mtone 主题下的浮层日历，支持单选、范围、多选和多种日期粒度。",
     importNames: ["DatePicker"],
-    code: 'import { DatePicker } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <DatePicker label="完成日期" defaultValue="2026-11-15" min="2026-01-01" max="2026-12-31" />\n  );\n}',
+    code: `import { DatePicker } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return (
+    <div style={{ display: "grid", gap: 12, maxWidth: 360 }}>
+      <DatePicker label="交付日期" defaultValue="2026-11-18" />
+      <DatePicker mode="range" label="项目周期" confirm
+        presets={[{ label: "11 月", value: ["2026-11-01", "2026-11-30"] }]} />
+      <DatePicker precision="datetime" label="预约时间" />
+    </div>
+  );
+}`,
     props: [
-      {
-        name: "label",
-        type: "string",
-        description: "提供可访问名称。",
-      },
-      {
-        name: "disabled",
-        type: "boolean",
-        description: "禁用交互。",
-      },
-      {
-        name: "name",
-        type: "string",
-        description: "表单字段名称。",
-      },
-      {
-        name: "className",
-        type: "string",
-        description: "附加样式类。",
-      },
-      {
-        name: "value",
-        type: "string",
-        description: "受控值；提供后需在回调中更新。",
-      },
-      {
-        name: "defaultValue",
-        type: "string",
-        description: "非受控初始值。",
-      },
-      {
-        name: "onValueChange",
-        type: "(value: string) => void",
-        description: "值变化回调。",
-      },
-      {
-        name: "min / max",
-        type: "string",
-        description: "ISO YYYY-MM-DD 日期边界。",
-      },
-      {
-        name: "disabledDate",
-        type: "(date: string) => boolean",
-        description: "返回 true 的日期在选择后被拒绝。",
-      },
-      {
-        name: "clearable",
-        type: "boolean",
-        description: "显示清除按钮。",
-        default: "true",
-      },
+      { name: "mode", type: '"single" | "range" | "multiple"', default: "single", description: "单选、选择起止端点或多选。范围与多选通过日历面板完成。" },
+      { name: "precision", type: '"date" | "week" | "month" | "quarter" | "year" | "datetime"', default: "date", description: "选择的粒度；日期时间精确到分钟。" },
+      { name: "value / defaultValue", type: "string | readonly [string, string] | readonly string[] | null", description: "受控或初始值。单选为空字符串，范围为空时使用 null，多选为空数组。" },
+      { name: "onValueChange", type: "mode-dependent callback", description: "用户提交值时调用。范围返回排序后的两个端点，多选返回排序后的数组。" },
+      { name: "min / max", type: "string", description: "含端点的日历日期边界（YYYY-MM-DD）。周、月、季度和年只要与边界相交即可选中。" },
+      { name: "disabledDate", type: "(date: string, info: { from?: string; precision: DatePickerPrecision }) => boolean", description: "禁用具体日期或某个粒度的起始日期；范围的第二次选择可读取此前选定的端点。" },
+      { name: "confirm", type: "boolean", description: "开启后，面板中的选择须按确定才提交。日期时间默认开启。单选文本输入仍可直接提交。" },
+      { name: "presets", type: "readonly DatePickerPreset<T>[]", description: "快捷选项，值形状与模式一致，可用函数按点击时计算。" },
+      { name: "format / parse", type: "(value: string) => string / (text: string) => string | null", description: "自定义显示与单选文本解析；回调仍使用标准字符串。" },
+      { name: "cellRender / footer", type: "((value: string, defaultLabel: ReactNode) => ReactNode) / ReactNode", description: "自定义单元格内容和附加页脚。" },
+      { name: "panelDate", type: "string", description: "无选中值时的初始面板日期，默认今天。" },
+      { name: "label / placeholder / name / className", type: "string", description: "可访问名称、占位文案、表单名称或根样式类。范围与多选用 JSON 序列化提交。" },
+      { name: "clearable / disabled / readOnly", type: "boolean", description: "清除按钮默认启用；禁用继承 Fieldset，只读不提交变更。" },
+      { name: "size / status / placement", type: '"sm" | "md" | "lg" / "error" | "warning" / "top" | "bottom"', description: "默认中号 32px，支持校验色和浮层方向。" },
     ],
     notes: [
-      "默认单行高度 32px（可通过 --mt-height 调整），日期值统一采用 YYYY-MM-DD 字符串且不做时区转换。",
-      "日历弹层外观与交互由浏览器原生提供；disabledDate 会在选择后拦截非法日期，但不会在原生日历内灰显。",
-      "不支持日期区间或时间选择；需要内联月历或自定义日期单元格时请使用 Calendar。",
+      "日期为 YYYY-MM-DD。周、月、季度和年使用该周期的开始日期（周从周一开始）。日期时间使用 YYYY-MM-DDTHH:mm，不做时区转换。",
+      "支持方向键、Home/End、PageUp/PageDown 浏览，Enter/空格选择，Esc 关闭面板；单选可以直接键入显示格式。",
+      "范围是完整的起止对，使用同一面板依次选择两个端点；不包含半开区间、秒级时间或非公历支持。",
     ],
   },
   {
@@ -3440,8 +3426,8 @@ export default function Demo() {
   {
     name: "SettingRow",
     description: "设置项行布局：左侧呈现标题、快捷键与说明文字，右侧对齐任意设置控件。",
-    importNames: ["SettingRow", "Switch", "NumberInput", "Select"],
-    code: "import React from \"react\";\nimport { NumberInput, Select, SettingRow, Switch } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const title = React.useId();\n  return <div style={{ width: \"100%\", maxWidth: 640 }}>\n    <h3 id={title} style={{ margin: \"0 0 12px\" }}>编辑器设置</h3>\n    <SettingRow.Group aria-labelledby={title}>\n      <SettingRow title=\"只读模式\" shortcut=\"Ctrl+Shift+G\"\n        description=\"打开后锁定编辑器，仍可搜索内容。\"\n        control={a11y => <Switch {...a11y} />} />\n      <SettingRow title=\"拼写检查\" description=\"输入时标记可能的拼写错误。\"\n        control={a11y => <Switch {...a11y} defaultChecked />} />\n      <SettingRow title=\"光标上下文行数\" description=\"光标与编辑器边缘之间至少保留的行数。\"\n        control={a11y => <NumberInput {...a11y} defaultValue={3} />} />\n      <SettingRow title=\"Tab 空格数\" description=\"按下 Tab 时插入指定数量的空格。\"\n        control={a11y => <Select {...a11y} defaultValue=\"4\" options={[2, 4, 8].map(value => ({\n          value: String(value),\n          label: `${value} 个空格`,\n        }))} />} />\n    </SettingRow.Group>\n  </div>;\n}\n",
+    importNames: ["SettingRow", "Switch", "Input", "Select"],
+    code: "import React from \"react\";\nimport { Input, Select, SettingRow, Switch } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const title = React.useId();\n  return <div style={{ width: \"100%\", maxWidth: 640 }}>\n    <h3 id={title} style={{ margin: \"0 0 12px\" }}>编辑器设置</h3>\n    <SettingRow.Group aria-labelledby={title}>\n      <SettingRow title=\"只读模式\" shortcut=\"Ctrl+Shift+G\"\n        description=\"打开后锁定编辑器，仍可搜索内容。\"\n        control={a11y => <Switch {...a11y} />} />\n      <SettingRow title=\"拼写检查\" description=\"输入时标记可能的拼写错误。\"\n        control={a11y => <Switch {...a11y} defaultChecked />} />\n      <SettingRow title=\"光标上下文行数\" description=\"光标与编辑器边缘之间至少保留的行数。\"\n        control={a11y => <Input.Number {...a11y} defaultValue={3} />} />\n      <SettingRow title=\"Tab 空格数\" description=\"按下 Tab 时插入指定数量的空格。\"\n        control={a11y => <Select {...a11y} defaultValue=\"4\" options={[2, 4, 8].map(value => ({\n          value: String(value),\n          label: `${value} 个空格`,\n        }))} />} />\n    </SettingRow.Group>\n  </div>;\n}\n",
     props: [
       { name: "title", type: "ReactNode", description: "设置标题，作为控件可访问名称的来源。" },
       { name: "description", type: "ReactNode", description: "标题下方的可选说明。" },
@@ -3456,8 +3442,8 @@ export default function Demo() {
   {
     name: "SettingsDialog",
     description: "带左侧分类导航与关键词检索的设置对话框，支持快速搜索并定位到目标设置项。",
-    importNames: ["SettingsDialog", "SettingRow", "Button", "Switch", "NumberInput", "Select"],
-    code: "import React from \"react\";\nimport {\n  Button,\n  NumberInput,\n  Select,\n  SettingRow,\n  SettingsDialog,\n  Switch,\n  type SettingsDialogSearchEntry,\n} from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nconst searchIndex = [\n  {\n    category: \"general\",\n    id: \"settings-auto-save\",\n    label: \"自动保存\",\n    keywords: [\"草稿\", \"autosave\"],\n  },\n  {\n    category: \"general\",\n    id: \"settings-notifications\",\n    label: \"通知\",\n    keywords: [\"提醒\"],\n  },\n  {\n    category: \"editor\",\n    id: \"settings-context\",\n    label: \"光标上下文行数\",\n    keywords: [\"光标\", \"cursor\"],\n  },\n  {\n    category: \"editor\",\n    id: \"settings-spaces\",\n    label: \"Tab 空格数\",\n    keywords: [\"缩进\", \"indent\"],\n  },\n  {\n    category: \"privacy\",\n    id: \"settings-analytics\",\n    label: \"使用情况统计\",\n    keywords: [\"匿名\", \"analytics\"],\n  },\n] satisfies readonly SettingsDialogSearchEntry[];\n\nexport default function Demo() {\n  return (\n    <SettingsDialog\n      title=\"应用设置\"\n      trigger={<Button>打开设置</Button>}\n      searchIndex={searchIndex}\n      categories={[\n        {\n          value: \"general\",\n          label: \"常规\",\n          content: (\n            <SettingRow.Group aria-label=\"常规设置\">\n              <SettingRow\n                id=\"settings-auto-save\"\n                title=\"自动保存\"\n                description=\"编辑时自动保存草稿。\"\n                control={(props) => <Switch {...props} defaultChecked />}\n              />\n              <SettingRow\n                id=\"settings-notifications\"\n                title=\"通知\"\n                description=\"在任务完成时发送提醒。\"\n                control={(props) => <Switch {...props} />}\n              />\n            </SettingRow.Group>\n          ),\n        },\n        {\n          value: \"editor\",\n          label: \"编辑器\",\n          content: (\n            <SettingRow.Group aria-label=\"编辑器设置\">\n              <SettingRow\n                id=\"settings-context\"\n                title=\"光标上下文行数\"\n                control={(props) => <NumberInput {...props} defaultValue={3} />}\n              />\n              <SettingRow\n                id=\"settings-spaces\"\n                title=\"Tab 空格数\"\n                control={(props) => (\n                  <Select\n                    {...props}\n                    defaultValue=\"4\"\n                    options={[2, 4, 8].map((value) => ({\n                      value: String(value),\n                      label: `${value} 个空格`,\n                    }))}\n                  />\n                )}\n              />\n            </SettingRow.Group>\n          ),\n        },\n        {\n          value: \"privacy\",\n          label: \"隐私\",\n          content: (\n            <SettingRow\n              id=\"settings-analytics\"\n              title=\"使用情况统计\"\n              description=\"发送匿名使用数据。\"\n              control={(props) => <Switch {...props} />}\n            />\n          ),\n        },\n      ]}\n    />\n  );\n}\n",
+    importNames: ["SettingsDialog", "SettingRow", "Button", "Switch", "Input", "Select"],
+    code: "import React from \"react\";\nimport {\n  Button,\n  Input,\n  Select,\n  SettingRow,\n  SettingsDialog,\n  Switch,\n  type SettingsDialogSearchEntry,\n} from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nconst searchIndex = [\n  {\n    category: \"general\",\n    id: \"settings-auto-save\",\n    label: \"自动保存\",\n    keywords: [\"草稿\", \"autosave\"],\n  },\n  {\n    category: \"general\",\n    id: \"settings-notifications\",\n    label: \"通知\",\n    keywords: [\"提醒\"],\n  },\n  {\n    category: \"editor\",\n    id: \"settings-context\",\n    label: \"光标上下文行数\",\n    keywords: [\"光标\", \"cursor\"],\n  },\n  {\n    category: \"editor\",\n    id: \"settings-spaces\",\n    label: \"Tab 空格数\",\n    keywords: [\"缩进\", \"indent\"],\n  },\n  {\n    category: \"privacy\",\n    id: \"settings-analytics\",\n    label: \"使用情况统计\",\n    keywords: [\"匿名\", \"analytics\"],\n  },\n] satisfies readonly SettingsDialogSearchEntry[];\n\nexport default function Demo() {\n  return (\n    <SettingsDialog\n      title=\"应用设置\"\n      trigger={<Button>打开设置</Button>}\n      searchIndex={searchIndex}\n      categories={[\n        {\n          value: \"general\",\n          label: \"常规\",\n          content: (\n            <SettingRow.Group aria-label=\"常规设置\">\n              <SettingRow\n                id=\"settings-auto-save\"\n                title=\"自动保存\"\n                description=\"编辑时自动保存草稿。\"\n                control={(props) => <Switch {...props} defaultChecked />}\n              />\n              <SettingRow\n                id=\"settings-notifications\"\n                title=\"通知\"\n                description=\"在任务完成时发送提醒。\"\n                control={(props) => <Switch {...props} />}\n              />\n            </SettingRow.Group>\n          ),\n        },\n        {\n          value: \"editor\",\n          label: \"编辑器\",\n          content: (\n            <SettingRow.Group aria-label=\"编辑器设置\">\n              <SettingRow\n                id=\"settings-context\"\n                title=\"光标上下文行数\"\n                control={(props) => <Input.Number {...props} defaultValue={3} />}\n              />\n              <SettingRow\n                id=\"settings-spaces\"\n                title=\"Tab 空格数\"\n                control={(props) => (\n                  <Select\n                    {...props}\n                    defaultValue=\"4\"\n                    options={[2, 4, 8].map((value) => ({\n                      value: String(value),\n                      label: `${value} 个空格`,\n                    }))}\n                  />\n                )}\n              />\n            </SettingRow.Group>\n          ),\n        },\n        {\n          value: \"privacy\",\n          label: \"隐私\",\n          content: (\n            <SettingRow\n              id=\"settings-analytics\"\n              title=\"使用情况统计\"\n              description=\"发送匿名使用数据。\"\n              control={(props) => <Switch {...props} />}\n            />\n          ),\n        },\n      ]}\n    />\n  );\n}\n",
     props: [
       { name: "categories", type: "readonly SettingsDialogCategory[]", description: "依次传入各分类的唯一 value、label、可选 icon 和 content。" },
       { name: "value / defaultValue", type: "string", description: "受控或非受控的当前分类；未提供或找不到对应分类时使用第一项。" },
@@ -4842,9 +4828,9 @@ export default function Demo() {
       },
       {
         name: "size",
-        type: '"small" | "medium" | "large"',
-        default: '"medium"',
-        description: "水平上下间距分别为 8、12、20px，不影响垂直模式。",
+        type: '"sm" | "md" | "lg"',
+        default: '"md"',
+        description: "水平上下间距分别为 8、12、20px，不影响垂直模式；仍接受 small / medium / large 别名。",
       },
       {
         name: "plain",
@@ -5068,6 +5054,7 @@ export default function Demo() {
     importNames: ["DataTable"],
     code: 'import { DataTable } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <DataTable dataSource={[{key:1,title:"设计规范",score:90},{key:2,title:"研究笔记",score:75}]} columns={[{key:"title",title:"标题",dataIndex:"title"},{key:"score",title:"完成度",dataIndex:"score",sorter:(a,b)=>a.score-b.score}]} rowSelection={{}} pagination={{defaultPageSize:10}} />;\n}',
     props: [
+      { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "单元格内边距依次为 5px 8px、8px 12px、12px 16px；仍接受 small / middle / medium / large 别名。" },
       {
         name: "data / dataSource",
         type: "T[]",

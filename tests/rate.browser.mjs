@@ -37,8 +37,14 @@ try {
       const character = (root, index) =>
         root.locator(".mt-rate-character").nth(index);
       await expect(basic).toHaveAttribute("aria-valuenow", "2.5");
+      const half = character(basic, 2);
+      await expect(half).toHaveAttribute("data-fill", "0.5");
+      await expect(half.locator(".mt-rate-fill svg")).toHaveCSS("fill", "rgb(255, 189, 0)");
+      await expect(half.locator(".mt-rate-empty svg")).toHaveCSS("fill", "none");
       await character(basic, 3).hover({ position: { x: 3, y: 10 } });
       await expect(basic).toHaveAttribute("data-preview", "3.5");
+      await expect(character(basic, 3)).toHaveAttribute("data-fill", "0.5");
+      await expect(character(basic, 3).locator(".mt-rate-fill svg")).toHaveCSS("fill", "rgb(255, 189, 0)");
       await expect(page.getByRole("tooltip")).toHaveText("Great");
       const topHint = await page.getByRole("tooltip").boundingBox();
       assert(topHint && topHint.y >= 0, "top tooltip must flip into viewport");

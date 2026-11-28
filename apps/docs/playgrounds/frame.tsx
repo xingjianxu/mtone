@@ -2,7 +2,6 @@ import { useId, useState, type ReactNode } from "react";
 import {
   Button,
   Input,
-  NumberInput,
   Select,
   Switch,
 } from "../../../packages/mtone/src";
@@ -156,7 +155,7 @@ function Control({
     <div className="docs-playground-control">
       <span id={id}>{field.label}</span>
       {typeof value === "number" ? (
-        <NumberInput
+        <Input.Number
           label={field.label}
           aria-labelledby={id}
           value={value}

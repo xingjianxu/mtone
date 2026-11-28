@@ -2,6 +2,7 @@ import * as React from "react";
 import { Search, X, Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { useFieldsetDisabled } from "./fieldset-context";
 import { useMtone } from "./basic";
+import { InputNumber } from "./input-number";
 import { InputOTP } from "./input-otp";
 
 export type InputVariant = "outlined" | "filled" | "borderless" | "underlined";
@@ -451,5 +452,7 @@ export const Input = Object.assign(InputRoot, {
   TextArea: Textarea,
   Password: InputPassword,
   OTP: InputOTP,
+  Number: InputNumber,
 });
 export type { InputOTPProps } from "./input-otp";
+export type { InputNumberProps } from "./input-number";

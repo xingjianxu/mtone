@@ -516,7 +516,7 @@ export const dataPlaygrounds = {
   DataTable: p(
     "DataTable",
     {
-      size: c("密度", "middle", ["small", "middle", "large"]),
+      size: c("密度", "md", ["sm", "md", "lg"]),
       bordered: f("边框", true),
       selection: c("行选择", "none", [
         ["none", "关闭"],

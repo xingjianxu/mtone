@@ -1,7 +1,7 @@
 import React from "react";
 import {
   Button,
-  NumberInput,
+  Input,
   Select,
   SettingRow,
   SettingsDialog,
@@ -77,7 +77,7 @@ export default function Demo() {
               <SettingRow
                 id="settings-context"
                 title="光标上下文行数"
-                control={(props) => <NumberInput {...props} defaultValue={3} />}
+                control={(props) => <Input.Number {...props} defaultValue={3} />}
               />
               <SettingRow
                 id="settings-spaces"

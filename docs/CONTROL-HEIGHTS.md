@@ -9,7 +9,7 @@ This is the rendered outer **border-box**, including borders, rather than a chil
 | Tabs and Panel tab item, all variants and placements | `sm` 28px, `md` (default) 32px, `lg` 36px |
 | Input, Input.Search, DatePicker input | 32px |
 | Single Select, TreeSelect, Cascader and AutoComplete trigger/input | 32px |
-| NumberInput complete group | 32px |
+| Input.Number complete group | 32px |
 | DataTable column filter input | 32px |
 | Select chips/input container (`mode="multiple"` or `"tags"`) | minimum 32px |
 | Tag with `variant="filter"` | 32px |

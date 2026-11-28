@@ -1,0 +1,185 @@
+.mt-date-picker {
+  --_mt-date-height: var(--mt-height, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mt-space-4, 4px);
+  min-width: 0;
+}
+.mt-date-picker[data-size="sm"] {
+  --_mt-date-height: var(--mt-height-sm, 28px);
+}
+.mt-date-picker[data-size="lg"] {
+  --_mt-date-height: var(--mt-height-lg, 36px);
+}
+.mt-date-picker .mt-date-field {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--mt-space-2, 2px);
+  padding-inline-end: var(--mt-space-4, 4px);
+  width: 100%;
+  min-width: 0;
+  height: var(--_mt-date-height);
+  border: 1px solid var(--mt-border, #e9e9e7);
+  border-radius: var(--mt-radius, 4px);
+  background: var(--mt-bg, #fff);
+}
+.mt-date-picker .mt-date-field:focus-within {
+  border-color: var(--mt-focus, #93b4dc);
+}
+.mt-date-picker[data-status="error"] .mt-date-field {
+  border-color: var(--mt-field-error-border, #c66660);
+}
+.mt-date-picker[data-status="warning"] .mt-date-field {
+  border-color: var(--mt-field-warning-border, #b68b46);
+}
+.mt-date-picker .mt-date-field .mt-date-text {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--mt-space-8, 8px);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  color: var(--mt-fg, #37352f);
+  font: inherit;
+  font-size: 14px;
+}
+.mt-date-display {
+  align-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mt-date-display > span {
+  color: var(--mt-muted, #787774);
+}
+.mt-date-action {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--mt-radius, 4px);
+  background: transparent;
+  color: var(--mt-muted, #787774);
+  cursor: pointer;
+}
+.mt-date-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.mt-date-action:hover:not(:disabled) {
+  background: var(--mt-hover, #f1f1ef);
+}
+.mt-date-action:focus-visible,
+.mt-date-cell:focus-visible {
+  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline-offset: -1px;
+}
+.mt-date-panel {
+  width: min(272px, calc(100vw - 40px));
+  font-size: 14px;
+}
+.mt-date-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--mt-space-4, 4px);
+  font-weight: 600;
+}
+.mt-date-row {
+  display: grid;
+  gap: var(--mt-space-2, 2px);
+}
+.mt-date-row > [role="columnheader"] {
+  text-align: center;
+  color: var(--mt-muted, #787774);
+  font-size: 12px;
+  padding-block: var(--mt-space-4, 4px);
+}
+.mt-date-cell {
+  min-height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--mt-radius, 4px);
+  background: transparent;
+  color: var(--mt-fg, #37352f);
+  cursor: pointer;
+  font: inherit;
+}
+.mt-date-cell:hover:not(:disabled) {
+  background: var(--mt-hover, #f1f1ef);
+}
+.mt-date-cell[data-outside] {
+  color: var(--mt-muted, #787774);
+}
+.mt-date-cell[aria-current="date"] {
+  border-color: var(--mt-focus, #93b4dc);
+}
+.mt-date-cell[data-in-range],
+.mt-date-cell[aria-selected="true"] {
+  background: var(--mt-selected-bg, #e9f2ff);
+}
+.mt-date-cell[aria-selected="true"] {
+  color: var(--mt-selected-text, #2561ad);
+  font-weight: 600;
+}
+.mt-date-cell:disabled {
+  color: var(--mt-muted, #787774);
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+.mt-date-footer,
+.mt-date-presets,
+.mt-date-time {
+  display: flex;
+  align-items: center;
+  gap: var(--mt-space-4, 4px);
+  margin-top: var(--mt-space-8, 8px);
+}
+.mt-date-footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--mt-border, #e9e9e7);
+  padding-top: var(--mt-space-4, 4px);
+}
+.mt-date-presets {
+  flex-wrap: wrap;
+}
+.mt-date-time .mt-input {
+  width: auto;
+}
+@media (forced-colors: active) {
+  .mt-date-cell[aria-selected="true"] {
+    border-color: Highlight;
+  }
+}
+.mt-date-picker > .mt-error {
+  font-size: 12px;
+}
+.mt-date-picker .mt-date-display {
+  text-align: start;
+  cursor: pointer;
+  padding-inline-end: 26px;
+  position: relative;
+}
+.mt-date-picker .mt-date-display > svg {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mt-muted, #787774);
+}
+.mt-date-picker .mt-date-display:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .mt-date-picker .mt-date-field:focus-within {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

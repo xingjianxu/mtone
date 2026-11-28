@@ -201,16 +201,14 @@ try {
     const field = page.locator(`.date-${theme}`);
     const input = field.getByLabel(`${theme}-date`, {exact:true});
     await input.scrollIntoViewIfNeeded();
-    assert.equal(await field.locator(".mt-date-icon, .mt-date-field svg").count(), 0);
-    const box = await input.boundingBox();
-    await page.mouse.click(box.x + box.width - 16, box.y + box.height / 2);
+    await field.getByRole("button",{name:"打开日历",exact:true}).click();
+    await page.getByRole("dialog").waitFor();
     await page.keyboard.press("Escape");
     await input.fill("2026-07-01");
     assert.equal(await input.inputValue(),"2026-07-01");
     await field.getByRole("button",{name:"清除日期",exact:true}).click();
     assert.equal(await input.inputValue(),"");
-    assert.equal(await input.getAttribute("type"),"date");
-    assert.equal(await input.getAttribute("min"),"2026-01-01");
+    assert.equal(await input.getAttribute("type"),"text");
     assert(await page.getByLabel(`${theme}-date-disabled`,{exact:true}).isDisabled());
   }
   // The unified form fixture has a different route; run it after legacy geometry checks.

@@ -271,12 +271,9 @@ test("tree never focuses disabled parent via ArrowLeft", () => {
   expect(document.activeElement).toBe(child);
 });
 
-test("date picker retains one native indicator without adding an overlay icon", () => {
-  en(<DatePicker label="Native date" defaultValue="2026-02-01" disabled min="2026-01-01" max="2026-12-31" name="due" />);
-  const input = screen.getByLabelText("Native date");
-  expect(input).toHaveAttribute("type", "date");
-  expect(input).toBeDisabled();
-  expect(input).toHaveAttribute("name", "due");
-  expect(input).toHaveAttribute("min", "2026-01-01");
-  expect(input.parentElement?.querySelector("svg, .mt-date-icon")).toBeNull();
+test("date picker exposes a labelled text field and submits the canonical value", () => {
+  en(<DatePicker label="Due date" defaultValue="2026-02-01" min="2026-01-01" max="2026-12-31" name="due" />);
+  expect(screen.getByRole("textbox", {name:"Due date"})).toHaveValue("2026-02-01");
+  expect(document.querySelector('input[type=hidden][name=due]')).toHaveValue("2026-02-01");
+  expect(screen.getByRole("button", {name:"Open calendar"})).toBeEnabled();
 });
