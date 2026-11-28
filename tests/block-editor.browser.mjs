@@ -121,6 +121,24 @@ try {
     );
   }
   const formatting = usageDemo.locator(".mt-block-editor-toolbar");
+  const headingAtLevel = (level) =>
+    editor.getByRole("heading", { level, name: "产品发布周记" });
+  const selectHeadingStart = async (level) => {
+    // A block type change replaces the heading and can scroll the previous
+    // selection. Center the new anchor after placing the caret so the
+    // floating toolbar doesn't flip at the sticky header during a click.
+    const heading = headingAtLevel(level);
+    await expect(heading).toBeVisible();
+    await editor.press("Control+Home");
+    // Do not let Playwright click a closing snapshot from the previous selection.
+    await expect(formatting).toHaveCount(0);
+    await heading.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+    await editor.press("Shift+ArrowRight");
+    await expect.poll(() => editor.evaluate((node) =>
+      node.ownerDocument.getSelection()?.toString(),
+    )).toBe("产");
+    await expect(formatting).toBeVisible();
+  };
   await editor.press("Control+Home");
   await formatting.waitFor({ state: "hidden", timeout: 3000 });
   // Viewport resizing can move the document scroll position without moving the
@@ -132,8 +150,7 @@ try {
         node.closest(".mt-block-editor").getBoundingClientRect().top,
     );
   const bodyBefore = await bodyOffset();
-  await editor.press("Shift+ArrowRight");
-  await formatting.waitFor({ state: "visible" });
+  await selectHeadingStart(1);
   async function toolbarRow(expected) {
     const metrics = await formatting
       .getByRole("button")
@@ -188,27 +205,13 @@ try {
   await usageDemo
     .getByRole("menuitem", { name: "二级标题", exact: true })
     .click();
-  await editor
-    .getByRole("heading", { level: 2, name: "产品发布周记" })
-    .waitFor();
-  await editor.press("Control+Home");
-  await editor.press("Shift+ArrowRight");
+  await selectHeadingStart(2);
+  await expect(typeButton).toHaveText(/二级标题/);
   await typeButton.click();
   await usageDemo
     .getByRole("menuitem", { name: "一级标题", exact: true })
     .click();
-  const firstHeading = editor.getByRole("heading", {
-    level: 1,
-    name: "产品发布周记",
-  });
-  await firstHeading.waitFor();
-  // Changing the heading can make the browser auto-scroll its selection under
-  // the docs' sticky header. Give the anchored toolbar room before selecting.
-  await firstHeading.evaluate((node) =>
-    node.scrollIntoView({ block: "center", behavior: "instant" }),
-  );
-  await editor.press("Control+Home");
-  await editor.press("Shift+ArrowRight");
+  await selectHeadingStart(1);
   const center = formatting.getByRole("button", { name: "居中" });
   await center.click();
   assert.equal(await center.getAttribute("aria-pressed"), "true");

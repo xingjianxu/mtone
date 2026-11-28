@@ -24,129 +24,232 @@ jobs:
       - run: npm run build:docs
       - run: npm run test:package
       - run: cmp packages/mtone/llms.txt dist/docs/llms.txt
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - id: browser_setup
+        run: npx playwright install --with-deps chromium firefox webkit
+      # Keep independent checks running after a failure without treating it as success.
       - run: node tests/block-editor.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/ai-elements.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: Color theme browser regressions
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
+          status=0
           for browser in chromium firefox webkit; do
-            BROWSER=$browser node tests/theme-palette.browser.mjs
-            BROWSER=$browser node tests/theme-docs.browser.mjs
+            BROWSER=$browser node tests/theme-palette.browser.mjs || status=1
+            BROWSER=$browser node tests/theme-docs.browser.mjs || status=1
           done
+          exit $status
       - run: node tests/tag-select.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/radio-group.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/playground-stability.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/tree-select.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/date-picker.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/select-layout.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/select-focus.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/spotlight.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/input-family.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/input-focus.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/field-focus.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/focus-unify.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/control-height.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/control-sizes.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/sidebar-navigation.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/layout-persistence.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/admin-layout-header.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/menu-icons.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/menu.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/menu-spacing.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/dropdown.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/menubar.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/loading-overlay.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: Docs search browser regressions
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
+          status=0
           for browser in chromium firefox webkit; do
-            MTONE_DOCS_PREBUILT=1 BROWSER=$browser node tests/docs-search.browser.mjs || exit 1
+            MTONE_DOCS_PREBUILT=1 BROWSER=$browser node tests/docs-search.browser.mjs || status=1
           done
+          exit $status
       - name: Component detail browser regressions
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
+          status=0
           for browser in chromium firefox webkit; do
-            BROWSER=$browser node tests/component-layout.browser.mjs || exit 1
+            BROWSER=$browser node tests/component-layout.browser.mjs || status=1
           done
+          exit $status
       - run: node tests/hover-card-arrow.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/hover-card.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/tooltip.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/hover-card-portals.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/card.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/table.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/mentions.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/calendar.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/rate.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/timeline.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/tree.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/image.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/table-of-contents.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/transfer.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/tabs.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/divider.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/button-group.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/typography.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/hover-marquee.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: List browser regressions
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
+          status=0
           for browser in chromium firefox webkit; do
-            BROWSER=$browser node tests/list.browser.mjs
+            BROWSER=$browser node tests/list.browser.mjs || status=1
           done
-          node tests/data-list.browser.mjs
+          node tests/data-list.browser.mjs || status=1
+          exit $status
       - name: Typography navigation browser regressions
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
+          status=0
           for browser in chromium firefox webkit; do
-            BROWSER=$browser node tests/typography-navigation.browser.mjs
+            BROWSER=$browser node tests/typography-navigation.browser.mjs || status=1
           done
+          exit $status
       - run: node tests/breadcrumb.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/auto-complete.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/cascader.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/avatar-popconfirm.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/affix.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/result.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: Splitter browser regressions
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
           status=0
           node tests/splitter-cycle.browser.mjs || status=1
           node tests/splitter.browser.mjs || status=1
           exit $status
       - run: node tests/form.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/modal-layout.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: PageLayout browser regressions
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
+          status=0
           for browser in chromium firefox webkit; do
-            BROWSER=$browser node tests/page-layout.browser.mjs || exit 1
+            BROWSER=$browser node tests/page-layout.browser.mjs || status=1
           done
+          exit $status
       - name: NavSubmenu browser regressions
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
+          status=0
           for browser in chromium firefox webkit; do
-            BROWSER=$browser node tests/nav-submenu.browser.mjs || exit 1
+            BROWSER=$browser node tests/nav-submenu.browser.mjs || status=1
           done
+          exit $status
       - run: node tests/showcase.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/card-group-docs.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/card-group.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/check-card.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/fieldset.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/progress.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/questionnaire.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: Icon-only Button browser regressions
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
+          status=0
           for browser in chromium firefox webkit; do
-            BROWSER=$browser node tests/button-icon-only.browser.mjs || exit 1
+            BROWSER=$browser node tests/button-icon-only.browser.mjs || status=1
           done
+          exit $status
       - run: node tests/button-toggle.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/azure-theme.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/component-playgrounds-docs.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/menu-doc-trigger-width.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/page-layout-docs.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/container.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/panel.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/setting-row.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/tabs-attached.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/typography-code.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/global-notice.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/global-notice-docs.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/select-popup-docs.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/toolbar.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/floating-window.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: Assert tracked files unchanged
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: git diff --exit-code HEAD --
       - run: npm pack -w @bixlab/mtone --dry-run
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
