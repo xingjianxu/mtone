@@ -116,6 +116,19 @@ try {
       await expect(preview.locator('[contenteditable="true"]')).toHaveCount(0);
     }
   }
+  await go("AdminLayout?section=usage");
+  const usage = page.locator(".component-demo-stage .mt-layout[aria-label='布局交互示例']");
+  await expect(usage).toBeVisible();
+  const frames = await usage.evaluate((el) => {
+    const widths = [];
+    for (let node = el; node && !node.classList.contains("component-demo-stage"); node = node.parentElement) {
+      widths.push(getComputedStyle(node).borderTopWidth);
+    }
+    return widths.filter((width) => width !== "0px");
+  });
+  assert.deepEqual(frames, ["1px"], "AdminLayout usage paints one demo frame");
+  await expect(usage.locator(".mt-layout-header")).toHaveCSS("border-bottom-width", "1px");
+
   for (const width of [1360, 390]) {
     await page.setViewportSize({ width, height: 860 });
     for (const name of ["AppLayout", "AdminLayout"]) {

@@ -102,14 +102,7 @@ export default function Demo() {
       <AdminLayout
         hasSider
         aria-label="布局交互示例"
-        style={{
-          height: compact ? 132 : 420,
-          width: "100%",
-          border: "1px solid var(--mt-border, #e9e9e7)",
-          borderRadius: 8,
-          overflow: "hidden",
-          fontSize: compact ? 11 : 13,
-        }}
+        style={{ height: "100%" }}
       >
         <AdminLayout.Sider
           aria-label="示例导航"
