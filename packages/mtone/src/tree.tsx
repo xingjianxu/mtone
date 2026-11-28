@@ -180,7 +180,10 @@ export interface TreeProps extends Omit<
   /** Directory interaction without creating a separate data format. */ directory?: boolean;
   expandAction?: false | "click" | "doubleClick";
 }
-export const Tree = React.forwardRef<TreeRef, TreeProps>(function Tree(
+// TreeSelect shares the same virtualization and scrolling, but uses a height cap.
+export const TreeViewport = React.forwardRef<
+  TreeRef, TreeProps & { fitContent?: boolean }
+>(function Tree(
   {
     items,
     treeData,
@@ -228,6 +231,7 @@ export const Tree = React.forwardRef<TreeRef, TreeProps>(function Tree(
     onLoad,
     onLoadError,
     height,
+    fitContent = false,
     itemHeight = DEFAULT_TREE_ROW_HEIGHT,
     virtual = true,
     draggable = false,
@@ -715,7 +719,9 @@ export const Tree = React.forwardRef<TreeRef, TreeProps>(function Tree(
         "--_mt-tree-row-height": `${rowHeight}px`,
         "--_mt-tree-row-gap": `${rowGap}px`,
         "--_mt-tree-indent": `${levelIndent}px`,
-        ...(viewport ? { height: viewport, overflow: "auto" } : {}),
+        ...(viewport
+          ? { [fitContent ? "maxHeight" : "height"]: viewport, overflow: "auto" }
+          : {}),
       } as React.CSSProperties}
       onScroll={(e) => {
         setScrollTop(e.currentTarget.scrollTop);
@@ -1154,3 +1160,7 @@ export const Tree = React.forwardRef<TreeRef, TreeProps>(function Tree(
     </div>
   );
 });
+
+export const Tree: React.ForwardRefExoticComponent<
+  TreeProps & React.RefAttributes<TreeRef>
+> = TreeViewport;

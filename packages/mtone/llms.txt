@@ -182,7 +182,7 @@ import { Questionnaire } from "@bixlab/mtone";
 - onLoadError: (error: unknown, node: TreeItem) => void. 异步加载失败通知。
 - showLine / showIcon: boolean / boolean (default: false). 树连接线和节点图标；图标来自节点 icon。
 - titleRender: (node: TreeItem) => ReactNode. 自定义树节点标题。
-- height / virtual: number / boolean. 树面板高度和窗口化渲染开关；高度默认 256px，virtual 默认 true。
+- height / virtual: number / boolean. 树列表按内容自适应；超过 height（默认 256px）时在列表内滚动，搜索框不随列表滚动。virtual 默认 true。
 - size: "sm" | "md" | "lg" (default: "md"). 触发器高度为 24 / 32 / 34px。
 - status: "error" | "warning". 校验边框状态。
 - placement: "bottom-start" | "bottom-end" | "top-start" | "top-end" (default: "bottom-start"). 弹层的方向与逻辑对齐。

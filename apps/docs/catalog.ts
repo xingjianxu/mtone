@@ -346,7 +346,7 @@ export default function Demo() {
     {
       "name": "height / virtual",
       "type": "number / boolean",
-      "description": "树面板高度和窗口化渲染开关；高度默认 256px，virtual 默认 true。"
+      "description": "树列表按内容自适应；超过 height（默认 256px）时在列表内滚动，搜索框不随列表滚动。virtual 默认 true。"
     },
     {
       "name": "size",

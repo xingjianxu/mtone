@@ -14,12 +14,23 @@ try{for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await expect(page.locator('.mt-tree-select').first()).toHaveCSS('height','32px');await expect(page.locator('.mt-tree-select').first()).toHaveCSS('border-top-color','rgb(147, 180, 220)');
  await single.press('ArrowDown');await expect(page.getByRole('treeitem',{name:'Team',exact:true})).toBeFocused();await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');await expect(single).toHaveText('Alice');await expect(single).toBeFocused();
  await page.getByRole('button',{name:'Clear selection',exact:true}).click();await expect(single).toHaveText('Select…');
- const multi=page.getByRole('combobox',{name:'Multiple',exact:true});await multi.click();await page.getByRole('searchbox').fill('Alice');await page.getByRole('checkbox',{name:'Team',exact:true}).click();await expect(multi).toHaveText('1 selected');
+ const multi=page.getByRole('combobox',{name:'Multiple',exact:true});await multi.click();
+ const tree=page.getByRole('tree');
+ await expect(tree).toHaveCSS('height','134px');
+ await page.getByRole('searchbox').fill('Alice');
+ await expect(tree).toHaveCSS('height','66px');
+ await page.getByRole('checkbox',{name:'Team',exact:true}).click();await expect(multi).toHaveText('1 selected');
  await page.getByRole('searchbox').clear();await expect(page.getByRole('checkbox',{name:'Bob',exact:true})).toBeChecked();await expect(page.getByRole('treeitem',{name:'Disabled',exact:true})).toHaveAttribute('aria-disabled','true');
  await page.keyboard.press('Escape');await expect(multi).toBeFocused();await page.getByRole('button',{name:'Remove Team',exact:true}).click();await expect(multi).toHaveText('Select…');
  const strict=page.getByRole('combobox',{name:'Strict',exact:true});await strict.click();await page.getByRole('checkbox',{name:'Team',exact:true}).click();await expect(page.getByRole('checkbox',{name:'Alice',exact:true})).not.toBeChecked();await page.keyboard.press('Escape');
  await expect(page.getByRole('combobox',{name:'Disabled',exact:true})).toBeDisabled();
  await multi.click();await page.getByRole('searchbox').fill('missing');await expect(page.getByRole('status')).toHaveText('No matching nodes');await page.getByRole('button',{name:'After',exact:true}).click();await expect(multi).toHaveAttribute('aria-expanded','false');
+ const long=page.getByRole('combobox',{name:'Long tree',exact:true});
+ await long.click();await expect(tree).toHaveCSS('height','96px');
+ await page.getByRole('treeitem',{name:'Node 0',exact:true}).press('End');
+ await expect(page.getByRole('treeitem',{name:'Node 99',exact:true})).toBeFocused();
+ await expect.poll(()=>tree.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
+ await page.keyboard.press('Escape');
  await page.setViewportSize({width:360,height:740});await single.click();const box=await page.getByRole('dialog').boundingBox();if(box.x<0||box.x+box.width>361)throw new Error('Popup exceeds viewport');
  await page.screenshot({path:`artifacts/tree-select-browser/${name}.png`});if(errors.length)throw new Error(errors.join('\n'));console.log(name,'TreeSelect keyboard, selection, search, focus, disabled and responsive checks passed');
  }finally{await browser.close();}

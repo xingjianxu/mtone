@@ -8,5 +8,6 @@ function App(){const [value,setValue]=React.useState<string|number|null>(null);r
 <TreeSelect aria-label="Multiple" items={items} multiple searchable defaultExpandAll showCheckedStrategy="parent" allowClear/>
 <TreeSelect aria-label="Strict" items={items} multiple checkStrictly defaultExpandAll/>
 <Fieldset disabled legend="Disabled group"><TreeSelect aria-label="Disabled" items={items}/></Fieldset>
+<TreeSelect aria-label="Long tree" items={Array.from({length:100},(_,i)=>({id:i,label:`Node ${i}`}))} height={96}/>
 <button>After</button>
 </main></MtoneProvider>};createRoot(document.getElementById("root")!).render(<App/>);

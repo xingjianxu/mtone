@@ -300,3 +300,42 @@ test("strict row clicks cannot bypass checkbox restrictions", async () => {
   await u.keyboard("{Enter}");
   expect(change).not.toHaveBeenCalled();
 });
+
+test("TreeSelect caps the tree viewport without reserving height below short results", async () => {
+  const u = userEvent.setup();
+  mount(<TreeSelect items={items} searchable />);
+  await u.click(screen.getByRole("combobox"));
+  expect(screen.getByRole("tree")).toHaveStyle({
+    maxHeight: "256px",
+    overflow: "auto",
+  });
+  expect(screen.getByRole("tree").style.height).toBe("");
+  await u.type(screen.getByRole("searchbox"), "Alice");
+  expect(screen.getByRole("treeitem", { name: "Alice" })).toBeVisible();
+  expect(screen.getByRole("tree").style.height).toBe("");
+});
+
+test("TreeSelect preserves the custom viewport limit and virtual rendering", async () => {
+  const u = userEvent.setup();
+  const many = Array.from({ length: 100 }, (_, i) => ({
+    id: i,
+    label: `Node ${i}`,
+  }));
+  const { rerender } = mount(<TreeSelect items={many} height={96} />);
+  await u.click(screen.getByRole("combobox"));
+  expect(screen.getByRole("tree")).toHaveStyle({
+    maxHeight: "96px",
+    overflow: "auto",
+  });
+  expect(screen.getAllByRole("treeitem").length).toBeLessThan(many.length);
+  rerender(
+    <MtoneProvider locale="en">
+      <TreeSelect items={many} height={96} virtual={false} />
+    </MtoneProvider>,
+  );
+  expect(screen.getByRole("tree")).toHaveStyle({
+    maxHeight: "96px",
+    overflow: "auto",
+  });
+  expect(screen.getAllByRole("treeitem")).toHaveLength(many.length);
+});

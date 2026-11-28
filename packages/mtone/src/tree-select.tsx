@@ -3,7 +3,7 @@ import { Popover } from "@base-ui/react/popover";
 import { ChevronDown, X } from "lucide-react";
 import { cn, MtoneScope, useMtone } from "./basic";
 import { useFieldsetDisabled } from "./fieldset-context";
-import { Tree, type TreeProps, type TreeRef } from "./tree";
+import { TreeViewport, type TreeProps, type TreeRef } from "./tree";
 import type { TreeItem, TreeKey } from "./tree-types";
 import {
   normalizeTree,
@@ -47,6 +47,7 @@ export interface TreeSelectCommonProps {
   showLine?: boolean;
   showIcon?: boolean;
   titleRender?: TreeProps["titleRender"];
+  /** Maximum height of the scrollable tree area; defaults to 256 px. */
   height?: number;
   virtual?: boolean;
   size?: "sm" | "md" | "lg";
@@ -350,7 +351,7 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
                     />
                   )}
                   {filtered.length ? (
-                    <Tree
+                    <TreeViewport
                       ref={tree}
                       items={filtered}
                       label={label}
@@ -358,6 +359,7 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
                       showLine={props.showLine}
                       showIcon={props.showIcon}
                       titleRender={props.titleRender}
+                      fitContent
                       height={props.height ?? 256}
                       virtual={props.virtual}
                       selectedKeys={props.multiple ? [] : selected}
