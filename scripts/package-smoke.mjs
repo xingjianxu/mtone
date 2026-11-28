@@ -100,7 +100,7 @@ try {
     join(dir, "smoke.mjs"),
     `import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { moveTreeItem, MtoneProvider, MtoneScope, Input, ShortcutsProvider, ShortcutScope, useShortcut, formatShortcut, TreeSelect, TagSelect, List, ListItem, Progress, LoadingOverlay, HoverCard, Menubar, Popover, Typography, Text, Title, Paragraph, Link, Menu, Transfer, Cascader, CascaderPanel, AutoComplete, Divider, Tabs, TableOfContents, Image, ImageGroup, ImagePreview, Tree, Affix, Result, Button, Container, PageLayout, AdminLayout, Dialog, AiTask, ToastProvider, NumberInput, Select, Spotlight, Tooltip, TooltipProvider, Form, DataList, Toolbar, Card, CardGroup, Splitter, Table, DataTable, Calendar, Timeline, Rate, Avatar, AvatarGroup, Popconfirm, Mentions, getMentions, Questionnaire, NavSubmenu, NavItem } from '@bixlab/mtone';
+import { moveTreeItem, MtoneProvider, MtoneScope, Input, ShortcutsProvider, ShortcutScope, useShortcut, formatShortcut, TreeSelect, TagToggleGroup, List, ListItem, Progress, LoadingOverlay, HoverCard, Menubar, Popover, Typography, Text, Title, Paragraph, Link, Menu, Transfer, Cascader, CascaderPanel, AutoComplete, Divider, Tabs, TableOfContents, Image, ImageGroup, ImagePreview, Tree, Affix, Result, Button, Container, PageLayout, AdminLayout, Dialog, AiTask, ToastProvider, NumberInput, Select, Spotlight, Tooltip, TooltipProvider, Form, DataList, Toolbar, Card, CardGroup, Splitter, Table, DataTable, Calendar, Timeline, Rate, Avatar, AvatarGroup, Popconfirm, MentionInput, getMentions, Questionnaire, NavSubmenu, NavItem } from '@bixlab/mtone';
 import assert from 'node:assert/strict';
 assert(!Object.hasOwn(await import('@bixlab/mtone'), 'IconButton'));
 assert.equal(formatShortcut('Mod+K', 'other'), 'Ctrl+K');
@@ -120,8 +120,8 @@ assert.match(renderToStaticMarkup(createElement(Select, {mode:'multiple', option
 assert(renderToStaticMarkup(createElement(Input.Search, {'aria-label':'Search package'})).includes('Search package'));
 assert(renderToStaticMarkup(createElement(Input.TextArea, {'aria-label':'Notes package'})).includes('<textarea'));
 assert.match(renderToStaticMarkup(createElement(List.SortHandle, {'aria-label':'Sort'})), /mt-list-sort-handle/);
-assert.match(renderToStaticMarkup(createElement(TagSelect, {options:[{value:'one',label:'Release tag'}],defaultValue:['one'],selectAll:true,expandable:false})), /aria-pressed="true"/);
-assert.match(renderToStaticMarkup(createElement(TagSelect, {options:[{value:'one',label:'Release tag'}]})), /Release tag/);
+assert.match(renderToStaticMarkup(createElement(TagToggleGroup, {options:[{value:'one',label:'Release tag'}],defaultValue:['one'],selectAll:true,expandable:false})), /aria-pressed="true"/);
+assert.match(renderToStaticMarkup(createElement(TagToggleGroup, {options:[{value:'one',label:'Release tag'}]})), /Release tag/);
 assert.match(renderToStaticMarkup(createElement(MtoneProvider, {theme:'system'},
   createElement(MtoneScope, {theme:'dark'}, 'Theme package check'))),
   /data-mt-theme="system".*data-mt-theme="dark"/);
@@ -170,7 +170,7 @@ assert(renderToStaticMarkup(createElement(AiTask, {title:'Activity package check
 assert(renderToStaticMarkup(createElement(Result, {status:"success",title:"Saved"})).includes("Saved"));
 assert(renderToStaticMarkup(createElement(Rate, {defaultValue:2.5, allowHalf:true})).includes('aria-valuenow="2.5"'));
 assert(renderToStaticMarkup(createElement(Calendar, {defaultValue:"2026-11-16"})).includes("2026-11-16"));
-assert(renderToStaticMarkup(createElement(Mentions, {defaultValue:'Hi @alice', options:[{value:'alice'}]})).includes('Hi @alice'));
+assert(renderToStaticMarkup(createElement(MentionInput, {defaultValue:'Hi @alice', options:[{value:'alice'}]})).includes('Hi @alice'));
 assert.deepEqual(getMentions('@alice'), [{prefix:'@',value:'alice'}]);
 assert(CardGroup.Item);
 assert.match(renderToStaticMarkup(createElement(CardGroup, {columns:{xs:1,md:3},divided:true},createElement(CardGroup.Item,{span:2},createElement(Card,{collapsible:true,defaultCollapsed:true},"Mounted")))), /aria-expanded="false"/);
@@ -209,7 +209,7 @@ assert(renderToStaticMarkup(createElement(Card, {title:"Card title",htmlTitle:"T
 assert(!Object.hasOwn(await import('@bixlab/mtone'), 'Layout'));
 assert(renderToStaticMarkup(createElement(Container, { maxWidth: "xl" }, "Content")).includes("--mt-container-max-width:1440px"));
 assert(renderToStaticMarkup(createElement(PageLayout, { title: "Project", headingLevel: 2 })).includes('<h2 class="mt-page-layout-title">Project</h2>'));
-assert(TagSelect && AdminLayout.Sider && Dialog && ToastProvider && NumberInput && Select && Spotlight && Form.useForm && Form.Item);
+assert(TagToggleGroup && AdminLayout.Sider && Dialog && ToastProvider && NumberInput && Select && Spotlight && Form.useForm && Form.Item);
 const submenuHtml = renderToStaticMarkup(createElement(NavSubmenu, { label: 'Billing', defaultExpanded: true }, createElement(NavItem, { active: true }, 'Usage')));
 assert(submenuHtml.includes('aria-expanded="true"') && submenuHtml.includes('aria-current="page"'));
 assert(import.meta.resolve('@bixlab/mtone/styles.css').endsWith('/dist/styles.css'));
@@ -218,7 +218,7 @@ assert(import.meta.resolve('@bixlab/mtone/styles.css').endsWith('/dist/styles.cs
   execFileSync(process.execPath, ["smoke.mjs"], { cwd: dir, stdio: "inherit" });
   writeFileSync(
     join(dir, "smoke.tsx"),
-    `import { MtoneProvider, MtoneScope, type MtoneTheme, type MtoneProviderProps, type MtoneScopeProps, TagSelect, type TagSelectProps, List, ListItem, type ListHandle, type ListProps, type ListSortHandleProps, Progress, type ProgressProps, LoadingOverlay, type LoadingOverlayProps, Menubar, type MenubarProps, Popover, type PopoverProps, type PopoverMenuProps, Typography, Text, Title, Paragraph, Link, Menu, type MenuProps, type MenuEntry, Transfer, Cascader, CascaderPanel, type CascaderProps, type CascaderPath, type CascaderOption, AutoComplete, Divider, type DividerProps, Tabs, type TabsProps, type TabItem, TableOfContents, type TableOfContentsProps, type TableOfContentsItem, type TableOfContentsHandle, Image, ImageGroup, ImagePreview, type ImageProps, type ImageItem, Tree, type TreeProps, type TreeRef, type TreeKey, Affix, Result, type AffixProps, Button, AdminLayout, type AdminLayoutProps, type AdminLayoutSiderProps, type AdminLayoutHeaderProps, type AdminLayoutContentProps, ToastProvider, useToast, Form, Input, DataList, Toolbar, Tooltip, TooltipProvider, type TooltipProps, ShortcutsProvider, ShortcutScope, useShortcut, type ShortcutOptions, Card, CardGroup, type CardGroupProps, type CardGroupItemProps, Splitter, Table, type TableProps, DataTable, type DataTableRef, Calendar, type CalendarProps, Timeline, type TimelineProps, Rate, type RateProps, Avatar, AvatarGroup, type AvatarProps, Popconfirm, type PopconfirmProps, Mentions, type MentionsRef, Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers, Container, type ContainerProps, PageLayout, type PageLayoutProps, NavSubmenu, NavItem, type NavSubmenuProps } from '@bixlab/mtone';
+    `import { MtoneProvider, MtoneScope, type MtoneTheme, type MtoneProviderProps, type MtoneScopeProps, TagToggleGroup, type TagToggleGroupProps, List, ListItem, type ListHandle, type ListProps, type ListSortHandleProps, Progress, type ProgressProps, LoadingOverlay, type LoadingOverlayProps, Menubar, type MenubarProps, Popover, type PopoverProps, type PopoverMenuProps, Typography, Text, Title, Paragraph, Link, Menu, type MenuProps, type MenuEntry, Transfer, Cascader, CascaderPanel, type CascaderProps, type CascaderPath, type CascaderOption, AutoComplete, Divider, type DividerProps, Tabs, type TabsProps, type TabItem, TableOfContents, type TableOfContentsProps, type TableOfContentsItem, type TableOfContentsHandle, Image, ImageGroup, ImagePreview, type ImageProps, type ImageItem, Tree, type TreeProps, type TreeRef, type TreeKey, Affix, Result, type AffixProps, Button, AdminLayout, type AdminLayoutProps, type AdminLayoutSiderProps, type AdminLayoutHeaderProps, type AdminLayoutContentProps, ToastProvider, useToast, Form, Input, DataList, Toolbar, Tooltip, TooltipProvider, type TooltipProps, ShortcutsProvider, ShortcutScope, useShortcut, type ShortcutOptions, Card, CardGroup, type CardGroupProps, type CardGroupItemProps, Splitter, Table, type TableProps, DataTable, type DataTableRef, Calendar, type CalendarProps, Timeline, type TimelineProps, Rate, type RateProps, Avatar, AvatarGroup, type AvatarProps, Popconfirm, type PopconfirmProps, MentionInput, type MentionInputRef, Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers, Container, type ContainerProps, PageLayout, type PageLayoutProps, NavSubmenu, NavItem, type NavSubmenuProps } from '@bixlab/mtone';
 // @ts-expect-error The former component and its props are no longer exported.
 import { Layout, type LayoutProps } from '@bixlab/mtone';
 // @ts-expect-error There is no old standalone Dropdown alias or type.
@@ -229,8 +229,8 @@ import { type DropdownProps } from '@bixlab/mtone';
 import { type DropdownAlign } from '@bixlab/mtone';
 // @ts-expect-error DropdownLayoutProps was removed.
 import { type DropdownLayoutProps } from '@bixlab/mtone';
-const tagProps: TagSelectProps = {options:[{value:'one',label:'Release tag'}],selectAll:true,value:['one'],onValueChange: value => { const selected: string[] = value; }};
-const tags = <TagSelect {...tagProps} />;
+const tagProps: TagToggleGroupProps = {options:[{value:'one',label:'Release tag'}],selectAll:true,value:['one'],onValueChange: value => { const selected: string[] = value; }};
+const tags = <TagToggleGroup {...tagProps} />;
 const handleProps: ListSortHandleProps = {title:'Sort',onDragStart: event => event.dataTransfer.setData('text/plain','one')};
 const handle = <List.SortHandle {...handleProps} />;
 const theme: MtoneTheme = 'system';
@@ -320,8 +320,8 @@ export const cascaderMultiple = <CascaderPanel options={cascaderOptions} multipl
 const questionnaireItems: QuestionnaireItem[] = [{id:"topic",type:"single",title:"Topic",required:true,choices:[{value:"docs",label:"Docs"}],other:{label:"Other"}}];
 export const questionnaireDemo = <Questionnaire items={questionnaireItems} onSubmit={(answers: QuestionnaireAnswers) => { if (answers.topic?.type === "choice") answers.topic.value.toUpperCase(); }} />;
 export const autoCompleteDemo = <AutoComplete options={[{value:"a"}]} onChange={v=>v.toUpperCase()} />;
-const mentionsRef = createRef<MentionsRef>();
-export const mentionDemo = <Mentions ref={mentionsRef} prefix={["@","#"]} options={[{value:"alice"}]} onChange={value=>value.toUpperCase()} onSelect={(option,prefix)=>console.log(option.value,prefix)} autoSize={{minRows:2,maxRows:5}} />;
+const mentionsRef = createRef<MentionInputRef>();
+export const mentionDemo = <MentionInput ref={mentionsRef} prefix={["@","#"]} options={[{value:"alice"}]} onChange={value=>value.toUpperCase()} onSelect={(option,prefix)=>console.log(option.value,prefix)} autoSize={{minRows:2,maxRows:5}} />;
 mentionsRef.current?.focus();
 const nativeTableRef = createRef<HTMLTableElement>();
 const nativeTableProps: TableProps = {bordered:true, striped:true, highlightOnHover:true, 'aria-label':'Native table'};
@@ -380,7 +380,7 @@ export const action = () => useToast().success({title:'Saved', body:'Ready', pos
     ).includes(".mt-"),
   );
   const css = readFileSync(join(dir, "node_modules/@bixlab/mtone/dist/styles.css"), "utf8");
-  for (const token of ['data-mt-theme', 'prefers-color-scheme', '.mt-tag-select', '--mt-bg']) assert(css.includes(token), token);
+  for (const token of ['data-mt-theme', 'prefers-color-scheme', '.mt-tag-toggle-group', '--mt-bg']) assert(css.includes(token), token);
   console.log(
     `Package smoke passed: ${pack.filename} (${pack.files.length} files)`,
   );

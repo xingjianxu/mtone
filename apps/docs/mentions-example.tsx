@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Button,
   Form,
-  Mentions,
+  MentionInput,
   Text,
   getMentions,
   type MentionOption,
@@ -40,7 +40,7 @@ function AsyncMentionsExample() {
     [],
   );
   return (
-    <Mentions
+    <MentionInput
       aria-label="异步搜索"
       value={value}
       options={options}
@@ -82,7 +82,7 @@ export function MentionsExample({ compact = false }: { compact?: boolean }) {
     <div style={{ display: "grid", gap: 22, width: "100%", maxWidth: 640 }}>
       <section style={section}>
         {!compact && <strong>基础与多触发前缀</strong>}
-        <Mentions
+        <MentionInput
           aria-label="评论"
           value={value}
           onChange={setValue}
@@ -116,21 +116,21 @@ export function MentionsExample({ compact = false }: { compact?: boolean }) {
           </section>
           <section style={section}>
             <strong>尺寸、状态与自动高度</strong>
-            <Mentions
+            <MentionInput
               aria-label="小尺寸"
               size="sm"
               rows={2}
               options={people}
               placeholder="小尺寸：输入 @"
             />
-            <Mentions
+            <MentionInput
               aria-label="错误状态"
               status="error"
               rows={2}
               options={people}
               placeholder="错误状态"
             />
-            <Mentions
+            <MentionInput
               aria-label="大尺寸警告状态"
               size="lg"
               status="warning"
@@ -141,17 +141,17 @@ export function MentionsExample({ compact = false }: { compact?: boolean }) {
           </section>
           <section style={section}>
             <strong>禁用、只读与上方弹层</strong>
-            <Mentions
+            <MentionInput
               aria-label="禁用提及"
               disabled
               defaultValue="@alice 当前不可编辑"
             />
-            <Mentions
+            <MentionInput
               aria-label="只读提及"
               readOnly
               defaultValue="请 @bob 审阅文档"
             />
-            <Mentions
+            <MentionInput
               aria-label="上方候选"
               placement="top"
               options={people}
@@ -177,7 +177,7 @@ export function MentionsExample({ compact = false }: { compact?: boolean }) {
                   },
                 ]}
               >
-                <Mentions
+                <MentionInput
                   options={people}
                   allowClear
                   placeholder="例如：请 @alice 审阅"

@@ -468,6 +468,7 @@ export const formPlaygrounds = {
       ]),
       orientation: c("方向", "horizontal", ["horizontal", "vertical"]),
       disabled: f("禁用"),
+      animated: f("切换动画", true),
       initial: c(
         "默认选项",
         "design",
@@ -487,7 +488,7 @@ export const formPlaygrounds = {
     ),
     {
       remountOn: ["initial"],
-      code: ({ variant: v, orientation, disabled, initial }) =>
+      code: ({ variant: v, orientation, disabled, animated, initial }) =>
         demoCode(
           ["RadioGroup"],
           `return (\n  <RadioGroup${jsxAttrs({
@@ -495,6 +496,7 @@ export const formPlaygrounds = {
             variant: v === "default" ? undefined : v,
             orientation: orientation === "horizontal" ? undefined : orientation,
             disabled,
+            animated: animated ? undefined : "{false}",
             defaultValue: initial,
           })}\n    options={[\n      { value: "design", label: "设计" },\n      { value: "development", label: "开发" },\n      { value: "release", label: "发布" },\n    ]}\n  />\n);`,
         ),
@@ -585,19 +587,23 @@ export const formPlaygrounds = {
       },
     },
   ),
-  TagSelect: p(
-    "TagSelect",
+  TagToggleGroup: p(
+    "TagToggleGroup",
     {
       selectAll: f("全选按钮", true),
       expandable: f("允许折叠", true),
       disabled: f("禁用"),
+      markers: f("颜色标记", true),
       selectAllLabel: t("全选文案", "全部", true),
     },
-    (props) => (
+    ({ markers, ...props }) => (
       <div style={{ maxWidth: 330 }}>
-        <M.TagSelect
+        <M.TagToggleGroup
           options={[
-            ...choices,
+            ...choices.map((item, i) => ({
+              ...item,
+              markerColor: markers ? ["blue", "coral", "neutral", "teal"][i] : undefined,
+            })),
             { value: "test", label: "自动化测试" },
             { value: "docs", label: "文档编写" },
             { value: "security", label: "安全评估" },
@@ -607,16 +613,16 @@ export const formPlaygrounds = {
       </div>
     ),
     {
-      code: ({ selectAll, expandable, disabled, selectAllLabel }) =>
+      code: ({ selectAll, expandable, disabled, markers, selectAllLabel }) =>
         demoCode(
-          ["TagSelect"],
-          `return (\n  <TagSelect${jsxAttrs({
+          ["TagToggleGroup"],
+          `return (\n  <TagToggleGroup${jsxAttrs({
             selectAll,
-            expandable,
+            expandable: expandable ? undefined : "{false}",
             disabled,
             selectAllLabel:
               selectAll && selectAllLabel !== "全部" ? selectAllLabel : undefined,
-          })}\n    options={[\n      { value: "design", label: "设计" },\n      { value: "development", label: "开发" },\n      { value: "docs", label: "文档编写" },\n    ]}\n  />\n);`,
+          })}\n    options={[\n      { value: "design", label: "设计"${markers ? ', markerColor: "blue"' : ""} },\n      { value: "development", label: "开发"${markers ? ', markerColor: "coral"' : ""} },\n      { value: "docs", label: "文档编写" },\n    ]}\n  />\n);`,
         ),
     },
   ),
@@ -787,8 +793,8 @@ export const formPlaygrounds = {
         ),
     },
   ),
-  Mentions: p(
-    "Mentions",
+  MentionInput: p(
+    "MentionInput",
     {
       prefix: c("触发符", "@", ["@", "#", "@ + #"]),
       size: formSize,
@@ -800,7 +806,7 @@ export const formPlaygrounds = {
       status: state,
     },
     ({ prefix, status, ...props }) => (
-      <M.Mentions
+      <M.MentionInput
         {...props}
         aria-label="提及成员"
         placeholder="输入 @ 或 # 试试"

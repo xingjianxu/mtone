@@ -93,6 +93,8 @@ export interface RadioGroupProps extends Common, ValueProps<string> {
   options: Option[];
   /** Visual treatment; both modes use the same radio semantics and form behavior. */
   variant?: "default" | "segmented";
+  /** Animate selection changes unless the user prefers reduced motion. Defaults to true. */
+  animated?: boolean;
   /** Defaults to vertical for standard radios and horizontal for segments. */
   orientation?: "horizontal" | "vertical";
 }
@@ -101,6 +103,7 @@ export function RadioGroup({
   label,
   className,
   variant = "default",
+  animated = true,
   orientation = variant === "segmented" ? "horizontal" : "vertical",
   ...props
 }: RadioGroupProps) {
@@ -109,6 +112,7 @@ export function RadioGroup({
   return (
     <BRadioGroup
       aria-label={label}
+      data-animated={animated ? "" : undefined}
       className={cn(segmented ? "mt-segmented" : "mt-radio-group", `mt-${orientation}`, className)}
       {...props}
     >
@@ -120,7 +124,9 @@ export function RadioGroup({
             disabled={option.disabled}
             className={segmented ? "mt-segment" : "mt-radio"}
           >
-            {segmented ? option.label : <BRadio.Indicator className="mt-radio-indicator" />}
+            {segmented ? option.label : (
+              <BRadio.Indicator className="mt-radio-indicator" keepMounted aria-hidden="true" />
+            )}
           </BRadio.Root>
         );
         return segmented ? radio : (

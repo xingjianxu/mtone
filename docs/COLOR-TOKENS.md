@@ -48,7 +48,7 @@ Set a specific token in CSS or in `MtoneProvider tokens` to change only the list
 | `--mt-selected-bg` | `--mt-nav-selected`, `--mt-select-surface`, `--mt-choice-selected-bg`, `--mt-selected` |
 | `--mt-selected-text` | `--mt-nav-current-text`, `--mt-select-ink` |
 | `--mt-field-warning-border` | `--mt-input-warning`, `--mt-warning-border`, `--mt-mentions-warning` |
-| `--mt-field-error-border` | `--mt-input-error`, `--mt-error-border`; Mentions also accepts its previous `--mt-error-text` override |
+| `--mt-field-error-border` | `--mt-input-error`, `--mt-error-border`; MentionInput also accepts its previous `--mt-error-text` override |
 | `--mt-status-success-icon` | `--mt-result-success`, `--mt-toast-success-icon` |
 | `--mt-status-error-icon` | `--mt-result-error`; Toast no longer reads destructive-action text for its error icon |
 | `--mt-status-error-text` | `--mt-error-tree`, `--mt-error-list` |

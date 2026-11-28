@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   Button,
   Form,
-  Mentions,
+  MentionInput,
   Text,
   type MentionOption,
 } from "../../../packages/mtone/src";
@@ -36,7 +36,7 @@ export default function Demo() {
             },
           ]}
         >
-          <Mentions
+          <MentionInput
             options={people}
             allowClear
             placeholder="例如：请 @alice 审阅"

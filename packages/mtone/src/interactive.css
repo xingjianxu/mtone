@@ -43,6 +43,10 @@
   border-radius: 50%;
   background: var(--mt-on-primary, white);
 }
+.mt-radio:not([data-checked]) .mt-radio-indicator {
+  opacity: 0;
+  transform: scale(0.5);
+}
 .mt-radio-group {
   display: flex;
   gap: var(--mt-space-12, 12px);
@@ -573,6 +577,36 @@
   background: var(--mt-choice-selected-bg, var(--mt-select-surface, var(--mt-selected-bg, var(--mt-bg, #fff))));
   color: var(--mt-select-ink, var(--mt-selected-text, inherit));
   box-shadow: 0 1px 3px var(--mt-handle-shadow, #0000001a);
+}
+.mt-theme-mode-switch > .mt-segment {
+  inline-size: var(--mt-height, 32px);
+  padding-inline: 0;
+}
+.mt-theme-mode-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  inline-size: 100%;
+}
+.mt-theme-mode-name {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mt-radio-group[data-animated] .mt-radio {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+  .mt-radio-group[data-animated] .mt-radio-indicator {
+    transition: opacity 150ms ease-out, transform 150ms ease-out;
+  }
+  .mt-segmented[data-animated] .mt-segment {
+    transition: background-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out;
+  }
 }
 .mt-shortcut {
   font-size: 12px;

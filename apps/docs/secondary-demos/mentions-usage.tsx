@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  Mentions,
+  MentionInput,
   Text,
   getMentions,
   type MentionOption,
@@ -23,7 +23,7 @@ export default function Demo() {
   const [activePrefix, setActivePrefix] = useState("@");
   return (
     <div style={{ display: "grid", gap: 22, width: "100%", maxWidth: 640 }}>
-      <Mentions
+      <MentionInput
         aria-label="评论"
         value={value}
         onChange={setValue}

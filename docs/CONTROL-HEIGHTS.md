@@ -13,7 +13,7 @@ This is the rendered outer **border-box**, including borders, rather than a chil
 | DataTable column filter input | 32px |
 | Select chips/input container (`mode="multiple"` or `"tags"`) | minimum 32px |
 | Tag with `variant="filter"` | 32px |
-| TagSelect option, expansion trigger and collapsed viewport | 32px |
+| TagToggleGroup option, expansion trigger and collapsed viewport | 32px |
 | NavItem (including Sidebar, NavGroup and AdminLayout.Sider) and docs sidebar links | 32px |
 
 Select in multiple and tags modes grows when chips wrap. Do not force a fixed 32px height that hides values,

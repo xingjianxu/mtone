@@ -4,11 +4,12 @@ import { expect, test } from "vitest";
 import { componentDocs } from "../apps/docs/catalog";
 import { ComponentExample } from "../apps/docs/examples";
 import { parseRoute } from "../apps/docs/docs-app";
-test("documents Mentions as one data-input component with plain-text limitations", () => {
-  const doc = componentDocs.find((doc) => doc.name === "Mentions");
+test("documents MentionInput as one data-input component with plain-text limitations", () => {
+  expect(componentDocs.some((doc) => doc.name === "Mentions")).toBe(false);
+  const doc = componentDocs.find((doc) => doc.name === "MentionInput");
   expect(doc?.category).toBe("表单输入");
   expect(doc?.importNames).toEqual(
-    expect.arrayContaining(["Mentions", "getMentions"]),
+    expect.arrayContaining(["MentionInput", "getMentions"]),
   );
   expect(doc?.notes.join(" ")).toContain("纯文本");
   expect(parseRoute("#/components/Mention")).toEqual({
@@ -16,7 +17,7 @@ test("documents Mentions as one data-input component with plain-text limitations
   });
 });
 test("provides basic, asynchronous and form examples with real string values", async () => {
-  render(<ComponentExample name="Mentions" />);
+  render(<ComponentExample name="MentionInput" />);
   const input = screen.getByRole("combobox", { name: "评论" });
   fireEvent.change(input, { target: { value: "Hello @alice" } });
   expect(screen.getByTestId("mentions-value")).toHaveTextContent(

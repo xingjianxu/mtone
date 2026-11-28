@@ -2,7 +2,7 @@ import * as M from "../../../packages/mtone/src";
 
 export default function Demo() {
   return (
-    <M.TagSelect
+    <M.TagToggleGroup
       aria-label="主题"
       defaultValue={["design"]}
       options={[

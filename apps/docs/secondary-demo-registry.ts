@@ -126,7 +126,7 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
       source: standaloneSource(CheckCardContentSource),
     },
   ],
-  Mentions: [
+  MentionInput: [
     {
       id: "async",
       title: "异步候选加载",

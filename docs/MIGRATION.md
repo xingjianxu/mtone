@@ -1,3 +1,18 @@
+# Unreleased
+
+## TagToggleGroup
+
+Use `TagToggleGroup`, `TagToggleGroupProps`, and `TagToggleGroupOption` in place
+of the former `TagSelect` names. Existing selection and disclosure props work
+the same. Set an option’s `markerColor` to render a decorative color marker.
+
+## MentionInput
+
+The former `Mentions` component is now `MentionInput`. Update imports, JSX and
+types (`MentionInputProps`, `MentionInputRef`, `MentionInputSemantic`). The old
+export and documentation route have been removed. `MentionOption` and
+`getMentions` keep their names and behavior.
+
 # Color tokens on master
 
 No mandatory migration: keep existing `MtoneAccent` names, `Button variant="blue"`, and CSS overrides. If one old override accidentally affects several components, move it to the role you mean. For example, replace `--mt-blue` with `--mt-calendar-today-ink` when you only want to restyle Calendar's current date. The navigation rail can be overridden separately with `--mt-nav-current-indicator`. New role overrides win at their component's paint site; otherwise prior values still apply. If relying on nested custom CSS, inherit or reset an optional new role independently from the stock light/dark palette. See [color roles and fallbacks](COLOR-TOKENS.md). Check the installed version before adopting a new key.
@@ -222,7 +237,7 @@ Spotlight now keeps its top edge fixed while results change, rather than centeri
 Use `options` for suggestions, MtoneProvider for theme configuration, and the
 standalone `getMentions` export for parsing. `Mentions.Option`, variants and
 static `Mentions.getMentions` are not provided. See the
-[API guide](API.md#mentions) for the supported API.
+[API guide](API.md#mentioninput) for the supported API.
 
 # Breaking changes in 0.3.0
 

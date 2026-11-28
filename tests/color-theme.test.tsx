@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { MtoneProvider, MtoneScope, mtoneOriginalTheme } from "../packages/mtone/src/basic";
 import { Dialog, Select } from "../packages/mtone/src/interactive";
-import { Mentions } from "../packages/mtone/src/mentions";
+import { MentionInput } from "../packages/mtone/src/mentions";
 import { ToastProvider, useToast } from "../packages/mtone/src/toast";
 
 it("defaults to light and applies inherited or explicit themes without changing neighboring scopes", () => {
@@ -54,10 +54,10 @@ it("keeps a portalled Dialog in its triggering scope and updates it while open",
   );
 });
 
-it("propagates the theme to the manually portalled Mentions suggestions", async () => {
+it("propagates the theme to the manually portalled MentionInput suggestions", async () => {
   render(
     <MtoneProvider theme="dark">
-      <Mentions
+      <MentionInput
         aria-label="People"
         options={[{ value: "alice", label: "Alice" }]}
       />

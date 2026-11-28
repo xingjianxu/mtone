@@ -2,9 +2,9 @@ import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import {
-  Mentions,
+  MentionInput,
   getMentions,
-  type MentionsRef,
+  type MentionInputRef,
 } from "../packages/mtone/src";
 const options = [
   { value: "alice", label: "Alice" },
@@ -29,7 +29,7 @@ test("parses plain text with multiple prefixes", () => {
 });
 test("filters and inserts a mention with a stable accessible active option", async () => {
   const select = vi.fn();
-  render(<Mentions aria-label="Message" options={options} onSelect={select} />);
+  render(<MentionInput aria-label="Message" options={options} onSelect={select} />);
   const input = edit("Hi @al");
   const option = screen.getByRole("option", { name: "Alice" });
   expect(input).toHaveAttribute("aria-activedescendant", option.id);
@@ -40,7 +40,7 @@ test("filters and inserts a mention with a stable accessible active option", asy
   await waitFor(() => expect(input.selectionStart).toBe(10));
 });
 test("keyboard skips disabled, wraps, Escape dismisses and Tab does not select", () => {
-  render(<Mentions options={options} />);
+  render(<MentionInput options={options} />);
   const input = edit("@");
   fireEvent.keyDown(input, { key: "ArrowDown" });
   expect(screen.getByRole("option", { name: "Bob" })).toHaveAttribute(
@@ -61,7 +61,7 @@ test("keyboard skips disabled, wraps, Escape dismisses and Tab does not select",
   expect(screen.queryByRole("listbox")).toBeNull();
 });
 test("replaces only text before caret and preserves suffix", async () => {
-  render(<Mentions options={options} />);
+  render(<MentionInput options={options} />);
   const input = edit("Hi @al and bye", 6);
   fireEvent.click(screen.getByRole("option", { name: "Alice" }));
   expect(input).toHaveValue("Hi @alice and bye");
@@ -70,13 +70,13 @@ test("replaces only text before caret and preserves suffix", async () => {
 test("supports controlled values, rejection, and external updates without emitting changes", () => {
   const change = vi.fn();
   const { rerender } = render(
-    <Mentions options={options} value="hello" onChange={change} />,
+    <MentionInput options={options} value="hello" onChange={change} />,
   );
   const input = edit("@");
   expect(input).toHaveValue("hello");
   expect(change).toHaveBeenCalledExactlyOnceWith("@");
   expect(screen.queryByRole("listbox")).toBeNull();
-  rerender(<Mentions options={options} value="@bo" onChange={change} />);
+  rerender(<MentionInput options={options} value="@bo" onChange={change} />);
   expect(input).toHaveValue("@bo");
   expect(change).toHaveBeenCalledTimes(1);
 });
@@ -84,7 +84,7 @@ test("search is prefix aware and async loading does not select stale options", (
   const search = vi.fn(),
     select = vi.fn();
   const { rerender } = render(
-    <Mentions
+    <MentionInput
       options={options}
       prefix={["@", "#"]}
       onSearch={search}
@@ -98,7 +98,7 @@ test("search is prefix aware and async loading does not select stale options", (
   fireEvent.keyDown(input, { key: "Enter" });
   expect(select).not.toHaveBeenCalled();
   rerender(
-    <Mentions
+    <MentionInput
       options={[{ value: "alpine" }]}
       prefix={["@", "#"]}
       onSearch={search}
@@ -109,7 +109,7 @@ test("search is prefix aware and async loading does not select stale options", (
   expect(input).toHaveValue("#alpine ");
 });
 test("does not activate inside emails, noncollapsed selection or invalid search", () => {
-  render(<Mentions options={options} />);
+  render(<MentionInput options={options} />);
   const input = edit("me@alice");
   expect(screen.queryByRole("listbox")).toBeNull();
   edit("@alice more");
@@ -122,7 +122,7 @@ test("does not activate inside emails, noncollapsed selection or invalid search"
 test("IME composition never selects or searches unfinished text", () => {
   const search = vi.fn(),
     select = vi.fn();
-  render(<Mentions options={options} onSearch={search} onSelect={select} />);
+  render(<MentionInput options={options} onSearch={search} onSelect={select} />);
   const input = edit("@");
   search.mockClear();
   fireEvent.compositionStart(input);
@@ -135,27 +135,27 @@ test("IME composition never selects or searches unfinished text", () => {
 });
 test("disabled/readOnly suppress popup and clearing; custom filter and empty state work", () => {
   const { rerender } = render(
-    <Mentions options={options} disabled defaultValue="@" allowClear />,
+    <MentionInput options={options} disabled defaultValue="@" allowClear />,
   );
   const input = screen.getByRole("combobox");
   fireEvent.focus(input);
   expect(screen.queryByRole("listbox")).toBeNull();
   expect(screen.queryByRole("button")).toBeNull();
-  rerender(<Mentions options={options} readOnly defaultValue="@" allowClear />);
+  rerender(<MentionInput options={options} readOnly defaultValue="@" allowClear />);
   fireEvent.focus(input);
   expect(screen.queryByRole("listbox")).toBeNull();
-  rerender(<Mentions options={options} filterOption={false} />);
+  rerender(<MentionInput options={options} filterOption={false} />);
   edit("@zz");
   expect(screen.getAllByRole("option")).toHaveLength(3);
-  rerender(<Mentions options={[]} notFoundContent="No matches" />);
+  rerender(<MentionInput options={[]} notFoundContent="No matches" />);
   expect(screen.getByRole("status")).toHaveTextContent("No matches");
 });
 test("clear is accessible, emits string changes and ref exposes textarea methods", () => {
-  const ref = React.createRef<MentionsRef>(),
+  const ref = React.createRef<MentionInputRef>(),
     change = vi.fn(),
     clear = vi.fn();
   render(
-    <Mentions
+    <MentionInput
       ref={ref}
       defaultValue="hello"
       allowClear
@@ -172,7 +172,7 @@ test("clear is accessible, emits string changes and ref exposes textarea methods
 test("uncontrolled form reset restores default text", async () => {
   render(
     <form>
-      <Mentions defaultValue="hello" options={options} />
+      <MentionInput defaultValue="hello" options={options} />
       <button type="reset">Reset</button>
     </form>,
   );
@@ -185,7 +185,7 @@ test("custom split, multi-character prefix, popup portal and validation are supp
   const host = document.createElement("div");
   document.body.append(host);
   const { unmount } = render(
-    <Mentions
+    <MentionInput
       prefix={[":", "::"]}
       split=","
       options={options}
@@ -205,7 +205,7 @@ test("custom split, multi-character prefix, popup portal and validation are supp
 });
 
 test("focus reopens dismissed suggestions without changing text", () => {
-  render(<Mentions options={options} />);
+  render(<MentionInput options={options} />);
   const input = edit("@al");
   fireEvent.blur(input);
   fireEvent.focus(input);
@@ -213,7 +213,7 @@ test("focus reopens dismissed suggestions without changing text", () => {
 });
 test("respects maxLength when inserting or clearing a mention", () => {
   const select = vi.fn();
-  render(<Mentions options={options} maxLength={4} onSelect={select} />);
+  render(<MentionInput options={options} maxLength={4} onSelect={select} />);
   const input = edit("@al");
   fireEvent.keyDown(input, { key: "Enter" });
   expect(input).toHaveValue("@al");
@@ -223,7 +223,7 @@ test("respects maxLength when inserting or clearing a mention", () => {
 test("a rejected controlled edit cannot select using a stale caret", () => {
   const change = vi.fn();
   render(
-    <Mentions
+    <MentionInput
       value="@alice"
       options={[{ value: "alice" }, { value: "alex" }]}
       onChange={change}
@@ -238,15 +238,15 @@ test("a rejected controlled edit cannot select using a stale caret", () => {
 
 test("disabling autoSize restores numeric caller height", () => {
   const styles = { textarea: { height: 120 } };
-  const { rerender } = render(<Mentions autoSize styles={styles} />);
-  rerender(<Mentions autoSize={false} styles={styles} />);
+  const { rerender } = render(<MentionInput autoSize styles={styles} />);
+  rerender(<MentionInput autoSize={false} styles={styles} />);
   expect(screen.getByRole("combobox")).toHaveStyle({ height: "120px" });
 });
 
 test("canceled reset preserves text and controlled reset stays owned by parent", async () => {
   const { rerender } = render(
     <form onReset={(e) => e.preventDefault()}>
-      <Mentions defaultValue="hello" />
+      <MentionInput defaultValue="hello" />
     </form>,
   );
   const input = edit("@al");
@@ -255,7 +255,7 @@ test("canceled reset preserves text and controlled reset stays owned by parent",
   expect(input).toHaveValue("@al");
   rerender(
     <form>
-      <Mentions value="owned" />
+      <MentionInput value="owned" />
     </form>,
   );
   fireEvent.reset(input.closest("form")!);
@@ -263,12 +263,12 @@ test("canceled reset preserves text and controlled reset stays owned by parent",
   expect(input).toHaveValue("owned");
 });
 test("shortened controlled text and replaced options never reference a removed candidate", () => {
-  const { rerender } = render(<Mentions value="@alice" options={options} />);
+  const { rerender } = render(<MentionInput value="@alice" options={options} />);
   const input = screen.getByRole("combobox");
   fireEvent.focus(input);
-  rerender(<Mentions value="@" options={[{ value: "bob" }]} />);
+  rerender(<MentionInput value="@" options={[{ value: "bob" }]} />);
   const option = screen.getByRole("option", { name: "bob" });
   expect(input).toHaveAttribute("aria-activedescendant", option.id);
-  rerender(<Mentions value="@" options={[]} />);
+  rerender(<MentionInput value="@" options={[]} />);
   expect(input).not.toHaveAttribute("aria-activedescendant");
 });

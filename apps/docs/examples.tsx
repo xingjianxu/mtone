@@ -278,7 +278,7 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
     case "CascaderPanel": return <CascaderExample panelOnly />;
     case "Cascader": return <CascaderExample compact={compact} />;
     case "AutoComplete": return <AutoCompleteExample compact={compact} />;
-    case "Mentions":
+    case "MentionInput":
       return <MentionsExample compact={compact} />;
     case "Fieldset":
       return <FieldsetExample />;
@@ -339,8 +339,8 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
           <M.Text muted>选中值：{value ?? "无"}</M.Text>
         </div>
       );
-    case "TagSelect":
-      return <M.TagSelect aria-label="主题" defaultValue={["design"]} options={[{value:"design",label:"设计"},{value:"research",label:"研究"},{value:"development",label:"开发"}]} />;
+    case "TagToggleGroup":
+      return <M.TagToggleGroup aria-label="主题" defaultValue={["design"]} options={[{value:"design",label:"设计"},{value:"research",label:"研究"},{value:"development",label:"开发"}]} />;
     case "Slider":
       return (
         <div style={stackStyle}>

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
-import type { MtoneTheme } from "../../packages/mtone/src";
+import { ThemeModeSwitch, type MtoneTheme } from "../../packages/mtone/src";
 import "./theme-preference.css";
 
 // The synchronous scripts in index.html and showcase.html read this same key.
@@ -40,27 +39,6 @@ export function useThemePreference() {
 
 export type ThemePreference = ReturnType<typeof useThemePreference>;
 
-const themeModes = [
-  { value: "light", label: "浅色", Icon: Sun },
-  { value: "dark", label: "深色", Icon: Moon },
-  { value: "system", label: "跟随系统", Icon: Monitor },
-] as const;
-
 export function ThemeSelect({ theme, setPreference }: ThemePreference) {
-  return (
-    <div className="docs-theme-options" role="group" aria-label="颜色主题">
-      {themeModes.map(({ value, label, Icon }) => (
-        <button
-          type="button"
-          key={value}
-          aria-label={label}
-          aria-pressed={theme === value}
-          title={label}
-          onClick={() => setPreference(value)}
-        >
-          <Icon size={14} aria-hidden="true" />
-        </button>
-      ))}
-    </div>
-  );
+  return <ThemeModeSwitch className="docs-theme-options" value={theme} onValueChange={setPreference} />;
 }

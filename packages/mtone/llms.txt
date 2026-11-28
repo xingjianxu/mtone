@@ -763,10 +763,10 @@ export default function Demo() {
 }
 ```
 
-### Mentions
+### MentionInput
 
-- [Mentions](https://xingjianxu.github.io/mtone/#/components/Mentions): 纯文本提及输入框，支持多触发符（如 @ / #）、光标定位候选、键盘选择与异步搜索。
-- Import: Mentions, getMentions from @bixlab/mtone
+- [MentionInput](https://xingjianxu.github.io/mtone/#/components/MentionInput): 纯文本提及输入框，支持多触发符（如 @ / #）、光标定位候选、键盘选择与异步搜索。
+- Import: MentionInput, getMentions from @bixlab/mtone
 - value / defaultValue: string (default: defaultValue: ""). 受控值 / 初始纯文本；value 为受控时需在 onChange 中更新。
 - onChange: (value: string) => void. 文本编辑、选择和清空后返回字符串，不是 textarea 的 ChangeEvent。
 - options: MentionOption[] (default: []). 候选项 { value: string; label?: ReactNode; key?: React.Key; disabled?: boolean; className?: string; style?: CSSProperties }；value 是插入文本，label 只用于显示。
@@ -786,8 +786,8 @@ export default function Demo() {
 - allowClear: boolean | { clearIcon?: ReactNode; label?: string; tabIndex?: number } (default: false). 显示有可访问名称的清空按钮；禁用或只读时隐藏。
 - onClear: () => void. 清空按钮点击后通知，同时触发 onChange("")。
 - className / style: string / React.CSSProperties. 根包装元素样式；textarea 样式使用 classNames.textarea / styles.textarea。
-- classNames / styles: Partial<Record<MentionsSemantic, string>> / Partial<Record<MentionsSemantic, React.CSSProperties>>. 静态语义样式对象，键为 root、textarea、popup、option、clear；不支持回调形式。
-- ref: React.Ref<MentionsRef>. 提供 nativeElement: HTMLTextAreaElement | null、focus(options?: FocusOptions)、blur()。
+- classNames / styles: Partial<Record<MentionInputSemantic, string>> / Partial<Record<MentionInputSemantic, React.CSSProperties>>. 静态语义样式对象，键为 root、textarea、popup、option、clear；不支持回调形式。
+- ref: React.Ref<MentionInputRef>. 提供 nativeElement: HTMLTextAreaElement | null、focus(options?: FocusOptions)、blur()。
 - native textarea attributes: Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "value" | "defaultValue" | "onChange" | "onSelect" | "prefix" | "children"> (default: rows: 3). 支持 id、name、rows、placeholder、disabled、readOnly、maxLength、required、onFocus/onBlur、aria-label 等。务必提供 label 或 aria-label。
 - getMentions(value, config?): (value: string, config?: { prefix?: string | string[]; split?: string }) => { prefix: string; value: string }[]. 单独导出的解析函数，不是静态方法；使用相同边界规则，不检查候选成员资格或服务端权限。
 - 基于原生 textarea 的纯文本补全，并非富文本标签编辑器；插入后替换光标前的触发词且受 maxLength 限制。
@@ -796,14 +796,14 @@ export default function Demo() {
 
 ```tsx
 import { useState } from "react";
-import { Mentions, getMentions } from "@bixlab/mtone";
+import { MentionInput, getMentions } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   const [value, setValue] = useState("");
   return (
     <>
-      <Mentions
+      <MentionInput
         aria-label="评论"
         value={value}
         onChange={setValue}
@@ -1398,6 +1398,7 @@ export default function Demo() {
 - defaultValue: string. 非受控初始值。
 - onValueChange: (value: string) => void. 值变化回调。
 - variant: "default" | "segmented" (default: default). default 显示单选圆点，segmented 显示紧凑分段按钮。
+- animated: boolean (default: true). 普通单选的圆点和分段按钮的选中样式平滑过渡；设为 false 可关闭。系统启用减少动态效果时不播放动画。
 - orientation: "horizontal" | "vertical". 普通单选默认纵向排列，分段按钮默认横向排列；两者都可覆盖。
 - 普通单选与分段按钮（variant="segmented"）共用同一套 options、value 与表单接口，可按需禁用单项。
 - 纯图标分段单选应为装饰图标添加 aria-hidden，并提供视觉隐藏的文字名称；支持 Tab 聚焦与方向键切换。
@@ -1459,11 +1460,11 @@ export default function Demo() {
 }
 ```
 
-### TagSelect
+### TagToggleGroup
 
-- [TagSelect](https://xingjianxu.github.io/mtone/#/components/TagSelect): 将多选选项平铺为可点击标签，支持全选按钮以及空间不足时的展开/收起。
-- Import: TagSelect from @bixlab/mtone
-- options: readonly TagSelectOption[]. 每项包含唯一 value、可渲染 label 和可选 disabled。
+- [TagToggleGroup](https://xingjianxu.github.io/mtone/#/components/TagToggleGroup): 将多选选项平铺为可点击标签，支持可选颜色标记、全选按钮以及空间不足时的展开/收起。
+- Import: TagToggleGroup from @bixlab/mtone
+- options: readonly TagToggleGroupOption[]. 每项包含唯一 value、可渲染 label，以及可选的 disabled 和 markerColor。markerColor 接受共享色盘名称或 CSS 颜色，不设置时不占位。
 - value / defaultValue: readonly string[]. 受控值或初始选中值。
 - onValueChange: (value: string[]) => void. 标签切换时返回选中的值。
 - disabled: boolean. 禁用整个控件，亦继承 Fieldset 禁用。
@@ -1476,12 +1477,12 @@ export default function Demo() {
 - 选项按钮与折叠视口均采用 32px 基准高度；收起多余行不会清除已选项，建议为整组提供 aria-label。
 
 ```tsx
-import { TagSelect } from "@bixlab/mtone";
+import { TagToggleGroup } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
-  return <TagSelect aria-label="主题" defaultValue={["design"]} options={[
-    { value: "design", label: "产品设计" },
+  return <TagToggleGroup aria-label="主题" defaultValue={["design"]} options={[
+    { value: "design", label: "产品设计", markerColor: "blue" },
     { value: "research", label: "用户研究" },
   ]} />;
 }
@@ -3134,6 +3135,33 @@ export default function Demo() {
   return <ToastProvider position="bottom-right" timeout={5000} limit={3}>
     <Action />
   </ToastProvider>;
+}
+```
+
+### ThemeModeSwitch
+
+- [ThemeModeSwitch](https://xingjianxu.github.io/mtone/#/components/ThemeModeSwitch): 受控的浅色、深色和跟随系统三态切换，不读写偏好存储。
+- Import: ThemeModeSwitch, MtoneProvider from @bixlab/mtone
+- value: "light" | "dark" | "system". 必填，应用当前使用的明暗模式。
+- onValueChange: (value: MtoneTheme) => void. 必填；请求切换时触发。应用负责更新 value 和主题，也可自行保存偏好。
+- label: string. 可访问组名，默认由 MtoneProvider 的界面语言决定。
+- disabled: boolean (default: false). 禁用交互；继承 Fieldset 禁用状态。
+- animated: boolean (default: true). 是否启用分段选中态动画；尊重系统的减少动态效果设置。
+- className: string. 附加到组容器的样式类。
+- 组件不读取或写入 localStorage，不会自行修改 MtoneProvider。Tab 聚焦当前模式，方向键切换。
+
+```tsx
+import { useState } from "react";
+import { MtoneProvider, ThemeModeSwitch, type MtoneTheme } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  const [mode, setMode] = useState<MtoneTheme>("system");
+  return (
+    <MtoneProvider theme={mode}>
+      <ThemeModeSwitch value={mode} onValueChange={setMode} />
+    </MtoneProvider>
+  );
 }
 ```
 

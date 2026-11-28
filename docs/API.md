@@ -619,15 +619,15 @@ Standard Select triggers use a decorative 16px Lucide ChevronDown and
 the same thin-line Check/Minus in a 12px icon to fit its 16px control. Native
 table selection checkboxes and non-selection disclosure icons are unchanged.
 
-## Mentions
+## MentionInput
 
-`Mentions` adds plain-text mention completion with mtone styling.
-Available starting in 0.4.0. The live website follows master and can be ahead of npm;
+`MentionInput` adds plain-text mention completion with mtone styling.
+Use the name exported by the version you installed. The live website follows master and can be ahead of npm;
 check the declarations shipped in your installed package.
 
 ```tsx
 const [value, setValue] = useState("");
-<Mentions aria-label="评论" value={value} onChange={setValue}
+<MentionInput aria-label="评论" value={value} onChange={setValue}
   options={[{ value: "alice", label: "Alice" }, { value: "bob", label: "Bob" }]}
   allowClear autoSize={{ minRows: 2, maxRows: 5 }} />
 ```
@@ -650,11 +650,11 @@ it. It does not render immutable mention chips or validate whether a person exis
 `getMentions(text, { prefix?, split? })` is a **standalone exported helper**, returning
 `{ prefix, value }[]`. It applies boundary/whitespace splitting, not custom search
 validation or membership checks. Values containing spaces need an application-specific
-parsing strategy. Bind `Mentions` directly to `Form.Item` using its string change
+parsing strategy. Bind `MentionInput` directly to `Form.Item` using its string change
 contract; enforce membership and authorization on your server.
 
 Use `options` for suggestions and MtoneProvider for theme configuration.
-`Mentions.Option` children, variants, function-style semantic customization and
+`MentionInput.Option` children, variants, function-style semantic customization and
 virtual suggestions are not supported. See the component catalog for the full
 current declaration-backed API.
 

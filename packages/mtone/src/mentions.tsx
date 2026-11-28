@@ -17,14 +17,14 @@ export type MentionOption = {
   className?: string;
   style?: React.CSSProperties;
 };
-export type MentionsSemantic =
+export type MentionInputSemantic =
   "root" | "textarea" | "popup" | "option" | "clear";
-export type MentionsRef = {
+export type MentionInputRef = {
   nativeElement: HTMLTextAreaElement | null;
   focus: (options?: FocusOptions) => void;
   blur: () => void;
 };
-export type MentionsProps = Omit<
+export type MentionInputProps = Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
   "value" | "defaultValue" | "onChange" | "onSelect" | "prefix" | "children"
 > & {
@@ -51,8 +51,8 @@ export type MentionsProps = Omit<
     | boolean
     | { clearIcon?: React.ReactNode; label?: string; tabIndex?: number };
   onClear?: () => void;
-  classNames?: Partial<Record<MentionsSemantic, string>>;
-  styles?: Partial<Record<MentionsSemantic, React.CSSProperties>>;
+  classNames?: Partial<Record<MentionInputSemantic, string>>;
+  styles?: Partial<Record<MentionInputSemantic, React.CSSProperties>>;
 };
 const EMPTY_OPTIONS: MentionOption[] = [];
 // A mirror follows the browser's actual line wrapping, padding and scroll offset.
@@ -110,8 +110,8 @@ function caretRect(input: HTMLTextAreaElement, caret: number) {
     height: parseFloat(computed.lineHeight) || 20,
   };
 }
-export const Mentions = React.forwardRef<MentionsRef, MentionsProps>(
-  function Mentions(
+export const MentionInput = React.forwardRef<MentionInputRef, MentionInputProps>(
+  function MentionInput(
     {
       value: controlled,
       defaultValue = "",

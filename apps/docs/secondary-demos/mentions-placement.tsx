@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mentions, type MentionOption } from "../../../packages/mtone/src";
+import { MentionInput, type MentionOption } from "../../../packages/mtone/src";
 const people: MentionOption[] = [
   { value: "alice", label: "Alice · 产品设计" },
   { value: "bob", label: "Bob · 工程" },
@@ -11,17 +11,17 @@ export default function Demo() {
   const [value, setValue] = useState("");
   return (
     <div style={{ display: "grid", gap: 22, width: "100%", maxWidth: 640 }}>
-      <Mentions
+      <MentionInput
         aria-label="禁用提及"
         disabled
         defaultValue="@alice 当前不可编辑"
       />
-      <Mentions
+      <MentionInput
         aria-label="只读提及"
         readOnly
         defaultValue="请 @bob 审阅文档"
       />
-      <Mentions
+      <MentionInput
         aria-label="上方候选"
         placement="top"
         options={people}

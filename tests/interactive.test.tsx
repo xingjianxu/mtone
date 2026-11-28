@@ -42,6 +42,26 @@ describe("styled interactive controls", () => {
     await userEvent.click(screen.getByRole("radio", { name: "Charlie" }));
     expect(screen.getByRole("radio", { name: "Charlie" })).toBeChecked();
   });
+  it.each(["default", "segmented"] as const)(
+    "enables selection motion by default and can disable it in the %s variant",
+    async (variant) => {
+      const user = userEvent.setup();
+      const radio = (animated?: boolean) => (
+        <UI.RadioGroup variant={variant} animated={animated} options={options} defaultValue="a" label="Motion" />
+      );
+      const { rerender } = render(radio());
+      const group = screen.getByRole("radiogroup", { name: "Motion" });
+      expect(group).toHaveAttribute("data-animated", "");
+      const next = screen.getByRole("radio", { name: "Charlie" });
+      if (variant === "default") expect(next.querySelector(".mt-radio-indicator")).toBeInTheDocument();
+      await user.click(next);
+      expect(next).toBeChecked();
+      rerender(radio(false));
+      expect(group).not.toHaveAttribute("data-animated");
+      expect(next).toBeChecked();
+    },
+  );
+
   it("uses the old segmented styles under an accessible RadioGroup without exporting Segmented", async () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();

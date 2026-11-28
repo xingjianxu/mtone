@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  Mentions,
+  MentionInput,
   Text,
   type MentionOption,
 } from "../../../packages/mtone/src";
@@ -36,7 +36,7 @@ function AsyncMentionsExample() {
     [],
   );
   return (
-    <Mentions
+    <MentionInput
       aria-label="异步搜索"
       value={value}
       options={options}

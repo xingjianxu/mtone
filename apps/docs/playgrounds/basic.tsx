@@ -12,6 +12,19 @@ import {
   text as t,
 } from "./frame";
 
+function ThemeModeDemo({ initial, ...props }: {
+  initial: M.MtoneTheme;
+  disabled: boolean;
+  animated: boolean;
+}) {
+  const [value, setValue] = useState(initial);
+  return (
+    <M.MtoneScope theme={value} style={{ padding: 12, background: "var(--mt-bg)" }}>
+      <M.ThemeModeSwitch {...props} value={value} onValueChange={setValue} />
+    </M.MtoneScope>
+  );
+}
+
 const EditableBlocks = lazy(() => import("./block-editor-preview"));
 const typographyFields = {
   strong: f("加粗"),
@@ -567,6 +580,16 @@ export const basicPlaygrounds = {
       submitLabel: t("提交文案", "提交", true),
     },
     (props) => <Survey {...props} />,
+  ),
+  ThemeModeSwitch: p(
+    "ThemeModeSwitch",
+    {
+      initial: c("初始模式", "system", ["system", "light", "dark"]),
+      disabled: f("禁用"),
+      animated: f("切换动画", true),
+    },
+    (props) => <ThemeModeDemo {...props} />,
+    { remountOn: ["initial"] },
   ),
   MtoneProvider: p(
     "MtoneProvider",

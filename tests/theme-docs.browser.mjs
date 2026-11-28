@@ -21,9 +21,9 @@ try {
   });
   const page = await context.newPage();
   await page.goto(base + "#/start");
-  const mode = (target, name) => target.getByRole("group", { name: "颜色主题" })
-    .getByRole("button", { name, exact: true });
-  const pressed = (target, name) => expect(mode(target, name)).toHaveAttribute("aria-pressed", "true");
+  const mode = (target, name) => target.getByRole("radiogroup", { name: "颜色主题" })
+    .getByRole("radio", { name, exact: true });
+  const pressed = (target, name) => expect(mode(target, name)).toBeChecked();
   const root = page.locator("html");
   await pressed(page, "跟随系统");
   await expect(root).toHaveAttribute("data-mt-theme", "system");
@@ -40,7 +40,8 @@ try {
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 
-  await mode(page, "浅色").press("Enter");
+  await mode(page, "跟随系统").press("ArrowRight");
+  await expect(mode(page, "浅色")).toBeFocused();
   await expect(root).toHaveCSS("color-scheme", "light");
   await expect(header).toHaveCSS("background-color", lightBackground);
   await page.reload();

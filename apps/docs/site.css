@@ -833,6 +833,9 @@ section:not(:where(.example-stage *)) > p {
 .docs-playground-control :is(.mt-number, .mt-input-wrap) { inline-size: 7rem; }
 .docs-playground-preview { padding: var(--mt-space-16, 16px); min-inline-size: 0; }
 .docs-playground-sample { min-inline-size: 0; }
+/* A checked indicator can change an inline control's baseline without
+   changing its height. Keep samples anchored to the preview's top edge. */
+.docs-playground-sample > :where(*) { vertical-align: top; }
 .docs-playground-advanced {
   display: grid;
   gap: var(--mt-space-8, 8px);

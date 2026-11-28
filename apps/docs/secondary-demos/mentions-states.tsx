@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mentions, type MentionOption } from "../../../packages/mtone/src";
+import { MentionInput, type MentionOption } from "../../../packages/mtone/src";
 const people: MentionOption[] = [
   { value: "alice", label: "Alice · 产品设计" },
   { value: "bob", label: "Bob · 工程" },
@@ -11,21 +11,21 @@ export default function Demo() {
   const [value, setValue] = useState("");
   return (
     <div style={{ display: "grid", gap: 22, width: "100%", maxWidth: 640 }}>
-      <Mentions
+      <MentionInput
         aria-label="小尺寸"
         size="sm"
         rows={2}
         options={people}
         placeholder="小尺寸：输入 @"
       />
-      <Mentions
+      <MentionInput
         aria-label="错误状态"
         status="error"
         rows={2}
         options={people}
         placeholder="错误状态"
       />
-      <Mentions
+      <MentionInput
         aria-label="大尺寸警告状态"
         size="lg"
         status="warning"

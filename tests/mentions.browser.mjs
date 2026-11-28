@@ -16,9 +16,14 @@ try {
     ["firefox", firefox],
     ["webkit", webkit],
   ]) {
+    if (process.env.BROWSER && process.env.BROWSER !== name) continue;
     let browser, page;
     try {
-      browser = await engine.launch({ headless: true });
+      browser = await engine.launch({
+        headless: true,
+        ...(name === "chromium" && process.env.CHROMIUM_EXECUTABLE_PATH
+          ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}),
+      });
       page = await browser.newPage({ viewport: { width: 1000, height: 1000 } });
       page.setDefaultTimeout(10000);
       const errors = [];
@@ -257,7 +262,7 @@ try {
       });
       assert.deepEqual(errors, [], `${name}: no page errors`);
       console.log(
-        `${name}: Mentions keyboard, IME, selection, states, autosize, caret/scroll/portal, styles and narrow viewport passed`,
+        `${name}: MentionInput keyboard, IME, selection, states, autosize, caret/scroll/portal, styles and narrow viewport passed`,
       );
     } catch (error) {
       failed = true;

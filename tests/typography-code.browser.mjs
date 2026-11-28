@@ -46,7 +46,7 @@ try {
   expect(await page.evaluate(() => window.scrollX)).toBe(0);
 
   const light = await block.evaluate((el) => getComputedStyle(el).backgroundColor);
-  await page.getByRole("button", { name: "深色", exact: true }).click();
+  await page.getByRole("radio", { name: "深色", exact: true }).click();
   await expect(block).not.toHaveCSS("background-color", light);
   await expect(inline).toHaveCSS("background-color", await block.evaluate((el) => getComputedStyle(el).backgroundColor));
 
@@ -61,7 +61,7 @@ try {
   expect(highlightRequests).toEqual([]);
   const liveText = await live.locator("code").textContent();
   const darkColor = await fixedTokens.first().evaluate((token) => getComputedStyle(token).color);
-  await page.getByRole("button", { name: "浅色", exact: true }).click();
+  await page.getByRole("radio", { name: "浅色", exact: true }).click();
   await expect(fixedTokens.first()).not.toHaveCSS("color", darkColor);
   expect(highlightRequests).toEqual([]);
   await page.getByRole("button", { name: "实时语法高亮" }).click();

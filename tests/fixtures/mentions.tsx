@@ -1,6 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { Mentions, MtoneProvider } from "../../packages/mtone/src";
+import { MentionInput, MtoneProvider } from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
 const options = [
   { value: "alice", label: "Alice" },
@@ -15,10 +15,10 @@ function Fixture() {
   return (
     <MtoneProvider locale="en">
       <main style={{ maxWidth: 480 }}>
-        <h1>Mentions regression</h1>
+        <h1>MentionInput regression</h1>
         <label>
           Basic
-          <Mentions
+          <MentionInput
             aria-label="Basic"
             options={options}
             value={value}
@@ -31,11 +31,11 @@ function Fixture() {
         <button>After basic</button>
         <label>
           Second
-          <Mentions aria-label="Second" options={options} prefix={["@", "#"]} />
+          <MentionInput aria-label="Second" options={options} prefix={["@", "#"]} />
         </label>
         <label>
           Disabled
-          <Mentions
+          <MentionInput
             aria-label="Disabled"
             options={options}
             defaultValue="@alice"
@@ -45,7 +45,7 @@ function Fixture() {
         </label>
         <label>
           Read only
-          <Mentions
+          <MentionInput
             aria-label="Read only"
             options={options}
             defaultValue="@alice"
@@ -55,12 +55,12 @@ function Fixture() {
         </label>
         <label>
           Loading
-          <Mentions aria-label="Loading" options={options} loading={loading} />
+          <MentionInput aria-label="Loading" options={options} loading={loading} />
         </label>
         <button onClick={() => setLoading(false)}>Load options</button>
         <label>
           Auto size
-          <Mentions
+          <MentionInput
             aria-label="Auto size"
             options={options}
             autoSize={{ minRows: 1, maxRows: 4 }}
@@ -68,7 +68,7 @@ function Fixture() {
         </label>
         <label>
           Top portal
-          <Mentions
+          <MentionInput
             aria-label="Top portal"
             options={options}
             placement="top"
@@ -78,7 +78,7 @@ function Fixture() {
         <div ref={host} data-testid="portal" />
         <label>
           Scroll
-          <Mentions
+          <MentionInput
             aria-label="Scroll"
             options={options}
             rows={3}
@@ -93,7 +93,7 @@ function Fixture() {
         </label>
         <label>
           Horizontal
-          <Mentions
+          <MentionInput
             aria-label="Horizontal"
             options={options}
             rows={3}
@@ -109,7 +109,7 @@ function Fixture() {
         </label>
         <label>
           Narrow
-          <Mentions
+          <MentionInput
             aria-label="Narrow"
             options={[
               {

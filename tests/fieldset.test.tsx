@@ -11,7 +11,7 @@ import {
   AutoComplete,
   Cascader,
   CascaderPanel,
-  Mentions,
+  MentionInput,
   Transfer,
   Slider,
   NumberInput,
@@ -175,7 +175,7 @@ it("propagates state to compound form controls and removes it when enabled", () 
       <Slider label="Volume" />
       <NumberInput label="Count" />
       <AutoComplete options={options} aria-label="Suggest" />
-      <Mentions options={options} aria-label="Mention" />
+      <MentionInput options={options} aria-label="Mention" />
       <Cascader options={options} aria-label="Cascade" />
       <CascaderPanel options={options} />
       <Transfer items={[{ key: "a", label: "Transfer item" }]} />

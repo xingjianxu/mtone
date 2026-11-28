@@ -24,9 +24,9 @@ const taxonomy = {
     "Tabs", "Breadcrumb", "Pagination", "TableOfContents",
   ],
   "表单输入": [
-    "Input", "NumberInput", "AutoComplete", "Mentions",
+    "Input", "NumberInput", "AutoComplete", "MentionInput",
     "Select", "TreeSelect", "Cascader", "CascaderPanel", "Transfer",
-    "Checkbox", "RadioGroup", "Switch", "TagSelect", "CheckCard",
+    "Checkbox", "RadioGroup", "Switch", "TagToggleGroup", "CheckCard",
     "Slider", "Rate", "DatePicker", "Upload",
     "Form", "Fieldset", "SettingRow", "Questionnaire", "BlockEditor",
   ],
@@ -56,7 +56,7 @@ const taxonomy = {
     "AiTestResults",
   ],
   "全局配置": [
-    "MtoneProvider", "MtoneScope", "ShortcutsProvider",
+    "MtoneProvider", "MtoneScope", "ThemeModeSwitch", "ShortcutsProvider",
   ],
 } as const;
 export type ComponentCategory = keyof typeof taxonomy;
@@ -1821,14 +1821,14 @@ export default function Demo() {
   ]
 },
 {
-  "name": "Mentions",
+  "name": "MentionInput",
   "description": "纯文本提及输入框，支持多触发符（如 @ / #）、光标定位候选、键盘选择与异步搜索。",
   "importNames": [
-    "Mentions",
+    "MentionInput",
 
     "getMentions"
   ],
-  "code": "import { useState } from \"react\";\nimport { Mentions, getMentions } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"\");\n  return (\n    <>\n      <Mentions\n        aria-label=\"评论\"\n        value={value}\n        onChange={setValue}\n        options={[{ value: \"alice\", label: \"Alice\" }, { value: \"bob\", label: \"Bob\" }]}\n        placeholder=\"输入 @ 提及成员\"\n        allowClear\n        autoSize={{ minRows: 2, maxRows: 5 }}\n      />\n      <p>{getMentions(value).length} 个提及</p>\n    </>\n  );\n}",
+  "code": "import { useState } from \"react\";\nimport { MentionInput, getMentions } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"\");\n  return (\n    <>\n      <MentionInput\n        aria-label=\"评论\"\n        value={value}\n        onChange={setValue}\n        options={[{ value: \"alice\", label: \"Alice\" }, { value: \"bob\", label: \"Bob\" }]}\n        placeholder=\"输入 @ 提及成员\"\n        allowClear\n        autoSize={{ minRows: 2, maxRows: 5 }}\n      />\n      <p>{getMentions(value).length} 个提及</p>\n    </>\n  );\n}",
   "props": [
     {
       "name": "value / defaultValue",
@@ -1936,12 +1936,12 @@ export default function Demo() {
     },
     {
       "name": "classNames / styles",
-      "type": "Partial<Record<MentionsSemantic, string>> / Partial<Record<MentionsSemantic, React.CSSProperties>>",
+      "type": "Partial<Record<MentionInputSemantic, string>> / Partial<Record<MentionInputSemantic, React.CSSProperties>>",
       "description": "静态语义样式对象，键为 root、textarea、popup、option、clear；不支持回调形式。"
     },
     {
       "name": "ref",
-      "type": "React.Ref<MentionsRef>",
+      "type": "React.Ref<MentionInputRef>",
       "description": "提供 nativeElement: HTMLTextAreaElement | null、focus(options?: FocusOptions)、blur()。"
     },
     {
@@ -3050,6 +3050,12 @@ export default function Demo() {
         description: "default 显示单选圆点，segmented 显示紧凑分段按钮。",
       },
       {
+        name: "animated",
+        type: "boolean",
+        default: "true",
+        description: "普通单选的圆点和分段按钮的选中样式平滑过渡；设为 false 可关闭。系统启用减少动态效果时不播放动画。",
+      },
+      {
         name: "orientation",
         type: '"horizontal" | "vertical"',
         description: "普通单选默认纵向排列，分段按钮默认横向排列；两者都可覆盖。",
@@ -3144,20 +3150,20 @@ export default function Demo() {
     ],
   },
   {
-    name: "TagSelect",
-    description: "将多选选项平铺为可点击标签，支持全选按钮以及空间不足时的展开/收起。",
-    importNames: ["TagSelect"],
-    code: `import { TagSelect } from "@bixlab/mtone";
+    name: "TagToggleGroup",
+    description: "将多选选项平铺为可点击标签，支持可选颜色标记、全选按钮以及空间不足时的展开/收起。",
+    importNames: ["TagToggleGroup"],
+    code: `import { TagToggleGroup } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
-  return <TagSelect aria-label="主题" defaultValue={["design"]} options={[
-    { value: "design", label: "产品设计" },
+  return <TagToggleGroup aria-label="主题" defaultValue={["design"]} options={[
+    { value: "design", label: "产品设计", markerColor: "blue" },
     { value: "research", label: "用户研究" },
   ]} />;
 }`,
     props: [
-      { name: "options", type: "readonly TagSelectOption[]", description: "每项包含唯一 value、可渲染 label 和可选 disabled。" },
+      { name: "options", type: "readonly TagToggleGroupOption[]", description: "每项包含唯一 value、可渲染 label，以及可选的 disabled 和 markerColor。markerColor 接受共享色盘名称或 CSS 颜色，不设置时不占位。" },
       { name: "value / defaultValue", type: "readonly string[]", description: "受控值或初始选中值。" },
       { name: "onValueChange", type: "(value: string[]) => void", description: "标签切换时返回选中的值。" },
       { name: "disabled", type: "boolean", description: "禁用整个控件，亦继承 Fieldset 禁用。" },
@@ -6033,6 +6039,32 @@ export default function Demo() {
       "所有位置共享同一通知队列与 limit 上限；center 与 center-top 仍为非模态提示，不会阻断页面操作。",
       "设 timeout: 0 的常驻通知请提供关闭或操作按钮；不要仅依赖颜色表达状态。",
     ],
+  },
+  {
+    name: "ThemeModeSwitch",
+    description: "受控的浅色、深色和跟随系统三态切换，不读写偏好存储。",
+    importNames: ["ThemeModeSwitch", "MtoneProvider"],
+    code: `import { useState } from "react";
+import { MtoneProvider, ThemeModeSwitch, type MtoneTheme } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  const [mode, setMode] = useState<MtoneTheme>("system");
+  return (
+    <MtoneProvider theme={mode}>
+      <ThemeModeSwitch value={mode} onValueChange={setMode} />
+    </MtoneProvider>
+  );
+}`,
+    props: [
+      { name: "value", type: '"light" | "dark" | "system"', description: "必填，应用当前使用的明暗模式。" },
+      { name: "onValueChange", type: "(value: MtoneTheme) => void", description: "必填；请求切换时触发。应用负责更新 value 和主题，也可自行保存偏好。" },
+      { name: "label", type: "string", description: "可访问组名，默认由 MtoneProvider 的界面语言决定。" },
+      { name: "disabled", type: "boolean", default: "false", description: "禁用交互；继承 Fieldset 禁用状态。" },
+      { name: "animated", type: "boolean", default: "true", description: "是否启用分段选中态动画；尊重系统的减少动态效果设置。" },
+      { name: "className", type: "string", description: "附加到组容器的样式类。" },
+    ],
+    notes: ["组件不读取或写入 localStorage，不会自行修改 MtoneProvider。Tab 聚焦当前模式，方向键切换。"],
   },
   {
     name: "MtoneProvider",

@@ -20,9 +20,9 @@ const expected: Record<string, string[]> = {
     "Tabs", "Breadcrumb", "Pagination", "TableOfContents",
   ],
   "表单输入": [
-    "Input", "NumberInput", "AutoComplete", "Mentions",
+    "Input", "NumberInput", "AutoComplete", "MentionInput",
     "Select", "TreeSelect", "Cascader", "CascaderPanel", "Transfer",
-    "Checkbox", "RadioGroup", "Switch", "TagSelect", "CheckCard",
+    "Checkbox", "RadioGroup", "Switch", "TagToggleGroup", "CheckCard",
     "Slider", "Rate", "DatePicker", "Upload",
     "Form", "Fieldset", "SettingRow", "Questionnaire", "BlockEditor",
   ],
@@ -52,7 +52,7 @@ const expected: Record<string, string[]> = {
     "AiTestResults",
   ],
   "全局配置": [
-    "MtoneProvider", "MtoneScope", "ShortcutsProvider",
+    "MtoneProvider", "MtoneScope", "ThemeModeSwitch", "ShortcutsProvider",
   ],
 };
 const categories = Object.keys(expected);

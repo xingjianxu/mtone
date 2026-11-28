@@ -1,18 +1,21 @@
 import * as React from "react";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Minus } from "lucide-react";
+import { resolveAccentColor } from "./accent-colors";
 import { useFieldsetDisabled } from "./fieldset-context";
 
-export interface TagSelectOption {
+export interface TagToggleGroupOption {
   value: string;
   label: React.ReactNode;
+  /** Optional color marker, using a shared preset or any CSS color. */
+  markerColor?: string;
   disabled?: boolean;
 }
 
-export interface TagSelectProps extends Omit<
+export interface TagToggleGroupProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children" | "onChange"
 > {
-  options: readonly TagSelectOption[];
+  options: readonly TagToggleGroupOption[];
   value?: readonly string[];
   defaultValue?: readonly string[];
   onValueChange?: (value: string[]) => void;
@@ -27,8 +30,29 @@ export interface TagSelectProps extends Omit<
   collapseLabel?: string;
 }
 
+function TagToggleContent({ label, markerColor, mixed }: {
+  label: React.ReactNode;
+  markerColor?: string;
+  mixed?: boolean;
+}) {
+  const Icon = mixed ? Minus : Check;
+  return (
+    <>
+      {markerColor && (
+        <span
+          className="mt-tag-toggle-group-marker"
+          style={{ backgroundColor: resolveAccentColor(markerColor) }}
+          aria-hidden="true"
+        />
+      )}
+      <span className="mt-tag-toggle-group-label">{label}</span>
+      <Icon className="mt-tag-toggle-group-indicator" size={14} strokeWidth={1.5} aria-hidden="true" />
+    </>
+  );
+}
+
 /** An inline group of multi-select tags with optional responsive row disclosure. */
-export function TagSelect({
+export function TagToggleGroup({
   options,
   value,
   defaultValue = [],
@@ -44,7 +68,7 @@ export function TagSelect({
   collapseLabel = "收起",
   className,
   ...props
-}: TagSelectProps) {
+}: TagToggleGroupProps) {
   const isDisabled = useFieldsetDisabled(disabled);
   const [internalValue, setInternalValue] = React.useState(defaultValue);
   const [internalExpanded, setInternalExpanded] =
@@ -128,17 +152,17 @@ export function TagSelect({
     <div
       role="group"
       {...props}
-      className={["mt-tag-select", className].filter(Boolean).join(" ")}
+      className={["mt-tag-toggle-group", className].filter(Boolean).join(" ")}
     >
       <div
-        className="mt-tag-select-viewport"
+        className="mt-tag-toggle-group-viewport"
         data-collapsed={hasOverflow && !isExpanded ? "" : undefined}
       >
-        <div className="mt-tag-select-options" id={id} ref={list}>
+        <div className="mt-tag-toggle-group-options" id={id} ref={list}>
           {selectAll && (
             <button
               type="button"
-              className="mt-tag-select-option"
+              className="mt-tag-toggle-group-option"
               aria-pressed={
                 allSelected ? true : selectedEnabled > 0 ? "mixed" : false
               }
@@ -152,7 +176,7 @@ export function TagSelect({
                 );
               }}
             >
-              {selectAllLabel}
+              <TagToggleContent label={selectAllLabel} mixed={!allSelected && selectedEnabled > 0} />
             </button>
           )}
           {options.map((option, index) => {
@@ -165,7 +189,7 @@ export function TagSelect({
               <button
                 key={option.value}
                 type="button"
-                className="mt-tag-select-option"
+                className="mt-tag-toggle-group-option"
                 aria-pressed={checked}
                 data-overflow={hidden ? "" : undefined}
                 tabIndex={hidden ? -1 : undefined}
@@ -179,7 +203,7 @@ export function TagSelect({
                   commitSelection(next);
                 }}
               >
-                {option.label}
+                <TagToggleContent label={option.label} markerColor={option.markerColor} />
               </button>
             );
           })}
@@ -189,7 +213,7 @@ export function TagSelect({
         <button
           ref={trigger}
           hidden={!hasOverflow}
-          className="mt-tag-select-trigger"
+          className="mt-tag-toggle-group-trigger"
           type="button"
           aria-controls={id}
           aria-expanded={isExpanded}

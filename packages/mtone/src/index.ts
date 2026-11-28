@@ -3,6 +3,7 @@ export * from "./basic";
 export type { MtoneAccent } from "./accent-colors";
 export * from "./navigation";
 export * from "./interactive";
+export * from "./theme-mode-switch";
 export * from "./data";
 
 export * from "./admin-layout";

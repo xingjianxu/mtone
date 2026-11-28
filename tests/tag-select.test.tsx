@@ -2,7 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Fieldset, TagSelect } from "../packages/mtone/src";
+import { Fieldset, TagToggleGroup } from "../packages/mtone/src";
 
 const options = [
   { value: "a", label: "Alpha" },
@@ -10,14 +10,14 @@ const options = [
   { value: "c", label: "Gamma", disabled: true },
 ];
 
-describe("TagSelect", () => {
+describe("TagToggleGroup", () => {
   it("toggles selections from keyboard without submitting a surrounding form", async () => {
     const user = userEvent.setup();
     const changed = vi.fn();
     const submit = vi.fn((event) => event.preventDefault());
     render(
       <form onSubmit={submit}>
-        <TagSelect
+        <TagToggleGroup
           aria-label="Tags"
           options={options}
           defaultValue={["a"]}
@@ -39,7 +39,7 @@ describe("TagSelect", () => {
     const user = userEvent.setup();
     const changed = vi.fn();
     render(
-      <TagSelect options={options} value={["a"]} onValueChange={changed} />,
+      <TagToggleGroup options={options} value={["a"]} onValueChange={changed} />,
     );
     const beta = screen.getByRole("button", { name: "Beta" });
     await user.click(beta);
@@ -50,7 +50,7 @@ describe("TagSelect", () => {
   it("honors fieldset disabled state and allows wrapping without disclosure", () => {
     render(
       <Fieldset disabled>
-        <TagSelect options={options} expandable={false} />
+        <TagToggleGroup options={options} expandable={false} />
       </Fieldset>,
     );
     expect(screen.getAllByRole("button")).toHaveLength(3);
@@ -59,12 +59,12 @@ describe("TagSelect", () => {
   });
 });
 
-describe("TagSelect selectAll", () => {
+describe("TagToggleGroup selectAll", () => {
   it("exposes a first toggle with mixed selection; excludes disabled options when toggling", async () => {
     const user = userEvent.setup();
     const changed = vi.fn();
     render(
-      <TagSelect
+      <TagToggleGroup
         options={options}
         selectAll
         defaultValue={["a", "c"]}
@@ -91,7 +91,7 @@ describe("TagSelect selectAll", () => {
     const user = userEvent.setup();
     const changed = vi.fn();
     render(
-      <TagSelect
+      <TagToggleGroup
         options={options}
         selectAll
         selectAllLabel="All tags"
@@ -106,7 +106,26 @@ describe("TagSelect selectAll", () => {
   });
 
   it("disables the aggregate toggle when no options can be selected", () => {
-    render(<TagSelect options={options.slice(2)} selectAll />);
+    render(<TagToggleGroup options={options.slice(2)} selectAll />);
     expect(screen.getByRole("button", { name: "全选" })).toBeDisabled();
   });
+});
+
+it("renders optional decorative markers and an always reserved selection indicator", async () => {
+  const user = userEvent.setup();
+  render(<TagToggleGroup options={[
+    { value: "a", label: "Alpha", markerColor: "teal" },
+    { value: "b", label: "Beta" },
+  ]}/>);
+  const alpha = screen.getByRole("button", { name: "Alpha" });
+  const beta = screen.getByRole("button", { name: "Beta" });
+  const marker = alpha.querySelector(".mt-tag-toggle-group-marker");
+  expect(marker).toHaveAttribute("aria-hidden", "true");
+  expect(marker).toHaveStyle({ backgroundColor: "var(--mt-accent-teal)" });
+  expect(beta.querySelector(".mt-tag-toggle-group-marker")).not.toBeInTheDocument();
+  const tick = alpha.querySelector(".mt-tag-toggle-group-indicator");
+  expect(tick).toHaveAttribute("aria-hidden", "true");
+  await user.click(alpha);
+  expect(alpha).toHaveAttribute("aria-pressed", "true");
+  expect(alpha.querySelector(".mt-tag-toggle-group-indicator")).toBe(tick);
 });

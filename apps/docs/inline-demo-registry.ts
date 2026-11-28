@@ -34,6 +34,8 @@ import TooltipContainer from "./inline-demos/tooltip-container";
 import TooltipContainerSource from "./inline-demos/tooltip-container.tsx?raw";
 import DocumentCardUsage from "./inline-demos/document-card-usage";
 import DocumentCardUsageRaw from "./inline-demos/document-card-usage.tsx?raw";
+import TagToggleDisclosure from "./inline-demos/tag-select-disclosure";
+import TagToggleDisclosureSource from "./inline-demos/tag-select-disclosure.tsx?raw";
 import TagFilter from "./inline-demos/tag-filter";
 import TagFilterRaw from "./inline-demos/tag-filter.tsx?raw";
 import PropertyItemUsage from "./inline-demos/property-item-usage";
@@ -72,6 +74,14 @@ export const inlineDocSections: Readonly<
       note: "传入 storageKey 后，切换标签或收起面板的状态会自动保存。",
       Demo: PanelStandalone,
       source: source(PanelStandaloneSource),
+    },
+  ],
+  TagToggleGroup: [
+    {
+      id: "expandable",
+      title: "换行与展开",
+      Demo: TagToggleDisclosure,
+      source: source(TagToggleDisclosureSource),
     },
   ],
   RadioGroup: [

@@ -4,6 +4,7 @@ import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { ThemeSelect, useThemePreference } from "../apps/docs/theme-preference";
+if (!window.PointerEvent) window.PointerEvent = MouseEvent as typeof PointerEvent;
 
 afterEach(() => {
   delete document.documentElement.dataset.mtTheme;
@@ -38,20 +39,21 @@ test("manual theme persists and follows a switch made in another tab", () => {
   }
   document.documentElement.dataset.mtTheme = "system";
   render(<App />);
-  const button = (name: string) => screen.getByRole("button", { name });
-  expect(button("跟随系统")).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("radiogroup", { name: "颜色主题" })).toHaveClass("mt-segmented");
+  const button = (name: string) => screen.getByRole("radio", { name });
+  expect(button("跟随系统")).toBeChecked();
 
   fireEvent.click(button("深色"));
-  expect(button("深色")).toHaveAttribute("aria-pressed", "true");
+  expect(button("深色")).toBeChecked();
   expect(document.documentElement).toHaveAttribute("data-mt-theme", "dark");
   expect(localStorage.getItem("mtone-docs-theme")).toBe("dark");
 
   fireEvent(window, new StorageEvent("storage", { key: "mtone-docs-theme", newValue: "light" }));
-  expect(button("浅色")).toHaveAttribute("aria-pressed", "true");
+  expect(button("浅色")).toBeChecked();
   expect(document.documentElement).toHaveAttribute("data-mt-theme", "light");
 
   fireEvent.click(button("跟随系统"));
-  expect(button("跟随系统")).toHaveAttribute("aria-pressed", "true");
+  expect(button("跟随系统")).toBeChecked();
   expect(document.documentElement).toHaveAttribute("data-mt-theme", "system");
   expect(localStorage.getItem("mtone-docs-theme")).toBeNull();
 });
