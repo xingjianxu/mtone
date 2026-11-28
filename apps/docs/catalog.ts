@@ -3341,6 +3341,7 @@ export default function Demo() {
       { name: "size / status / placement", type: '"sm" | "md" | "lg" / "error" | "warning" / "top" | "bottom"', description: "默认中号 32px，支持校验色和浮层方向。" },
     ],
     notes: [
+      "默认外框高 32px，与普通输入控件对齐。",
       "日期为 YYYY-MM-DD。周、月、季度和年使用该周期的开始日期（周从周一开始）。日期时间使用 YYYY-MM-DDTHH:mm，不做时区转换。",
       "支持方向键、Home/End、PageUp/PageDown 浏览，Enter/空格选择，Esc 关闭面板；单选可以直接键入显示格式。",
       "范围是完整的起止对，使用同一面板依次选择两个端点；不包含半开区间、秒级时间或非公历支持。",

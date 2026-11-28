@@ -1565,6 +1565,7 @@ export default function Demo() {
 - label / placeholder / name / className: string. 可访问名称、占位文案、表单名称或根样式类。范围与多选用 JSON 序列化提交。
 - clearable / disabled / readOnly: boolean. 清除按钮默认启用；禁用继承 Fieldset，只读不提交变更。
 - size / status / placement: "sm" | "md" | "lg" / "error" | "warning" / "top" | "bottom". 默认中号 32px，支持校验色和浮层方向。
+- 默认外框高 32px，与普通输入控件对齐。
 - 日期为 YYYY-MM-DD。周、月、季度和年使用该周期的开始日期（周从周一开始）。日期时间使用 YYYY-MM-DDTHH:mm，不做时区转换。
 - 支持方向键、Home/End、PageUp/PageDown 浏览，Enter/空格选择，Esc 关闭面板；单选可以直接键入显示格式。
 - 范围是完整的起止对，使用同一面板依次选择两个端点；不包含半开区间、秒级时间或非公历支持。
