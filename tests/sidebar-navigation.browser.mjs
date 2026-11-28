@@ -228,12 +228,10 @@ try {
       assert.deepEqual(await sizes(list.getByRole("tab")), [32, 32, 32]);
       assert.equal(await work.evaluate((element) => getComputedStyle(element, "::after").backgroundColor),
         "rgb(37, 99, 173)", `${name}: selected Sidebar tab is blue`);
-      const neutralColor = await dashboard.evaluate((element) => {
-        const color = getComputedStyle(element).backgroundColor;
-        const channels = color.match(/\d+/g)?.slice(0, 3).map(Number);
-        return channels && channels[0] > 100 && channels[0] < 253 && Math.max(...channels) - Math.min(...channels) <= 6;
-      });
-      assert.ok(neutralColor, `${name}: current navigation row keeps its neutral fill`);
+      // The selected row follows the active theme's navigation surface;
+      // Azure is the default and deliberately does not use Original's neutral fill.
+      await expect(dashboard).toHaveCSS("background-color", "rgb(233, 242, 255)");
+      await expect(dashboard).toHaveCSS("color", "rgb(37, 97, 173)");
       assert.equal(await dashboard.evaluate((element) => getComputedStyle(element, "::before").content), "none");
 
 
