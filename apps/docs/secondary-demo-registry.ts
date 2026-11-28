@@ -58,6 +58,8 @@ import List1 from "./secondary-demos/list-virtual";
 import List1Source from "./secondary-demos/list-virtual.tsx?raw";
 import List2 from "./secondary-demos/list-variable-height";
 import List2Source from "./secondary-demos/list-variable-height.tsx?raw";
+import List3 from "./secondary-demos/list-sticky";
+import List3Source from "./secondary-demos/list-sticky.tsx?raw";
 import List4 from "./secondary-demos/list-horizontal";
 import List4Source from "./secondary-demos/list-horizontal.tsx?raw";
 import List5 from "./secondary-demos/list-load-more";
@@ -339,6 +341,12 @@ export default function Demo() {
       title: "可变行高",
       Demo: List2,
       source: source(List2Source),
+    },
+    {
+      id: "sticky",
+      title: "分组与吸顶",
+      Demo: List3,
+      source: source(List3Source),
     },
     {
       id: "horizontal",
