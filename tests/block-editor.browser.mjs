@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdir } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium, expect, firefox, webkit } from "@playwright/test";
 import { preview } from "vite";
@@ -8,11 +8,21 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const docs = fileURLToPath(new URL("../dist/docs/", import.meta.url));
 // Targeted validation builds the exact docs once before running this fixture.
 // For local runs: npm run build:docs && node tests/block-editor.browser.mjs.
-const editorAssets = (
-  await readdir(new URL("../dist/docs/assets/", import.meta.url))
-).filter((name) => name.startsWith("block-editor-example-"));
-assert(editorAssets.some((name) => name.endsWith(".js")));
-assert(editorAssets.some((name) => name.endsWith(".css")));
+const assetsDir = new URL("../dist/docs/assets/", import.meta.url);
+const files = await readdir(assetsDir);
+const editorScripts = files.filter((name) =>
+  /^block-editor-(?:example|preview)-.+\.js$/.test(name),
+);
+assert(editorScripts.some((name) => name.startsWith("block-editor-preview-")));
+assert(editorScripts.some((name) => name.startsWith("block-editor-example-")));
+// Vite may emit a shared async stylesheet rather than one named after a demo.
+const editorStyles = [];
+for (const name of files.filter((name) => name.endsWith(".css"))) {
+  if ((await readFile(new URL(name, assetsDir), "utf8")).includes("--_mt-editor-frame-border"))
+    editorStyles.push(name);
+}
+assert(editorStyles.length > 0, "the production build contains editor frame styles");
+const editorAssets = [...editorScripts, ...editorStyles];
 const port = Number(process.env.BLOCK_EDITOR_TEST_PORT || 5247);
 const base = `http://127.0.0.1:${port}/mtone/`;
 const server = await preview({
@@ -45,6 +55,15 @@ try {
     "ordinary docs never load editor assets",
   );
   await page.goto(base + "#/components/BlockEditor");
+  const playgroundEditor = page.getByRole("textbox", { name: "项目笔记编辑器" });
+  await expect(playgroundEditor).toBeVisible();
+  const playgroundFrame = page.locator(".mt-block-editor").filter({ has: playgroundEditor });
+  await expect(playgroundFrame).toHaveCSS("border-top-width", "1px");
+  assert(
+    editorStyles.some((name) => requested.some((url) => url.endsWith(name))),
+    "the playground requests its production CSS",
+  );
+  await page.goto(base + "#/components/BlockEditor?section=draft-workflow");
   const editor = page.getByRole("textbox", { name: "发布周记正文" });
   await editor.waitFor();
   await page.getByRole("button", { name: "聚焦正文", exact: true }).click();
@@ -94,11 +113,13 @@ try {
     await page.locator(".component-import code").textContent(),
     /from "@bixlab\/mtone-blockeditor"/,
   );
-  for (const asset of editorAssets)
+  for (const entry of ["example", "preview"]) {
+    const matching = editorScripts.filter((name) => name.startsWith(`block-editor-${entry}-`));
     assert(
-      requested.some((url) => url.endsWith(asset)),
-      asset,
+      matching.some((name) => requested.some((url) => url.endsWith(name))),
+      `the ${entry} entry loads on the editor docs`,
     );
+  }
   const formatting = usageDemo.locator(".mt-block-editor-toolbar");
   await editor.press("Control+Home");
   await formatting.waitFor({ state: "hidden", timeout: 3000 });
@@ -142,7 +163,7 @@ try {
           right <= page.viewportSize().width &&
           (i === 0 || x >= metrics[i - 1].right),
       ),
-      "buttons remain inside the viewport and do not overlap",
+      `buttons remain inside the viewport and do not overlap: ${JSON.stringify(metrics)}`,
     );
   }
   await toolbarRow([
@@ -829,38 +850,45 @@ try {
   await player.evaluate((el) => {
     el.style.inlineSize = "";
   });
-  await page.goto(base + "#/components/BlockEditor?section=fill-height");
-  const fillBody = page.getByRole("textbox", { name: "高度示例正文" });
-  const fillToggle = page.getByRole("switch", { name: "填满父容器" });
-  const fillHost = page.locator("[data-block-editor-fill-demo]");
+  await page.goto(base + "#/components/BlockEditor?section=interactive");
+  const fillBody = page.getByRole("textbox", { name: "项目笔记编辑器" });
+  const playground = page.locator('[data-playground="BlockEditor"]');
+  const fillHost = playground.locator(".mt-block-editor").filter({ has: fillBody }).locator("..");
+  const setFill = async () => {
+    await playground.getByRole("button", { name: "更多设置" }).click();
+    await page.getByRole("switch", { name: "填满容器", exact: true }).click();
+    await page.keyboard.press("Escape");
+  };
   await fillBody.waitFor();
+  await fillHost.evaluate((node) => { node.style.height = "22rem"; });
   const editorHeights = () =>
-    fillBody.evaluate((node) => ({
-      body: node.getBoundingClientRect().height,
-      frame: node.closest(".mt-block-editor").getBoundingClientRect().height,
-      host: node
-        .closest("[data-block-editor-fill-demo]")
-        .getBoundingClientRect().height,
-    }));
+    fillBody.evaluate((node) => {
+      const frame = node.closest(".mt-block-editor");
+      return {
+        body: node.getBoundingClientRect().height,
+        frame: frame.getBoundingClientRect().height,
+        host: frame.parentElement.getBoundingClientRect().height,
+      };
+    });
+  const normal = await editorHeights();
+  assert(normal.body < normal.host);
+  await setFill();
   const filled = await editorHeights();
   assert(
     Math.abs(filled.body + 2 - filled.host) < 1,
     "the editable body fills the fixed parent",
   );
   assert(Math.abs(filled.frame - filled.host) < 1);
-  await fillToggle.click();
-  const normal = await editorHeights();
-  assert(normal.body < normal.host);
-  await fillToggle.click();
   await fillHost.evaluate((node) => {
-    node.style.blockSize = "auto";
+    node.style.height = "auto";
   });
+  const automatic = await editorHeights();
   assert(
-    Math.abs((await editorHeights()).body - normal.body) < 1,
-    "an auto-height parent keeps the normal content minimum",
+    Math.abs(automatic.body - normal.body) < 1,
+    `an auto-height parent keeps the normal content minimum: ${JSON.stringify({ normal, filled, automatic })}`,
   );
   await fillHost.evaluate((node) => {
-    node.style.blockSize = "22rem";
+    node.style.height = "22rem";
   });
   await fillBody.press("Control+End");
   for (let index = 0; index < 20; index++) {

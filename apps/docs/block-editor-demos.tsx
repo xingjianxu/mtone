@@ -3,6 +3,8 @@ import mentionsSource from "./block-editor-mentions-example.tsx?raw";
 import editorSource from "./block-editor-example.tsx?raw";
 import type { DocSection } from "./doc-section";
 
+const DraftExample = lazy(() => import("./block-editor-example"));
+
 const FormatsExample = lazy(() =>
   import("./block-editor-example").then(({ BlockEditorFormatsExample }) => ({
     default: BlockEditorFormatsExample,
@@ -28,6 +30,16 @@ const MentionsExample = lazy(() =>
 );
 
 export const blockEditorDocSections: readonly DocSection[] = [
+  {
+    id: "draft-workflow",
+    title: "草稿与文档统计",
+    Demo: () => (
+      <Suspense fallback={<p role="status">正在加载编辑器…</p>}>
+        <DraftExample />
+      </Suspense>
+    ),
+    source: editorSource,
+  },
   {
     id: "formats",
     title: "表格、代码与内容块",

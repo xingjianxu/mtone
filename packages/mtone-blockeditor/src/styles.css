@@ -65,7 +65,7 @@
   box-shadow: var(--mt-shadow-popover, 0 5px 16px rgb(0 0 0 / 0.12));
 }
 .mt-block-editor-selection-panel {
-  max-inline-size: min(36rem, calc(100vw - 16px));
+  max-inline-size: calc(100vw - 16px);
 }
 .mt-block-editor-toolbar .mt-block-editor-block-type {
   background: var(--mt-subtle, #f7f7f5);
