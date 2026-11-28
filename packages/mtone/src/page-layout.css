@@ -1,6 +1,6 @@
 .mt-page-layout {
   display: grid;
-  gap: 16px;
+  gap: var(--mt-space-16, 16px);
   min-inline-size: 0;
   color: var(--mt-fg, #37352f);
 }
@@ -27,13 +27,13 @@
 .mt-page-layout-columns {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--mt-space-16, 16px);
   min-inline-size: 0;
 }
 .mt-page-layout-main {
   display: grid;
   align-content: start;
-  gap: 16px;
+  gap: var(--mt-space-16, 16px);
   min-inline-size: 0;
 }
 .mt-page-layout-sidebar {
@@ -68,7 +68,7 @@
 }
 .mt-page-layout-header {
   display: grid;
-  gap: 12px;
+  gap: var(--mt-space-12, 12px);
   min-inline-size: 0;
 }
 .mt-page-layout-row,
@@ -76,7 +76,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 8px 12px;
+  gap: var(--mt-space-8, 8px) var(--mt-space-12, 12px);
   min-inline-size: 0;
 }
 .mt-page-layout-icon {
@@ -105,14 +105,14 @@
   color: var(--mt-muted, #787774);
 }
 .mt-page-layout-subtitle {
-  margin-block-start: 4px;
+  margin-block-start: var(--mt-space-4, 4px);
 }
 .mt-page-layout-actions,
 .mt-page-layout-extra {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--mt-space-6, 6px);
   min-inline-size: 0;
   max-inline-size: 100%;
   margin-inline-start: auto;
@@ -153,7 +153,7 @@
 }
 .mt-sidebar-resize-page[data-compact] > .mt-splitter {
   flex-direction: column !important;
-  gap: 16px;
+  gap: var(--mt-space-16, 16px);
 }
 .mt-sidebar-resize-page[data-compact] > .mt-splitter > [data-sidebar-resize-pane] {
   flex: 0 0 auto !important;
@@ -206,7 +206,7 @@
 /* Topbar already has a bottom edge; in this layout its slot draws that edge. */
 .mt-page-layout-topbar-bordered > .mt-topbar {
   border-block-end: 0;
-  padding-inline: 16px;
+  padding-inline: var(--mt-space-16, 16px);
 }
 /* The Tabs baseline already separates a tab bar that has no panel content. */
 .mt-page-layout-tabs-bordered > .mt-tabs[data-placement="top"][data-variant="line"] > .mt-tab-panel:empty {
@@ -220,14 +220,14 @@
 .mt-page-layout-row-bordered,
 .mt-page-layout-details-bordered,
 .mt-page-layout-body-bordered {
-  padding-inline: 16px;
+  padding-inline: var(--mt-space-16, 16px);
 }
 .mt-page-layout-row-bordered,
 .mt-page-layout-body-bordered {
-  padding-block: 12px;
+  padding-block: var(--mt-space-12, 12px);
 }
 .mt-page-layout-details-bordered {
-  padding-block-end: 12px;
+  padding-block-end: var(--mt-space-12, 12px);
 }
 .mt-page-layout-sidebar-bordered {
   box-sizing: border-box;

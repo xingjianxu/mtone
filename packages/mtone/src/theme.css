@@ -14,6 +14,27 @@
 }
 
 :where(:root) {
+  /* Shared geometry: defaults are stable in both themes and modes.
+   * Override a scale step for a whole scope; keep structural offsets local. */
+  --mt-control-height-xs: 24px;
+  --mt-control-height-sm: 28px;
+  --mt-control-height-lg: 36px;
+  --mt-control-line-height: 20px;
+  --mt-space-2: 2px;
+  --mt-space-4: 4px;
+  --mt-space-6: 6px;
+  --mt-space-8: 8px;
+  --mt-space-10: 10px;
+  --mt-space-12: 12px;
+  --mt-space-14: 14px;
+  --mt-space-16: 16px;
+  --mt-space-20: 20px;
+  --mt-space-24: 24px;
+  --mt-space-28: 28px;
+  --mt-space-32: 32px;
+  --mt-space-40: 40px;
+  --mt-space-48: 48px;
+
   /* Vertical space between adjacent compact interactive rows. */
   --mt-option-row-gap: 3px;
   --_mt-original-option-row-gap: var(--mt-option-row-gap);
@@ -47,6 +68,7 @@
  * for a nested light scope. Literal tokens keep opt-in scopes isolated. */
 :is(.mt-scope, [data-mt-theme], [data-mt-theme-preset]) {
   --mt-fg: #37352f;
+  --mt-text: var(--mt-fg);
   --mt-bg: #fff;
   --mt-primary: #37352f;
   --mt-on-primary: white;
@@ -60,6 +82,8 @@
   --mt-avatar-bg: #eeede9;
   --mt-avatar-color: #68645d;
   --mt-progress-track: #efefed;
+  /* Keeps the video canvas dark even in a light document. */
+  --mt-media-stage-bg: #151515;
   --mt-result-error: #b44c4c;
   --mt-result-info: #5378aa;
   --mt-result-success: #448361;

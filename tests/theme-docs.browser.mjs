@@ -130,16 +130,19 @@ try {
   await expect(page.getByRole("button", { name: "打开导航" })).toHaveAttribute("aria-expanded", "false");
   expect(await page.locator("html").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
 
+  await expect(page.getByRole("table", { name: "常用语义颜色" })).toHaveCount(0);
+  await page.goto(base + "#/theme");
+  await expect(page.getByRole("table", { name: "尺寸与间距变量" })).toBeVisible();
   const semantic = page.getByRole("table", { name: "常用语义颜色" });
   await expect(semantic.getByRole("columnheader", { name: "浅色" })).toBeVisible({ timeout: 3000 });
   await expect(semantic.getByRole("columnheader", { name: "深色" })).toBeVisible();
   const semanticRows = semantic.locator("tbody tr");
-  await expect(semanticRows).toHaveCount(13);
+  expect(await semanticRows.count()).toBeGreaterThan(20);
   for (const row of await semanticRows.all()) {
     const colors = await row.locator(".semantic-swatch").evaluateAll((samples) =>
       samples.map((sample) => {
         const color = getComputedStyle(sample.firstElementChild).backgroundColor;
-        const hex = "#" + color.match(/\d+/g).slice(0, 3)
+        const hex = !color.startsWith("rgb(") ? color : "#" + color.match(/\d+/g).slice(0, 3)
           .map((channel) => Number(channel).toString(16).padStart(2, "0"))
           .join("").toUpperCase();
         return { color, hex, label: sample.querySelector("code").textContent };
@@ -147,7 +150,7 @@ try {
     );
     expect(colors).toHaveLength(2);
     for (const { color, hex, label } of colors) {
-      expect(color).toMatch(/^rgb\(/);
+      expect(color).toMatch(/^rgba?\(/);
       expect(label).toBe(hex);
     }
   }
@@ -178,7 +181,9 @@ try {
   const emphasisRow = semantic.getByRole("row").filter({ hasText: "强调操作底色" });
   await expect(emphasisRow.getByRole("cell", { name: "#2783DE" })).toHaveCount(2);
 
+  await page.goto(base + "#/theme/color-presets");
   const palette = page.getByRole("list", { name: "共享颜色预设" });
+  await expect(palette.getByRole("listitem")).toHaveCount(8);
   const readPalette = () => palette.getByRole("listitem").evaluateAll((items) => items.map((item) => {
     const swatch = item.firstElementChild;
     const actual = getComputedStyle(swatch).backgroundColor;

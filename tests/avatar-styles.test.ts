@@ -11,7 +11,7 @@ test("Avatar overflow popup overrides generic popup dimensions and remains scrol
   const popup = css
     .slice(css.indexOf(".mt-popup.mt-avatar-popup {"))
     .split("}")[0];
-  expect(popup).toContain("padding: 12px");
+  expect(popup).toContain("padding: var(--mt-space-12, 12px)");
   expect(popup).toContain("min-width: 0");
   expect(popup).toContain("max-width: min(320px, calc(100vw - 24px))");
   expect(popup).toContain("max-height: min(320px, calc(100dvh - 24px))");

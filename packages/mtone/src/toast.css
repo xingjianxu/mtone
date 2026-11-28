@@ -56,7 +56,7 @@
   position: relative;
   flex-shrink: 0;
   pointer-events: auto;
-  padding: 10px 36px 10px 12px;
+  padding: var(--mt-space-10, 10px) 36px var(--mt-space-10, 10px) var(--mt-space-12, 12px);
   background: var(--mt-bg, #fff);
   color: var(--mt-fg, #37352f);
   border: 1px solid var(--mt-border, #e9e9e7);
@@ -67,7 +67,7 @@
 .mt-toast-content {
   display: grid;
   grid-template-columns: 18px minmax(0, 1fr);
-  column-gap: 8px;
+  column-gap: var(--mt-space-8, 8px);
   row-gap: 3px;
   align-items: start;
 }
@@ -115,7 +115,7 @@
   white-space: pre-wrap;
 }
 .mt-toast-action {
-  margin-top: 4px;
+  margin-top: var(--mt-space-4, 4px);
   justify-self: start;
 }
 .mt-toast[data-ending] {

@@ -1,7 +1,7 @@
 .mt-tag-select {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--mt-space-8, 8px);
   min-inline-size: 0;
 }
 .mt-tag-select-viewport {
@@ -16,22 +16,22 @@
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--mt-space-6, 6px);
 }
 .mt-tag-select-option,
 .mt-tag-select-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--mt-space-4, 4px);
   height: var(--mt-height, 32px);
-  padding-inline: 8px;
-  padding-block: clamp(0px, calc((var(--mt-height, 32px) - 22px) / 2), 5px);
+  padding-inline: var(--mt-space-8, 8px);
+  padding-block: clamp(0px, calc((var(--mt-height, 32px) - var(--mt-control-line-height, 20px) - 2px) / 2), 5px);
   border: 1px solid transparent;
   border-radius: 5px;
   background: transparent;
   color: inherit;
   font: inherit;
-  line-height: 20px;
+  line-height: var(--mt-control-line-height, 20px);
   cursor: pointer;
 }
 .mt-tag-select-option {

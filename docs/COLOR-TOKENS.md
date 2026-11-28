@@ -1,6 +1,6 @@
 # Color roles and palette
 
-mtone distinguishes **an explicit choice of hue** from **the purpose of a component's paint**. The same numerical color is not by itself a reason to share a token. Defaults and old override paths are unchanged. [See both layers in the live documentation](https://xingjianxu.github.io/mtone/#/theme/color-presets).
+mtone distinguishes **an explicit choice of hue** from **the purpose of a component's paint**. The same numerical color is not by itself a reason to share a token. Defaults and old override paths are unchanged. The documentation separates [semantic colors](https://xingjianxu.github.io/mtone/#/theme) from [the shared hue palette](https://xingjianxu.github.io/mtone/#/theme/color-presets).
 
 ## Where color comes from
 
@@ -15,7 +15,7 @@ mtone distinguishes **an explicit choice of hue** from **the purpose of a compon
 
 ## Role-specific overrides
 
-Set a specific token in CSS or in `MtoneProvider tokens` to change only the listed paint. The variables in this table are optional overrides: the effective default comes from the fallback where the component uses the value. No setting is required on upgrade.
+Set a specific token in CSS or in `MtoneProvider tokens` to change only the listed paint. Except where noted, these are optional overrides: the effective default comes from the fallback where the component uses the value. No setting is required on upgrade.
 
 | Role override | Paint | Previous value if unset |
 | --- | --- | --- |
@@ -32,6 +32,8 @@ Set a specific token in CSS or in `MtoneProvider tokens` to change only the list
 | `--mt-action-danger-ink` | Destructive action foreground in dialog controls | white (its existing fill uses `--mt-action-danger-bg`) |
 | `--mt-progress-{fill,failure-fill,success-fill,active-glint}` | Progress fallback fill, exception fill, successful portion, active sheen | `#7d9c84`, `#b6403b`, `#548164`, `#ffffff70`. Explicit color props still take precedence. |
 | `--mt-ai-evidence-{failure-ink,success-ink}` | Failed/passed status in AI evidence | `#b6403b`, `#548164` |
+| `--mt-media-stage-bg` | BlockEditor video canvas, independent of document background | `#151515` in either mode |
+| `--mt-media-playback-accent` | BlockEditor audio progress and control highlight | `--mt-accent-blue` in the current theme |
 | `--mt-dialog-backdrop`, `--mt-switch-off-thumb` | Shared Dialog, ConfirmDialog, and Drawer scrim; unchecked Switch thumb | `#0005`, white |
 | `--mt-image-cover-{bg,ink}` | Thumbnail overlay | `#0004`, white |
 | `--mt-image-preview-{backdrop,ink,chrome,control-hover}` | Preview scrim, text, bars, and hover fill | `#000b`, `#fff`, `#202020`, `#ffffff24` |

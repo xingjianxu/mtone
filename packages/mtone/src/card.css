@@ -33,7 +33,7 @@
 .mt-card-header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--mt-space-12, 12px);
   min-height: var(--mt-card-header-height, 42px);
   padding: 8px var(--mt-card-header-padding, 16px);
   border-bottom: 1px solid var(--mt-border, #e9e9e7);
@@ -121,7 +121,7 @@
 }
 .mt-card-loading {
   display: grid;
-  gap: 10px;
+  gap: var(--mt-space-10, 10px);
 }
 .mt-card-tabs-layout {
   display: grid;
@@ -154,7 +154,7 @@
 }
 .mt-card-meta {
   display: flex;
-  gap: 10px;
+  gap: var(--mt-space-10, 10px);
   min-width: 0;
 }
 .mt-card-meta-avatar {
@@ -171,7 +171,7 @@
 .mt-card-meta-description {
   color: var(--mt-muted, #787774);
   font-size: 13px;
-  margin-top: 4px;
+  margin-top: var(--mt-space-4, 4px);
 }
 .mt-card:not(.mt-card-structured):has(> .mt-card-grid),
 .mt-card-body:has(> .mt-card-grid) {

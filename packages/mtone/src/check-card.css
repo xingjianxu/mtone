@@ -108,7 +108,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--mt-space-6, 6px);
   min-inline-size: 0;
   padding: 0 var(--mt-check-card-padding) var(--mt-check-card-padding);
 }
@@ -151,13 +151,13 @@
 }
 .mt-check-card-legend {
   padding: 0;
-  margin-block-end: 8px;
+  margin-block-end: var(--mt-space-8, 8px);
   font-weight: 600;
 }
 .mt-check-card-group-items {
   display: grid;
   min-inline-size: 0;
-  gap: 8px;
+  gap: var(--mt-space-8, 8px);
 }
 @media (forced-colors: active) {
   .mt-check-card-indicator {

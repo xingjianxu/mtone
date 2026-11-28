@@ -7,7 +7,7 @@ test("specific popup rules beat generic popup padding, width and overflow regard
     .split("}")[0];
   expect(root).toContain("min-width: 0");
   expect(root).toContain("overflow: visible");
-  expect(root).toContain("padding: 12px");
+  expect(root).toContain("padding: var(--mt-space-12, 12px)");
   const body = css.slice(css.indexOf(".mt-popconfirm-body {")).split("}")[0];
   expect(body).toContain("overflow: auto");
   expect(body).toContain("--available-height");

@@ -1,15 +1,15 @@
 .mt-tabs {
   --mt-tabs-gap: initial;
-  --_mt-tab-item-height: 32px;
+  --_mt-tab-item-height: var(--mt-height, 32px);
   --mt-tabs-indicator-color: initial;
   min-width: 0;
 }
-.mt-tabs[data-size="sm"] { --_mt-tab-item-height: 28px; }
-.mt-tabs[data-size="lg"] { --_mt-tab-item-height: 36px; }
+.mt-tabs[data-size="sm"] { --_mt-tab-item-height: var(--mt-control-height-sm, 28px); }
+.mt-tabs[data-size="lg"] { --_mt-tab-item-height: var(--mt-control-height-lg, 36px); }
 .mt-tab-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--mt-space-8, 8px);
   min-width: 0;
   max-width: 100%;
 }
@@ -18,7 +18,7 @@
   min-width: 0;
   overflow: auto;
   scrollbar-width: thin;
-  gap: var(--mt-tabs-gap, 16px);
+  gap: var(--mt-tabs-gap, var(--mt-space-16, 16px));
 }
 .mt-tab-item {
   box-sizing: border-box;
@@ -31,17 +31,17 @@
 .mt-tab {
   box-sizing: border-box;
   min-height: 0;
-  line-height: 20px;
+  line-height: var(--mt-control-line-height, 20px);
   padding-block: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--mt-space-6, 6px);
   white-space: nowrap;
   text-decoration: none;
 }
 .mt-tabs[data-variant="line"] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab > span.mt-tab-label {
-  margin-inline: 6px;
+  margin-inline: var(--mt-space-6, 6px);
 }
 .mt-tab:hover:not(:disabled):not([data-disabled]) {
   color: var(--mt-fg, #37352f);
@@ -65,7 +65,7 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--mt-space-6, 6px);
 }
 .mt-tab-add,
 .mt-tab-close,
@@ -74,7 +74,7 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  padding: 4px;
+  padding: var(--mt-space-4, 4px);
   border: 0;
   border-radius: 4px;
   color: var(--mt-muted, #787774);
@@ -107,7 +107,7 @@
   > .mt-tab-list
   > .mt-tab-item
   > .mt-tab {
-  padding-inline: 2px;
+  padding-inline: var(--mt-space-2, 2px);
   font-size: 12px;
 }
 .mt-tabs[data-size="large"]
@@ -115,11 +115,11 @@
   > .mt-tab-list
   > .mt-tab-item
   > .mt-tab {
-  padding-inline: 4px;
+  padding-inline: var(--mt-space-4, 4px);
   font-size: 15px;
 }
 .mt-tabs[data-variant="line"] > .mt-tab-bar > .mt-tab-list {
-  gap: var(--mt-tabs-gap, 6px);
+  gap: var(--mt-tabs-gap, var(--mt-space-6, 6px));
 }
 /* Reserve the same 1px for the baseline inside the scrollport, so the
    selected underline can overlap it without moving the tab or being clipped. */
@@ -159,7 +159,7 @@
 }
 .mt-tabs[data-variant="card"] > .mt-tab-bar > .mt-tab-list,
 .mt-tabs[data-variant="editable-card"] > .mt-tab-bar > .mt-tab-list {
-  gap: var(--mt-tabs-gap, 4px);
+  gap: var(--mt-tabs-gap, var(--mt-space-4, 4px));
 }
 .mt-tabs[data-variant="card"] > .mt-tab-bar > .mt-tab-list > .mt-tab-item,
 .mt-tabs[data-variant="editable-card"]
@@ -180,7 +180,7 @@
   > .mt-tab-list
   > .mt-tab-item
   > .mt-tab {
-  padding-inline: 10px;
+  padding-inline: var(--mt-space-10, 10px);
   border-bottom-color: transparent;
 }
 .mt-tabs[data-variant="card"]
@@ -223,7 +223,7 @@
 .mt-tabs:is([data-placement="start"], [data-placement="end"]) {
   display: flex;
   align-items: stretch;
-  gap: 16px;
+  gap: var(--mt-space-16, 16px);
 }
 .mt-tabs:is([data-placement="start"], [data-placement="end"]) > .mt-tab-bar {
   flex: none;
@@ -249,7 +249,7 @@
   flex: 1;
   border-bottom: 0;
   border-inline-end: 2px solid transparent;
-  padding-inline: 10px;
+  padding-inline: var(--mt-space-10, 10px);
 }
 .mt-tabs:is([data-placement="start"], [data-placement="end"])
   > .mt-tab-bar
@@ -316,7 +316,7 @@
 }
 .mt-tabs:is([data-variant="card"], [data-variant="editable-card"]) > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab {
   font-size: var(--mt-tabs-card-font-size);
-  line-height: 20px;
+  line-height: var(--mt-control-line-height, 20px);
   border-radius: 4px 4px 0 0;
 }
 
@@ -366,8 +366,8 @@
   --mt-tabs-attached-scrollbar: 0px;
   position: relative;
   isolation: isolate;
-  padding-block-start: 4px;
-  padding-inline: 6px;
+  padding-block-start: var(--mt-space-4, 4px);
+  padding-inline: var(--mt-space-6, 6px);
   background: var(--mt-subtle, #f7f7f5);
 }
 .mt-tabs[data-variant="attached"] > .mt-tab-bar::before,
@@ -393,10 +393,10 @@
   overflow-y: hidden;
   border-block-end: 0;
   scrollbar-color: var(--mt-muted, #787774) var(--mt-tabs-attached-surface);
-  gap: var(--mt-tabs-gap, 4px);
+  gap: var(--mt-tabs-gap, var(--mt-space-4, 4px));
 }
 .mt-tabs[data-variant="attached"] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab {
-  padding-inline: 10px;
+  padding-inline: var(--mt-space-10, 10px);
   border: 1px solid transparent;
   border-block-end: 0;
   border-radius: 6px 6px 0 0;

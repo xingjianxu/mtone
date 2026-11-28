@@ -32,6 +32,7 @@ import { ThemeSelect, useThemePreference } from "./theme-preference";
 import { ThemePlayground } from "./theme-playground";
 import { CodeBlock, DemoSource } from "./code-block";
 import { ColorPresets, colorPresetsHeading, colorPresetsHref } from "./color-presets";
+import { ThemeTokens } from "./theme-tokens";
 export type Route =
   | { kind: "gallery" | "showcase" | "start" | "theme" | "color-presets" | "not-found" }
   | { kind: "component"; name: string; section?: string };
@@ -370,44 +371,8 @@ function Theme() {
         </div>
         <CodeBlock code={'<MtoneScope theme="dark">\n  <Button variant="solid">保存</Button>\n</MtoneScope>'} />
       </section>
-      <section>
-        <h2>设计变量</h2>
-        <div className="props-scroll">
-          <table className="props-table">
-            <thead>
-              <tr>
-                <th>变量</th>
-                <th>作用</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["--mt-fg", "正文颜色"],
-                ["--mt-muted", "次要文字"],
-                ["--mt-bg", "页面与浮层背景"],
-                ["--mt-subtle", "轻底色"],
-                ["--mt-border", "边框"],
-                ["--mt-primary", "主操作颜色"],
-                ["--mt-hover", "悬停背景"],
-                ["--mt-height", "控件高度"],
-                ["--mt-radius", "控件圆角（原调为 4px）"],
-                ["--mt-option-row-gap", "相邻紧凑选项的垂直间距（原调为 3px）"],
-                ["--mt-focus", "统一焦点色，独立于 --mt-primary"],
-                ["--mt-select-surface", "浅蓝选中与设置定位底色，和焦点、提示色独立。"],
-                ["--mt-accent-*", "八种按色相命名的可选预设色，与组件语义颜色分开。"],
-              ].map(([k, v]) => (
-                <tr key={k}>
-                  <td>
-                    <code>{k}</code>
-                  </td>
-                  <td>{v}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p>查看<a className="docs-inline-link" href={colorPresetsHref}>颜色预设</a>，比较浅色与深色的实际色板并查看复用示例。</p>
-      </section>
+      <ThemeTokens />
+      <p>需要指定色相，而不是改变组件状态？查看<a className="docs-inline-link" href={colorPresetsHref}>颜色预设</a>。</p>
       <section>
         <h2>宿主样式与无障碍</h2>
         <ul className="notes">

@@ -99,7 +99,7 @@
   z-index: 1;
 }
 .mt-popup.mt-avatar-popup {
-  padding: 12px;
+  padding: var(--mt-space-12, 12px);
   min-width: 0;
   max-height: min(320px, calc(100dvh - 24px));
   overflow: auto;
@@ -108,14 +108,14 @@
 .mt-avatar-overflow-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--mt-space-8, 8px);
   max-height: min(240px, calc(100dvh - 96px));
   overflow: auto;
 }
 .mt-avatar-overflow-member {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--mt-space-8, 8px);
   min-width: 0;
 }
 .mt-avatar-overflow-member > span:not(.mt-avatar) {

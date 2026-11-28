@@ -4,7 +4,7 @@
   font-size: 13px;
 }
 .mt-toc-title {
-  padding: 4px 8px 8px;
+  padding: var(--mt-space-4, 4px) var(--mt-space-8, 8px) var(--mt-space-8, 8px);
   font-weight: 600;
   font-size: 12px;
 }
@@ -19,7 +19,7 @@
 }
 .mt-toc-link {
   display: block;
-  padding: 5px 8px;
+  padding: 5px var(--mt-space-8, 8px);
   border-radius: var(--mt-radius, 4px);
   color: var(--mt-muted, #787774);
   text-decoration: none;

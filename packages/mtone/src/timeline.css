@@ -18,9 +18,9 @@
   position: relative;
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
-  column-gap: 10px;
+  column-gap: var(--mt-space-10, 10px);
   min-width: 0;
-  padding-bottom: 24px;
+  padding-bottom: var(--mt-space-24, 24px);
 }
 .mt-timeline-icon {
   grid-column: 1;
@@ -131,18 +131,18 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(180px, 1fr);
   grid-template-rows: auto 24px auto;
-  row-gap: 8px;
+  row-gap: var(--mt-space-8, 8px);
   overflow-x: auto;
   max-width: 100%;
-  padding-block: 4px 12px;
+  padding-block: var(--mt-space-4, 4px) var(--mt-space-12, 12px);
 }
 .mt-timeline[data-orientation="horizontal"] .mt-timeline-item {
   grid-row: 1 / 4;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: subgrid;
-  gap: 8px;
-  padding: 0 12px 0 0;
+  gap: var(--mt-space-8, 8px);
+  padding: 0 var(--mt-space-12, 12px) 0 0;
 }
 .mt-timeline[data-orientation="horizontal"] .mt-timeline-icon {
   grid-column: 1;

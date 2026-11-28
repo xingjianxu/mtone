@@ -44,9 +44,28 @@ try {
     <div class="mt-scope" style="--mt-selected: #143556" id="selection-override">${selectionSurfaces}</div>
     <div class="mt-scope" style="--mt-select-surface: initial" id="selection-fallback">${selectionSurfaces}</div>
     <div class="mt-popup" id="global">Browser-level overlay</div>
+    <div class="mt-scope" id="custom-geometry"
+      style="--mt-height: 34px; --mt-control-height-sm: 26px; --mt-control-height-lg: 40px; --mt-space-8: 11px; --mt-option-row-gap: 5px">
+      <button class="mt-btn mt-size-sm">Compact button</button>
+      <div class="mt-tabs" data-size="md"><div class="mt-tab-item"><button class="mt-tab">Standard tab</button></div></div>
+      <div class="mt-input-wrap mt-input-size-lg"><input class="mt-input mt-input-control"></div>
+      <div class="mt-toolbar"></div>
+      <div class="mt-layout-sider"><div class="mt-nav-item">Navigation</div></div>
+    </div>
+    <div class="mt-block-editor-media" data-media="default"><video></video></div>
+    <div class="mt-block-editor-media" data-media="override" style="--mt-media-stage-bg: #28405a"><video></video></div>
     ${semanticColorMarkup}
   `);
   await page.addStyleTag({ path: resolve(process.env.THEME_CSS_PATH ?? "packages/mtone/dist/styles.css") });
+  await page.addStyleTag({ path: resolve("packages/mtone-blockeditor/src/styles.css") });
+  await expect(page.locator('[data-media="default"] video')).toHaveCSS("background-color", "rgb(21, 21, 21)");
+  await expect(page.locator('[data-media="override"] video')).toHaveCSS("background-color", "rgb(40, 64, 90)");
+  const geometry = page.locator("#custom-geometry");
+  await expect(geometry.locator(".mt-btn")).toHaveCSS("height", "26px");
+  await expect(geometry.locator(".mt-tab")).toHaveCSS("height", "34px");
+  await expect(geometry.locator(".mt-input")).toHaveCSS("height", "40px");
+  await expect(geometry.locator(".mt-toolbar")).toHaveCSS("padding-top", "11px");
+  await expect(geometry.locator(".mt-nav-item")).toHaveCSS("margin-bottom", "5px");
   const expectSemanticColors = async (dark) => {
     const paints = await page.evaluate(measureSemanticColors, semanticColorCases(dark));
     for (const { selector, role, actual, expected } of paints) {

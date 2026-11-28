@@ -46,18 +46,16 @@ test.each(["#/theme", "#/components/Tabs?section=indicator-color"])(
   },
 );
 
-test("lists the pale blue selection surface separately from the accent colors", () => {
+test("the color presets page is only a hue palette", () => {
   window.location.hash = paletteRoute;
   render(<DocsApp />);
-  const surfaces = within(screen.getByRole("region", { name: "语义颜色" }));
-  expect(surfaces.getByText("浅蓝选中背景")).toBeVisible();
-  expect(surfaces.getByText("--mt-select-surface")).toBeVisible();
-  expect(surfaces.getByText("#E9F2FF")).toBeVisible();
-  expect(surfaces.getByText("#24384F")).toBeVisible();
+  expect(screen.getByRole("list", { name: "共享颜色预设" })).toBeVisible();
+  expect(screen.queryByRole("region", { name: "语义颜色" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "局部主操作" })).not.toBeInTheDocument();
 });
 
-test("lists the three navigation selection roles together in the semantic colors table", () => {
-  window.location.hash = paletteRoute;
+test("theme guide consolidates role colors and documents shared geometry separately", () => {
+  window.location.hash = "#/theme";
   render(<DocsApp />);
   const table = within(screen.getByRole("table", { name: "常用语义颜色" }));
   const roles = [
@@ -73,20 +71,16 @@ test("lists the three navigation selection roles together in the semantic colors
     expect(row.getByRole("cell", { name: label })).toBeVisible();
     expect(row.getByRole("cell", { name: token })).toBeVisible();
   });
-});
-
-test("documents role overrides without treating them as public palette choices", () => {
-  window.location.hash = paletteRoute;
-  render(<DocsApp />);
-  const semantic = within(screen.getByRole("region", { name: "语义颜色" }));
-  expect(semantic.getByRole("table", { name: "常用语义颜色" })).toBeVisible();
-  expect(semantic.getByText("--mt-toast-default-icon-ink")).toBeVisible();
-  expect(semantic.getByText("--mt-focus")).toBeVisible();
-  const palette = within(screen.getByRole("list", { name: "共享颜色预设" }));
-  expect(palette.queryByText("--mt-toast-default-icon-ink")).not.toBeInTheDocument();
+  for (const token of ["--mt-bg", "--mt-focus", "--mt-select-surface", "--mt-media-stage-bg"]) {
+    expect(table.getByText(token)).toBeVisible();
+  }
+  expect(screen.queryByRole("list", { name: "共享颜色预设" })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "局部主操作" })).toBeVisible();
+  const geometry = within(screen.getByRole("table", { name: "尺寸与间距变量" }));
+  for (const token of ["--mt-height", "--mt-control-height-sm", "--mt-radius", "--mt-space-8", "--mt-option-row-gap"]) {
+    expect(geometry.getByText(token)).toBeVisible();
+  }
 });
-
 
 test("switches only the demo's named design and mode", () => {
   window.location.hash = "#/theme";

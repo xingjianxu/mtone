@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, MtoneProvider, type MtoneAccent } from "../../packages/mtone/src";
+import { MtoneProvider, type MtoneAccent } from "../../packages/mtone/src";
 import { CodeBlock } from "./code-block";
 
 export const colorPresetsHref = "#/theme/color-presets";
@@ -15,57 +15,6 @@ const presetLabels: Record<MtoneAccent, string> = {
   teal: "青色",
   coral: "珊瑚色",
 };
-
-// Some role-specific variables are optional overrides. Match the component
-// paint expressions so the samples also show their effective defaults.
-const semanticColors = [
-  ["键盘焦点", "--mt-focus"],
-  ["信息提示底色", "--mt-alert-info-bg"],
-  ["警告提示底色", "--mt-alert-warning-bg"],
-  ["导航选中背景", "--mt-nav-selected"],
-  ["导航选中文字", "--mt-nav-current-text"],
-  ["侧栏当前项标记", "--mt-nav-current-indicator", "var(--mt-blue, #2383e2)"],
-  ["选中文字", "--mt-select-ink", "var(--mt-fg, #37352f)"],
-  ["开启状态底色", "--mt-toggle-on-bg", "var(--mt-primary, #37352f)"],
-  ["开启状态前景", "--mt-toggle-on-ink", "var(--mt-on-primary, #fff)"],
-  ["日历当天文字", "--mt-calendar-today-ink", "var(--mt-blue, #2383e2)"],
-  ["拖放目标边缘", "--mt-drop-target-edge", "var(--mt-indicator, #5378aa)"],
-  ["通知默认图标", "--mt-toast-default-icon-ink", "var(--mt-indicator, #5378aa)"],
-  ["强调操作底色（Button 的 blue 变体）", "--mt-action-emphasis-bg", "#2783de"],
-] as const;
-
-function SemanticSwatch({
-  paint,
-  theme,
-}: {
-  paint: string;
-  theme: "light" | "dark";
-}) {
-  const chip = React.useRef<HTMLSpanElement>(null);
-  const [value, setValue] = React.useState("");
-  React.useLayoutEffect(() => {
-    if (!chip.current) return;
-    const color = getComputedStyle(chip.current).backgroundColor;
-    const rgb = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(color);
-    setValue(
-      rgb
-        ? `#${rgb.slice(1).map((channel) => Number(channel).toString(16).padStart(2, "0")).join("").toUpperCase()}`
-        : color,
-    );
-  }, [paint, theme]);
-
-  return (
-    <span className="semantic-swatch">
-      <span
-        ref={chip}
-        data-mt-theme={theme}
-        aria-hidden="true"
-        style={{ backgroundColor: paint }}
-      />
-      <code>{value}</code>
-    </span>
-  );
-}
 
 const accentDotStyle = {
   display: "inline-block",
@@ -108,7 +57,7 @@ export function ColorPresets() {
       <div className="eyebrow">THEME COLOR PRESETS</div>
       <h1 id={colorPresetsHeading} tabIndex={-1}>颜色预设</h1>
       <p className="lead">
-        这里分为两层：需要让使用者选颜色时，使用共享色板；组件的选中、焦点、提示和操作状态按实际用途引用语义颜色。下表显示默认澄蓝主题的浅色和深色。
+        用共享色盘给 Tabs 指示线等内容选色。组件状态用的语义颜色见「主题与样式」。
       </p>
 
       <section aria-labelledby="accent-palette-heading">
@@ -127,52 +76,6 @@ export function ColorPresets() {
           })}
         </ul>
         <p>珊瑚色浅色为 <code>#D1634B</code>，深色为 <code>#FD8C73</code>。适合指示线等装饰；若用作文字颜色，请另行检查对比度。</p>
-      </section>
-
-      <section aria-labelledby="selection-surfaces-heading">
-        <h2 id="selection-surfaces-heading">语义颜色</h2>
-        <p>根据用途而非颜色值使用这些变量。数字相同不代表用途相同：换选中背景，不应该连带改掉键盘焦点或信息提示。</p>
-        <div className="props-scroll">
-          <table className="props-table" aria-label="常用语义颜色">
-            <thead>
-              <tr>
-                <th scope="col">用途</th><th scope="col">变量</th>
-                <th scope="col">浅色</th><th scope="col">深色</th>
-              </tr>
-            </thead>
-            <tbody>
-              {semanticColors.map(([label, token, fallback]) => {
-                const paint = fallback ? `var(${token}, ${fallback})` : `var(${token})`;
-                return (
-                  <tr key={token}>
-                    <td>{label}</td><td><code>{token}</code></td>
-                    {(["light", "dark"] as const).map((theme) => (
-                      <td key={theme}>
-                        <SemanticSwatch paint={paint} theme={theme} />
-                      </td>
-                    ))}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        <h3>浅蓝选中背景</h3>
-        <p>
-          使用 <code>--mt-select-surface</code> 表示浅蓝选中状态或定位到的设置项。
-          它不同于蓝色指示线、键盘焦点边框和信息提示色。
-        </p>
-        <ul className="accent-palette" role="list">
-          {(["light", "dark"] as const).map((theme) => (
-            <li key={theme}>
-              <MtoneProvider theme={theme}>
-                <div className="accent-palette-swatch" aria-hidden="true" style={{ backgroundColor: "var(--mt-select-surface)" }} />
-              </MtoneProvider>
-              <strong>{theme === "light" ? "浅色主题" : "深色主题"}</strong>
-              <code>{theme === "light" ? "#E9F2FF" : "#24384F"}</code>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section>
@@ -202,26 +105,6 @@ export function ColorPresets() {
 // 复用上面的 AccentMark
 <MtoneProvider tokens={{ "--mt-accent-green": "${override["--mt-accent-green"]}" }}>
   <AccentMark label="局部覆盖" />
-</MtoneProvider>`} />
-      </section>
-
-      <section aria-labelledby="role-overrides-heading">
-        <h2 id="role-overrides-heading">只覆盖一个用途</h2>
-        <p>
-          这里仅覆盖强调按钮的底色，不改变共享的蓝色、键盘焦点和信息提示。用 <code>tokens</code> 可以让 mtone 的浮层也收到相同覆盖。
-          未设置新的角色变量时，组件仍按原先的方式读取 <code>--mt-blue</code>、<code>--mt-indicator</code> 等旧变量。
-        </p>
-        <div className="theme-samples">
-          <div className="theme-sample"><Button variant="blue">默认主操作</Button></div>
-          <MtoneProvider tokens={{ "--mt-action-emphasis-bg": "#4a557d", "--mt-action-emphasis-hover-bg": "#3d496c" }}>
-            <div className="theme-sample"><Button variant="blue">局部主操作</Button></div>
-          </MtoneProvider>
-        </div>
-        <CodeBlock code={`<MtoneProvider tokens={{
-  "--mt-action-emphasis-bg": "#4a557d",
-  "--mt-action-emphasis-hover-bg": "#3d496c",
-}}>
-  <Button variant="blue">局部主操作</Button>
 </MtoneProvider>`} />
       </section>
 

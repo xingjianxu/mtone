@@ -6,7 +6,7 @@ const theme = () => readFileSync("packages/mtone/src/theme.css", "utf8");
 
 test("the stylesheet includes a scoped palette with an explicit light fallback", () => {
   expect(css).toContain('@import "./theme.css";');
-  expect(css).toMatch(/--mt-bg:\s*#fff\b/);
+  expect(theme()).toMatch(/--mt-bg:\s*#fff\b/);
   expect(theme()).toMatch(/\[data-mt-theme="light"\][\s\S]*?color-scheme:\s*light/);
   expect(theme()).toMatch(/\[data-mt-theme="dark"\][\s\S]*?color-scheme:\s*dark/);
   expect(theme()).toMatch(/@media \(prefers-color-scheme: dark\)[\s\S]*?\[data-mt-theme="system"\]/);

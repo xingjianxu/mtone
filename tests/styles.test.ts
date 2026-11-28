@@ -53,13 +53,13 @@ it('keeps semantic error borders separate from the blue focus ring', () => {
   const errorRule = css.slice(css.indexOf('.mt-input[aria-invalid="true"]')).split('}')[0];
   expect(errorRule).toContain('border-color: var(--mt-input-error, #c66660)');
   expect(errorRule).not.toContain('--mt-focus');
-  expect(css).toContain('--mt-focus: #93b4dc');
+  expect(readFileSync('packages/mtone/src/theme.css', 'utf8')).toContain('--mt-focus: #93b4dc');
 });
 it('keeps toast icons centered on the first text row with compact spacing', () => {
   const css = readFileSync('packages/mtone/src/toast.css', 'utf8');
   expect(css).toContain('grid-template-columns: 18px minmax(0, 1fr)');
   expect(css).toContain('align-self: center');
-  expect(css).toContain('padding: 10px 36px 10px 12px');
+  expect(css).toContain('padding: var(--mt-space-10, 10px) 36px var(--mt-space-10, 10px) var(--mt-space-12, 12px)');
   const title = css.slice(css.indexOf('.mt-toast-title {')).split('}')[0];
   expect(title).toContain('margin: 0');
   expect(title).toContain('font-size: inherit');
@@ -71,7 +71,7 @@ it('keeps the topbar at 48px and both layout footers at 42px',()=>{
  expect(css).toContain('height: var(--mt-layout-footer-height, 42px)');
  const sider=css.slice(css.indexOf('.mt-layout-sider .mt-sidebar-footer {')).split('}')[0];
  expect(sider).toContain('height: var(--mt-layout-footer-height, 42px)');
- expect(sider).toContain('padding: 6px 12px');
+ expect(sider).toContain('padding: var(--mt-space-6, 6px) var(--mt-space-12, 12px)');
 });
 
 it('uses border color only for all bordered input focus surfaces', () => {
@@ -97,7 +97,7 @@ it('uses border-box standard single-line surfaces without fixing multiline chips
  expect(select).toContain('height: var(--mt-height, 32px)');
  const group=css.slice(css.lastIndexOf('.mt-number-group {')).split('}')[0];
  expect(group).toContain('height: var(--mt-height, 32px)');
- expect(css.slice(css.indexOf('.mt-number-input {')).split('}')[0]).toContain('line-height: 20px');
+ expect(css.slice(css.indexOf('.mt-number-input {')).split('}')[0]).toContain('line-height: var(--mt-control-line-height, 20px)');
  const step=css.slice(css.indexOf('.mt-number-step {')).split('}')[0];
  expect(step).toContain('height: calc(var(--mt-height, 32px) - 2px)');
  const multi=css.slice(css.indexOf('.mt-select-multiple {')).split('}')[0];

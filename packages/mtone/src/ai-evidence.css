@@ -10,7 +10,7 @@
 }
 .mt-ai-evidence-heading,
 .mt-ai-evidence > summary {
-  padding: 8px 10px;
+  padding: var(--mt-space-8, 8px) var(--mt-space-10, 10px);
   font-weight: 500;
 }
 .mt-ai-evidence-heading {
@@ -18,7 +18,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 6px;
+  gap: var(--mt-space-6, 6px);
 }
 .mt-ai-evidence summary {
   cursor: pointer;
@@ -41,16 +41,16 @@
 }
 .mt-ai-evidence-empty {
   margin: 0;
-  padding: 10px;
+  padding: var(--mt-space-10, 10px);
 }
 .mt-ai-context > .mt-progress {
-  margin: 0 10px 10px;
+  margin: 0 var(--mt-space-10, 10px) var(--mt-space-10, 10px);
 }
 .mt-ai-evidence-metrics {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  padding: 0 10px 10px;
+  gap: var(--mt-space-8, 8px) var(--mt-space-20, 20px);
+  padding: 0 var(--mt-space-10, 10px) var(--mt-space-10, 10px);
   margin: 0;
 }
 .mt-ai-evidence-metrics dd {
@@ -58,13 +58,13 @@
   font-variant-numeric: tabular-nums;
 }
 .mt-ai-files > .mt-tree {
-  padding: 0 6px 6px;
+  padding: 0 var(--mt-space-6, 6px) var(--mt-space-6, 6px);
 }
 .mt-ai-citation {
   display: inline-flex;
   align-items: center;
   padding: 0 5px;
-  margin-inline: 2px;
+  margin-inline: var(--mt-space-2, 2px);
   max-width: 100%;
   border: 1px solid var(--mt-border, #d9ddd7);
   border-radius: 4px;
@@ -81,10 +81,10 @@ a.mt-ai-citation:hover {
 }
 .mt-ai-sources {
   margin: 0;
-  padding: 0 10px 10px 30px;
+  padding: 0 var(--mt-space-10, 10px) var(--mt-space-10, 10px) 30px;
 }
 .mt-ai-sources li + li {
-  margin-top: 8px;
+  margin-top: var(--mt-space-8, 8px);
 }
 .mt-ai-sources a {
   color: inherit;
@@ -92,7 +92,7 @@ a.mt-ai-citation:hover {
   text-underline-offset: 2px;
 }
 .mt-ai-sources p {
-  margin: 2px 0 0;
+  margin: var(--mt-space-2, 2px) 0 0;
   color: var(--mt-muted, #777e73);
 }
 .mt-ai-evidence-code {
@@ -102,7 +102,7 @@ a.mt-ai-citation:hover {
   overflow: auto;
   max-height: 320px;
   margin: 0;
-  padding: 10px;
+  padding: var(--mt-space-10, 10px);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 12px;
   line-height: 1.6;
@@ -111,7 +111,7 @@ a.mt-ai-citation:hover {
 }
 .mt-ai-stack-frames {
   margin: 0;
-  padding: 8px 10px 10px 30px;
+  padding: var(--mt-space-8, 8px) var(--mt-space-10, 10px) var(--mt-space-10, 10px) 30px;
 }
 .mt-ai-stack-frames code {
   font-size: 12px;
@@ -137,13 +137,13 @@ a.mt-ai-citation:hover {
 .mt-ai-test-counts {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  padding: 0 10px 8px;
+  gap: var(--mt-space-4, 4px);
+  padding: 0 var(--mt-space-10, 10px) var(--mt-space-8, 8px);
 }
 .mt-ai-test-list {
   list-style: none;
   margin: 0;
-  padding: 0 6px 6px;
+  padding: 0 var(--mt-space-6, 6px) var(--mt-space-6, 6px);
 }
 .mt-ai-test-list > li + li {
   margin-top: 3px;
@@ -156,13 +156,13 @@ a.mt-ai-citation:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--mt-space-6, 6px);
 }
 .mt-ai-test-name {
-  margin-right: 6px;
+  margin-right: var(--mt-space-6, 6px);
 }
 .mt-ai-test-list summary > .mt-ai-evidence-muted {
-  margin-left: 6px;
+  margin-left: var(--mt-space-6, 6px);
 }
 @media (forced-colors: active) {
   .mt-ai-evidence-status {

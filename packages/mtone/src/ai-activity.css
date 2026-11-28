@@ -12,19 +12,19 @@
 .mt-ai-activity-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 10px 4px 4px;
+  gap: var(--mt-space-8, 8px);
+  padding: var(--mt-space-4, 4px) var(--mt-space-10, 10px) var(--mt-space-4, 4px) var(--mt-space-4, 4px);
 }
 .mt-ai-activity-trigger {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--mt-space-6, 6px);
   min-width: 0;
   min-height: 28px;
   flex: 1;
   border: 0;
   border-radius: 3px;
-  padding: 4px 6px;
+  padding: var(--mt-space-4, 4px) var(--mt-space-6, 6px);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -51,7 +51,7 @@
 .mt-ai-activity-status {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--mt-space-4, 4px);
   flex-shrink: 0;
   color: var(--mt-muted, #787774);
   font-size: 11px;
@@ -75,14 +75,14 @@
   animation: mt-ai-activity-spin 1.2s linear infinite;
 }
 .mt-ai-activity-content {
-  padding: 10px 12px;
+  padding: var(--mt-space-10, 10px) var(--mt-space-12, 12px);
   border-top: 1px solid var(--mt-border, #e9e9e7);
 }
 .mt-ai-activity-content[hidden] {
   display: none;
 }
 .mt-ai-activity-content > * + * {
-  margin-block-start: 10px;
+  margin-block-start: var(--mt-space-10, 10px);
 }
 .mt-ai-activity-steps {
   list-style: none;
@@ -90,7 +90,7 @@
   padding: 0;
 }
 .mt-ai-activity-steps > li {
-  padding: 6px 0;
+  padding: var(--mt-space-6, 6px) 0;
 }
 .mt-ai-activity-steps > li + li {
   border-top: 1px solid var(--mt-border, #e9e9e7);
@@ -99,7 +99,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--mt-space-8, 8px);
 }
 .mt-ai-activity-step-heading > :first-child {
   min-width: 0;
@@ -116,7 +116,7 @@
 .mt-ai-activity-group-label {
   font-size: 11px;
   color: var(--mt-muted, #787774);
-  margin-block-end: 4px;
+  margin-block-end: var(--mt-space-4, 4px);
 }
 .mt-ai-activity-text {
   white-space: pre-wrap;
@@ -127,7 +127,7 @@
   overflow-x: auto;
   max-width: 100%;
   margin: 0;
-  padding: 8px 10px;
+  padding: var(--mt-space-8, 8px) var(--mt-space-10, 10px);
   border-radius: 3px;
   background: var(--mt-subtle, #f7f7f5);
   color: inherit;
@@ -136,7 +136,7 @@
 }
 .mt-ai-activity-progress {
   display: flex;
-  gap: 8px;
+  gap: var(--mt-space-8, 8px);
   align-items: center;
   font-size: 11px;
   color: var(--mt-muted, #787774);
@@ -164,8 +164,8 @@
 .mt-ai-checkpoint {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: var(--mt-space-12, 12px);
+  padding: var(--mt-space-10, 10px) var(--mt-space-12, 12px);
 }
 .mt-ai-checkpoint-copy {
   min-width: 0;
@@ -175,16 +175,16 @@
   flex-shrink: 0;
 }
 .mt-ai-confirmation {
-  padding: 12px;
+  padding: var(--mt-space-12, 12px);
 }
 .mt-ai-confirmation-title {
   font-weight: 500;
 }
 .mt-ai-confirmation-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--mt-space-6, 6px);
   flex-wrap: wrap;
-  margin-block-start: 10px;
+  margin-block-start: var(--mt-space-10, 10px);
 }
 @keyframes mt-ai-activity-spin {
   to {

@@ -7,7 +7,7 @@ blue (`#e9f2ff`) with deep-blue ink (`#2561ad`); active switches and toggle
 buttons use deep blue. Dark mode uses a blue surface with light blue ink
 for contrast. These designs are not color modes. Without a color mode,
 mtone starts in light mode. See the [interactive theme example](https://xingjianxu.github.io/mtone/#/theme)
-and [semantic color table](https://xingjianxu.github.io/mtone/#/theme/color-presets).
+and its semantic-color and geometry tables. The [color presets page](https://xingjianxu.github.io/mtone/#/theme/color-presets) contains only hue choices.
 
 ## Apply a named design
 
@@ -47,8 +47,9 @@ where their values match.
 | --- | --- |
 | Shared semantic palette | Yes: text, surfaces, borders, focus, navigation selection, form feedback, statuses, shadows and overlays. Stock values are defined by mode in `packages/mtone/src/theme.css`. See [COLOR-TOKENS.md](COLOR-TOKENS.md) for optional component-role overrides. |
 | Shared accent choices | Yes, but independent of semantic colors: the eight `--mt-accent-*` colors remain selectable hues. |
-| Shared control geometry | Yes: `--mt-height`, `--mt-radius` and `--mt-option-row-gap`. The latter also reaches the BlockEditor suggestion list; its local 3px fallback is retained for older host packages. |
-| Component size and layout | Keep local: input/button/tab size variants, Tree's configurable row gap and indent, table cell padding, CardGroup gap presets, avatar/icon sizes, editor frame and layout pane constraints. The same numerical value does not make them one design role. |
+| Shared control geometry | Yes: `--mt-height` (32px), `--mt-control-height-xs/sm/lg` (24/28/36px), `--mt-control-line-height` (20px), `--mt-radius` (4px), and `--mt-option-row-gap` (3px). The latter also reaches the BlockEditor suggestion list. |
+| Shared spacing scale | `--mt-space-{2,4,6,8,10,12,14,16,20,24,28,32,40,48}` supplies reusable gaps and insets in the library, editor and doc layout. The suffix is the default pixel value, not a required value in another theme. Prefer a role or component-specific override when adjusting only one use. |
+| Component size and layout | Keep local: Tree's measured row stride and indent, CSS breakpoints, explicit size props, artwork, avatar/icon dimensions, editor frame and pane constraints. Preserve each component’s own sizing roles rather than grouping identical numbers indiscriminately. The same numerical value does not make them one design role. |
 | BlockEditor and third-party styles | Editor surfaces and controls reuse mtone roles where applicable. BlockNote layout constants, content-authored colors and Shiki syntax palettes are separate. A theme is not a content recoloring filter. |
 | Docs shell | The site navigation and layout keep their own `--docs-*` roles. The interactive preview exercises the library rather than recoloring the whole site. |
 
