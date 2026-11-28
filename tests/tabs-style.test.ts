@@ -17,12 +17,12 @@ it("uses one border-box height token for all presets and preserves legacy typogr
   const item = declarations(".mt-tab-item");
   expect(item["box-sizing"]).toBe("border-box");
   expect(item.height).toBe("var(--_mt-tab-item-height)");
-  expect(declarations(".mt-tabs")["--_mt-tab-item-height"]).toBe("32px");
-  expect(declarations('.mt-tabs[data-size="sm"]')["--_mt-tab-item-height"]).toBe("28px");
-  expect(declarations('.mt-tabs[data-size="lg"]')["--_mt-tab-item-height"]).toBe("36px");
+  expect(declarations(".mt-tabs")["--_mt-tab-item-height"]).toBe("var(--mt-height, 32px)");
+  expect(declarations('.mt-tabs[data-size="sm"]')["--_mt-tab-item-height"]).toBe("var(--mt-control-height-sm, 28px)");
+  expect(declarations('.mt-tabs[data-size="lg"]')["--_mt-tab-item-height"]).toBe("var(--mt-control-height-lg, 36px)");
   expect(declarations('.mt-tabs[data-variant="attached"] > .mt-tab-bar > .mt-tab-list')["min-block-size"])
     .toBe("var(--_mt-tab-item-height)");
-  expect(declarations(".mt-tab")["line-height"]).toBe("20px");
+  expect(declarations(".mt-tab")["line-height"]).toBe("var(--mt-control-line-height, 20px)");
   expect(declarations(root)["--mt-tabs-card-height"]).toBeUndefined();
   expect(declarations(root)["--mt-tabs-card-font-size"]).toBe("14px");
   expect(declarations(root + '[data-size="small"]')["--mt-tabs-card-font-size"]).toBe("12px");
@@ -36,7 +36,7 @@ it("keeps square card bottom corners", () => {
   expect(declarations(".mt-tab")["padding-block"]).toBe("0");
   expect(tab["border-radius"]).toBe("4px 4px 0 0");
   expect(tab["font-size"]).toBe("var(--mt-tabs-card-font-size)");
-  expect(tab["line-height"]).toBe("20px");
+  expect(tab["line-height"]).toBe("var(--mt-control-line-height, 20px)");
 });
 
 it("moves 3px of existing editable trigger padding onto the text label", () => {
@@ -50,10 +50,10 @@ it("sets line label margin and default list gap without adding item margins", ()
   const list = '.mt-tabs[data-variant="line"] > .mt-tab-bar > .mt-tab-list';
   const item = list + " > .mt-tab-item";
   const tab = item + " > .mt-tab";
-  expect(declarations(tab + " > span.mt-tab-label")).toEqual({ "margin-inline": "6px" });
+  expect(declarations(tab + " > span.mt-tab-label")).toEqual({ "margin-inline": "var(--mt-space-6, 6px)" });
   expect(declarations(tab)["padding-inline"]).toBeUndefined();
   expect(declarations(item)["margin-inline"]).toBeUndefined();
-  expect(declarations(list).gap).toBe("var(--mt-tabs-gap, 6px)");
+  expect(declarations(list).gap).toBe("var(--mt-tabs-gap, var(--mt-space-6, 6px))");
 });
 
 it("keeps the tab trigger transparent on active card hover", () => {

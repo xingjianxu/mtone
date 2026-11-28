@@ -293,5 +293,5 @@ it("keeps the existing custom search slot when both options are passed", () => {
 it("reserves enough logical start padding for the selected navigation marker", () => {
   const css = readFileSync("packages/mtone/src/settings-dialog.css", "utf8");
   const nav = css.match(/^\.mt-settings-dialog-nav \{([^}]+)\}/m)?.[1];
-  expect(nav).toMatch(/padding-inline:\s*5px\s+10px;/);
+  expect(nav).toMatch(/padding-inline:\s*5px\s+var\(--mt-space-10, 10px\);/);
 });

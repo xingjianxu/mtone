@@ -28,7 +28,7 @@ function declarations(selector: string) {
   return values;
 }
 it("joins direct buttons across non-button siblings and preserves focus and logical corners", () => {
-  expect(declarations(".mt-button-group").gap).toBe("4px");
+  expect(declarations(".mt-button-group").gap).toBe("var(--mt-space-4, 4px)");
   expect(declarations(".mt-button-group-connected").gap).toBe("0");
   const withPreviousButton = declarations(".mt-button-group-connected > .mt-btn ~ .mt-btn");
   const withNextButton = declarations(".mt-button-group-connected > .mt-btn:has(~ .mt-btn)");
