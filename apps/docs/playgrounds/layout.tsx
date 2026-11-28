@@ -512,10 +512,14 @@ export const layoutPlaygrounds = {
       showBrand: f("品牌", true, true),
       fullHeight: f("充满所在区域", true, true),
     },
-    ({ showAccount, showFooter, showBrand, ...props }) => (
-      <div style={{ height: 245 }}>
+    ({ showAccount, showFooter, showBrand, fullHeight, ...props }) => (
+      <div style={{ blockSize: fullHeight ? 280 : undefined }}>
         <M.AppLayout
+          key={props.sidebarWidth}
           {...props}
+          fullHeight={fullHeight}
+          // In the docs, fill the preview rather than the browser viewport.
+          style={fullHeight ? { blockSize: "100%" } : undefined}
           brand={showBrand ? "知识库" : undefined}
           navigation={nav}
           account={showAccount ? { name: "徐行健" } : undefined}
@@ -537,10 +541,13 @@ export const layoutPlaygrounds = {
       notice: f("常驻提醒", false, true),
       width: n("侧栏宽度", 185, 115, 280, true, 5),
     },
-    ({ collapsible, notice, width, ...props }) => (
-      <div style={{ height: 245 }}>
+    ({ collapsible, notice, width, fullHeight, ...props }) => (
+      <div style={{ blockSize: fullHeight ? 280 : undefined }}>
         <M.AdminLayout
+          key={width}
           {...props}
+          fullHeight={fullHeight}
+          style={fullHeight ? { height: "100%" } : undefined}
           notice={notice ? <M.GlobalNotice title="管理模式" /> : undefined}
         >
           {props.hasSider && (
@@ -548,12 +555,21 @@ export const layoutPlaygrounds = {
               width={width}
               logo="管理后台"
               collapsible={collapsible}
+              style={
+                props.sidebarResize
+                  ? undefined
+                  : { maxInlineSize: "calc(100% - 100px)" }
+              }
             >
               {nav}
             </M.AdminLayout.Sider>
           )}
-          <M.AdminLayout.Header breadcrumb={breadcrumbs} extra={action} />
-          <M.AdminLayout.Content>{workspace}</M.AdminLayout.Content>
+          <M.AdminLayout>
+            <M.AdminLayout.Header breadcrumb={breadcrumbs} extra={action} />
+            <M.AdminLayout.Content as="section">
+              {workspace}
+            </M.AdminLayout.Content>
+          </M.AdminLayout>
         </M.AdminLayout>
       </div>
     ),

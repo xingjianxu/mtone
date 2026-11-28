@@ -116,15 +116,89 @@ try {
       await expect(preview.locator('[contenteditable="true"]')).toHaveCount(0);
     }
   }
+  for (const width of [1360, 390]) {
+    await page.setViewportSize({ width, height: 860 });
+    for (const name of ["AppLayout", "AdminLayout"]) {
+      await go(name);
+      const demo = page.locator(`[data-playground="${name}"]`);
+      const root = demo
+        .locator(name === "AppLayout" ? ".mt-app-layout" : ".mt-layout")
+        .first();
+      await expect(root).toBeVisible();
+      const fits = () =>
+        root.evaluate((el) => {
+          const card = el
+            .closest(".component-demo-card")
+            .getBoundingClientRect();
+          const outer = el.getBoundingClientRect();
+          const side = el
+            .querySelector(".mt-layout-sider, .mt-app-layout-sidebar")
+            ?.getBoundingClientRect();
+          const end = el
+            .querySelector(".mt-layout-content, .mt-app-layout-content")
+            .getBoundingClientRect();
+          return (
+            (!side || side.bottom <= card.bottom + 1) &&
+            outer.bottom <= card.bottom + 1 &&
+            end.bottom <= card.bottom + 1 &&
+            outer.left >= card.left - 1 &&
+            outer.right <= card.right + 1 &&
+            end.width > 65
+          );
+        });
+      assert(await fits(), `${name} preview overflows its card at ${width}px`);
+      if (name === "AdminLayout") {
+        const aligned = () =>
+          root.evaluate((el) => {
+            const top = el
+              .querySelector(".mt-layout-header")
+              .getBoundingClientRect();
+            const body = el
+              .querySelector(".mt-layout-content")
+              .getBoundingClientRect();
+            return (
+              Math.abs(top.left - body.left) <= 1 &&
+              top.bottom <= body.top + 1 &&
+              Math.abs(top.width - body.width) <= 1
+            );
+          });
+        assert(
+          await aligned(),
+          "AdminLayout header must be above the content in the same column",
+        );
+        await demo.getByRole("button", { name: "侧栏", exact: true }).click();
+        await expect(root.locator(".mt-layout-sider")).toHaveCount(0);
+        assert(
+          await aligned(),
+          "AdminLayout header and content remain aligned without the sidebar",
+        );
+        await demo.getByRole("button", { name: "重置", exact: true }).click();
+      }
+      await demo.getByRole("button", { name: "拖拽调宽", exact: true }).click();
+      await expect(root).toHaveClass(/resizable/);
+      assert(await fits(), `${name} resizable preview overflows at ${width}px`);
+      await demo.getByRole("button", { name: "更多设置", exact: true }).click();
+      const config = page.getByRole("dialog", { name: `${name} 更多设置` });
+      await config.getByRole("switch", { name: "充满所在区域" }).click();
+      assert(
+        await fits(),
+        `${name} natural-height preview overflows at ${width}px`,
+      );
+      await config.press("Escape");
+    }
+  }
+
   await go("Affix");
   const affixDemo = page.locator('[data-playground="Affix"]');
   await affixDemo.getByRole("combobox", { name: "停靠边缘" }).click();
   await page
     .getByRole("option", { name: "停靠边缘：bottom", exact: true })
     .click();
-  await expect(affixDemo.locator(".mt-affix-content[data-affixed]")).toBeVisible();
+  await expect(
+    affixDemo.locator(".mt-affix-content[data-affixed]"),
+  ).toBeVisible();
   console.log(
-    "Playgrounds: real Tree settings, keyboard dismissal and reset; eight mobile component routes fit.",
+    "Playgrounds: real Tree settings, keyboard dismissal and reset; mobile component routes fit; both layout previews are contained.",
   );
 } finally {
   await browser?.close();
