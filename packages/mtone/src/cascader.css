@@ -90,7 +90,6 @@
 .mt-cascader-clear {
   margin-inline-end: 5px;
 }
-.mt-cascader-clear:hover,
 .mt-cascader-tag button:hover {
   background: var(--mt-hover, #f1f1ef);
   color: var(--mt-fg, #37352f);

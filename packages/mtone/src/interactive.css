@@ -240,7 +240,6 @@
   opacity: var(--_mt-select-clear-opacity, 0);
   pointer-events: var(--_mt-select-clear-hit, none);
 }
-.mt-select-clear:hover { background: var(--mt-hover, #f1f1ef); }
 .mt-select-clear:focus-visible {
   outline: 1px solid var(--mt-focus, #93b4dc);
   outline-offset: -1px;
@@ -369,7 +368,6 @@
   color: var(--mt-muted, #787774);
   cursor: pointer;
 }
-.mt-select-popup-custom-clear:hover { background: var(--mt-hover, #f1f1ef); }
 .mt-select-popup-custom-clear:focus-visible {
   outline: 1px solid var(--mt-focus, #93b4dc);
   outline-offset: -1px;

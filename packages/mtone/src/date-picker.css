@@ -77,9 +77,6 @@
 .mt-date-action .mt-date-clear-icon {
   display: none;
 }
-.mt-date-action:is(:hover, :focus-visible) {
-  background: var(--mt-hover, #f1f1ef);
-}
 .mt-date-action:is(:hover, :focus-visible) .mt-date-calendar-icon {
   display: none;
 }

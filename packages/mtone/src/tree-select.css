@@ -90,7 +90,6 @@
 .mt-tree-select-clear {
   margin-inline-end: 5px;
 }
-.mt-tree-select-clear:hover,
 .mt-tree-select-tag button:hover {
   background: var(--mt-hover, #f1f1ef);
   color: var(--mt-fg, #37352f);

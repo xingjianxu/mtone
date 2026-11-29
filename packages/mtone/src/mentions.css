@@ -40,7 +40,7 @@
   color: var(--mt-muted, #787774);
   cursor: pointer;
 }
-.mt-mentions-clear:hover {
+.mt-mentions-clear:hover:not(:has(> .mt-clear-mark)) {
   background: var(--mt-hover, #f1f1ef);
 }
 .mt-mentions-clear:focus-visible {

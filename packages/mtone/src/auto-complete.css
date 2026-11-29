@@ -64,10 +64,6 @@
   border-radius: 3px;
   cursor: pointer;
 }
-.mt-auto-complete-clear:hover {
-  background: var(--mt-hover, #f1f1ef);
-  color: var(--mt-fg, #37352f);
-}
 .mt-auto-complete-clear:focus-visible {
   outline: 1px solid var(--mt-focus, #93b4dc);
   outline-offset: -1px;

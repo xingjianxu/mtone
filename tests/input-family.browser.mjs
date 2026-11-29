@@ -13,6 +13,14 @@ try{for(const[name,engine]of Object.entries({chromium,firefox,webkit})){
  await expect(clearMark).toHaveCSS('border-radius','50%');await expect(clearMark).toHaveCSS('color','rgb(255, 255, 255)');
  await expect(clearMark.locator('svg')).toHaveCSS('width','8px');
  assert((await clear.boundingBox()).width>(await clearMark.boundingBox()).width,'Visual mark does not shrink the button hit area');
+ const clearBox=await clear.boundingBox();
+ await expect(clearMark).toHaveCSS('background-color','rgb(116, 115, 113)');
+ await clear.hover();
+ await expect(clear).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await expect(clearMark).toHaveCSS('background-color','rgb(85, 84, 82)');
+ assert.deepEqual(await clear.boundingBox(),clearBox);
+ await basic.hover();
+ await expect(clearMark).toHaveCSS('background-color','rgb(116, 115, 113)');
  await clear.click();await expect(decorated).toHaveValue('');await expect(decorated).toBeFocused();
  const search=page.getByRole('textbox',{name:'Search',exact:true});await search.fill('notes');await search.press('Enter');await expect(page.getByLabel('Result')).toHaveText('notes');
  await search.fill('next');await page.getByRole('button',{name:'Find',exact:true}).click();await expect(page.getByLabel('Result')).toHaveText('next');
