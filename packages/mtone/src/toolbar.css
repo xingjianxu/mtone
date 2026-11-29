@@ -54,7 +54,7 @@
       background-color: transparent;
       color: var(--mt-text, var(--mt-fg, #37352f));
 
-      &:where([data-tone="accent"], [data-tone="danger"]) {
+      &:where([data-tone="accent"], [data-tone="danger"], [data-color]) {
         color: var(--_mt-btn-tone-ink);
       }
 
