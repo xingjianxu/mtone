@@ -673,6 +673,16 @@ section:not(:where(.example-stage *)) > p {
     overflow: visible;
   }
   .component-outline .mt-toc { border-left: 0; }
+  /* Reserve the closed mobile outline's height on the first render, before
+     TableOfContents has applied its matchMedia state. Otherwise an initial
+     anchor can scroll against the expanded outline and move above the header
+     when the disclosure collapses. Only the pre-responsive state is styled. */
+  .component-outline .mt-toc-disclosure:not([data-collapsible]) > summary {
+    display: list-item;
+  }
+  .component-outline .mt-toc-disclosure:not([data-collapsible]) > .mt-toc {
+    display: none;
+  }
 }
 @media (max-width: 760px) {
   .component-content-layout main { padding-right: 18px; }
