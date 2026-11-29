@@ -129,3 +129,14 @@ it("exports only Tag for filtering and omits the optional remove button when unu
   expect(screen.getByText("Status: open")).toBeInTheDocument();
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
 });
+
+it.each(["default", "filter"] as const)("provides matching size presets for %s Tag", (variant) => {
+  const { rerender } = render(<Tag variant={variant} data-testid="sized-tag">设计评审</Tag>);
+  expect(screen.getByTestId("sized-tag")).toHaveAttribute("data-size", "md");
+  for (const size of ["sm", "md", "lg"] as const) {
+    rerender(<Tag variant={variant} size={size} data-testid="sized-tag">设计评审</Tag>);
+    expect(screen.getByTestId("sized-tag")).toHaveAttribute("data-size", size);
+    expect(screen.getByTestId("sized-tag")).not.toHaveAttribute("size");
+    expect(screen.getByTestId("sized-tag")).toHaveTextContent("设计评审");
+  }
+});

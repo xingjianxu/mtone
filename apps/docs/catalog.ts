@@ -5286,7 +5286,7 @@ export default function Demo() {
   },
   {
     name: "Tag",
-    description: "紧凑的低饱和标签，支持多语义色调、筛选样式变体与可选移除操作。",
+    description: "紧凑的低饱和标签，支持三档尺寸、多种色调、筛选外观与可选移除。",
     importNames: ["Tag"],
     code: 'import { Tag } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Tag tone="green">已完成</Tag>\n  );\n}',
     props: [
@@ -5294,7 +5294,13 @@ export default function Demo() {
         name: "variant",
         type: '"default" | "filter"',
         default: "default",
-        description: "filter 用于显示已生效的筛选条件，默认高 32px，长文本单行省略；普通标签不变。",
+        description: "filter 用于显示已生效的筛选条件，长文本单行省略。",
+      },
+      {
+        name: "size",
+        type: '"sm" | "md" | "lg"',
+        default: "md",
+        description: "普通标签默认最小高度为 18 / 20 / 24px；筛选标签默认高度为 28 / 32 / 36px。",
       },
       {
         name: "tone",
@@ -5320,7 +5326,7 @@ export default function Demo() {
       },
     ],
     notes: [
-      "标签的增删状态由应用维护；filter 变体高度跟随 32px 控件基准，移除按钮自带无障碍名称。Tag 适用于内容分类与筛选标记，而非未读数字角标。",
+      "标签的增删状态由应用维护；filter 变体跟随主题的控件高度预设，移除按钮自带无障碍名称。Tag 适用于内容分类与筛选标记，而非未读数字角标。",
     ],
   },
   {

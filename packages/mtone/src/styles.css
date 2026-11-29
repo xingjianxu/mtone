@@ -382,14 +382,27 @@
   color: var(--mt-muted, #787774);
 }
 .mt-tag {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: var(--mt-space-4, 4px);
+  min-height: 20px;
+  line-height: 18px;
   padding: 1px var(--mt-space-6, 6px);
   border-radius: 3px;
   background: var(--mt-neutral-raised, #efefed);
   font-size: 12px;
   white-space: nowrap;
+}
+.mt-tag[data-size="sm"] {
+  min-height: 18px;
+  line-height: 16px;
+  padding-inline: var(--mt-space-4, 4px);
+}
+.mt-tag[data-size="lg"] {
+  min-height: 24px;
+  line-height: 22px;
+  padding-inline: var(--mt-space-8, 8px);
 }
 .mt-tag button {
   display: inline-flex;
@@ -408,11 +421,20 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding-left: 7px;
+  padding-inline: var(--mt-space-8, 8px);
   background: var(--mt-subtle, #f7f7f5);
   border-radius: 4px;
   font-size: 12px;
 }
+.mt-tag-filter[data-size="sm"] {
+  height: var(--mt-control-height-sm, 28px);
+  padding-inline: var(--mt-space-6, 6px);
+}
+.mt-tag-filter[data-size="lg"] {
+  height: var(--mt-control-height-lg, 36px);
+  padding-inline: var(--mt-space-10, 10px);
+}
+.mt-tag-filter:has(> button) { padding-inline-end: var(--mt-space-4, 4px); }
 .mt-tag-filter-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mt-tag-filter > button { flex-shrink: 0; }
 .mt-tone-blue {

@@ -84,9 +84,10 @@ const avatarMembers = [
 const date = "2026-11-18";
 
 function RemovableTag(props: {
-  name: string;
+  label: string;
   tone: M.Tone;
   variant: "default" | "filter";
+  size: M.TagSize;
   removable: boolean;
 }) {
   const [removed, setRemoved] = useState(false);
@@ -96,9 +97,10 @@ function RemovableTag(props: {
     <M.Tag
       tone={props.tone}
       variant={props.variant}
+      size={props.size}
       onRemove={props.removable ? () => setRemoved(true) : undefined}
     >
-      {props.name}
+      {props.variant === "filter" ? `分类：${props.label}` : props.label}
     </M.Tag>
   );
 }
@@ -746,19 +748,21 @@ export const dataPlaygrounds = {
         ["default", "普通"],
         ["filter", "筛选"],
       ]),
+      size: c("尺寸", "md", sizes),
       removable: f("可移除"),
-      name: t("文字", "设计评审", true),
+      label: t("文字", "设计评审", true),
     },
     (props) => <RemovableTag {...props} />,
     {
-      code: ({ tone: tVal, variant: v, removable, name }) =>
+      code: ({ tone: tVal, variant: v, size, removable, label }) =>
         demoCode(
           ["Tag"],
           `return <Tag${jsxAttrs({
             tone: tVal === "neutral" ? undefined : tVal,
             variant: v === "default" ? undefined : v,
+            size: size === "md" ? undefined : size,
             onRemove: removable ? "{() => {}}" : undefined,
-          })}>${name}</Tag>;`,
+          })}>{${JSON.stringify(v === "filter" ? `分类：${label}` : label)}}</Tag>;`,
         ),
     },
   ),

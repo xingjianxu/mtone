@@ -1,4 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { dataPlaygrounds } from "../apps/docs/playgrounds/data";
 import { expect, test } from "vitest";
 import { docSections, parseRoute, searchDocs } from "../apps/docs/docs-app";
 
@@ -28,4 +30,20 @@ test("replaces standalone filter docs with an interactive Tag section", () => {
   fireEvent.click(screen.getAllByRole("button", { name: "移除筛选" })[0]);
   expect(screen.queryByText("分类：设计")).not.toBeInTheDocument();
   expect(results.getByText("接口清单")).toBeInTheDocument();
+});
+
+test("Tag demo keeps a realistic filter label and exposes sizes", async () => {
+  const user = userEvent.setup();
+  const Demo = dataPlaygrounds.Tag;
+  const { container } = render(<Demo />);
+  const sample = container.querySelector(".docs-playground-sample") as HTMLElement;
+  expect(within(sample).getByText("设计评审")).toBeVisible();
+  await user.click(screen.getByRole("combobox", { name: "外观" }));
+  await user.click(await screen.findByRole("option", { name: "外观：筛选" }));
+  const label = within(sample).getByText("分类：设计评审");
+  expect(label).toHaveClass("mt-tag-filter-label");
+  expect(label.closest(".mt-tag-filter")).toHaveAttribute("data-size", "md");
+  await user.click(screen.getByRole("combobox", { name: "尺寸" }));
+  await user.click(await screen.findByRole("option", { name: "尺寸：lg" }));
+  expect(label.closest(".mt-tag-filter")).toHaveAttribute("data-size", "lg");
 });

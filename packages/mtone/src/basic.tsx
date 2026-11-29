@@ -324,15 +324,18 @@ export type { InputProps, InputSearchProps, InputPasswordProps, InputTextAreaPro
 export { Form } from "./form";
 export type { FormProps, FormFieldProps, FormRule, FormInstance, FormValues, FormValidationError, FormValidateTrigger } from "./form";
 export type Tone = "neutral" | "blue" | "green" | "orange" | "red" | "purple";
+export type TagSize = "sm" | "md" | "lg";
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   tone?: Tone;
   variant?: "default" | "filter";
+  size?: TagSize;
   onRemove?: () => void;
 }
 export function Tag({
   children,
   tone = "neutral",
   variant = "default",
+  size = "md",
   onRemove,
   className,
   ...p
@@ -340,7 +343,7 @@ export function Tag({
   const { locale } = useMtone();
   if (variant === "filter") {
     return (
-      <span {...p} className={cn("mt-tag-filter", `mt-tone-${tone}`, className)}>
+      <span {...p} data-size={size} className={cn("mt-tag-filter", `mt-tone-${tone}`, className)}>
         <span className="mt-tag-filter-label">{children}</span>
         {onRemove && (
           <Button
@@ -357,7 +360,7 @@ export function Tag({
     );
   }
   return (
-    <span {...p} className={cn("mt-tag", `mt-tone-${tone}`, className)}>
+    <span {...p} data-size={size} className={cn("mt-tag", `mt-tone-${tone}`, className)}>
       {children}
       {onRemove && (
         <button
