@@ -903,12 +903,17 @@ try {
     grown.frame > grown.host + 50 && grown.body > grown.host + 50,
     "long content grows instead of being clipped",
   );
+  // Give this independent upload scenario a fresh editor rather than carrying
+  // over the tall, actively edited fill-height demo and its selection/scroll.
+  await page.goto("about:blank");
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(base + "#/components/BlockEditor?section=upload");
   const uploadBody = page.getByRole("textbox", { name: "上传示例正文" });
   const uploadEditor = page
     .locator(".mt-block-editor")
     .filter({ has: uploadBody });
   await uploadBody.press("End");
+  await uploadBody.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
   await uploadBody.press("Enter");
   await uploadBody.press("/");
   await page.getByRole("option", { name: "附件", exact: true }).click();
@@ -920,20 +925,39 @@ try {
   await uploadTab.click();
   await expect(uploadTab).toHaveAttribute("aria-selected", "true");
   await expect(embedPanel).toBeHidden();
-  const uploadPanel = fileSettings.getByRole("tabpanel", { name: "上传", exact: true });
-  const localInput = uploadPanel.locator('input[type="file"][aria-label="本地文件"]');
-  await expect(localInput).toBeAttached();
-  const choose = uploadPanel.getByRole("button", { name: "选择文件", exact: true });
-  await expect(choose).toBeEnabled();
-  await choose.scrollIntoViewIfNeeded();
   // Keep the actual activation and native chooser event. In particular this
   // must not call setInputFiles directly on the editor's hidden input.
-  const [chooser] = await Promise.all([
-    page.waitForEvent("filechooser", {
-      predicate: async (event) => (await event.element().getAttribute("aria-label")) === "本地文件",
-    }),
-    choose.click(),
-  ]);
+  const chooser = await (async () => {
+    const uploadPanel = fileSettings.getByRole("tabpanel", { name: "上传", exact: true });
+    await expect(uploadPanel).toBeVisible();
+    await expect(uploadPanel.locator('input[type="file"][aria-label="本地文件"]')).toBeAttached();
+    const choose = uploadPanel.getByRole("button", { name: "选择文件", exact: true });
+    await choose.scrollIntoViewIfNeeded();
+    const [event] = await Promise.all([
+      page.waitForEvent("filechooser", {
+        predicate: async (event) => (await event.element().getAttribute("aria-label")) === "本地文件",
+      }),
+      choose.click(),
+    ]);
+    return event;
+  })().catch(async (error) => {
+    const state = await page.evaluate(() => {
+      const form = document.querySelector('.mt-block-editor-media-form[aria-label="附件设置"]');
+      return {
+        active: document.activeElement?.getAttribute("aria-label"),
+        form: form?.getBoundingClientRect().toJSON(),
+        tabs: Array.from(form?.querySelectorAll('[role="tab"], [role="tabpanel"]') ?? [], (node) => ({
+          role: node.getAttribute("role"),
+          label: node.getAttribute("aria-labelledby") ?? node.textContent?.trim().slice(0, 50),
+          selected: node.getAttribute("aria-selected"),
+          hidden: node.hidden,
+          rect: node.getBoundingClientRect().toJSON(),
+        })),
+        fileInputs: form?.querySelectorAll('input[type="file"]').length,
+      };
+    });
+    throw new Error(`Attachment picker did not open with state ${JSON.stringify(state)}`, { cause: error });
+  });
   await chooser.setFiles({
     name: "changelog.txt",
     mimeType: "text/plain",
@@ -951,6 +975,7 @@ try {
     base + "block-editor-media/release-notes.txt",
   );
   await fileSettings.waitFor({ state: "hidden" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
 
   // Feed actual File items through the browser's native clipboard/drop handlers.
   await uploadBody.press("Control+Home");

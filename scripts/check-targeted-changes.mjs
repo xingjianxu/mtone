@@ -315,6 +315,28 @@ export function browserRuns(plan) {
   });
 }
 
+export function runBrowserChecks(plan, run, env = process.env) {
+  const failures = [];
+  for (const { path, browser } of browserRuns(plan)) {
+    const label = `${path} (${browser})`;
+    console.log(`Running ${label}`);
+    try {
+      run(process.execPath, [path], {
+        ...env,
+        BROWSER: browser,
+        ...(path === docsSearchBrowser && plan.docsBuild
+          ? { MTONE_DOCS_PREBUILT: "1" }
+          : {}),
+      });
+    } catch (error) {
+      // A test failure is independent; a failed spawn or signal is not.
+      if (!Number.isInteger(error.status) || error.status === 0) throw error;
+      failures.push(label);
+    }
+  }
+  if (failures.length) throw new Error(`Targeted browser checks failed: ${failures.join(", ")}`);
+}
+
 function runPlan(plan) {
   const run = (file, args, env = process.env) =>
     execFileSync(file, args, {
@@ -341,15 +363,7 @@ function runPlan(plan) {
       "--with-deps",
       ...releaseBrowsers,
     ]);
-    for (const { path, browser } of browserRuns(plan)) {
-      run(process.execPath, [path], {
-        ...process.env,
-        BROWSER: browser,
-        ...(path === docsSearchBrowser && plan.docsBuild
-          ? { MTONE_DOCS_PREBUILT: "1" }
-          : {}),
-      });
-    }
+    runBrowserChecks(plan, run);
   }
   // Prose-only plans cannot change reference inputs and use no dependencies.
   if (plan.needsNpm) run(process.execPath, ["scripts/generate-llms.mjs"]);

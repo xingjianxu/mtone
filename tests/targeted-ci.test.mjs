@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { browserRuns, makePlan, planFromGit } from "../scripts/check-targeted-changes.mjs";
+import { browserRuns, makePlan, planFromGit, runBrowserChecks } from "../scripts/check-targeted-changes.mjs";
 import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
@@ -106,6 +106,21 @@ describe("Targeted CI selection", () => {
       unit: ["tests/typography-languages.test.ts"],
       browser: ["tests/typography-code.browser.mjs"],
     });
+  });
+
+  it("continues independent browser checks and still fails the validation", () => {
+    const list = "tests/list.browser.mjs";
+    const next = "tests/tree.browser.mjs";
+    const seen = [];
+    expect(() => runBrowserChecks(makePlan([list, next], tests), (_, [path], { BROWSER }) => {
+      seen.push([path, BROWSER]);
+      if (path === list && BROWSER === "webkit") {
+        throw Object.assign(new Error("browser assertion"), { status: 1 });
+      }
+    }, {})).toThrow("Targeted browser checks failed: tests/list.browser.mjs (webkit)");
+    expect(seen).toEqual([
+      [list, "chromium"], [list, "firefox"], [list, "webkit"], [next, "chromium"],
+    ]);
   });
 
   it("uses docs checks and a build for a docs app change", () => {
