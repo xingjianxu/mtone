@@ -9,11 +9,16 @@ try{for(const[name,engine]of Object.entries({chromium,firefox,webkit})){
  const decorated=page.getByRole('textbox',{name:'Decorated'});const shell=page.locator('.mt-input-wrap').filter({has:decorated});const before=await shell.boundingBox();await decorated.focus();await expect(shell).toHaveCSS('border-top-width','1px');await expect(shell).toHaveCSS('border-top-color','rgb(147, 180, 220)');assert.equal(before.height,32);assert.deepEqual(await shell.boundingBox(),before);
  const clear=page.getByRole('button',{name:'清除内容'});
  const clearMark=clear.locator('.mt-clear-mark');
- await expect(clearMark).toHaveCSS('width','14px');await expect(clearMark).toHaveCSS('height','14px');
+ await expect(clearMark).toHaveCSS('width','12px');await expect(clearMark).toHaveCSS('height','12px');
  await expect(clearMark).toHaveCSS('border-radius','50%');await expect(clearMark).toHaveCSS('color','rgb(255, 255, 255)');
  await expect(clearMark.locator('svg')).toHaveCSS('width','8px');
  assert((await clear.boundingBox()).width>(await clearMark.boundingBox()).width,'Visual mark does not shrink the button hit area');
  const clearBox=await clear.boundingBox();
+ const markBox=await clearMark.boundingBox();
+ const crossBox=await clearMark.locator('svg').boundingBox();
+ const centerY=({y,height})=>y+height/2;
+ assert(Math.abs(centerY(markBox)-centerY(clearBox))<0.5,'Clear mark is vertically centered in its hit target');
+ assert(Math.abs(centerY(crossBox)-centerY(markBox))<0.5,'White cross is vertically centered in the circle');
  await expect(clearMark).toHaveCSS('transition-property','background-color');
  await expect(clearMark).toHaveCSS('transition-duration','0.12s');
  await expect(clearMark).toHaveCSS('background-color','rgb(191, 191, 191)');

@@ -2,8 +2,8 @@
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background-color: rgb(191, 191, 191);
   color: #fff;
@@ -28,4 +28,13 @@ button:hover:not(:disabled) > .mt-clear-mark {
     background-color: Highlight;
     color: HighlightText;
   }
+}
+
+/* These four buttons used to size themselves from the 14px mark plus padding. */
+:is(.mt-auto-complete-clear, .mt-cascader-clear, .mt-tree-select-clear, .mt-mentions-clear):has(> .mt-clear-mark) {
+  min-inline-size: calc(14px + 2 * var(--mt-space-2, 2px));
+  min-block-size: calc(14px + 2 * var(--mt-space-2, 2px));
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
 }
