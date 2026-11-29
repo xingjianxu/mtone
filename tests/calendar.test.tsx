@@ -268,7 +268,7 @@ test("sweeps only between time ranges and replaces in-progress motion", () => {
       [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
       expect.objectContaining({ duration: 180 }),
     );
-    fireEvent.click(screen.getByRole("button", { name: "Year", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Year$/ }));
     expect(animate).toHaveBeenCalledTimes(2);
     fireEvent.click(screen.getByRole("button", { name: "Next year" }));
     expect(animate).toHaveBeenCalledTimes(3);
