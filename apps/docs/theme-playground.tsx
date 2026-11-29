@@ -22,6 +22,10 @@ const meadow: MtoneThemePreset = {
     "--mt-selected-bg": "#dcece0",
     "--mt-selected-text": "#254a38",
     "--mt-nav-current-indicator": "#3c7655",
+    "--mt-action-emphasis-text": "#315d48",
+    "--mt-action-emphasis-bg": "#315d48",
+    "--mt-action-emphasis-hover-bg": "#244a39",
+    "--mt-action-emphasis-pressed-bg": "#1c3b2e",
   },
   dark: {
     "--mt-bg": "#202824",
@@ -32,6 +36,11 @@ const meadow: MtoneThemePreset = {
     "--mt-selected-bg": "#31463a",
     "--mt-selected-text": "#d6f0de",
     "--mt-nav-current-indicator": "#a1d1b0",
+    "--mt-action-emphasis-text": "#afdabb",
+    "--mt-action-emphasis-bg": "#afdabb",
+    "--mt-action-emphasis-ink": "#202824",
+    "--mt-action-emphasis-hover-bg": "#c2e7cd",
+    "--mt-action-emphasis-pressed-bg": "#d6f0de",
   },
 };
 
@@ -83,7 +92,7 @@ export function ThemePlayground() {
           <div className="theme-playground-actions" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
             <Switch label="显示快捷入口" defaultChecked />
             <Button toggle defaultPressed>固定视图</Button>
-            <Button variant="solid">保存</Button>
+            <Button variant="solid" tone="accent">保存</Button>
           </div>
         </div>
       </MtoneScope>
