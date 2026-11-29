@@ -13,10 +13,10 @@ export default function Demo() {
     >
       <Button loading>保存中</Button>
       <Button disabled>不可用</Button>
-      <Button variant="blue" loading>
+      <Button variant="solid" tone="accent" loading>
         保存中
       </Button>
-      <Button variant="blue" disabled>
+      <Button variant="solid" tone="accent" disabled>
         不可用
       </Button>
     </div>

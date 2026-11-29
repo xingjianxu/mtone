@@ -166,13 +166,12 @@ export type ButtonProps = Omit<
   "className"
 > & {
   className?: string;
-  /** Visual style. "blue" is a legacy accent-fill preset. */
-  variant?: ButtonVariant | "blue";
+  /** Visual style, independent of tone. */
+  variant?: ButtonVariant;
   tone?: ButtonTone;
   size?: ButtonSize;
   /** Square icon-only mode. Provide aria-label or aria-labelledby for its accessible name. */
   iconOnly?: boolean;
-  danger?: boolean;
   loading?: boolean;
   /** Opt into a persistent pressed state. True uses background mode. */
   toggle?: boolean | ButtonToggleOptions;
@@ -198,7 +197,6 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       tone,
       size,
       iconOnly,
-      danger,
       loading,
       toggle,
       pressed,
@@ -217,8 +215,6 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) {
     const groupSize = React.useContext(ButtonSizeContext);
-    const visualVariant = variant === "blue" && tone !== undefined ? "solid" : variant;
-    const dangerous = tone === undefined ? danger : tone === "danger";
     const [localPressed, setLocalPressed] = React.useState(defaultPressed);
     const isPressed = pressed ?? localPressed;
     const effectiveDisabled = useFieldsetDisabled(disabled) || loading;
@@ -276,10 +272,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         }
         className={cn(
           "mt-btn",
-          `mt-btn-${visualVariant}`,
+          `mt-btn-${variant}`,
           `mt-size-${buttonSizeClass[size ?? groupSize]}`,
           iconOnly && "mt-icon-btn",
-          dangerous && "mt-danger",
           className,
         )}
       >

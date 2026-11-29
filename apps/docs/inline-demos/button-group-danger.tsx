@@ -18,11 +18,11 @@ export default function Demo() {
   return (
     <div style={stackStyle}>
       <M.ButtonGroup connected aria-label="危险操作">
-        <M.Button danger variant="solid" onClick={() => setNotice("删除示例")}>
+        <M.Button tone="danger" variant="solid" onClick={() => setNotice("删除示例")}>
           删除
         </M.Button>
         <M.Button
-          danger
+          tone="danger"
           variant="solid"
           onClick={() => setNotice("永久删除示例")}
         >

@@ -137,7 +137,6 @@
   --mt-tooltip-bg: #37352f;
   --mt-tooltip-fg: white;
   --mt-button-separator: rgb(255 255 255 / 30%);
-  --mt-blue-button-separator: rgb(255 255 255 / 30%);
 }
 
 [data-mt-theme="dark"] {
@@ -217,7 +216,6 @@
   --mt-tooltip-bg: #353431;
   --mt-tooltip-fg: #eeece8;
   --mt-button-separator: rgb(32 32 31 / 24%);
-  --mt-blue-button-separator: rgb(255 255 255 / 40%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -298,7 +296,6 @@
     --mt-tooltip-bg: #353431;
     --mt-tooltip-fg: #eeece8;
     --mt-button-separator: rgb(32 32 31 / 24%);
-    --mt-blue-button-separator: rgb(255 255 255 / 40%);
   }
 }
 

@@ -225,7 +225,7 @@ function ButtonGroupPreview({
     <div style={{ display: "grid", gap: 8, justifyItems: "start" }}>
       <M.ButtonGroup connected={connected} size={size}>
         <M.Button
-          danger={danger}
+          tone={danger ? "danger" : undefined}
           onClick={() => setStatus(danger ? "已触发删除" : "已保存")}
         >
           {danger ? "删除" : "保存"}
@@ -233,7 +233,7 @@ function ButtonGroupPreview({
         {dropdown ? (
           <M.Popover.Menu
             trigger={
-              <M.Button danger={danger} preset="dropdown">
+              <M.Button tone={danger ? "danger" : undefined} preset="dropdown">
                 更多
               </M.Button>
             }
@@ -288,7 +288,6 @@ export const basicPlaygrounds = {
     "Button",
     {
       variant: c("外观", "outline", [
-        "blue",
         "solid",
         "outline",
         "soft",
@@ -297,7 +296,7 @@ export const basicPlaygrounds = {
         "link",
       ]),
       size: c("尺寸", "md", sizes),
-      danger: f("危险操作"),
+      tone: c("颜色", "neutral", [["neutral", "中性"], ["accent", "强调"], ["danger", "危险"]]),
       disabled: f("禁用", false, true),
       loading: f("加载中", false, true),
       toggle: f("开关按钮", false, true),
@@ -331,7 +330,7 @@ export const basicPlaygrounds = {
       code: ({
         variant,
         size,
-        danger,
+        tone,
         disabled,
         loading,
         toggle,
@@ -350,7 +349,7 @@ export const basicPlaygrounds = {
         const attrs = jsxAttrs({
           variant: variant === "outline" ? undefined : variant,
           size: size === "md" ? undefined : size,
-          danger,
+          tone: tone === "neutral" ? undefined : tone,
           disabled,
           loading,
           toggle,
@@ -391,9 +390,9 @@ export const basicPlaygrounds = {
         const imports = dropdown
           ? ["Button", "ButtonGroup", "Popover"]
           : ["Button", "ButtonGroup"];
-        const first = `<Button${jsxAttrs({ danger })}>${danger ? "删除" : "保存"}</Button>`;
+        const first = `<Button${jsxAttrs({ tone: danger ? "danger" : undefined })}>${danger ? "删除" : "保存"}</Button>`;
         const second = dropdown
-          ? `<Popover.Menu\n      trigger={<Button${jsxAttrs({ danger })} preset="dropdown">更多</Button>}\n      items={[{ key: "draft", label: "保存草稿" }, { key: "copy", label: "另存为副本" }]}\n    />`
+          ? `<Popover.Menu\n      trigger={<Button${jsxAttrs({ tone: danger ? "danger" : undefined })} preset="dropdown">更多</Button>}\n      items={[{ key: "draft", label: "保存草稿" }, { key: "copy", label: "另存为副本" }]}\n    />`
           : "<Button>取消</Button>";
         return demoCode(
           imports,

@@ -44,7 +44,7 @@ createRoot(document.getElementById("root")!).render(
           <Button variant="solid" toggle>
             Solid filter
           </Button>
-          <Button variant="blue" danger toggle>
+          <Button variant="solid" tone="danger" toggle>
             Danger filter
           </Button>
           <Button iconOnly

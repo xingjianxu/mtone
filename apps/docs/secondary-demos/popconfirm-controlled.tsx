@@ -14,7 +14,7 @@ export default function Demo() {
         icon={null}
         okText="归档"
         cancelText="保留"
-        okButtonProps={{ variant: "blue" }}
+        okButtonProps={{ variant: "solid", tone: "accent" }}
         onConfirm={() => setStatus("已归档（本地示例）")}
       />
       <output aria-live="polite">{status}</output>

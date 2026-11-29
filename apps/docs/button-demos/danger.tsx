@@ -5,7 +5,7 @@ export default function Demo() {
   const [clicked, setClicked] = React.useState(false);
   return (
     <div style={{ display: "grid", justifyItems: "start", gap: 8 }}>
-      <Button danger onClick={() => setClicked(true)}>
+      <Button tone="danger" onClick={() => setClicked(true)}>
         删除
       </Button>
       {clicked && (

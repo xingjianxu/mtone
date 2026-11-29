@@ -88,7 +88,7 @@ export default function Demo() {
           <Select mode="multiple" options={topicOptions} placeholder="选择关注主题" />
         </Form.Item>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          <Button type="submit" variant="blue">
+          <Button type="submit" variant="solid" tone="accent">
             提交示例表单
           </Button>
           <Button

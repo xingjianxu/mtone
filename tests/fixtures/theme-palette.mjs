@@ -9,7 +9,7 @@ const roles = `
   <div class="mt-ide-panel" data-side-rail><div class="mt-tab-bar"><div class="mt-tab-list">
     <div class="mt-tab-item"><button class="mt-tab" aria-selected="true" data-paint="panel">Current panel</button></div>
   </div></div></div>
-  <button class="mt-btn mt-btn-blue" data-paint="action">Continue</button>
+  <button class="mt-btn mt-btn-solid" data-tone="accent" data-paint="action">Continue</button>
   <div class="mt-alert mt-tone-info" data-paint="alert-info">Info alert</div>
   <span data-paint="palette" style="color:var(--mt-accent-blue)">Palette</span>
 `;
@@ -50,7 +50,7 @@ const stockLight = {
   blue: "rgb(37, 99, 173)",
   alert: "rgb(246, 248, 250)",
   selection: "rgb(233, 242, 255)",
-  action: "rgb(39, 131, 222)",
+  action: "rgb(37, 99, 173)",
 };
 const stockDark = {
   nav: "rgb(134, 181, 237)",
@@ -62,7 +62,7 @@ const stockDark = {
   blue: "rgb(134, 181, 237)",
   alert: "rgb(38, 51, 65)",
   selection: "rgb(36, 56, 79)",
-  action: "rgb(39, 131, 222)",
+  action: "rgb(37, 99, 173)",
 };
 
 export const semanticColorCases = (systemDark) =>

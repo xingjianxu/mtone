@@ -21,7 +21,7 @@ export and documentation route have been removed. `MentionOption` and
 
 # Color tokens on master
 
-No mandatory migration: keep existing `MtoneAccent` names, `Button variant="blue"`, and CSS overrides. If one old override accidentally affects several components, move it to the role you mean. For example, replace `--mt-blue` with `--mt-calendar-today-ink` when you only want to restyle Calendar's current date. The navigation rail can be overridden separately with `--mt-nav-current-indicator`. New role overrides win at their component's paint site; otherwise prior values still apply. If relying on nested custom CSS, inherit or reset an optional new role independently from the stock light/dark palette. See [color roles and fallbacks](COLOR-TOKENS.md). Check the installed version before adopting a new key.
+Keep existing `MtoneAccent` names and color token overrides. For Button, migrate `variant="blue"` to `variant="solid" tone="accent"` and the boolean `danger` prop to `tone="danger"`. For the former combination `variant="blue" danger`, use `variant="solid" tone="danger"`. If one old override accidentally affects several components, move it to the role you mean. For example, replace `--mt-blue` with `--mt-calendar-today-ink` when you only want to restyle Calendar's current date. The navigation rail can be overridden separately with `--mt-nav-current-indicator`. New role overrides win at their component's paint site; otherwise prior values still apply. If relying on nested custom CSS, inherit or reset an optional new role independently from the stock light/dark palette. See [color roles and fallbacks](COLOR-TOKENS.md). Check the installed version before adopting a new key.
 
 # Upgrade notes for 0.13.0
 

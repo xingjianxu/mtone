@@ -6,6 +6,7 @@ import {
   screen,
   within,
 } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, expect, test } from "vitest";
 import { componentDocs } from "../apps/docs/catalog";
 import { isTypographySection } from "../apps/docs/typography-navigation";
@@ -71,18 +72,20 @@ test.each(pages.map(({ name }) => name))(
   },
 );
 
-test("changing danger affects the preview Button and reset reverses it", () => {
+test("changing the tone affects the preview Button and reset reverses it", async () => {
+  const user = userEvent.setup();
   const Demo = docSections.Button[0].Demo!;
   const { container } = render(<Demo />);
   const button = () => screen.getByRole("button", { name: "保存" });
   const code = () => container.querySelector(".component-demo-source code")?.textContent ?? "";
   expect(code()).toContain("<Button>");
-  fireEvent.click(screen.getByRole("button", { name: "危险操作" }));
-  expect(button()).toHaveClass("mt-danger");
-  expect(code()).toContain("danger");
+  await user.click(screen.getByRole("combobox", { name: "颜色" }));
+  await user.click(screen.getByRole("option", { name: "颜色：危险" }));
+  expect(button()).toHaveAttribute("data-tone", "danger");
+  expect(code()).toContain('tone="danger"');
   fireEvent.click(screen.getByRole("button", { name: "重置" }));
   expect(button()).toHaveClass("mt-size-md");
-  expect(button()).not.toHaveClass("mt-danger");
+  expect(button()).toHaveAttribute("data-tone", "neutral");
   expect(code()).not.toContain("danger");
 });
 

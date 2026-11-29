@@ -20,7 +20,7 @@ export default function Demo() {
       <M.ConfirmDialog
         title="确认归档这份示例文档？"
         description="这是本地演示，不会修改真实文档。"
-        trigger={<M.Button danger>归档文档</M.Button>}
+        trigger={<M.Button tone="danger">归档文档</M.Button>}
         confirmText="确认归档"
         onConfirm={() => setNotice("已确认示例操作")}
       />

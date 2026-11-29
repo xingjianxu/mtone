@@ -262,7 +262,7 @@ const pageLayoutProps: PageLayoutProps = { title: 'Project', headingLevel: 3 };
 const submenuProps: NavSubmenuProps = { label: 'Billing', expanded: true, children: <NavItem active>Usage</NavItem> };
 export const submenu = <NavSubmenu {...submenuProps} />;
 export const pageLayoutDemo = <PageLayout {...pageLayoutProps} />;
-export const demo = <AdminLayout {...adminLayoutProps}><AdminLayout.Sider version="v1" {...adminSiderProps} /><AdminLayout><AdminLayout.Header {...adminHeaderProps} /><AdminLayout.Content {...adminContentProps}><ToastProvider><Button variant="blue">OK</Button></ToastProvider></AdminLayout.Content></AdminLayout></AdminLayout>;
+export const demo = <AdminLayout {...adminLayoutProps}><AdminLayout.Sider version="v1" {...adminSiderProps} /><AdminLayout><AdminLayout.Header {...adminHeaderProps} /><AdminLayout.Content {...adminContentProps}><ToastProvider><Button variant="solid" tone="accent">OK</Button></ToastProvider></AdminLayout.Content></AdminLayout></AdminLayout>;
 export const inputFamily = <><Input prefix="@" allowClear showCount controlSize="sm" variant="filled"/><Input.Search searchButton="Find" onSearch={value=>console.log(value)}/><Input.Password visible={false} onVisibleChange={visible=>console.log(visible)}/><Input.TextArea autoSize={{minRows:2,maxRows:5}}/><Input.OTP length={4} onValueChange={value=>console.log(value)}/></>;
 export function FormDemo() { const [form] = Form.useForm(); return <Form form={form} onFinish={values => console.log(values)}><Form.Item name='email' label='Email' rules={[{type:'email',required:true}]}><Input /></Form.Item></Form>; }
 const cardGroupProps: CardGroupProps = {columns:{xs:1,md:3},gap:12,divided:true};

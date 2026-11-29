@@ -28,3 +28,15 @@ test("standalone Splitter can still opt in to the single line", () => {
   expect(screen.getByRole("separator")).toHaveClass("mt-splitter-separator-line");
   expect(screen.getByRole("separator")).not.toHaveClass("mt-splitter-separator-bordered");
 });
+
+test("quiet uses the single centered line and keeps the original default available", () => {
+  const { rerender } = render(<Splitter separatorVariant="quiet" separatorBordered><Splitter.Panel/><Splitter.Panel/></Splitter>);
+  const separator = screen.getByRole("separator");
+  expect(separator).toHaveClass("mt-splitter-separator-line", "mt-splitter-separator-quiet");
+  expect(separator).not.toHaveClass("mt-splitter-separator-bordered");
+  expect(separator.querySelector(".mt-splitter-grip")).toHaveAttribute("aria-hidden", "true");
+
+  rerender(<Splitter separatorBordered><Splitter.Panel/><Splitter.Panel/></Splitter>);
+  expect(separator).toHaveClass("mt-splitter-separator-bordered");
+  expect(separator).not.toHaveClass("mt-splitter-separator-quiet");
+});

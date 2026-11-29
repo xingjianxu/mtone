@@ -1543,7 +1543,7 @@ export default function Demo() {
     "Popconfirm",
     "Button"
   ],
-  "code": "import { Popconfirm, Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return <Popconfirm trigger={<Button danger>移除</Button>} title=\"确认移除？\" description=\"请核对后再执行。\" onConfirm={() => Promise.resolve()} />;\n}",
+  "code": "import { Popconfirm, Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return <Popconfirm trigger={<Button tone=\"danger\">移除</Button>} title=\"确认移除？\" description=\"请核对后再执行。\" onConfirm={() => Promise.resolve()} />;\n}",
   "props": [
     {
       "name": "trigger",
@@ -1997,9 +1997,9 @@ export default function Demo() {
     },
     {
       "name": "separatorVariant",
-      "type": "'default' | 'line'",
+      "type": "'default' | 'line' | 'quiet'",
       "default": "'default'",
-      "description": "line 仅绘制 1px 居中分隔线，保留三点手柄和原有拖动热区；悬停、拖动和键盘聚焦时变色。line 优先于 separatorBordered，不影响外框。"
+      "description": "default 保留分隔条和常显手柄；line 是 1px 居中细线与常显手柄；quiet 默认只显示浅灰细线，悬停、拖动、键盘聚焦时细线加深并显示三点；触屏常显手柄。line 和 quiet 忽略 separatorBordered，不影响外框与拖动区域。"
     },
     {
       "name": "sizes",
@@ -2466,15 +2466,15 @@ export default function Demo() {
     props: [
       {
         name: "variant",
-        type: 'ButtonVariant | "blue"',
-        description: "外观：solid 实色、outline 实线、dashed 虚线、soft 浅底、ghost 无底无框、link 链接式文字。blue 保留为旧的蓝色实底预设。",
+        type: "ButtonVariant",
+        description: "外观：solid 实色、outline 实线、dashed 虚线、soft 浅底、ghost 无底无框、link 链接式文字。",
         default: "outline",
       },
       {
         name: "tone",
         type: 'ButtonTone',
-        description: "neutral（中性）、accent（强调）或 danger（危险），可与任意外观组合。显式 tone 优先于旧 danger；同时使用 blue 时按 solid 外观处理。",
-        default: "neutral（使用旧预设时除外）",
+        description: "neutral（中性）、accent（强调）或 danger（危险），可与任意外观组合。",
+        default: "neutral",
       },
       {
         name: "size",
@@ -2487,11 +2487,6 @@ export default function Demo() {
         type: "boolean",
         default: "false",
         description: "仅图标的等宽高模式；必须通过 aria-label 或 aria-labelledby 提供操作名称。复用 Button 的尺寸、变体、加载与切换行为。",
-      },
-      {
-        name: "danger",
-        type: "boolean",
-        description: '旧的危险操作样式，仅在未设置 tone 时生效。新代码建议使用 tone="danger"。',
       },
       {
         name: "loading",
@@ -2560,7 +2555,7 @@ export default function Demo() {
       "link 只改变外观，仍是原生 button。导航请使用带 href 的链接。",
       "默认高度 32px（可通过 --mt-height 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。",
       "开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode=\"icon\" 图标切换表达状态。",
-      "loading 状态会显示加载图标并禁用点击；danger 优先应用危险操作配色，blue 变体用于主强调操作。",
+      "loading 状态会显示加载图标并禁用点击；强调操作用 tone=\"accent\"，危险操作用 tone=\"danger\"。",
     ],
   },
   {
@@ -2734,7 +2729,7 @@ export default function Demo() {
     "Input",
     "Button"
   ],
-  "code": "import { useState } from \"react\";\nimport { Form, Input, Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const [form] = Form.useForm();\n  const [message, setMessage] = useState(\"\");\n  return (\n    <Form form={form} initialValues={{ email: \"\" }}\n      onFinish={values => setMessage(`本地提交成功：${values.email}`)}\n      onFinishFailed={() => setMessage(\"请检查字段错误\")}\n    >\n      <Form.Item name=\"email\" label=\"邮箱\" rules={[\n        { required: true, message: \"请输入邮箱\" },\n        { type: \"email\", message: \"请输入有效邮箱\" },\n      ]}>\n        <Input type=\"email\" />\n      </Form.Item>\n      <Button type=\"submit\" variant=\"blue\">提交</Button>\n      <Button type=\"reset\">重置</Button>\n      <p role=\"status\">{message}</p>\n    </Form>\n  );\n}",
+  "code": "import { useState } from \"react\";\nimport { Form, Input, Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const [form] = Form.useForm();\n  const [message, setMessage] = useState(\"\");\n  return (\n    <Form form={form} initialValues={{ email: \"\" }}\n      onFinish={values => setMessage(`本地提交成功：${values.email}`)}\n      onFinishFailed={() => setMessage(\"请检查字段错误\")}\n    >\n      <Form.Item name=\"email\" label=\"邮箱\" rules={[\n        { required: true, message: \"请输入邮箱\" },\n        { type: \"email\", message: \"请输入有效邮箱\" },\n      ]}>\n        <Input type=\"email\" />\n      </Form.Item>\n      <Button type=\"submit\" variant=\"solid\" tone=\"accent\">提交</Button>\n      <Button type=\"reset\">重置</Button>\n      <p role=\"status\">{message}</p>\n    </Form>\n  );\n}",
   "props": [
     {
       "name": "form",
@@ -5744,7 +5739,7 @@ export default function Demo() {
     name: "ConfirmDialog",
     description: "面向删除等重要或危险操作的模态确认框，支持等待异步 onConfirm 完成。弹窗和遮罩淡入淡出。",
     importNames: ["ConfirmDialog", "Button"],
-    code: 'import { ConfirmDialog, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <ConfirmDialog title="移除文档？" description="这是演示，不会删除任何文件。" danger trigger={<Button danger>移除文档</Button>} onConfirm={async () => { console.log("confirmed"); }} />\n  );\n}',
+    code: 'import { ConfirmDialog, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <ConfirmDialog title="移除文档？" description="这是演示，不会删除任何文件。" danger trigger={<Button tone="danger">移除文档</Button>} onConfirm={async () => { console.log("confirmed"); }} />\n  );\n}',
     props: [
       {
         name: "title",

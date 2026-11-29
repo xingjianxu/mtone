@@ -15,10 +15,11 @@ it("keeps separated groups as the default and supports connected groups without 
 });
 it("preserves button click, loading and disabled semantics in connected groups", () => {
   const click = vi.fn();
-  render(<ButtonGroup connected><Button onClick={click}>Copy</Button><Button danger variant="solid" loading onClick={click}>Delete</Button><Button disabled onClick={click}>Disabled</Button></ButtonGroup>);
+  render(<ButtonGroup connected><Button onClick={click}>Copy</Button><Button tone="danger" variant="solid" loading onClick={click}>Delete</Button><Button disabled onClick={click}>Disabled</Button></ButtonGroup>);
   for (const button of screen.getAllByRole("button")) fireEvent.click(button);
   expect(click).toHaveBeenCalledOnce();
-  expect(screen.getByText("Delete")).toHaveClass("mt-btn-solid", "mt-danger");
+  expect(screen.getByText("Delete")).toHaveClass("mt-btn-solid");
+  expect(screen.getByText("Delete")).toHaveAttribute("data-tone", "danger");
   expect(screen.getByText("Delete")).toHaveAttribute("aria-busy", "true");
 });
 const css = postcss.parse(readFileSync("packages/mtone/src/styles.css", "utf8"));
@@ -38,8 +39,10 @@ it("joins direct buttons across non-button siblings and preserves focus and logi
   expect(declarations(".mt-button-group-connected > .mt-btn:focus-visible")["z-index"]).toBe("2");
 });
 it("keeps solid danger hover red rather than neutral", () => {
-  expect(declarations(".mt-btn-solid.mt-danger").background).toBe("var(--mt-action-danger-filled-bg, #b6403b)");
-  expect(declarations(".mt-btn-solid.mt-danger:hover:not(:disabled)").background).toBe("var(--mt-action-danger-filled-hover-bg, #9e3632)");
+  const danger = declarations('.mt-btn[data-tone="danger"]');
+  expect(danger["--_mt-btn-tone-fill"]).toBe("var(--mt-action-danger-filled-bg, #b6403b)");
+  expect(danger["--_mt-btn-tone-hover"]).toBe("var(--mt-action-danger-filled-hover-bg, #9e3632)");
+  expect(declarations('&.mt-btn-solid:hover:not(:disabled, [data-disabled], [aria-disabled="true"])').background).toBe("var(--_mt-btn-tone-hover)");
 });
 
 it("inherits canonical sizes through composed triggers and nested groups; explicit aliases override", () => {

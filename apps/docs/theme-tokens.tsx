@@ -236,7 +236,7 @@ export function ThemeTokens() {
         </p>
         <div className="theme-samples">
           <div className="theme-sample">
-            <Button variant="blue">默认主操作</Button>
+            <Button variant="solid" tone="accent">默认主操作</Button>
           </div>
           <MtoneProvider
             tokens={{
@@ -245,7 +245,7 @@ export function ThemeTokens() {
             }}
           >
             <div className="theme-sample">
-              <Button variant="blue">局部主操作</Button>
+              <Button variant="solid" tone="accent">局部主操作</Button>
             </div>
           </MtoneProvider>
         </div>
@@ -254,7 +254,7 @@ export function ThemeTokens() {
   "--mt-action-emphasis-bg": "#4a557d",
   "--mt-action-emphasis-hover-bg": "#3d496c",
 }}>
-  <Button variant="blue">局部主操作</Button>
+  <Button variant="solid" tone="accent">局部主操作</Button>
 </MtoneProvider>`}
         />
       </section>

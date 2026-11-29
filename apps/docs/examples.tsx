@@ -185,7 +185,7 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
       return (
         <div style={stackStyle}>
           <div style={rowStyle}>
-            {(["blue", "solid", "outline", "soft", "ghost"] as const).map(
+            {(["solid", "outline", "dashed", "soft", "ghost", "link"] as const).map(
               (variant) => (
                 <M.Button
                   key={variant}
@@ -197,23 +197,23 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
               ),
             )}
             <M.Button
-              danger
+              tone="danger"
               onClick={() => setNotice("危险操作样式演示，未删除任何内容")}
             >
               删除
             </M.Button>
             <M.Button
-              variant="blue"
+              variant="solid" tone="accent"
               onClick={() =>
                 setNotice("两步验证按钮样式演示，不会更改安全设置")
               }
             >
               启用两步验证
             </M.Button>
-            <M.Button variant="blue" loading>
+            <M.Button variant="solid" tone="accent" loading>
               保存中
             </M.Button>
-            <M.Button variant="blue" disabled>
+            <M.Button variant="solid" tone="accent" disabled>
               不可用
             </M.Button>
             <M.Button disabled>不可用</M.Button>
@@ -235,8 +235,8 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
             <M.Button onClick={() => setNotice("已选择归档")}>归档</M.Button>
           </M.ButtonGroup>
           <M.ButtonGroup connected aria-label="危险操作">
-            <M.Button danger variant="solid" onClick={() => setNotice("删除示例")}>删除</M.Button>
-            <M.Button danger variant="solid" onClick={() => setNotice("永久删除示例")}>永久删除</M.Button>
+            <M.Button tone="danger" variant="solid" onClick={() => setNotice("删除示例")}>删除</M.Button>
+            <M.Button tone="danger" variant="solid" onClick={() => setNotice("永久删除示例")}>永久删除</M.Button>
           </M.ButtonGroup>
           <M.ButtonGroup connected aria-label="导出文档">
             <M.Button onClick={() => setNotice("已选择导出 PDF")}>导出 PDF</M.Button>
@@ -694,7 +694,7 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
           <M.ConfirmDialog
             title="确认归档这份示例文档？"
             description="这是本地演示，不会修改真实文档。"
-            trigger={<M.Button danger>归档文档</M.Button>}
+            trigger={<M.Button tone="danger">归档文档</M.Button>}
             confirmText="确认归档"
             onConfirm={() => setNotice("已确认示例操作")}
           />

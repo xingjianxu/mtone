@@ -51,6 +51,36 @@ try{for(const [name,engine] of engines){if (selectedBrowser && selectedBrowser !
  const events=async()=>JSON.parse(await page.getByTestId('events').textContent());
  const drag=async(delta,vertical=false)=>{const handle=page.getByRole('separator').first();await handle.scrollIntoViewIfNeeded();const b=await handle.boundingBox();const x=b.x+b.width/2,y=b.y+b.height/2;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(Math.max(1,Math.min(899,x+(vertical?0:delta))),Math.max(1,Math.min(799,y+(vertical?delta:0))),{steps:8});await page.mouse.up();await page.waitForTimeout(100);};
 
+ const desktop = await browser.newPage({viewport:{width:900,height:800},hasTouch:false});
+ try {
+   await desktop.goto(url + "?quiet=1");
+   const quiet = desktop.getByRole("separator").first();
+   const grip = quiet.locator(".mt-splitter-grip");
+   await expect(grip).toHaveCSS("visibility","hidden");
+   await expect(quiet).toHaveCSS("background-size","1px 100%");
+   const before = await quiet.boundingBox();
+   const idle = await quiet.evaluate(el => getComputedStyle(el).backgroundImage);
+   await quiet.hover();
+   await expect(grip).toHaveCSS("visibility","visible");
+   await expect(quiet).not.toHaveCSS("background-image",idle);
+   assert.deepEqual(await quiet.boundingBox(),before,"hover must not alter the drag strip geometry");
+   await assertThreeDotGrip(quiet,"vertical");
+   await desktop.mouse.move(0,0);
+   await expect(grip).toHaveCSS("visibility","hidden");
+   await quiet.focus();
+   await desktop.keyboard.press("ArrowRight");
+   await expect(grip).toHaveCSS("visibility","visible");
+   await expect(quiet).toHaveCSS("outline-style","solid");
+   await desktop.getByRole("button",{name:"Orientation",exact:true}).click();
+   await quiet.hover();
+   await expect(quiet).toHaveCSS("background-size","100% 1px");
+   await assertThreeDotGrip(quiet,"horizontal");
+   await desktop.getByRole("button",{name:"Disable",exact:true}).click();
+   await quiet.hover();
+   await expect(grip).toHaveCSS("visibility","hidden");
+ } finally {
+   await desktop.close();
+ }
  const workspace=page.getByLabel('Test workspace',{exact:true});
  const borderStyle=element=>element.evaluate(el=>{
    const css=getComputedStyle(el);

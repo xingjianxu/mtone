@@ -13,7 +13,7 @@ export default function Demo() {
           alignItems: "center",
         }}
       >
-        {(["blue", "solid", "outline", "soft", "ghost"] as const).map(
+        {(["solid", "outline", "dashed", "soft", "ghost", "link"] as const).map(
           (variant) => (
             <Button
               key={variant}
