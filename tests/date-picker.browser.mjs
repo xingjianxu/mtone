@@ -11,7 +11,7 @@ try {
       await page.goto("http://127.0.0.1:5190/tests/fixtures/date-visual.html");
       const input=page.getByRole("combobox",{name:"Choose date",exact:true});
       await expect(input).toHaveValue("2026-02-01");
-      const clear=page.getByRole("button",{name:"清除日期"});
+      const clear=input.locator("..").getByRole("button",{name:"清除日期"});
       await expect(page.getByRole("button",{name:"打开日历"})).toHaveCount(0);
       if (mobile) {
         await expect(clear.locator(".mt-date-clear-icon")).toBeVisible();
