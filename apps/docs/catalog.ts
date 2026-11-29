@@ -3369,7 +3369,7 @@ export default function Demo() {
   );
 }`,
     props: [
-      { name: "mode", type: '"single" | "range" | "multiple"', default: "single", description: "单选、选择起止端点或多选。范围与多选通过日历面板完成。" },
+      { name: "mode", type: '"single" | "range" | "multiple"', default: "single", description: "单选、选择起止端点或多选。范围可分别输入开始值和结束值，或在日历面板选择；多选通过面板完成。" },
       { name: "precision", type: '"date" | "week" | "month" | "quarter" | "year" | "datetime"', default: "date", description: "选择的粒度；日期时间精确到分钟。" },
       { name: "value / defaultValue", type: "string | readonly [string, string] | readonly string[] | null", description: "受控或初始值。单选为空字符串，范围为空时使用 null，多选为空数组。" },
       { name: "onValueChange", type: "mode-dependent callback", description: "用户提交值时调用。范围返回排序后的两个端点，多选返回排序后的数组。" },
@@ -3377,7 +3377,7 @@ export default function Demo() {
       { name: "disabledDate", type: "(date: string, info: { from?: string; precision: DatePickerPrecision }) => boolean", description: "禁用具体日期或某个粒度的起始日期；范围的第二次选择可读取此前选定的端点。" },
       { name: "confirm", type: "boolean", description: "开启后，面板中的选择须按确定才提交。日期时间默认开启。单选文本输入仍可直接提交。" },
       { name: "presets", type: "readonly DatePickerPreset<T>[]", description: "快捷选项，值形状与模式一致，可用函数按点击时计算。" },
-      { name: "format / parse", type: "(value: string) => string / (text: string) => string | null", description: "自定义显示与单选文本解析；回调仍使用标准字符串。" },
+      { name: "format / parse", type: "(value: string) => string / (text: string) => string | null", description: "自定义显示与单选、范围端点的文本解析；回调仍使用标准字符串。" },
       { name: "cellRender / footer", type: "((value: string, defaultLabel: ReactNode) => ReactNode) / ReactNode", description: "自定义单元格内容和附加页脚。" },
       { name: "panelDate", type: "string", description: "无选中值时的初始面板日期，默认今天。" },
       { name: "label / placeholder / name / className", type: "string", description: "可访问名称、占位文案、表单名称或根样式类。范围与多选用 JSON 序列化提交。" },
@@ -3385,11 +3385,11 @@ export default function Demo() {
       { name: "size / status / placement", type: '"sm" | "md" | "lg" / "error" | "warning" / "top" | "bottom"', description: "默认中号 32px，支持校验色和浮层方向。" },
     ],
     notes: [
-      "默认外框高 32px。日历弹层默认宽 352px，窄屏按可用宽度收缩；高度随内容展开，只有视口放不下时才滚动。",
+      "默认外框高 32px。单选和多选弹层默认宽 352px，范围模式按双面板或时间区加宽；窄屏自动收缩。高度随内容展开，只有视口放不下时才滚动。",
       "日期为 YYYY-MM-DD。周、月、季度和年使用该周期的开始日期（周从周一开始）。日期时间使用 YYYY-MM-DDTHH:mm，不做时区转换。",
       "单选点击输入框打开日历，仍可直接键入日期；按 ↓ 可进入日历，Esc 关闭。有日期且可清除时，右侧图标悬停或键盘聚焦显示清除按钮，触屏直接显示清除图标。",
       "日历面板支持方向键、Home/End、PageUp/PageDown 浏览，Enter/空格选择。",
-      "范围是完整的起止对，使用同一面板依次选择两个端点；不包含半开区间、秒级时间或非公历支持。",
+      "范围保持完整、排序后的起止对。日、周对照两个月，月、季度对照两年，年份对照两个十年；窄屏只展示一组，可继续翻页。日期时间使用单日历和独立的起止时分，不支持秒。",
     ],
   },
   {

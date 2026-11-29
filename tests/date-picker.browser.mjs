@@ -1,18 +1,43 @@
 import { createServer } from "vite";
 import { chromium, firefox, webkit, expect } from "@playwright/test";
-const server = await createServer({root:process.cwd(),server:{host:"127.0.0.1",port:5190,strictPort:true},logLevel:"error"});
+const server = await createServer({
+  root: process.cwd(),
+  server: { host: "127.0.0.1", port: 5190, strictPort: true },
+  logLevel: "error",
+});
 await server.listen();
 try {
-  for (const [name, engine, mobile] of [["chromium",chromium,false],["firefox",firefox,false],["webkit",webkit,false],["chromium-mobile",chromium,true],["webkit-mobile",webkit,true]]) {
+  for (const [name, engine, mobile] of [
+    ["chromium", chromium, false],
+    ["firefox", firefox, false],
+    ["webkit", webkit, false],
+    ["chromium-mobile", chromium, true],
+    ["webkit-mobile", webkit, true],
+  ]) {
     if (process.env.BROWSER && !name.startsWith(process.env.BROWSER)) continue;
-    const browser = await engine.launch({headless:true, ...(name.startsWith("chromium") && process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
+    const browser = await engine.launch({
+      headless: true,
+      ...(name.startsWith("chromium") && process.env.CHROMIUM_PATH
+        ? { executablePath: process.env.CHROMIUM_PATH }
+        : {}),
+    });
     try {
-      const page = await browser.newPage({viewport:{width:mobile?390:900,height:800},...(mobile?{isMobile:true,hasTouch:true}:{})});
+      const page = await browser.newPage({
+        viewport: { width: mobile ? 390 : 900, height: 800 },
+        ...(mobile ? { isMobile: true, hasTouch: true } : {}),
+      });
       await page.goto("http://127.0.0.1:5190/tests/fixtures/date-visual.html");
-      const input=page.getByRole("combobox",{name:"Choose date",exact:true});
+      const input = page.getByRole("combobox", {
+        name: "Choose date",
+        exact: true,
+      });
       await expect(input).toHaveValue("2026-02-01");
-      const clear=input.locator("..").getByRole("button",{name:"清除日期"});
-      await expect(page.getByRole("button",{name:"打开日历"})).toHaveCount(0);
+      const clear = input
+        .locator("..")
+        .getByRole("button", { name: "清除日期" });
+      await expect(page.getByRole("button", { name: "打开日历" })).toHaveCount(
+        0,
+      );
       if (mobile) {
         await expect(clear.locator(".mt-date-clear-icon")).toBeVisible();
       } else {
@@ -22,7 +47,7 @@ try {
         await expect(clear.locator(".mt-date-calendar-icon")).toBeHidden();
       }
       await input.click();
-      const dialog=page.getByRole("dialog",{name:"Choose date · 日历"});
+      const dialog = page.getByRole("dialog", { name: "Choose date · 日历" });
       await expect(dialog).toBeVisible();
       await expect(input).toBeFocused();
       await input.click();
@@ -33,8 +58,13 @@ try {
       await expect(input).toBeFocused();
       await input.press("ArrowDown");
       await expect(dialog).toBeVisible();
-      const next=dialog.getByRole("gridcell",{name:"2026-02-02",exact:true});
-      await expect(dialog.getByRole("gridcell",{name:"2026-02-01",exact:true})).toBeFocused();
+      const next = dialog.getByRole("gridcell", {
+        name: "2026-02-02",
+        exact: true,
+      });
+      await expect(
+        dialog.getByRole("gridcell", { name: "2026-02-01", exact: true }),
+      ).toBeFocused();
       await page.keyboard.press("ArrowRight");
       await expect(next).toBeFocused();
       await page.keyboard.press("Enter");
@@ -46,40 +76,127 @@ try {
       await expect(dialog).toBeHidden();
       await input.fill("2026-07-01");
       await expect(input).toHaveValue("2026-07-01");
-      const verifyPopup = async (label, mode, precision, width = 352) => {
-        const trigger = page.getByRole(mode === "single" ? "combobox" : "button", { name: label, exact: true });
+      const verifyPopup = async (
+        label,
+        mode,
+        precision,
+        width = mode === "range"
+          ? mobile
+            ? 374
+            : precision === "datetime"
+              ? 464
+              : 620
+          : 352,
+      ) => {
+        const trigger =
+          mode === "range"
+            ? page.getByRole("combobox", {
+                name: new RegExp(`^${label} · 开始`),
+              })
+            : page.getByRole(mode === "single" ? "combobox" : "button", {
+                name: label,
+                exact: true,
+              });
         await trigger.click();
         const popup = page.getByRole("dialog", { name: `${label} · 日历` });
         await expect(popup).toBeVisible();
-        await expect(popup.getByRole("grid")).toBeInViewport({ ratio: 1 });
-        await expect(popup.getByRole("button", { name: "确定", exact: true })).toBeInViewport({ ratio: 1 });
-        if (precision === "datetime") await expect(popup.locator("input[type=time]")).toBeInViewport({ ratio: 1 });
-        await expect.poll(() => popup.evaluate((el) => ({
-          width: el.offsetWidth,
-          overflowX: Math.max(0, el.scrollWidth - el.clientWidth),
-          overflowY: Math.max(0, el.scrollHeight - el.clientHeight),
-        })), { message: `${name}: ${label} popup dimensions` })
+        const grids = popup.getByRole("grid");
+        const expectedPanels =
+          mode === "range" && precision !== "datetime" && !mobile ? 2 : 1;
+        await expect(grids).toHaveCount(expectedPanels);
+        for (const grid of await grids.all())
+          await expect(grid).toBeInViewport({ ratio: 1 });
+        await expect(
+          popup.getByRole("button", { name: "确定", exact: true }),
+        ).toBeInViewport({ ratio: 1 });
+        if (precision === "datetime") {
+          const times = popup.locator("input[type=time]");
+          await expect(times).toHaveCount(mode === "range" ? 2 : 1);
+          for (const time of await times.all())
+            await expect(time).toBeInViewport({ ratio: 1 });
+        }
+        await expect
+          .poll(
+            () =>
+              popup.evaluate((el) => ({
+                width: el.offsetWidth,
+                overflowX: Math.max(0, el.scrollWidth - el.clientWidth),
+                overflowY: Math.max(0, el.scrollHeight - el.clientHeight),
+              })),
+            { message: `${name}: ${label} popup dimensions` },
+          )
           .toEqual({ width, overflowX: 0, overflowY: 0 });
         await page.keyboard.press("Escape");
         await expect(popup).toBeHidden();
       };
       await verifyPopup("With presets and footer", "single", "datetime");
-      for (const precision of ["date", "week", "month", "quarter", "year", "datetime"]) {
+      for (const precision of [
+        "date",
+        "week",
+        "month",
+        "quarter",
+        "year",
+        "datetime",
+      ]) {
         for (const mode of ["single", "range", "multiple"]) {
           await verifyPopup(`${precision}-${mode}`, mode, precision);
         }
       }
+      const rangeStart = page.getByRole("combobox", {
+        name: "date-range · 开始日期",
+        exact: true,
+      });
+      const rangeEnd = page.getByRole("combobox", {
+        name: "date-range · 结束日期",
+        exact: true,
+      });
+      await rangeStart.click();
+      const rangeDialog = page.getByRole("dialog", {
+        name: "date-range · 日历",
+        exact: true,
+      });
+      await rangeStart.fill("2026-02-25");
+      await rangeStart.press("Enter");
+      await expect(rangeEnd).toBeFocused();
+      await expect(rangeEnd).toHaveAttribute("data-active", "true");
+      if (mobile)
+        await rangeDialog.getByRole("button", { name: "下一页" }).click();
+      await rangeDialog
+        .getByRole("gridcell", { name: "2026-03-04", exact: true })
+        .click();
+      await expect(
+        rangeDialog.getByRole("gridcell", { name: "2026-03-02", exact: true }),
+      ).toHaveAttribute("data-in-range", "true");
+      await rangeDialog
+        .getByRole("button", { name: "确定", exact: true })
+        .click();
+      await expect(rangeStart).toHaveValue("2026-02-25");
+      await expect(rangeEnd).toHaveValue("2026-03-04");
+      await expect(rangeDialog).toBeHidden();
+
       // Neither side of this anchor alone is tall enough, but the viewport is.
       await page.setViewportSize({ width: mobile ? 390 : 900, height: 640 });
-      await page.getByRole("combobox", { name: "With presets and footer" }).evaluate((input) => {
-        Object.assign(input.closest(".mt-date-picker").style, {
-          position: "fixed", top: "50%", left: "8px", width: "264px",
+      await page
+        .getByRole("combobox", { name: "With presets and footer" })
+        .evaluate((input) => {
+          Object.assign(input.closest(".mt-date-picker").style, {
+            position: "fixed",
+            top: "50%",
+            left: "8px",
+            width: "264px",
+          });
         });
-      });
       await verifyPopup("With presets and footer", "single", "datetime");
       await page.setViewportSize({ width: 320, height: 640 });
       await verifyPopup("With presets and footer", "single", "datetime", 304);
-      console.log("DatePicker: keyboard, clear, typing, and 18 scrollbar-free layouts passed:",name);
-    } finally { await browser.close(); }
+      console.log(
+        "DatePicker: keyboard, clear, typing, and 18 scrollbar-free layouts passed:",
+        name,
+      );
+    } finally {
+      await browser.close();
+    }
   }
-} finally { await server.close(); }
+} finally {
+  await server.close();
+}

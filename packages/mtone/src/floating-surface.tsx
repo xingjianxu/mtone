@@ -29,6 +29,7 @@ export function FloatingSurface({
   initialFocus,
   popupRef,
   popupClassName,
+  anchor,
   sticky,
   onKeyDown,
 }: Omit<FloatingLayoutProps, "align"> & {
@@ -42,6 +43,7 @@ export function FloatingSurface({
   initialFocus?: BPopover.Popup.Props["initialFocus"];
   popupRef?: React.Ref<HTMLDivElement>;
   popupClassName?: string;
+  anchor?: BPopover.Positioner.Props["anchor"];
   sticky?: boolean;
   onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
 }) {
@@ -68,6 +70,7 @@ export function FloatingSurface({
         <Primitive.Positioner
           className="mt-positioner"
           sticky={sticky}
+          anchor={anchor}
           side={
             kind === "context"
               ? undefined

@@ -29,11 +29,15 @@ describe("standalone component demos", () => {
 });
 
 test("DatePicker has independently linkable precision and datetime selection demos", () => {
-  const [precisions, modes] = secondaryDocSections.DatePicker;
+  const [precisions, modes, ranges] = secondaryDocSections.DatePicker;
   const children = (section: DocSection) => section.children ?? [];
   expect(children(precisions).map(({ id }) => id)).toEqual(
     ["date", "week", "month", "quarter", "year", "datetime"].map((precision) => `precision-${precision}`),
   );
+  expect(children(ranges).map(({ id }) => id)).toEqual(
+    ["date", "week", "month", "quarter", "year", "datetime"].map((precision) => `range-${precision}`),
+  );
+  expect(children(ranges).every(({ source }) => source?.includes('mode="range"'))).toBe(true);
   expect(children(modes).map(({ id }) => id)).toEqual(["mode-single", "mode-range", "mode-multiple"]);
   for (const [mode, demo] of ["single", "range", "multiple"].map((mode, index) => [mode, children(modes)[index]] as const)) {
     expect(demo.source).toContain('precision="datetime"');

@@ -30,7 +30,9 @@ it("keeps range selection in a draft until confirmed", () => {
       />
     </MtoneProvider>,
   );
-  fireEvent.click(screen.getByRole("button", { name: "Window" }));
+  fireEvent.click(
+    screen.getByRole("combobox", { name: "Window · Start date" }),
+  );
   const popup = within(screen.getByRole("dialog"));
   fireEvent.click(popup.getByRole("gridcell", { name: "2026-02-12" }));
   fireEvent.click(popup.getByRole("gridcell", { name: "2026-02-05" }));
@@ -97,12 +99,17 @@ it("supports multi-select, quick presets and dates with distinct range times", (
       />
     </MtoneProvider>,
   );
-  fireEvent.click(screen.getByRole("button", { name: "Window" }));
-  const time = screen.getByLabelText("Time");
-  fireEvent.change(time, { target: { value: "12:30" } });
+  fireEvent.click(
+    screen.getByRole("combobox", { name: "Window · Start date and time" }),
+  );
+  fireEvent.change(screen.getByLabelText("Start time"), {
+    target: { value: "12:30" },
+  });
   fireEvent.click(screen.getByRole("gridcell", { name: "2026-02-05" }));
   fireEvent.click(screen.getByRole("gridcell", { name: "2026-02-06" }));
-  fireEvent.change(time, { target: { value: "18:30" } });
+  fireEvent.change(screen.getByLabelText("End time"), {
+    target: { value: "18:30" },
+  });
   fireEvent.click(screen.getByRole("button", { name: "Apply" }));
   expect(changes).toHaveBeenLastCalledWith([
     "2026-02-05T12:30",
@@ -154,4 +161,53 @@ it("clears the date from the shared trailing icon without opening the calendar",
   expect(
     screen.queryByRole("button", { name: "Clear date" }),
   ).not.toBeInTheDocument();
+});
+
+it("edits range endpoints separately and exposes adjacent periods", () => {
+  const change = vi.fn();
+  render(
+    <MtoneProvider locale="en">
+      <DatePicker
+        mode="range"
+        label="Window"
+        panelDate="2026-02-01"
+        onValueChange={change}
+      />
+    </MtoneProvider>,
+  );
+  const start = screen.getByRole("combobox", { name: "Window · Start date" });
+  const end = screen.getByRole("combobox", { name: "Window · End date" });
+  fireEvent.click(start);
+  expect(screen.getAllByRole("grid")).toHaveLength(2);
+  expect(screen.getByRole("gridcell", { name: "2026-03-04" })).toBeEnabled();
+  fireEvent.change(start, { target: { value: "2026-02-04" } });
+  fireEvent.keyDown(start, { key: "Enter" });
+  expect(end).toHaveFocus();
+  expect(change).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("gridcell", { name: "2026-03-04" }));
+  expect(change).toHaveBeenLastCalledWith(["2026-02-04", "2026-03-04"]);
+  expect(end).toHaveValue("2026-03-04");
+});
+
+it("uses both years in range month mode and connects the range across them", () => {
+  render(
+    <DatePicker
+      mode="range"
+      precision="month"
+      label="Plan"
+      defaultValue={["2026-11-01", "2027-02-01"]}
+    />,
+  );
+  fireEvent.click(screen.getByRole("combobox", { name: "Plan · 开始月份" }));
+  expect(screen.getAllByRole("grid")).toHaveLength(2);
+  expect(screen.getByRole("gridcell", { name: "2026-12-01" })).toHaveAttribute(
+    "data-in-range",
+  );
+  expect(screen.getByRole("gridcell", { name: "2027-01-01" })).toHaveAttribute(
+    "data-in-range",
+  );
+  expect(screen.getByRole("gridcell", { name: "2027-02-01" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
 });
