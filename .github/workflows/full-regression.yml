@@ -103,6 +103,8 @@ jobs:
             BROWSER=$browser node tests/component-layout.browser.mjs || status=1
           done
           exit $status
+      - run: node tests/hover-color.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/hover-card-arrow.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/hover-card.browser.mjs
