@@ -195,6 +195,7 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(172px, 1fr);
   grid-template-rows: auto var(--mt-timeline-marker-size) auto;
+  row-gap: var(--mt-space-6, 6px);
   overflow-x: auto;
   max-width: 100%;
   padding-block-end: var(--mt-space-8, 8px);
@@ -203,13 +204,13 @@
   grid-row: 1 / 4;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: subgrid;
-  row-gap: var(--mt-space-6, 6px);
   padding: 0;
   padding-inline-end: var(--mt-space-16, 16px);
 }
 .mt-timeline[data-orientation="horizontal"] .mt-timeline-icon {
   grid-column: 1;
   grid-row: 2;
+  align-self: center;
   justify-self: start;
 }
 .mt-timeline[data-orientation="horizontal"] .mt-timeline-tail {
