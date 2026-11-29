@@ -66,7 +66,7 @@ export function ProgressExamples({ compact = false }: { compact?: boolean }) {
         </div>
         <p>
           active
-          为连续线性条增加轻量动画；减少动态效果偏好会关闭动画。状态不改变
+          为连续线性条增加轻量动画。状态不改变
           value，100% 也不会自动切换状态。
         </p>
       </Demo>

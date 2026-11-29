@@ -50,10 +50,7 @@
   .mt-loading-overlay {
     transition: opacity 120ms ease-out;
   }
-  .mt-loading-overlay:not([data-motion-exit]) {
-    transition-delay: 120ms;
-  }
-  @starting-style {
-    .mt-loading-overlay { opacity: 0; }
+  .mt-loading-overlay[data-motion-waiting] {
+    opacity: 0;
   }
 }

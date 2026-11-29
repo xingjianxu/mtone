@@ -135,9 +135,7 @@
   .mt-toast-stack[data-position="center"] { --_mt-toast-enter-y: 0px; }
   .mt-toast {
     translate: 0 0;
-    transition: opacity var(--mt-motion-fade-duration, 120ms) ease-out;
-  }
-  .mt-toast:not([data-ending-style]) {
+    /* Keep the active slide running if dismissal interrupts entry. */
     transition: opacity var(--mt-motion-fade-duration, 120ms) ease-out, translate 180ms ease-out;
   }
   .mt-toast[data-starting-style] {

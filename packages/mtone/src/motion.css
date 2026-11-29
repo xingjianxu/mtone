@@ -15,12 +15,12 @@
     .mt-floating-popup:not(.mt-popover-unstyled),
     .mt-nav-submenu-popup, .mt-hover-card, .mt-popconfirm,
     .mt-select-popup, .mt-auto-complete-popup, .mt-tree-select-popup, .mt-cascader-popup
-  ):is([data-starting-style], [data-ending-style]) {
+  ):is([data-starting-style], [data-ending-style]:not([data-open])) {
     opacity: 0;
   }
   :is(.mt-floating-popup:not(.mt-popover-unstyled), .mt-nav-submenu-popup,
     .mt-hover-card, .mt-popconfirm, .mt-select-popup, .mt-auto-complete-popup,
-    .mt-tree-select-popup, .mt-cascader-popup)[data-ending-style] {
+    .mt-tree-select-popup, .mt-cascader-popup)[data-ending-style]:not([data-open]) {
     pointer-events: none;
   }
 
@@ -45,7 +45,7 @@
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mt-motion-disclosure:is([data-starting-style], [data-ending-style]) {
+  .mt-motion-disclosure:is([data-starting-style], [data-ending-style]:not([data-open])) {
     height: 0;
   }
 }

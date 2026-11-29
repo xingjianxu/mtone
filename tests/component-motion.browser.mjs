@@ -75,7 +75,9 @@ try {
           : button(trigger);
       await open.click();
       await expect(page.locator(popup)).toBeVisible();
-      await expect.poll(async () => (await ms(popup)) > 0, { message: trigger }).toBe(animated && !reduced);
+      await expect
+        .poll(async () => (await ms(popup)) > 0, { message: trigger })
+        .toBe(animated && !reduced);
       await page.keyboard.press("Escape");
       await expect(page.locator(popup)).toBeHidden();
       await expect(open).toBeFocused();
@@ -94,6 +96,44 @@ try {
         ) < 1,
       );
     await expect(overlay).toHaveCSS("opacity", "1");
+    if (!reduced) {
+      const samples = await overlay.evaluate(async (node) => {
+        const toggle = [...document.querySelectorAll("button")].find(
+          (button) => button.textContent.trim() === "Toggle loading",
+        );
+        const opacity = () => Number(getComputedStyle(node).opacity);
+        const frame = () =>
+          new Promise((resolve) => requestAnimationFrame(resolve));
+        toggle.click();
+        await frame();
+        opacity(); // Flush the styled exit before sampling its timeline.
+        const exit = node
+          .getAnimations()
+          .find((animation) => animation.transitionProperty === "opacity");
+        if (!exit) throw new Error("Expected a loading fade-out");
+        exit.pause();
+        exit.currentTime = 60;
+        const before = opacity();
+        toggle.click();
+        await frame();
+        const restarted = opacity();
+        const enter = node
+          .getAnimations()
+          .find((animation) => animation.transitionProperty === "opacity");
+        return { before, restarted, delay: enter?.effect.getTiming().delay };
+      });
+      assert(samples.before > 0 && samples.before < 1, JSON.stringify(samples));
+      assert(
+        Math.abs(samples.restarted - samples.before) < 0.2,
+        JSON.stringify(samples),
+      );
+      assert.equal(
+        samples.delay,
+        0,
+        "a reversal does not replay the first-show delay",
+      );
+      await expect(overlay).toHaveCSS("opacity", "1");
+    }
     await button("Toggle loading").click();
     if (!reduced && (await overlay.count()))
       assert.equal(await overlay.evaluate((node) => node.inert), true);
