@@ -952,6 +952,7 @@ export default function Demo() {
     }
   ],
   "notes": [
+    "勾选行使用主题选中背景和文字变量；未勾选时悬停仍使用独立色。",
     "每个选项的 key 必须唯一且稳定，items 应包含左右两栏的完整数据。",
     "搜索和分页不会清除已隐藏项的勾选状态，移动按钮会转移当前侧全部已勾选项；分页下的全选仅作用于当前页。",
     "容器窄于 480px 时自动转为上下排列；自定义 renderList 需自行维护键盘与无障碍交互。",
@@ -1213,6 +1214,7 @@ export default function Demo() {
     }
   ],
   "notes": [
+    "当前目录章节使用主题选中颜色；subtle 外观保留透明背景，只替换文字和指示线色。",
     "支持自动扫描 root 内的标题或直接传入 items；需要可分享的固定锚点时，建议为标题显式设置唯一 id。",
     "默认跳转不会改动 location.hash（兼容 hash 路由），按住 Ctrl/Cmd 点击保留原生链接行为。",
     "通过 aria-current=\"location\" 标记当前章节，跳转后自动将焦点移至目标标题；在 React 外部动态改动 DOM 后可调用 ref.current?.refresh()。",
@@ -1817,6 +1819,7 @@ export default function Demo() {
     }
   ],
   "notes": [
+    "选中日期与月份使用主题的选中背景和文字色；今天以独立描边标识，即使已选中仍保留。",
     "所有日期值与回调均采用 YYYY-MM-DD 字符串（与 DatePicker 一致），不接受 Date 或 Dayjs 对象；无效日期或倒置 validRange 会抛出错误。",
     "支持方向键移动焦点、Home / End 跳转行首尾、PageUp / PageDown 切月、Shift + PageUp / PageDown 切年、Enter / 空格选择。",
     "cellRender 在日期数字后追加内容，fullCellRender 替换整个单元格内部；渲染内容中请勿嵌套按钮、链接或输入框。",
@@ -4130,6 +4133,7 @@ export default function Demo() {
       },
     ],
     notes: [
+      "当前页使用主题选中背景和文字色，不改变其他分页按钮或简单模式。",
       "仅负责页码展示与翻页回调，数据切片或接口拉取由应用在 onPageChange 中处理。",
     ],
   },

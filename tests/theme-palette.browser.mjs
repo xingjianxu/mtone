@@ -17,6 +17,21 @@ const selectionSurfaces = `
   </div></div></div>
 `;
 
+const sharedSelections = `
+  <div class="mt-calendar">
+    <button class="mt-calendar-day" data-selected aria-current="date" data-persistent="calendar">Selected date</button>
+    <button class="mt-calendar-day" aria-current="date" data-unselected="today">Today</button>
+    <button class="mt-calendar-day" data-selected disabled data-unselected="disabled">Disabled date</button>
+  </div>
+  <div class="mt-transfer-row" data-selected data-persistent="transfer">Checked result</div>
+  <div class="mt-transfer-row" data-unselected="transfer">Unchecked result</div>
+  <div class="mt-pagination-pages">
+    <button class="mt-btn mt-btn-soft" aria-current="page" data-persistent="page">2</button>
+  </div>
+  <nav class="mt-toc"><a href="#normal" class="mt-toc-link" aria-current="location" data-persistent="toc">Heading</a></nav>
+  <nav class="mt-toc mt-toc-subtle"><a href="#subtle" class="mt-toc-link" aria-current="location" data-persistent="toc-subtle">Subtle heading</a></nav>
+`;
+
 const browserName = process.env.BROWSER ?? "chromium";
 const browser = await { chromium, firefox, webkit }[browserName].launch({
   headless: true,
@@ -46,6 +61,12 @@ try {
     <div class="mt-scope" data-mt-theme="system" id="system"><input class="mt-input">${selectionSurfaces}</div>
     <div class="mt-scope" style="--mt-selected: #143556" id="selection-override">${selectionSurfaces}</div>
     <div class="mt-scope" style="--mt-selected-bg: initial" id="selection-fallback">${selectionSurfaces}</div>
+    <div class="mt-scope" id="selection-custom"
+      style="--mt-selected-bg: #efd9ff; --mt-selected-text: #54247a; --mt-focus: #29572a">
+      ${sharedSelections}
+    </div>
+    <div class="mt-scope" id="selection-light" data-mt-theme="light">${sharedSelections}</div>
+    <div class="mt-scope" id="selection-dark" data-mt-theme="dark">${sharedSelections}</div>
     <div class="mt-popup" id="global">Browser-level overlay</div>
     <div class="mt-scope" id="custom-geometry"
       style="--mt-height: 34px; --mt-control-height-sm: 26px; --mt-control-height-lg: 40px; --mt-space-8: 11px; --mt-option-row-gap: 5px">
@@ -152,6 +173,27 @@ try {
   await expectSelection("#selection-override", (sink) =>
     ["tree", "table", "panel"].includes(sink) ? "rgb(20, 53, 86)" : selectedLight);
 
+  const expectSharedSelection = async (scope, bg, text) => {
+    for (const sink of ["calendar", "transfer", "page", "toc", "toc-subtle"]) {
+      const item = page.locator(`#${scope} [data-persistent="${sink}"]`);
+      await expect(item).toHaveCSS("color", text);
+      await expect(item).toHaveCSS("background-color", sink === "toc-subtle" ? "rgba(0, 0, 0, 0)" : bg);
+    }
+  };
+  await expectSharedSelection("selection-light", selectedLight, "rgb(37, 97, 173)");
+  await expectSharedSelection("selection-dark", selectedDark, "rgb(188, 217, 255)");
+  await expectSharedSelection("selection-custom", "rgb(239, 217, 255)", "rgb(84, 36, 122)");
+  const currentCalendar = page.locator("#selection-custom [data-persistent=calendar]");
+  await expect(currentCalendar).not.toHaveCSS("box-shadow", "none");
+  await currentCalendar.hover();
+  await expect(currentCalendar).toHaveCSS("background-color", "rgb(239, 217, 255)");
+  await page.keyboard.press("Tab");
+  await currentCalendar.focus();
+  await expect(currentCalendar).toHaveCSS("border-top-color", "rgb(41, 87, 42)");
+  for (const inactive of ["today", "disabled", "transfer"]) {
+    await expect(page.locator(`#selection-custom [data-unselected="${inactive}"]`))
+      .not.toHaveCSS("background-color", "rgb(239, 217, 255)");
+  }
   const coralLight = "rgb(209, 99, 75)";
   const coralDark = "rgb(253, 140, 115)";
   for (const selector of ["#default", "#nested", "#system"]) {
@@ -198,6 +240,22 @@ try {
   await expect(page.locator("#dark > input")).toHaveCSS("background-color", dark);
   await page.locator("#dark > input").focus();
   await expect(page.locator("#dark > input")).toHaveCSS("border-color", "rgb(134, 181, 237)");
+  await page.emulateMedia({ forcedColors: "active" });
+  if (await page.evaluate(() => matchMedia("(forced-colors: active)").matches)) {
+    const [highlight, highlightText] = await page.evaluate(() => {
+      const el = document.createElement("span");
+      el.style.cssText = "forced-color-adjust:none;background:Highlight;color:HighlightText";
+      document.body.append(el);
+      const { backgroundColor, color } = getComputedStyle(el);
+      el.remove();
+      return [backgroundColor, color];
+    });
+    for (const sink of ["calendar", "transfer", "page", "toc"]) {
+      const item = page.locator(`#selection-custom [data-persistent="${sink}"]`);
+      await expect(item).toHaveCSS("background-color", highlight);
+      await expect(item).toHaveCSS("color", highlightText);
+    }
+  }
 } finally {
   await browser.close();
 }

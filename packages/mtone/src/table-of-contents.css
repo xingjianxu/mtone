@@ -34,13 +34,13 @@
   color: var(--mt-fg, #37352f);
 }
 .mt-toc-link[aria-current] {
-  background: var(--mt-hover, #f1f1ef);
-  color: var(--mt-fg, #37352f);
+  background: var(--mt-selected-bg, var(--_mt-original-selected-bg, #e9eef4));
+  color: var(--mt-selected-text, var(--mt-fg, #37352f));
   font-weight: 600;
 }
 .mt-toc-subtle .mt-toc-link[aria-current] {
   background: transparent;
-  box-shadow: inset 2px 0 0 var(--mt-fg, #37352f);
+  box-shadow: inset 2px 0 0 currentColor;
   border-radius: 0;
 }
 .mt-toc-link:focus-visible {
@@ -62,4 +62,17 @@
 }
 .mt-toc-disclosure[data-collapsible] > summary {
   cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .mt-toc-link[aria-current] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+  .mt-toc-subtle .mt-toc-link[aria-current] {
+    background-color: transparent;
+    color: LinkText;
+  }
+  .mt-toc-link:focus-visible { outline-color: Highlight; }
 }

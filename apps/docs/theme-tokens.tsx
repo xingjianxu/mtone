@@ -198,7 +198,9 @@ export function ThemeTokens() {
         <p>
           上方色块对应默认「澄蓝」主题。同时覆盖 <code>--mt-selected-bg</code> 和{" "}
           <code>--mt-selected-text</code>{" "}
-          可统一调整导航、树节点与选择列表的选中态，不影响焦点环和开关状态。
+          可统一调整已选中的导航、日期／月份、分页、项选择以及当前目录章节。
+          轻量目录只使用选中文字色，保持透明背景。
+          两个变量不改变悬停、键盘焦点、开关状态或 DatePicker 的范围端点。
         </p>
         <p>
           <code>--mt-control-icon</code> 与 <code>--mt-control-icon-hover</code>{" "}

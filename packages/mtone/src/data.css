@@ -731,3 +731,18 @@
 .mt-pagination-pages [aria-current="page"] {
   font-weight: 600;
 }
+.mt-pagination-pages .mt-btn[aria-current="page"]:not(:disabled) {
+  background-color: var(--mt-selected-bg, var(--_mt-original-selected-bg, #e9eef4));
+  color: var(--mt-selected-text, var(--mt-fg, #37352f));
+}
+@media (forced-colors: active) {
+  .mt-pagination-pages .mt-btn[aria-current="page"]:not(:disabled) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+  .mt-pagination-pages .mt-btn[aria-current="page"]:not(:disabled):focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
+}
