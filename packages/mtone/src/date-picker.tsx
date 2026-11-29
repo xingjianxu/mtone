@@ -516,6 +516,9 @@ export function DatePicker(props: DatePickerProps) {
           )}
         </span>
         <FloatingSurface
+          width={352}
+          popupClassName="mt-date-popup"
+          sticky
           side={placement}
           align="start"
           label={inputLabel + " · " + t("日历", "Calendar")}

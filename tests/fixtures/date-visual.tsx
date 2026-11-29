@@ -3,4 +3,31 @@ import { createRoot } from "react-dom/client";
 import { DatePicker } from "../../packages/mtone/src/data";
 import { MtoneProvider } from "../../packages/mtone/src/basic";
 import "../../packages/mtone/dist/styles.css";
-createRoot(document.getElementById("root")!).render(<MtoneProvider><div id="capture" style={{width:280,padding:8,background:"white"}}><DatePicker label="Choose date" defaultValue="2026-02-01" clearable panelDate="2026-02-01" /></div></MtoneProvider>);
+
+const precisions = ["date", "week", "month", "quarter", "year", "datetime"] as const;
+const modes = ["single", "range", "multiple"] as const;
+
+createRoot(document.getElementById("root")!).render(
+  <MtoneProvider>
+    <div id="capture" style={{ width: 280, padding: 8, background: "white" }}>
+      <DatePicker label="Choose date" defaultValue="2026-02-01" clearable panelDate="2026-02-01" />
+      <DatePicker
+        label="With presets and footer"
+        precision="datetime"
+        panelDate="2026-02-01"
+        defaultValue="2026-02-01T09:30"
+        presets={[{ label: "Morning", value: "2026-02-01T09:30" }]}
+        footer={<div style={{ minHeight: 72 }}>Additional footer content</div>}
+      />
+      {precisions.flatMap((precision) =>
+        modes.map((mode) => {
+          const label = `${precision}-${mode}`;
+          const props = { label, precision, confirm: true, panelDate: "2026-02-01" };
+          if (mode === "range") return <DatePicker key={label} {...props} mode="range" />;
+          if (mode === "multiple") return <DatePicker key={label} {...props} mode="multiple" />;
+          return <DatePicker key={label} {...props} />;
+        }),
+      )}
+    </div>
+  </MtoneProvider>,
+);

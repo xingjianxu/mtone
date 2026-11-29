@@ -96,8 +96,13 @@
   outline: 1px solid var(--mt-focus, #93b4dc);
   outline-offset: -1px;
 }
+/* Unlike menus, a calendar should display every row when the viewport has
+   room. Keep the collision limit as a fallback for unusually short screens. */
+.mt-popup.mt-date-popup {
+  max-height: min(var(--available-height, 100dvh), calc(100dvh - 16px));
+}
 .mt-date-panel {
-  width: min(272px, calc(100vw - 40px));
+  min-width: 0;
   font-size: 14px;
 }
 .mt-date-navigation {

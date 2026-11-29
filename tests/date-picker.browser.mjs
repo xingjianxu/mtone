@@ -46,7 +46,40 @@ try {
       await expect(dialog).toBeHidden();
       await input.fill("2026-07-01");
       await expect(input).toHaveValue("2026-07-01");
-      console.log("DatePicker popup keyboard, clear, and typing passed:",name);
+      const verifyPopup = async (label, mode, precision, width = 352) => {
+        const trigger = page.getByRole(mode === "single" ? "combobox" : "button", { name: label, exact: true });
+        await trigger.click();
+        const popup = page.getByRole("dialog", { name: `${label} · 日历` });
+        await expect(popup).toBeVisible();
+        await expect(popup.getByRole("grid")).toBeInViewport({ ratio: 1 });
+        await expect(popup.getByRole("button", { name: "确定", exact: true })).toBeInViewport({ ratio: 1 });
+        if (precision === "datetime") await expect(popup.locator("input[type=time]")).toBeInViewport({ ratio: 1 });
+        await expect.poll(() => popup.evaluate((el) => ({
+          width: el.offsetWidth,
+          overflowX: Math.max(0, el.scrollWidth - el.clientWidth),
+          overflowY: Math.max(0, el.scrollHeight - el.clientHeight),
+        })), { message: `${name}: ${label} popup dimensions` })
+          .toEqual({ width, overflowX: 0, overflowY: 0 });
+        await page.keyboard.press("Escape");
+        await expect(popup).toBeHidden();
+      };
+      await verifyPopup("With presets and footer", "single", "datetime");
+      for (const precision of ["date", "week", "month", "quarter", "year", "datetime"]) {
+        for (const mode of ["single", "range", "multiple"]) {
+          await verifyPopup(`${precision}-${mode}`, mode, precision);
+        }
+      }
+      // Neither side of this anchor alone is tall enough, but the viewport is.
+      await page.setViewportSize({ width: mobile ? 390 : 900, height: 640 });
+      await page.getByRole("combobox", { name: "With presets and footer" }).evaluate((input) => {
+        Object.assign(input.closest(".mt-date-picker").style, {
+          position: "fixed", top: "50%", left: "8px", width: "264px",
+        });
+      });
+      await verifyPopup("With presets and footer", "single", "datetime");
+      await page.setViewportSize({ width: 320, height: 640 });
+      await verifyPopup("With presets and footer", "single", "datetime", 304);
+      console.log("DatePicker: keyboard, clear, typing, and 18 scrollbar-free layouts passed:",name);
     } finally { await browser.close(); }
   }
 } finally { await server.close(); }

@@ -3385,7 +3385,7 @@ export default function Demo() {
       { name: "size / status / placement", type: '"sm" | "md" | "lg" / "error" | "warning" / "top" | "bottom"', description: "默认中号 32px，支持校验色和浮层方向。" },
     ],
     notes: [
-      "默认外框高 32px，与普通输入控件对齐。",
+      "默认外框高 32px。日历弹层默认宽 352px，窄屏按可用宽度收缩；高度随内容展开，只有视口放不下时才滚动。",
       "日期为 YYYY-MM-DD。周、月、季度和年使用该周期的开始日期（周从周一开始）。日期时间使用 YYYY-MM-DDTHH:mm，不做时区转换。",
       "单选点击输入框打开日历，仍可直接键入日期；按 ↓ 可进入日历，Esc 关闭。有日期且可清除时，右侧图标悬停或键盘聚焦显示清除按钮，触屏直接显示清除图标。",
       "日历面板支持方向键、Home/End、PageUp/PageDown 浏览，Enter/空格选择。",

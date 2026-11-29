@@ -28,6 +28,8 @@ export function FloatingSurface({
   finalFocus,
   initialFocus,
   popupRef,
+  popupClassName,
+  sticky,
   onKeyDown,
 }: Omit<FloatingLayoutProps, "align"> & {
   children: React.ReactNode;
@@ -39,6 +41,8 @@ export function FloatingSurface({
   finalFocus?: BPopover.Popup.Props["finalFocus"];
   initialFocus?: BPopover.Popup.Props["initialFocus"];
   popupRef?: React.Ref<HTMLDivElement>;
+  popupClassName?: string;
+  sticky?: boolean;
   onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
 }) {
   const direction = useDirection();
@@ -63,6 +67,7 @@ export function FloatingSurface({
       <MtoneScope>
         <Primitive.Positioner
           className="mt-positioner"
+          sticky={sticky}
           side={
             kind === "context"
               ? undefined
@@ -93,6 +98,7 @@ export function FloatingSurface({
               "mt-floating-popup",
               kind === "popover" ? "mt-popover" : "mt-menu-popup",
               kind === "popover" && unstyled && "mt-popover-unstyled",
+              popupClassName,
             )}
             style={{
               width: width ?? "max-content",
