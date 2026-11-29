@@ -2,7 +2,7 @@
 // The selector shape is the same as the respective component's rendered DOM.
 const roles = `
   <div class="mt-nav-item mt-active" data-paint="nav">Current section</div>
-  <div class="mt-calendar-day" aria-current="date"><span class="mt-calendar-number" data-paint="date">24</span></div>
+  <div class="mt-calendar-day" aria-current="date" data-paint="date"><span class="mt-calendar-number">24</span></div>
   <div class="mt-tree-item mt-tree-drop--1" data-paint="tree-drop" aria-selected="true">Tree target</div>
   <div class="mt-dropzone" data-dragging data-paint="upload-drop">Upload target</div>
   <div class="mt-toast-icon" data-paint="toast-info">Info</div>
@@ -29,7 +29,7 @@ export const semanticColorMarkup = `
 
 const queries = {
   nav: ["nav", "background-color", "::before"],
-  date: ["date", "color"],
+  date: ["date", "box-shadow"],
   treeDrop: ["tree-drop", "background-color", "::after"],
   uploadDrop: ["upload-drop", "border-top-color"],
   selection: ["tree-drop", "background-color"],
@@ -106,7 +106,7 @@ export const semanticColorCases = (systemDark) =>
     Object.entries(colors).map(([role, expected]) => {
       const [paint, property, pseudo] = queries[role];
       return {
-        selector: `#${root} > [data-paint="${paint}"], #${root} > .mt-calendar-day [data-paint="${paint}"], #${root} > .mt-ide-panel [data-paint="${paint}"]`,
+        selector: `#${root} > [data-paint="${paint}"], #${root} > .mt-ide-panel [data-paint="${paint}"]`,
         property,
         pseudo,
         expected,
@@ -118,9 +118,9 @@ export const semanticColorCases = (systemDark) =>
 export function measureSemanticColors(cases) {
   return cases.map(({ selector, property, pseudo, expected, role }) => {
     const node = document.querySelector(selector);
-    const actual = node
-      ? getComputedStyle(node, pseudo).getPropertyValue(property)
-      : undefined;
+    const computed = node ? getComputedStyle(node, pseudo).getPropertyValue(property) : undefined;
+    // Today is identified by a ring so its text can also honor the selection theme.
+    const actual = property === "box-shadow" ? computed?.match(/rgba?\([^)]*\)/)?.[0] : computed;
     return { selector, role, actual, expected };
   });
 }
