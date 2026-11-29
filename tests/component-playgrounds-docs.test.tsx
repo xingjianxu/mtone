@@ -79,8 +79,10 @@ test("changing the tone affects the preview Button and reset reverses it", async
   const button = () => screen.getByRole("button", { name: "保存" });
   const code = () => container.querySelector(".component-demo-source code")?.textContent ?? "";
   expect(code()).toContain("<Button>");
-  await user.click(screen.getByRole("combobox", { name: "颜色" }));
-  await user.click(screen.getByRole("option", { name: "颜色：危险" }));
+  const tone = screen.getByRole("combobox", { name: "颜色" });
+  tone.focus();
+  await user.keyboard("{ArrowDown}");
+  await user.click(await screen.findByRole("option", { name: "颜色：危险" }));
   expect(button()).toHaveAttribute("data-tone", "danger");
   expect(code()).toContain('tone="danger"');
   fireEvent.click(screen.getByRole("button", { name: "重置" }));
