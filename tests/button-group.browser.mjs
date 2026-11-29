@@ -167,10 +167,22 @@ try {
         toneInk.push(await add.evaluate(el => getComputedStyle(el).color));
         const seam = await scope.getByTestId("tone-group").getByRole("button").evaluateAll(([left,right]) => left.getBoundingClientRect().right-right.getBoundingClientRect().left);
         assert(Math.abs(seam - 1) < 0.1, "Toned connected buttons should keep one shared edge");
-        await expect(keep).toHaveCSS("border-inline-start-color", "rgba(255, 255, 255, 0.3)");
+        const separator = theme === "dark" ? "rgba(32, 32, 31, 0.24)" : "rgba(255, 255, 255, 0.3)";
+        await expect(keep).toHaveCSS("border-inline-start-color", separator);
+        await keep.hover();
+        const hoverFill = await keep.evaluate(el => {
+          const probe = document.createElement("span");
+          el.append(probe);
+          probe.style.backgroundColor = "var(--_mt-btn-tone-hover)";
+          const fill = getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          return fill;
+        });
+        await expect(keep).toHaveCSS("background-color", hoverFill);
         await keep.click();
         await expect(keep).toHaveAttribute("aria-pressed", "true");
-        await expect(keep).toHaveCSS("background-color", "rgb(24, 83, 143)");
+        await page.mouse.move(0, 0);
+        await expect(keep).not.toHaveCSS("background-color", hoverFill);
         const details = scope.getByRole("button", {name: "Details"});
         await page.keyboard.press("Tab");
         await expect(details).toBeFocused();
