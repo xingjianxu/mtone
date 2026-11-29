@@ -18,6 +18,9 @@ const tests = [
   "tests/docs-categories.test.tsx",
   "tests/docs-search.browser.mjs",
   "tests/docs-search.test.tsx",
+  "tests/list.browser.mjs",
+  "tests/sidebar-navigation.browser.mjs",
+  "tests/theme-palette.browser.mjs",
   "tests/shortcuts.test.tsx",
   "tests/spotlight.browser.mjs",
   "tests/docs-regression-proof.test.mjs",
@@ -129,6 +132,18 @@ describe("Targeted CI selection", () => {
     ]);
     expect(browserRuns(makePlan(["apps/docs/docs-app.tsx"], tests))).toEqual([
       { path: docsSearch, browser: "chromium" },
+    ]);
+  });
+
+  it.each([
+    "tests/list.browser.mjs",
+    "tests/sidebar-navigation.browser.mjs",
+    "tests/theme-palette.browser.mjs",
+  ])("preserves all release engines when %s is directly edited", (path) => {
+    expect(browserRuns(makePlan([path], tests))).toEqual([
+      { path, browser: "chromium" },
+      { path, browser: "firefox" },
+      { path, browser: "webkit" },
     ]);
   });
 

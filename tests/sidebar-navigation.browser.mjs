@@ -132,7 +132,8 @@ try {
       await docs.goto(`${docsURL}#/start`);
       const nav = docs.getByRole("navigation", { name: "文档导航" });
       const start = nav.getByRole("link", { name: "快速开始" });
-      const gallery = nav.getByRole("link", { name: "Component gallery" });
+      const gallery = nav.getByRole("link", { name: "组件总览", exact: true });
+      assert.equal(await gallery.getAttribute("href"), "#/gallery");
       const grouped = nav.locator(":scope > div > a");
       await grouped.first().waitFor();
       const docsSizes = await sizes(nav.getByRole("link"));
@@ -257,14 +258,26 @@ try {
       await expect(projects).toHaveAttribute("aria-selected", "true");
       await expect(projectButton).toBeVisible();
 
-      await docs.goto(`${docsURL}#/components/Sidebar?section=tabs`);
-      const demo = docs.getByRole("complementary", { name: "工作区侧栏" });
-      await expect(demo.getByRole("tab", { name: "工作区" })).toHaveAttribute("aria-selected", "true");
-      await assertPinnedNavigation(demo,
-        demo.getByRole("tabpanel", { name: "工作区" }).locator(".mt-sidebar-content"), `${name} standalone docs Sidebar`, 30);
-      await demo.getByRole("tab", { name: "收藏" }).click();
-      await expect(demo.getByRole("button", { name: "设计素材" })).toBeVisible();
-      assert.equal(new URL(docs.url()).hash, "#/components/Sidebar?section=tabs");
+      const standalone = page.getByRole("complementary", { name: "Standalone tabbed sidebar" });
+      await assertPinnedNavigation(standalone,
+        standalone.getByRole("tabpanel", { name: "Activity" }).locator(".mt-sidebar-content"), `${name} standalone Sidebar`, 30);
+      await standalone.getByRole("tab", { name: "Saved" }).click();
+      await expect(standalone.getByRole("button", { name: "Saved notes" })).toBeVisible();
+      await expect(standalone.getByRole("button", { name: "Activity 1", exact: true })).toBeHidden();
+
+      await docs.goto(`${docsURL}#/components/Sidebar?section=interactive`);
+      const playground = docs.locator('[data-playground="Sidebar"]');
+      const demo = playground.locator(".docs-playground-sample").getByRole("complementary");
+      const tabsToggle = playground.getByRole("button", { name: "顶部标签", exact: true, pressed: false });
+      await expect(demo.getByRole("tablist")).toBeHidden();
+      await tabsToggle.click();
+      const overviewTab = demo.getByRole("tab", { name: "概览", exact: true });
+      const docsTab = demo.getByRole("tab", { name: "文档", exact: true });
+      await expect(overviewTab).toHaveAttribute("aria-selected", "true");
+      await docsTab.click();
+      await expect(docsTab).toHaveAttribute("aria-selected", "true");
+      await expect(demo.getByRole("tabpanel", { name: "文档" }).getByRole("button", { name: "文档" })).toBeVisible();
+      assert.equal(new URL(docs.url()).hash, "#/components/Sidebar?section=interactive");
       console.log(
         `${name}: 32px sidebar, pinned tabs, local navigation, keyboard, spacing and collapse preserved`,
       );

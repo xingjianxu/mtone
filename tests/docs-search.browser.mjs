@@ -2,7 +2,7 @@ import { execSync } from "node:child_process";
 import { access, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { preview } from "vite";
-import { chromium, firefox, webkit } from "@playwright/test";
+import { chromium, expect, firefox, webkit } from "@playwright/test";
 import assert from "node:assert/strict";
 
 // Browser navigation should use the shipped app, not Vite's cold optimizer
@@ -160,6 +160,23 @@ try {
     await page.keyboard.press("Control+k");
     assert.equal(await page.getByRole("dialog").count(), 0);
   }
+  const assertSectionAnchor = async (target) => {
+    const heading = target.locator("#sorting");
+    await expect(heading, "sorting section receives focus on entry").toBeFocused();
+    const distanceBelowHeader = () => heading.evaluate((element) =>
+      element.getBoundingClientRect().top - document.querySelector(".topbar").getBoundingClientRect().bottom,
+    );
+    await expect.poll(distanceBelowHeader, { message: "sorting is not covered by the sticky header" })
+      .toBeGreaterThanOrEqual(0);
+    await expect.poll(distanceBelowHeader, { message: "sorting is aligned near the sticky header" })
+      .toBeLessThan(130);
+  };
+  const centerDelta = (item) => item.evaluate((link) => {
+    const viewport = link.closest(".docs-sidebar");
+    const row = link.getBoundingClientRect();
+    return row.top + row.height / 2
+      - (viewport.getBoundingClientRect().top + viewport.clientTop + viewport.clientHeight / 2);
+  });
   // Use fresh-document openings: changing an in-app hash must not run the initial alignment.
   const direct = await browser.newPage({ viewport: { width: 1280, height: 740 } });
   try {
@@ -170,33 +187,17 @@ try {
       await direct.goto(`${base}${path}`);
       await currentLink(name).waitFor({ state: "attached" });
     };
-    const centerDelta = (item) => item.evaluate((link) => {
-      const viewport = link.closest(".docs-sidebar");
-      const row = link.getBoundingClientRect();
-      return row.top + row.height / 2
-        - (viewport.getBoundingClientRect().top + viewport.clientTop + viewport.clientHeight / 2);
-    });
     const assertCentered = async (name) => {
       const delta = await centerDelta(currentLink(name));
       assert(Math.abs(delta) <= 1, `${name} is centered in the sidebar; offset ${delta}px`);
     };
     const scrollTop = () => scrollport.evaluate((node) => node.scrollTop);
-    const assertSectionAnchor = async () => {
-      await direct.waitForFunction(() => {
-        const heading = document.getElementById("sorting");
-        const y = heading?.getBoundingClientRect().top;
-        return document.activeElement === heading && y >= 60 && y < 200;
-      }, null, { timeout: 5000 });
-      const heading = await direct.locator("#sorting").boundingBox();
-      assert(heading.y >= 60 && heading.y < 200, `requested section top: ${heading.y}px`);
-    };
-
     await openDirect("#/components/List?section=sorting", "List");
-    await assertSectionAnchor();
+    await assertSectionAnchor(direct);
     await assertCentered("List");
     await scrollport.evaluate((node) => { node.scrollTop = 0; });
     await direct.reload();
-    await assertSectionAnchor();
+    await assertSectionAnchor(direct);
     await assertCentered("List");
 
     const tree = scrollport.getByRole("link", { name: "Tree", exact: true });
@@ -243,16 +244,27 @@ try {
     assert(bottomOffset <= 1, `the last component clamps to the bottom (offset ${bottomOffset}px)`);
     assert.equal(await direct.evaluate(() => scrollY), 0);
 
-    await direct.setViewportSize({ width: 390, height: 740 });
-    await openDirect("#/components/List?section=sorting", "List");
-    const mobileMenu = direct.getByRole("button", { name: "打开导航" });
-    assert.equal(await mobileMenu.getAttribute("aria-expanded"), "false");
-    await assertSectionAnchor();
-    await mobileMenu.click();
-    await currentLink("List").waitFor();
-    await assertCentered("List");
   } finally {
     await direct.close();
+  }
+  // Test an actual cold mobile entry, rather than resizing a desktop page
+  // whose existing history can restore scroll/focus during the next load.
+  const mobileDirect = await browser.newPage({ viewport: { width: 390, height: 740 } });
+  try {
+    await mobileDirect.goto(`${base}#/components/List?section=sorting`);
+    const mobileMenu = mobileDirect.getByRole("button", { name: "打开导航" });
+    await expect(mobileMenu).toHaveAttribute("aria-expanded", "false");
+    await assertSectionAnchor(mobileDirect);
+    await mobileMenu.click();
+    const activeList = mobileDirect.getByRole("navigation", { name: "文档导航" })
+      .getByRole("link", { name: "List", exact: true, current: "page" });
+    await expect(activeList).toBeVisible();
+    await expect.poll(async () => Math.abs(await centerDelta(activeList)), {
+      message: "mobile sidebar centers the link for the deep-linked component",
+    })
+      .toBeLessThanOrEqual(1);
+  } finally {
+    await mobileDirect.close();
   }
   // Verify the shipped Sidebar composition (including its real computed CSS).
   const sectionsPage = await browser.newPage({ viewport: { width: 320, height: 700 } });

@@ -1,5 +1,7 @@
 import { resolve } from "node:path";
+import { readFile } from "node:fs/promises";
 import { chromium, expect, firefox, webkit } from "@playwright/test";
+import { preprocessCSS, resolveConfig } from "vite";
 
 import { measureSemanticColors, semanticColorCases, semanticColorMarkup } from "./fixtures/theme-palette.mjs";
 
@@ -58,7 +60,12 @@ try {
     ${semanticColorMarkup}
   `);
   await page.addStyleTag({ path: resolve(process.env.THEME_CSS_PATH ?? "packages/mtone/dist/styles.css") });
-  await page.addStyleTag({ path: resolve("packages/mtone-blockeditor/src/styles.css") });
+  // Resolve the editor's package @import as Vite does. An inline raw stylesheet
+  // in about:blank cannot resolve a bare package specifier, notably in WebKit.
+  const editorStyles = resolve("packages/mtone-blockeditor/src/styles.css");
+  const viteConfig = await resolveConfig({ configFile: false, logLevel: "error" }, "serve");
+  const { code: css } = await preprocessCSS(await readFile(editorStyles, "utf8"), editorStyles, viteConfig);
+  await page.addStyleTag({ content: css });
   await expect(page.locator('[data-media="default"] video')).toHaveCSS("background-color", "rgb(21, 21, 21)");
   await expect(page.locator('[data-media="override"] video')).toHaveCSS("background-color", "rgb(40, 64, 90)");
   const geometry = page.locator("#custom-geometry");

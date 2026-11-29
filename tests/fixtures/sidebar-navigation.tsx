@@ -13,6 +13,7 @@ import "../../packages/mtone/dist/styles.css";
 function SidebarTabsFixture() {
   const icon = <House size={16} aria-hidden="true" />;
   return (
+    <>
     <AdminLayout hasSider style={{ height: 320 }}>
       <AdminLayout.Sider aria-label="Tabbed Admin" width={240} breakpoint={560}
         logo="Team identity" collapsedLogo={icon} version="Fixture version" collapsible
@@ -29,6 +30,18 @@ function SidebarTabsFixture() {
         }} />
       <AdminLayout.Content>Main page</AdminLayout.Content>
     </AdminLayout>
+    <Sidebar aria-label="Standalone tabbed sidebar" style={{ width: 240, height: 220 }}
+      header="Team identity" footer="Fixture version"
+      tabs={{
+        label: "Standalone categories",
+        items: [
+          { value: "activity", label: "Activity", content: <NavGroup label="Activity">
+            {Array.from({ length: 14 }, (_, index) => <NavItem key={index}>Activity {index + 1}</NavItem>)}
+          </NavGroup> },
+          { value: "saved", label: "Saved", content: <NavItem>Saved notes</NavItem> },
+        ],
+      }} />
+    </>
   );
 }
 

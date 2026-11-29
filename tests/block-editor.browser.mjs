@@ -914,16 +914,25 @@ try {
   await page.getByRole("option", { name: "附件", exact: true }).click();
   const fileSettings = uploadEditor.getByRole("group", { name: "附件设置" });
   await fileSettings.getByRole("tab", { name: "嵌入链接" }).click();
-  await fileSettings.getByRole("textbox", { name: "附件地址" }).waitFor();
-  await fileSettings.getByRole("tab", { name: "上传" }).click();
-  await fileSettings
-    .getByRole("tab", { name: "上传", selected: true })
-    .waitFor();
-  // Use the same path as a real user. The underlying file input is hidden
-  // and conditional tab panels can remain mounted during their animations.
+  const embedPanel = fileSettings.getByRole("tabpanel", { name: "嵌入链接", exact: true });
+  await expect(embedPanel.getByRole("textbox", { name: "附件地址" })).toBeVisible();
+  const uploadTab = fileSettings.getByRole("tab", { name: "上传", exact: true });
+  await uploadTab.click();
+  await expect(uploadTab).toHaveAttribute("aria-selected", "true");
+  await expect(embedPanel).toBeHidden();
+  const uploadPanel = fileSettings.getByRole("tabpanel", { name: "上传", exact: true });
+  const localInput = uploadPanel.locator('input[type="file"][aria-label="本地文件"]');
+  await expect(localInput).toBeAttached();
+  const choose = uploadPanel.getByRole("button", { name: "选择文件", exact: true });
+  await expect(choose).toBeEnabled();
+  await choose.scrollIntoViewIfNeeded();
+  // Keep the actual activation and native chooser event. In particular this
+  // must not call setInputFiles directly on the editor's hidden input.
   const [chooser] = await Promise.all([
-    page.waitForEvent("filechooser"),
-    fileSettings.getByRole("button", { name: "选择文件", exact: true }).click(),
+    page.waitForEvent("filechooser", {
+      predicate: async (event) => (await event.element().getAttribute("aria-label")) === "本地文件",
+    }),
+    choose.click(),
   ]);
   await chooser.setFiles({
     name: "changelog.txt",

@@ -97,7 +97,9 @@ try {
  const neighbor = sorting.locator('[data-list-key="设计规范"]');
  const last = sorting.locator('[data-list-key="项目归档"]');
  const description = sorting.locator('xpath=preceding-sibling::p');
- await description.scrollIntoViewIfNeeded();
+ // Expose both the grip and its drop target. Scrolling only the description
+ // or the grip into view can leave the bottom row below the viewport.
+ await sorting.evaluate(list => list.scrollIntoView({block:'center', behavior:'instant'}));
 
  // Force the native-drag crossover deterministically: a browser can retain
  // :hover on the source even after the moving state disables hit testing.
@@ -133,21 +135,37 @@ try {
  }
 
  const begin = async () => {
+   await sorting.evaluate(list => list.scrollIntoView({block:'center', behavior:'instant'}));
    const grip = await source.boundingBox();
    const first = await sourceRow.boundingBox();
    const middle = await neighbor.boundingBox();
    const end = await last.boundingBox();
-   const x = grip.x + 6;
-   const y = grip.y + 10;
+   const x = grip.x + grip.width / 2;
+   const y = grip.y + grip.height / 2;
    const overX = end.x + end.width / 2;
    const overY = end.y + end.height * 0.75;
+   assert(await source.evaluate((handle, {x, y}) => handle.contains(document.elementFromPoint(x, y)), {x, y}),
+     'the drag grip is reachable by the pointer');
+   assert(await last.evaluate((row, {x, y}) => row.contains(document.elementFromPoint(x, y)), {x:overX, y:overY}),
+     'the last row drop target is reachable before starting the drag');
+   await source.evaluate(handle => {
+     handle.removeAttribute('data-test-native-drag-y');
+     handle.addEventListener('dragstart', event => {
+       handle.setAttribute('data-test-native-drag-y', String(event.clientY));
+     }, {once:true});
+   });
    await page.mouse.move(x, y);
    await page.mouse.down();
-   await page.mouse.move(x + 8, y + 8, {steps: 4});
+   // Cross the drag threshold while keeping the pointer over the grip.
+   await page.mouse.move(x + 8, y, {steps: 4});
+   await expect(source, 'a real dragstart is dispatched on List.SortHandle')
+     .toHaveAttribute('data-test-native-drag-y', /^-?[0-9]+(?:\.[0-9]+)?$/);
+   const dragStartY = Number(await source.getAttribute('data-test-native-drag-y'));
+   assert(Math.abs(dragStartY - y) < 3, 'native drag starts at the actual grip position');
    await page.mouse.move(overX, overY, {steps: 8});
    // Some engines dispatch dragover only after a second move into the target.
    await page.mouse.move(overX + 1, overY);
-   return {first, middle, end, dy: overY - y};
+   return {first, middle, end, dy: overY - dragStartY};
  };
  const assertPreview = async ({first, middle, dy}) => {
    await expect.poll(async () => Math.abs((await sourceRow.boundingBox()).y - first.y - dy),

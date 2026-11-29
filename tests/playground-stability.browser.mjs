@@ -15,20 +15,21 @@ try {
   try {
     for (const viewport of [{ width: 1360, height: 936 }, { width: 390, height: 820 }]) {
       const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
-      for (const [name, selector, role, controlName] of [
-        ["RadioGroup", ".mt-radio-group", "radio", "开发"],
-        ["Checkbox", ".mt-check-label", "checkbox", undefined],
-        ["Switch", ".mt-check-label", "switch", undefined],
+      for (const [name, role, controlName] of [
+        ["RadioGroup", "radio", "开发"],
+        ["Checkbox", "checkbox", "订阅更新"],
+        ["Switch", "switch", "自动保存"],
       ]) {
         await page.goto(`http://127.0.0.1:5291/mtone/?sample=${name}#/components/${name}?section=interactive`);
         const sample = page.locator(`[data-playground="${name}"] .docs-playground-sample`);
-        const button = sample.getByRole(role, { name: controlName });
+        const button = sample.getByRole(role, { name: controlName, exact: true });
         await expect(button).toBeVisible();
         await page.evaluate(() => document.fonts.ready);
-        const dimensions = () => sample.evaluate((root, sel) => ({
-          sample: root.getBoundingClientRect().height,
-          control: root.querySelector(sel).getBoundingClientRect().top - root.getBoundingClientRect().top,
-        }), selector);
+        const dimensions = () => button.evaluate((control) => {
+          const sampleRect = control.closest(".docs-playground-sample").getBoundingClientRect();
+          const controlRect = control.getBoundingClientRect();
+          return { sample: sampleRect.height, control: controlRect.top - sampleRect.top };
+        });
         const before = await dimensions();
         const checked = await button.getAttribute("aria-checked");
         await button.click();

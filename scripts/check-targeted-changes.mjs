@@ -7,6 +7,12 @@ const unitPattern = /^tests\/[a-z0-9-]+\.test\.[cm]?[jt]sx?$/;
 const browserPattern = /^tests\/[a-z0-9-]+\.browser\.mjs$/;
 const docsSearchBrowser = "tests/docs-search.browser.mjs";
 const releaseBrowsers = ["chromium", "firefox", "webkit"];
+const crossBrowserFixtures = new Set([
+  docsSearchBrowser,
+  "tests/list.browser.mjs",
+  "tests/sidebar-navigation.browser.mjs",
+  "tests/theme-palette.browser.mjs",
+]);
 const stem = (path) => path.toLowerCase().split("/").at(-1).split(".")[0];
 const testName = (path) =>
   path
@@ -302,7 +308,7 @@ export function planFromGit({ cwd = process.cwd(), base, head }) {
 
 export function browserRuns(plan) {
   return plan.browser.flatMap((path) => {
-    const browsers = path === docsSearchBrowser && plan.changes.includes(path)
+    const browsers = crossBrowserFixtures.has(path) && plan.changes.includes(path)
       ? releaseBrowsers
       : ["chromium"];
     return browsers.map((browser) => ({ path, browser }));
@@ -326,8 +332,7 @@ function runPlan(plan) {
   }
   if (plan.packageSmoke) run("npm", ["run", "test:package"]);
   if (plan.browser.length) {
-    // Some fixture runners already require all engines internally. A direct edit
-    // to the docs search fixture also gets the release workflow's engine coverage.
+    // Preserve all release engines for directly edited cross-browser fixtures.
     run("npm", [
       "exec",
       "--",
