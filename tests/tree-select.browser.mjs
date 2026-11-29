@@ -24,7 +24,9 @@ try{for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await page.keyboard.press('Escape');await expect(multi).toBeFocused();await page.getByRole('button',{name:'Remove Team',exact:true}).click();await expect(multi).toHaveText('Select…');
  const strict=page.getByRole('combobox',{name:'Strict',exact:true});await strict.click();await page.getByRole('checkbox',{name:'Team',exact:true}).click();await expect(page.getByRole('checkbox',{name:'Alice',exact:true})).not.toBeChecked();await page.keyboard.press('Escape');
  await expect(page.getByRole('combobox',{name:'Disabled',exact:true})).toBeDisabled();
- await multi.click();await page.getByRole('searchbox').fill('missing');await expect(page.getByRole('status')).toHaveText('No matching nodes');await page.getByRole('button',{name:'After',exact:true}).click();await expect(multi).toHaveAttribute('aria-expanded','false');
+ await multi.click();
+ const multiSearch=page.getByRole('dialog',{name:'Multiple',exact:true}).getByRole('searchbox');
+ await expect(multiSearch).toBeFocused();await multiSearch.fill('missing');await expect(page.getByRole('status')).toHaveText('No matching nodes');await page.getByRole('button',{name:'After',exact:true}).click();await expect(multi).toHaveAttribute('aria-expanded','false');
  const long=page.getByRole('combobox',{name:'Long tree',exact:true});
  const longTree=page.getByRole('tree',{name:'Long tree',exact:true});
  await long.click();await expect(longTree).toHaveCSS('height','96px');

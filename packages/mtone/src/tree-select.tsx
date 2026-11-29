@@ -94,6 +94,7 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
     React.useImperativeHandle(ref, () => button.current!);
     const tree = React.useRef<TreeRef>(null);
     const search = React.useRef<HTMLInputElement>(null);
+    const popup = React.useRef<HTMLDivElement>(null);
     const [localValue, setLocalValue] = React.useState<
       TreeKey | TreeKey[] | null
     >(props.defaultValue ?? (props.multiple ? [] : null));
@@ -321,6 +322,7 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
                 sideOffset={4}
               >
                 <Popover.Popup
+                  ref={popup}
                   render={(props, state) => <div {...props} inert={!state.open} />}
                   className="mt-popup mt-tree-select-popup"
                   style={{ width: props.dropdownWidth }}
@@ -330,7 +332,17 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
                     tree.current?.focus();
                     return false;
                   }}
-                  finalFocus={button}
+                  finalFocus={() => {
+                    const trigger = button.current;
+                    if (!trigger) return false;
+                    const { activeElement, body } = trigger.ownerDocument;
+                    // An older popup may finish closing after another control
+                    // has already taken focus. Do not steal that focus back.
+                    return !activeElement || activeElement === body ||
+                      activeElement === trigger || popup.current?.contains(activeElement)
+                      ? trigger
+                      : false;
+                  }}
                 >
                   {props.searchable && (
                     <input

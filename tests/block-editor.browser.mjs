@@ -245,6 +245,9 @@ try {
   );
   await formatting.getByRole("button", { name: "颜色", exact: true }).click();
   await page.setViewportSize({ width: 360, height: 800 });
+  // Resizing can move the selection above the sticky docs header. Re-anchor
+  // a real selection before asking for the floating toolbar.
+  await selectHeadingStart(1);
   const historyButton = formatting.getByRole("button", {
     name: "更多格式",
     exact: true,
@@ -265,7 +268,7 @@ try {
   await history.waitFor({ state: "hidden" });
   // Use a short viewport to force vertical overflow, not just a narrow toolbar.
   await page.setViewportSize({ width: 360, height: 420 });
-  await headingAtLevel(1).evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+  await selectHeadingStart(1);
   const colorButton = formatting.getByRole("button", {
     name: "颜色",
     exact: true,
