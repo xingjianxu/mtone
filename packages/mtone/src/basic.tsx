@@ -2,6 +2,7 @@ import { List, ListItem } from "./list";
 import { useFieldsetDisabled } from "./fieldset-context";
 import { FloatingOwnerContext } from "./floating-owner";
 import { Card } from "./card";
+import type { MtoneAccent } from "./accent-colors";
 import * as React from "react";
 import { Button as BaseButton } from "@base-ui/react/button";
 import {
@@ -169,6 +170,8 @@ export type ButtonProps = Omit<
   /** Visual style, independent of tone. */
   variant?: ButtonVariant;
   tone?: ButtonTone;
+  /** Shared palette override for this button; does not change the action tone. */
+  color?: MtoneAccent;
   size?: ButtonSize;
   /** Square icon-only mode. Provide aria-label or aria-labelledby for its accessible name. */
   iconOnly?: boolean;
@@ -195,6 +198,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     {
       variant = "outline",
       tone,
+      color,
       size,
       iconOnly,
       loading,
@@ -257,6 +261,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={effectiveDisabled}
         aria-busy={loading || undefined}
         data-tone={tone}
+        data-color={color}
         {...(mode ? { "aria-pressed": isPressed, "data-toggle-mode": mode } : {})}
         onClick={
           mode
