@@ -683,3 +683,12 @@
 @media (prefers-reduced-motion: reduce) {
   .mt-block-editor-suggestion-float { transition: none !important; }
 }
+
+/* These explicitly opened forms outlive their anchor's viewport visibility.
+   BlockNote's reference hide is appropriate for transient toolbars, not for
+   an upload form that can shift fully into view and already holds focus. */
+.mt-block-editor-media-float {
+  max-block-size: calc(100dvh - 16px);
+  overflow-y: auto;
+  visibility: visible !important;
+}

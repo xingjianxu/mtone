@@ -293,6 +293,10 @@ const mediaFloatingProps = {
   ],
 };
 const blockFloatingElement = { style: { zIndex: 40 } };
+const mediaFloatingElement = {
+  ...blockFloatingElement,
+  className: "mt-block-editor-media-float",
+};
 const noFocusTrap = { disabled: true };
 
 const textBlockChoices = blockKinds.filter(([, , , block]) =>
@@ -771,7 +775,7 @@ export function EditorControls({
           useFloatingOptions={{ ...mediaFloatingProps, open: true }}
           useDismissProps={{ enabled: false }}
           focusManagerProps={noFocusTrap}
-          elementProps={blockFloatingElement}
+          elementProps={mediaFloatingElement}
         >
           <div className="mt-block-editor-toolbar-panel">
             <MediaForm
@@ -794,7 +798,7 @@ export function EditorControls({
           useFloatingOptions={{ ...mediaFloatingProps, open: true }}
           useDismissProps={{ enabled: false }}
           focusManagerProps={noFocusTrap}
-          elementProps={blockFloatingElement}
+          elementProps={mediaFloatingElement}
         >
           <div className="mt-block-editor-toolbar-panel">
             <MediaForm
