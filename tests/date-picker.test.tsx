@@ -250,3 +250,20 @@ it.each(["single", "multiple", "range"] as const)(
     expect(dialog.getByRole("button", { name: "Next year" })).toBeEnabled();
   },
 );
+
+it("retains a custom week cell as the full row label", () => {
+  render(
+    <DatePicker
+      precision="week"
+      label="Release"
+      panelDate="2026-02-01"
+      cellRender={(date, label) =>
+        date === "2026-02-02" ? <span>Custom {label}</span> : undefined
+      }
+    />,
+  );
+  fireEvent.click(screen.getByRole("combobox", { name: "Release" }));
+  const week = screen.getByRole("gridcell", { name: "2026-02-02" });
+  expect(week).toHaveTextContent("Custom 2026-W06");
+  expect(week).not.toHaveClass("mt-date-week-cell");
+});

@@ -215,6 +215,7 @@ export function DatePickerPopup({
                             </span>
                           );
                         const state = getCellState(c.key);
+                        const custom = cellRender?.(c.key, c.label);
                         return (
                           <button
                             key={c.key}
@@ -222,7 +223,7 @@ export function DatePickerPopup({
                             role="gridcell"
                             className={cn(
                               "mt-date-cell",
-                              weekView && "mt-date-week-cell",
+                              weekView && custom == null && "mt-date-week-cell",
                             )}
                             aria-label={c.key}
                             aria-selected={state.selected}
@@ -247,7 +248,7 @@ export function DatePickerPopup({
                             onClick={() => choose(c.key)}
                             onPointerEnter={() => onHover(c.key)}
                           >
-                            {cellRender?.(c.key, c.label) ??
+                            {custom ??
                               (weekView ? (
                                 <>
                                   <span
