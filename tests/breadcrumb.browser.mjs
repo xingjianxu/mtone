@@ -9,6 +9,7 @@ try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['web
  try {const page=await browser.newPage();
  await page.goto('http://127.0.0.1:5209/tests/fixtures/breadcrumb.html');
  const trigger=page.getByRole('button',{name:'Projects',exact:true});
+ const openMenu=page.locator('.mt-menu-popup[data-open]');
  await trigger.focus(); await page.keyboard.press('ArrowDown');
  await expect(page.getByRole('menuitem',{name:'One',exact:true})).toBeFocused();
  // Menu intentionally keeps disabled items focusable for discoverability.
@@ -17,10 +18,11 @@ try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['web
  await page.keyboard.press('ArrowDown'); await expect(page.getByRole('menuitem',{name:'Nested',exact:true})).toBeFocused();
  await page.keyboard.press('ArrowRight'); await expect(page.getByRole('menuitem',{name:'Child',exact:true})).toBeFocused();
  await page.keyboard.press('Enter'); await expect(page.getByRole('status')).toHaveText('child');
- for(let i=0;i<3;i++) {await trigger.click(); await expect(page.getByRole('menu')).toBeVisible(); await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();}
- await trigger.click(); await expect(page.getByRole('menu')).toBeVisible(); const outside=await page.getByRole('button',{name:'Outside'}).boundingBox();
+ await expect(openMenu).toHaveCount(0);
+ for(let i=0;i<3;i++) {await trigger.click(); await expect(openMenu).toBeVisible(); await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();}
+ await trigger.click(); await expect(openMenu).toBeVisible(); const outside=await page.getByRole('button',{name:'Outside'}).boundingBox();
  // Click the actual backdrop at the outside control position; modal Menu intentionally intercepts it.
- await page.mouse.click(outside.x+outside.width/2,outside.y+outside.height/2); await expect(page.getByRole('menu')).toHaveCount(0);
+ await page.mouse.click(outside.x+outside.width/2,outside.y+outside.height/2); await expect(openMenu).toHaveCount(0);
  const link=page.getByRole('link',{name:'Projects'}); await link.hover(); assert.deepEqual(await link.evaluate(el=>{const s=getComputedStyle(el);return {color:s.color,background:s.backgroundColor,decoration:s.textDecorationLine};}),{color:'rgb(55, 53, 47)',background:'rgb(241, 241, 239)',decoration:'none'});
  await page.mouse.move(800,500);
  await link.focus();
@@ -29,10 +31,10 @@ try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['web
  await expect(link).toBeFocused();
  await expect(link).toHaveCSS('outline-style','solid');
  await expect(page.getByText('Current',{exact:true})).toHaveAttribute('aria-current','page');
- await link.click(); assert.equal(new URL(page.url()).hash,'#projects'); await expect(page.getByRole('menu')).toHaveCount(0);
+ await link.click(); assert.equal(new URL(page.url()).hash,'#projects'); await expect(openMenu).toHaveCount(0);
  const icon=page.getByRole('link',{name:'Home'}).locator('svg'); const ib=await icon.boundingBox(), lb=await page.getByRole('link',{name:'Home'}).boundingBox(); assert(Math.abs((ib.y+ib.height/2)-(lb.y+lb.height/2))<1);
  await page.setViewportSize({width:320,height:600}); assert(await page.evaluate(()=>document.documentElement.scrollWidth<=320));
- await page.getByRole('navigation',{name:'Long'}).getByRole('button').click(); const popup=await page.getByRole('menu').boundingBox(); assert(popup.x>=0 && popup.x+popup.width<=320);
+ await page.getByRole('navigation',{name:'Long'}).getByRole('button').click(); const popup=await openMenu.boundingBox(); assert(popup.x>=0 && popup.x+popup.width<=320);
  console.log(`${name}: Breadcrumb keyboard, nested menus, repeated dismissal, links, icons and narrow layout passed`);
  }finally{await browser.close();}
 }}finally{await server.close();}

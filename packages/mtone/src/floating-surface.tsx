@@ -77,7 +77,11 @@ export function FloatingSurface({
         >
           <Primitive.Popup
             render={(props: React.ComponentPropsWithRef<"div">, state: { open: boolean }) => (
-              <div {...props} inert={!state.open} />
+              <div
+                {...props}
+                inert={kind !== "popover" && !state.open}
+                aria-hidden={kind !== "popover" && !state.open ? true : props["aria-hidden"]}
+              />
             )}
             ref={popupRef}
             onKeyDown={onKeyDown}

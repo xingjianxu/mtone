@@ -89,7 +89,10 @@ export function HoverCard({
               blurTimer.current = setTimeout(() => {
                 const active = doc.activeElement;
                 if (
-                  active !== triggerRef.current &&
+                  // Closing a child portal can briefly leave focus on body
+                  // before its trigger is restored. Real outside focus or
+                  // pointer dismissals still close the preview.
+                  active && active !== doc.body && active !== triggerRef.current &&
                   !isWithinFloatingOwner(active, owner)
                 )
                   changeOpen(false);
