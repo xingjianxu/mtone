@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from "react";
-import { ArrowRight, Save } from "lucide-react";
+import { ArrowRight, CircleCheck, Save, Search } from "lucide-react";
 import * as M from "../../../packages/mtone/src";
 import {
   choice as c,
@@ -257,6 +257,33 @@ const providerSample = (
   <M.DatePicker label="选择日期" defaultValue="2026-11-18" clearable />
 );
 export const basicPlaygrounds = {
+  Icon: p(
+    "Icon",
+    {
+      size: c("尺寸", "md", ["sm", "md", "lg"]),
+      tone: c("颜色", "inherit", ["inherit", "muted", "accent", "success", "warning", "danger"]),
+      label: t("图标描述", "", true),
+    },
+    ({ size, tone, label }) => (
+      <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
+        <span><M.Icon icon={Search} size={size} tone={tone} label={label} /> 搜索文档</span>
+        <M.Icon icon={CircleCheck} tone="success" label="保存成功" />
+        <M.Button iconOnly variant="ghost" aria-label="搜索"><M.Icon icon={Search} /></M.Button>
+      </div>
+    ),
+    {
+      code: ({ size, tone, label }) => {
+        const attrs = jsxAttrs({ size: size === "md" ? undefined : size, tone: tone === "inherit" ? undefined : tone, label: label || undefined });
+        return demoCode(["Icon", "Button"], `return (
+  <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
+    <span><Icon icon={Search}${attrs} /> 搜索文档</span>
+    <Icon icon={CircleCheck} tone="success" label="保存成功" />
+    <Button iconOnly variant="ghost" aria-label="搜索"><Icon icon={Search} /></Button>
+  </div>
+);`, "@bixlab/mtone", 'import { CircleCheck, Search } from "lucide-react";');
+      },
+    },
+  ),
   Button: p(
     "Button",
     {

@@ -11,7 +11,7 @@ export type PropDoc = {
  */
 const taxonomy = {
   "基础组件": [
-    "Button", "ButtonGroup", "Typography", "Title", "Text",
+    "Button", "ButtonGroup", "Icon", "Typography", "Title", "Text",
     "Paragraph", "Link", "Blockquote", "HoverMarquee",
   ],
   "布局容器": [
@@ -2561,6 +2561,36 @@ export default function Demo() {
       "默认高度 32px（可通过 --mt-height 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。",
       "开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode=\"icon\" 图标切换表达状态。",
       "loading 状态会显示加载图标并禁用点击；danger 优先应用危险操作配色，blue 变体用于主强调操作。",
+    ],
+  },
+  {
+    name: "Icon",
+    description: "统一 Lucide 图标的尺寸、行内对齐、主题色与无障碍语义。",
+    importNames: ["Icon"],
+    code: `import { CircleCheck, Search } from "lucide-react";
+import { Button, Icon } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return (
+    <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
+      <span><Icon icon={Search} size="sm" tone="muted" /> 搜索文档</span>
+      <Icon icon={CircleCheck} tone="success" label="保存成功" />
+      <Button iconOnly variant="ghost" aria-label="搜索">
+        <Icon icon={Search} />
+      </Button>
+    </div>
+  );
+}`,
+    props: [
+      { name: "icon", type: "LucideIcon", description: "传入按需导入的 Lucide 图标组件，例如 icon={Search}。" },
+      { name: "size", type: '"sm" | "md" | "lg" | number', default: "md", description: "预设为 14 / 16 / 20px，也接受自定义像素值。预设可通过 --mt-icon-size-sm、--mt-icon-size-md、--mt-icon-size-lg 定制。" },
+      { name: "tone", type: '"inherit" | "muted" | "accent" | "success" | "warning" | "danger"', default: "inherit", description: "继承文字色，或随 mtone 明暗主题应用指定语义色。" },
+      { name: "label", type: "string", description: "只在图标独立传达含义时提供。省略或为空时默认忽略装饰图标。" },
+      { name: "className", type: "string", description: "SVG 的自定义类名。" },
+    ],
+    notes: [
+      "图标不进入 Tab 顺序，在 flex 容器中不被缩小。纯图标操作使用 Button iconOnly，在按钮上设置 aria-label，图标不重复标注。",
     ],
   },
   {

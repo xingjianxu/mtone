@@ -1186,6 +1186,35 @@ export default function Demo() {
 }
 ```
 
+### Icon
+
+- [Icon](https://xingjianxu.github.io/mtone/#/components/Icon): 统一 Lucide 图标的尺寸、行内对齐、主题色与无障碍语义。
+- Import: Icon from @bixlab/mtone
+- icon: LucideIcon. 传入按需导入的 Lucide 图标组件，例如 icon={Search}。
+- size: "sm" | "md" | "lg" | number (default: md). 预设为 14 / 16 / 20px，也接受自定义像素值。预设可通过 --mt-icon-size-sm、--mt-icon-size-md、--mt-icon-size-lg 定制。
+- tone: "inherit" | "muted" | "accent" | "success" | "warning" | "danger" (default: inherit). 继承文字色，或随 mtone 明暗主题应用指定语义色。
+- label: string. 只在图标独立传达含义时提供。省略或为空时默认忽略装饰图标。
+- className: string. SVG 的自定义类名。
+- 图标不进入 Tab 顺序，在 flex 容器中不被缩小。纯图标操作使用 Button iconOnly，在按钮上设置 aria-label，图标不重复标注。
+
+```tsx
+import { CircleCheck, Search } from "lucide-react";
+import { Button, Icon } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return (
+    <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
+      <span><Icon icon={Search} size="sm" tone="muted" /> 搜索文档</span>
+      <Icon icon={CircleCheck} tone="success" label="保存成功" />
+      <Button iconOnly variant="ghost" aria-label="搜索">
+        <Icon icon={Search} />
+      </Button>
+    </div>
+  );
+}
+```
+
 ### ButtonGroup
 
 - [ButtonGroup](https://xingjianxu.github.io/mtone/#/components/ButtonGroup): 将一组关联按钮组织为操作组，支持常规间距排列或连体边框组合。

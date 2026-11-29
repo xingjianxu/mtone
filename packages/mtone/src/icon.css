@@ -1,0 +1,30 @@
+.mt-icon {
+  width: var(--_mt-icon-size);
+  height: var(--_mt-icon-size);
+  flex: none;
+  vertical-align: -0.125em;
+}
+.mt-icon[data-icon-size="sm"] {
+  --_mt-icon-size: var(--mt-icon-size-sm, 14px);
+}
+.mt-icon[data-icon-size="md"] {
+  --_mt-icon-size: var(--mt-icon-size-md, 16px);
+}
+.mt-icon[data-icon-size="lg"] {
+  --_mt-icon-size: var(--mt-icon-size-lg, 20px);
+}
+.mt-icon[data-tone="muted"] {
+  color: var(--mt-muted, #787774);
+}
+.mt-icon[data-tone="accent"] {
+  color: var(--mt-accent-blue, #2563ad);
+}
+.mt-icon[data-tone="success"] {
+  color: var(--mt-success, #448361);
+}
+.mt-icon[data-tone="warning"] {
+  color: var(--mt-warning, #9f6b2e);
+}
+.mt-icon[data-tone="danger"] {
+  color: var(--mt-danger-text, #b6403b);
+}
