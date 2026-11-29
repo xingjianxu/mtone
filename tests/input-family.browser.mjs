@@ -14,13 +14,15 @@ try{for(const[name,engine]of Object.entries({chromium,firefox,webkit})){
  await expect(clearMark.locator('svg')).toHaveCSS('width','8px');
  assert((await clear.boundingBox()).width>(await clearMark.boundingBox()).width,'Visual mark does not shrink the button hit area');
  const clearBox=await clear.boundingBox();
- await expect(clearMark).toHaveCSS('background-color','rgb(148, 147, 145)');
+ await expect(clearMark).toHaveCSS('transition-property','background-color');
+ await expect(clearMark).toHaveCSS('transition-duration','0.12s');
+ await expect(clearMark).toHaveCSS('background-color','rgb(191, 191, 191)');
  await clear.hover();
  await expect(clear).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
- await expect(clearMark).toHaveCSS('background-color','rgb(116, 115, 113)');
+ await expect(clearMark).toHaveCSS('background-color','rgb(140, 140, 140)');
  assert.deepEqual(await clear.boundingBox(),clearBox);
  await basic.hover();
- await expect(clearMark).toHaveCSS('background-color','rgb(148, 147, 145)');
+ await expect(clearMark).toHaveCSS('background-color','rgb(191, 191, 191)');
  await clear.click();await expect(decorated).toHaveValue('');await expect(decorated).toBeFocused();
  const search=page.getByRole('textbox',{name:'Search',exact:true});await search.fill('notes');await search.press('Enter');await expect(page.getByLabel('Result')).toHaveText('notes');
  await search.fill('next');await page.getByRole('button',{name:'Find',exact:true}).click();await expect(page.getByLabel('Result')).toHaveText('next');

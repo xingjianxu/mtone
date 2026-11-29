@@ -210,7 +210,8 @@ it('shares the 3px option-row token with BlockEditor, including older mtone peer
 it('paints hover feedback on the circular field clear mark rather than the Input action', () => {
   const mark = readFileSync('packages/mtone/src/clear-mark.css', 'utf8');
   const input = readFileSync('packages/mtone/src/input.css', 'utf8');
-  expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*background-color:\s*#949391/);
-  expect(mark).toMatch(/button:hover:not\(:disabled\)\s*>\s*\.mt-clear-mark\s*\{[^}]*background-color:\s*#747371/);
+  expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*background-color:\s*rgb\(191, 191, 191\)/);
+  expect(mark).toMatch(/button:hover:not\(:disabled\)\s*>\s*\.mt-clear-mark\s*\{[^}]*background-color:\s*rgb\(140, 140, 140\)/);
+  expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*transition:\s*background-color 120ms ease-out;/);
   expect(input).toContain('.mt-input-action:hover:not(:disabled, :has(> .mt-clear-mark))');
 });
