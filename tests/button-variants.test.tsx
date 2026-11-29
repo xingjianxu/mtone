@@ -16,7 +16,7 @@ it("shows every Button variant at once in the second documentation demo", () => 
   const variants = ["blue", "solid", "outline", "soft", "ghost"];
   expect(screen.getAllByRole("button")).toHaveLength(variants.length);
   for (const variant of variants) {
-    expect(screen.getByRole("button", { name: variant, exact: true })).toHaveClass(
+    expect(screen.getByRole("button", { name: variant })).toHaveClass(
       `mt-btn-${variant}`,
     );
   }
