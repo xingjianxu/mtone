@@ -24,6 +24,7 @@ export const buttonDocSections = [
   },
   {
     id: "icon-only",
+    compact: true,
     title: "纯图标按钮",
     note: "使用 iconOnly 获得等宽高按钮，并通过 aria-label 或 aria-labelledby 提供可访问名称。",
     Demo: IconOnlyDemo,
@@ -31,6 +32,7 @@ export const buttonDocSections = [
   },
   {
     id: "button-toggle",
+    compact: true,
     title: "开关按钮组合",
     note: "保持按钮名称不变，通过按下态背景或图标变化表示状态切换（如收藏、置顶与书签）。",
     Demo: ToggleDemo,

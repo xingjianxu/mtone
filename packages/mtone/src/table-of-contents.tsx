@@ -201,9 +201,15 @@ export const TableOfContents = forwardRef<
           ? undefined
           : targets.find((item) => item.id === fallbackActiveId)?.id;
       let current = fallback ?? targets[0]?.id ?? null;
+      let currentTop: number | undefined;
       for (const item of targets) {
-        if (item.node!.getBoundingClientRect().top <= top + 1)
-          current = item.id;
+        const itemTop = item.node!.getBoundingClientRect().top;
+        if (itemTop > top + 1) continue;
+        // On a shared row, keep the explicitly requested section active
+        // instead of immediately switching to its later sibling.
+        if (current === fallback && currentTop === itemTop) continue;
+        current = item.id;
+        currentTop = itemTop;
       }
       updateActive(current);
     };

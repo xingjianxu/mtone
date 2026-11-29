@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createServer } from "vite";
-import { chromium, firefox, webkit } from "@playwright/test";
+import { chromium, expect, firefox, webkit } from "@playwright/test";
 const port = 5217;
 const server = await createServer({ root: "apps/docs", server: { host: "127.0.0.1", port, strictPort: true }, logLevel: "error" });
 await server.listen();
@@ -13,6 +13,59 @@ try {
       writeText: async (text) => { window.lastClipboardWrite = text; }
     } });
   });
+  // Two narrow cards may fit side by side even though wide examples on the same
+  // page must keep their whole row. A narrow documentation column must stack
+  // even when the viewport itself is still desktop-sized.
+  const demoSection = (id) => page.locator(`#${id}`).locator("..");
+  const demoBounds = (id) => demoSection(id).boundingBox();
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto(`http://127.0.0.1:${port}/#/components/DatePicker?section=precision-date`);
+  await page.waitForFunction(() => document.activeElement?.id === "precision-date");
+  const firstDate = await demoBounds("precision-date");
+  const secondDate = await demoBounds("precision-week");
+  const interactiveDate = await demoBounds("interactive");
+  assert(Math.abs(firstDate.y - secondDate.y) < 1 && secondDate.x > firstDate.x + firstDate.width,
+    "compact DatePicker examples share a row at desktop widths");
+  assert(Math.abs(interactiveDate.width - (secondDate.x + secondDate.width - firstDate.x)) < 1,
+    "the interactive playground still spans both columns");
+  const dateOutline = page.getByRole("navigation", { name: "本页目录", exact: true });
+  for (const id of ["precision-date", "precision-week", "precision-date"]) {
+    const link = dateOutline.locator(`a[href$="?section=${id}"]`);
+    await link.click();
+    await page.waitForFunction((id) => document.activeElement?.id === id, id);
+    await expect(link).toHaveAttribute("aria-current", "location");
+  }
+  const dateSource = demoSection("precision-date").locator("details.component-demo-source");
+  await dateSource.locator("summary").press("Enter");
+  const dateCode = dateSource.locator("pre code");
+  await expect(dateCode).toContainText('precision="date"');
+  assert(await dateSource.locator("pre").evaluate((node) =>
+    node.getBoundingClientRect().right <= node.closest("details").getBoundingClientRect().right + 1),
+  "code disclosure fits its column");
+  assert.equal(await demoSection("precision-week").locator("details[open]").count(), 0);
+
+  for (const width of [1200, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    const first = await demoBounds("precision-date");
+    const second = await demoBounds("precision-week");
+    assert(Math.abs(first.x - second.x) < 1 && second.y > first.y + first.height,
+      `DatePicker examples stack in the available column at ${width}px`);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto(`http://127.0.0.1:${port}/#/components/Button?section=icon-only`);
+  await page.waitForFunction(() => document.activeElement?.id === "icon-only");
+  const iconOnly = await demoBounds("icon-only");
+  const toggle = await demoBounds("button-toggle");
+  const variants = await demoBounds("button-variants");
+  const palette = await demoBounds("button-palette");
+  assert(Math.abs(iconOnly.y - toggle.y) < 1 && toggle.x > iconOnly.x + iconOnly.width);
+  assert(Math.abs(variants.width - palette.width) < 1 && variants.width > iconOnly.width * 2);
+  await expect(demoSection("icon-only").getByRole("button", { name: "收藏文档" })).toHaveAttribute("aria-pressed", "true");
+  await demoSection("icon-only").getByRole("button", { name: "收藏文档" }).click();
+  await expect(demoSection("icon-only").getByRole("button", { name: "收藏文档" })).toHaveAttribute("aria-pressed", "false");
+
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(`http://127.0.0.1:${port}/#/components/DataTable`);

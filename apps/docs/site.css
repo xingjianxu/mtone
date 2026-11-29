@@ -649,7 +649,18 @@ section:not(:where(.example-stage *)) > p {
   box-shadow: inset 1px 0 var(--docs-fg);
 }
 .component-content-layout [id][tabindex="-1"]:not(main) { scroll-margin-top: 88px; }
-.component-content-layout .component-doc-section > .component-doc-section { margin-top: 22px; }
+/* Each pair is two ordinary sections in source order. Track sizing follows
+   the space left by both sidebars, not the browser's viewport width. */
+.component-doc-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--mt-space-32, 32px) var(--mt-space-16, 16px);
+  align-items: start;
+  margin: var(--mt-space-40, 40px) 0 50px;
+}
+.component-doc-pair > .component-doc-section { min-width: 0; margin: 0; }
+.component-content-layout .component-doc-section > :is(.component-doc-section, .component-doc-pair) { margin-top: 22px; }
+.component-doc-section > .component-doc-pair { row-gap: 22px; }
 .component-doc-section :is(h3, h4):not(:where(.example-stage *)) { margin: 0 0 var(--mt-space-8, 8px); }
 .component-demo-card { border: 1px solid var(--docs-border); border-radius: 7px; min-width: 0; }
 .component-demo-stage { margin: 0; display: block; border: 0; border-radius: 0; background: transparent; padding: var(--mt-space-16, 16px); min-width: 0; min-height: 0; overflow: visible; }

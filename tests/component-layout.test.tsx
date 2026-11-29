@@ -213,3 +213,27 @@ test("PageLayout puts the combined playground first and reuses the old topbar de
   expect(section.getByRole("tablist")).toBeInTheDocument();
   expect(section.getByRole("complementary", { name: "资料分类" })).toBeInTheDocument();
 });
+
+test.each([
+  ["DatePicker", "precision-date", "precision-week", "interactive"],
+  ["Button", "icon-only", "button-toggle", "button-palette"],
+  ["Select", "intrinsic-width", "popup-search", "interactive"],
+  ["Popover", "controlled", "card", "menu"],
+  ["Tooltip", "triggers", "disabled", "container"],
+  ["Typography", "typography-text-status", "typography-text-format", "typography-code"],
+  ["Tree", "search", "async", "virtual"],
+  ["Popconfirm", "async", "controlled", "interactive"],
+  ["MentionInput", "async", "form", "interactive"],
+])("pairs compact %s examples while keeping standalone examples full-width", (name, first, second, fullWidth) => {
+  window.location.hash = `#/components/${name}`;
+  const { container } = render(<DocsApp />);
+  const section = (id: string) => container.querySelector(`#${id}`)?.closest("section");
+  const left = section(first);
+  const right = section(second);
+  expect(left?.parentElement).toHaveClass("component-doc-pair");
+  expect(left?.nextElementSibling).toBe(right);
+  expect(right?.nextElementSibling).toBeNull();
+  expect(section(fullWidth)?.parentElement).not.toHaveClass("component-doc-pair");
+  expect(left?.querySelector("details.component-demo-source")).not.toBeNull();
+  expect(right?.querySelector("details.component-demo-source")).not.toBeNull();
+});

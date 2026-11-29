@@ -8,6 +8,8 @@ export interface OutlineEntry {
 
 export interface DocSection extends OutlineEntry {
   Demo?: ComponentType;
+  /** Can share a row with an adjacent compact demo in the same group. */
+  compact?: boolean;
   playground?: boolean;
   source?: string;
   note?: string;

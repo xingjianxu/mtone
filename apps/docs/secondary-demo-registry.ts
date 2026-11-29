@@ -134,12 +134,14 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
   MentionInput: [
     {
       id: "async",
+      compact: true,
       title: "异步候选加载",
       Demo: Mentions1,
       source: source(Mentions1Source),
     },
     {
       id: "form",
+      compact: true,
       title: "表单集成与校验",
       Demo: Mentions4,
       source: source(Mentions4Source),
@@ -260,12 +262,14 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
       children: [
         {
           id: "typography-text-status",
+          compact: true,
           title: "语义颜色",
           Demo: Typography1,
           source: source(Typography1Source),
         },
         {
           id: "typography-text-format",
+          compact: true,
           title: "文字修饰",
           Demo: Typography2,
           source: source(Typography2Source),
@@ -284,12 +288,14 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
       children: [
         {
           id: "typography-paragraph-edit",
+          compact: true,
           title: "复制与行内编辑",
           Demo: Typography5,
           source: source(Typography5Source),
         },
         {
           id: "typography-paragraph-truncate",
+          compact: true,
           title: "多行省略与展开",
           Demo: Typography6,
           source: source(Typography6Source),
@@ -428,12 +434,14 @@ export default function Demo() {
   Popconfirm: [
     {
       id: "async",
+      compact: true,
       title: "异步确认与失败重试",
       Demo: Popconfirm1,
       source: source(Popconfirm1Source),
     },
     {
       id: "controlled",
+      compact: true,
       title: "受控模式与自定义按钮",
       Demo: Popconfirm2,
       source: source(Popconfirm2Source),
@@ -471,12 +479,14 @@ export default function Demo() {
     },
     {
       id: "search",
+      compact: true,
       title: "搜索过滤与高亮",
       Demo: Tree2,
       source: source(Tree2Source),
     },
     {
       id: "async",
+      compact: true,
       title: "异步加载子节点",
       Demo: Tree4,
       source: source(Tree4Source),

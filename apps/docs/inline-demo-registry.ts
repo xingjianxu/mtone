@@ -96,6 +96,7 @@ export const inlineDocSections: Readonly<
   Select: [
     {
       id: "intrinsic-width",
+      compact: true,
       title: "内容宽度与铺满容器",
       note: "普通单选默认按占位符与最长选项定宽，切换选项不会抖动；通过 className 或 style 可设为固定宽度或铺满容器。",
       Demo: SelectIntrinsic,
@@ -103,6 +104,7 @@ export const inlineDocSections: Readonly<
     },
     {
       id: "popup-search",
+      compact: true,
       title: "浮层搜索与自定义选项",
       note: "适合仓库切换等独立触发器场景：点击按钮打开浮层并自动聚焦搜索框，支持自定义选项图标与禁用项。",
       Demo: SelectPopupSearch,
@@ -156,12 +158,14 @@ export const inlineDocSections: Readonly<
     },
     {
       id: "controlled",
+      compact: true,
       title: "受控表单与固定宽度",
       Demo: PopoverControlled,
       source: source(PopoverControlledSource),
     },
     {
       id: "card",
+      compact: true,
       title: "卡片浮层",
       note: "默认保留外框与阴影；当内容自带完整边框外观时，可设 unstyled 去除默认浮层样式。",
       Demo: PopoverCard,
@@ -171,6 +175,7 @@ export const inlineDocSections: Readonly<
   Tooltip: [
     {
       id: "triggers",
+      compact: true,
       title: "共享延迟与受控开关",
       note: "使用 TooltipProvider 包裹多个提示，可在相邻按钮间快速切换提示而不重复等待延迟。",
       Demo: TooltipTriggers,
@@ -178,6 +183,7 @@ export const inlineDocSections: Readonly<
     },
     {
       id: "disabled",
+      compact: true,
       title: "禁用元素包装",
       note: "开启 wrapDisabledTrigger 后，原生 disabled 按钮也能正常悬停或聚焦显示说明。",
       Demo: TooltipDisabled,

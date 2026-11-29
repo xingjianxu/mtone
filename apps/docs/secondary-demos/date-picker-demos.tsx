@@ -4,13 +4,14 @@ import type { DocSection } from "../doc-section";
 
 type PickerProps = React.ComponentProps<typeof DatePicker>;
 
-function example(id: string, title: string, props: PickerProps): DocSection {
+function example(id: string, title: string, props: PickerProps, compact = true): DocSection {
   const attributes = Object.entries(props)
     .map(([key, value]) => `      ${key}=${typeof value === "string" ? JSON.stringify(value) : `{${JSON.stringify(value)}}`}`)
     .join("\n");
   return {
     id,
     title,
+    compact,
     Demo: () => <DatePicker {...props} />,
     source: `import { DatePicker } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -52,7 +53,7 @@ export const datePickerDocSections: readonly DocSection[] = [
       example("mode-multiple", "多选", {
         mode: "multiple", precision: "datetime", label: "提醒时间",
         defaultValue: ["2026-11-18T09:30", "2026-11-20T14:00"],
-      }),
+      }, false),
     ],
   },
 ];

@@ -482,7 +482,7 @@ export default function Demo() {
 - items: readonly TableOfContentsItem[]. 显式提供有序的 { id, label, level }，替代 DOM 采集；活动项仍按 root 中同名 ID 的元素计算。
 - listStyle: "flat" | "nested" (default: "flat"). flat 保持原有平铺并缩进样式；nested 按 level 组织为真正的嵌套列表。
 - getHref: (item: TableOfContentsItem) => string | undefined. 返回自定义链接时由浏览器原生导航，不执行内置滚动；返回 undefined 时仍按默认页内滚动。
-- fallbackActiveId: string. 没有标题越过高亮阈值时优先选中的可用目标 ID；缺省选择首项。
+- fallbackActiveId: string. 没有标题越过高亮阈值时优先选中的可用目标 ID；同一位置有多个标题时也优先匹配此 ID。未指定时初始选择首项。
 - highlightLastAtEnd: boolean (default: false). 可滚动容器滚到末尾时高亮最后一个有效目标。
 - collapseBelow: number. 在该视口宽度（CSS px）及以下使用原生可折叠目录；较宽时保持展开。正常激活链接时收起，修饰点击不收起。
 - observe: boolean (default: true). 自动刷新 DOM 增删、文本及相关属性变化；关闭后通过 ref.refresh() 重新采集。

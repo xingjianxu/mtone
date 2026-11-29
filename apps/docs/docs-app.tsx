@@ -142,9 +142,31 @@ function DocDemo({ item, level, owner }: { item: DocSection; level: number; owne
       <div className={item.playground ? "component-demo-stage example-stage component-demo-stage--playground" : "component-demo-stage example-stage"}><item.Demo /></div>
       {item.source && <DemoSource code={item.source} />}
     </div>}
-    {item.children?.map((child) => <DocDemo key={child.id} item={child} level={level + 1} owner={owner} />)}
+    {item.children && <DocDemos items={item.children} level={level + 1} owner={owner} />}
   </section>;
 }
+function isCompactDemo(item: DocSection | undefined) {
+  return item?.compact && item.Demo && !item.playground && !item.children?.length;
+}
+
+function DocDemos({ items, level, owner }: { items: readonly DocSection[]; level: number; owner: string }) {
+  const rows: React.ReactNode[] = [];
+  for (let index = 0; index < items.length; index++) {
+    const item = items[index];
+    const next = items[index + 1];
+    if (next && isCompactDemo(item) && isCompactDemo(next)) {
+      rows.push(<div className="component-doc-pair" key={item.id}>
+        <DocDemo item={item} level={level} owner={owner} />
+        <DocDemo item={next} level={level} owner={owner} />
+      </div>);
+      index++;
+    } else {
+      rows.push(<DocDemo key={item.id} item={item} level={level} owner={owner} />);
+    }
+  }
+  return <>{rows}</>;
+}
+
 export const docSections = withPlaygrounds({
   ...inlineDocSections,
   ...secondaryDocSections,
@@ -211,7 +233,7 @@ function ComponentPage({ doc, section }: { doc: ComponentDoc; section?: string }
           }}
         />
       </aside>
-      {sections.map((item) => <DocDemo key={item.id} item={item} level={2} owner={doc.name} />)}
+      <DocDemos items={sections} level={2} owner={doc.name} />
       <section id="props" tabIndex={-1}>
         <h2>API</h2>
         <div className="props-scroll">

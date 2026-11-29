@@ -1125,7 +1125,7 @@ export default function Demo() {
     {
       "name": "fallbackActiveId",
       "type": "string",
-      "description": "没有标题越过高亮阈值时优先选中的可用目标 ID；缺省选择首项。"
+      "description": "没有标题越过高亮阈值时优先选中的可用目标 ID；同一位置有多个标题时也优先匹配此 ID。未指定时初始选择首项。"
     },
     {
       "name": "highlightLastAtEnd",

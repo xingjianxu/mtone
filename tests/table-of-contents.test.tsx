@@ -324,3 +324,24 @@ test("uses a measured cutoff, route fallback, and the last entry at the bottom w
   fireEvent.scroll(window);
   await waitFor(() => expect(screen.getByRole("link", { name: "Final heading" })).toHaveAttribute("aria-current", "location"));
 });
+
+test("prefers the requested heading when two headings share the active row", async () => {
+  let y = 0;
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+    function (this: HTMLElement) {
+      return { top: (this.id === "next" ? 150 : 0) - y } as DOMRect;
+    },
+  );
+  render(
+    <>
+      <h2 id="left">Left</h2>
+      <h2 id="right">Right</h2>
+      <h2 id="next">Next row</h2>
+      <TableOfContents offset={10} fallbackActiveId="left" />
+    </>,
+  );
+  expect(screen.getByRole("link", { name: "Left" })).toHaveAttribute("aria-current", "location");
+  y = 160;
+  fireEvent.scroll(window);
+  await waitFor(() => expect(screen.getByRole("link", { name: "Next row" })).toHaveAttribute("aria-current", "location"));
+});
