@@ -1,5 +1,6 @@
 import * as React from "react";
-import { Search, X, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { Search, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { ClearMark } from "./clear-mark";
 import { useFieldsetDisabled } from "./fieldset-context";
 import { useMtone } from "./basic";
 import { InputNumber } from "./input-number";
@@ -148,7 +149,7 @@ export const InputRoot = React.forwardRef<HTMLInputElement, InputProps>(
             onMouseDown={(event) => event.preventDefault()}
             onClick={clear}
           >
-            <X size={13} />
+            <ClearMark />
           </button>
         )}
         {suffix != null && <span className="mt-input-suffix">{suffix}</span>}

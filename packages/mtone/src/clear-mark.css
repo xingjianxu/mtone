@@ -1,0 +1,22 @@
+.mt-clear-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--mt-muted, #787774) 72%, #393838);
+  color: #fff;
+  pointer-events: none;
+}
+.mt-clear-mark > svg {
+  width: 8px;
+  height: 8px;
+}
+@media (forced-colors: active) {
+  .mt-clear-mark {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+    color: Canvas;
+  }
+}

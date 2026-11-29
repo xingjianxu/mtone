@@ -1259,7 +1259,7 @@ export default function Demo() {
 - value / defaultValue: string | number | readonly string[]. 原生受控值或初始值；不要在生命周期内切换受控模式。
 - onChange: React.ChangeEventHandler<HTMLInputElement>. 接收原生输入事件，清除按钮也触发值为空的 change。
 - prefix / suffix: ReactNode. 输入框内前后缀；切换内容不会重建输入节点。
-- allowClear / onClear / clearLabel: boolean / () => void / string. 显示清除按钮、清除通知与按钮可访问名称；禁用或只读时不显示。
+- allowClear / onClear / clearLabel: boolean / () => void / string. 显示清除按钮、清除通知与按钮可访问名称；禁用或只读时不显示。默认清除图标为灰底白叉，与其他表单组件一致。
 - controlSize: 'sm' | 'md' | 'lg' (default: md). 视觉尺寸。原生数字 size 属性仍保持原义。
 - variant: 'outlined' | 'filled' | 'borderless' | 'underlined' (default: outlined). 外观变体。
 - status: 'error' | 'warning'. 校验状态；错误会设置 aria-invalid。

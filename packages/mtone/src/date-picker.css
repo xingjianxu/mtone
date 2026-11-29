@@ -84,14 +84,14 @@
   display: none;
 }
 .mt-date-action:is(:hover, :focus-visible) .mt-date-clear-icon {
-  display: block;
+  display: inline-grid;
 }
 @media (hover: none) {
   .mt-date-action .mt-date-calendar-icon {
     display: none;
   }
   .mt-date-action .mt-date-clear-icon {
-    display: block;
+    display: inline-grid;
   }
 }
 .mt-date-action:focus-visible,

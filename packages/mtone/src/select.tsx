@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { Check, ChevronDown, X } from "lucide-react";
+import { ClearMark } from "./clear-mark";
 import { Select as BSelect } from "@base-ui/react/select";
 import { Combobox } from "@base-ui/react/combobox";
 import { Button, MtoneScope, cn, useMtone } from "./basic";
@@ -181,7 +182,7 @@ function ClearSelection({ locale, focus, clear, className = "mt-select-clear" }:
       aria-label={locale === "zh" ? "清除选择" : "Clear selection"}
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => { focus(); clear(); }}>
-      <X size={14} aria-hidden="true" />
+      <ClearMark />
     </button>
   );
 }
@@ -372,7 +373,7 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
           {clearable && !disabled && selection.value !== null && (
             <Combobox.Clear className="mt-select-clear" tabIndex={popup.open ? -1 : 0}
               aria-label={locale === "zh" ? "清除选择" : "Clear selection"}>
-              <X size={14} aria-hidden="true" />
+              <ClearMark />
             </Combobox.Clear>
           )}
         </span>
@@ -672,7 +673,7 @@ function SelectMultiple({ mode, options, clearable, emptyContent, renderOption, 
           {clearable && !disabled && locked.length < selection.value.length && (
             <Combobox.Clear className="mt-select-clear" tabIndex={popup.open ? -1 : 0}
               aria-label={locale === "zh" ? "清除选择" : "Clear selection"}>
-              <X size={14} aria-hidden="true" />
+              <ClearMark />
             </Combobox.Clear>
           )}
           <Combobox.Trigger className="mt-combobox-trigger" aria-label={locale === "zh" ? "展开选项" : "Show options"}>

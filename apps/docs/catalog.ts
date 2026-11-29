@@ -2644,7 +2644,7 @@ export default function Demo() {
     {
       "name": "allowClear / onClear / clearLabel",
       "type": "boolean / () => void / string",
-      "description": "显示清除按钮、清除通知与按钮可访问名称；禁用或只读时不显示。"
+      "description": "显示清除按钮、清除通知与按钮可访问名称；禁用或只读时不显示。默认清除图标为灰底白叉，与其他表单组件一致。"
     },
     {
       "name": "controlSize",
