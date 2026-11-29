@@ -275,6 +275,17 @@ const blockFloatingProps = {
   placement: "top-start" as const,
   middleware: blockFloatingMiddleware,
 };
+// Media forms must stay reachable even when neither side of the block has
+// enough space. Prefer the space below in that case, then shift into view;
+// otherwise focusing a clipped control can scroll the anchor out of view.
+const mediaFloatingProps = {
+  placement: "bottom-start" as const,
+  middleware: [
+    offset(8),
+    flip({ padding: 8, fallbackStrategy: "initialPlacement" }),
+    shift({ padding: 8, crossAxis: true }),
+  ],
+};
 const blockFloatingElement = { style: { zIndex: 40 } };
 const noFocusTrap = { disabled: true };
 
@@ -751,7 +762,7 @@ export function EditorControls({
       {image && (
         <BlockPopover
           blockId={image.anchor}
-          useFloatingOptions={{ ...blockFloatingProps, open: true }}
+          useFloatingOptions={{ ...mediaFloatingProps, open: true }}
           useDismissProps={{ enabled: false }}
           focusManagerProps={noFocusTrap}
           elementProps={blockFloatingElement}
@@ -774,7 +785,7 @@ export function EditorControls({
       {media && (
         <BlockPopover
           blockId={media.anchor}
-          useFloatingOptions={{ ...blockFloatingProps, open: true }}
+          useFloatingOptions={{ ...mediaFloatingProps, open: true }}
           useDismissProps={{ enabled: false }}
           focusManagerProps={noFocusTrap}
           elementProps={blockFloatingElement}

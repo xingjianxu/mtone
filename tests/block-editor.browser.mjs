@@ -907,17 +907,30 @@ try {
   // over the tall, actively edited fill-height demo and its selection/scroll.
   await page.goto("about:blank");
   await page.emulateMedia({ reducedMotion: "reduce" });
+  const uploadViewport = page.viewportSize();
+  await page.setViewportSize({ width: 1280, height: 420 });
   await page.goto(base + "#/components/BlockEditor?section=upload");
+  await expect(page.locator("#upload")).toBeFocused();
   const uploadBody = page.getByRole("textbox", { name: "上传示例正文" });
   const uploadEditor = page
     .locator(".mt-block-editor")
     .filter({ has: uploadBody });
   await uploadBody.press("End");
-  await uploadBody.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
   await uploadBody.press("Enter");
+  // The new block sits in the middle of a short viewport: neither side has
+  // room for the entire attachment form without shifting the popup.
+  await uploadBody.evaluate(() => {
+    const block = window.getSelection()?.anchorNode?.parentElement?.closest(".bn-block-outer");
+    if (!block) throw new Error("Missing attachment insertion block");
+    block.scrollIntoView({ block: "center", behavior: "instant" });
+  });
   await uploadBody.press("/");
-  await page.getByRole("option", { name: "附件", exact: true }).click();
+  await page.keyboard.insertText("附件");
+  await expect(page.getByRole("option", { name: "附件", exact: true })).toBeVisible();
+  await uploadBody.press("Enter");
   const fileSettings = uploadEditor.getByRole("group", { name: "附件设置" });
+  await expect(fileSettings.getByRole("tabpanel", { name: "上传", exact: true })).toBeVisible();
+  await expect(fileSettings).toBeInViewport({ ratio: 0.99 });
   await fileSettings.getByRole("tab", { name: "嵌入链接" }).click();
   const embedPanel = fileSettings.getByRole("tabpanel", { name: "嵌入链接", exact: true });
   await expect(embedPanel.getByRole("textbox", { name: "附件地址" })).toBeVisible();
@@ -948,6 +961,9 @@ try {
         form: form?.getBoundingClientRect().toJSON(),
         tabs: Array.from(form?.querySelectorAll('[role="tab"], [role="tabpanel"]') ?? [], (node) => ({
           role: node.getAttribute("role"),
+          id: node.id,
+          controls: node.getAttribute("aria-controls"),
+          visibility: getComputedStyle(node).visibility,
           label: node.getAttribute("aria-labelledby") ?? node.textContent?.trim().slice(0, 50),
           selected: node.getAttribute("aria-selected"),
           hidden: node.hidden,
@@ -975,6 +991,7 @@ try {
     base + "block-editor-media/release-notes.txt",
   );
   await fileSettings.waitFor({ state: "hidden" });
+  await page.setViewportSize(uploadViewport);
   await page.emulateMedia({ reducedMotion: "no-preference" });
 
   // Feed actual File items through the browser's native clipboard/drop handlers.
