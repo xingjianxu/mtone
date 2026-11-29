@@ -908,6 +908,10 @@ export const dataPlaygrounds = {
     "Calendar",
     {
       mode: c("视图", "month", ["month", "year"]),
+      animation: c("翻页动效", "sweep", [
+        ["sweep", "时间扫页"],
+        ["none", "关闭"],
+      ]),
       fullscreen: f("全屏样式", false),
       showWeek: f("周数"),
       limitRange: f("限制本月范围", false, true),

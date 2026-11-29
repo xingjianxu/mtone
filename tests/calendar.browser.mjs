@@ -16,13 +16,30 @@ try {
     ["firefox", firefox],
     ["webkit", webkit],
   ]) {
+    if (process.env.BROWSER && process.env.BROWSER !== name) continue;
     let browser, page;
     try {
-      browser = await engine.launch({ headless: true });
+      browser = await engine.launch({
+        headless: true,
+        executablePath:
+          name === "chromium" ? process.env.CHROMIUM_PATH : undefined,
+      });
       page = await browser.newPage({ viewport: { width: 1024, height: 900 } });
       page.setDefaultTimeout(10000);
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
+      await page.addInitScript(() => {
+        window.calendarSweeps = [];
+        const animate = Element.prototype.animate;
+        Element.prototype.animate = function (keyframes, options) {
+          const active = this.getAnimations().length;
+          const animation = animate.call(this, keyframes, options);
+          if (this.matches(".mt-calendar-body > tbody"))
+            window.calendarSweeps.push({ keyframes, options, active });
+          return animation;
+        };
+      });
+      const readSweeps = () => page.evaluate(() => window.calendarSweeps);
       await page.goto("http://127.0.0.1:5199/tests/fixtures/calendar.html");
       const basic = page.getByTestId("basic");
       const day = (container, date) =>
@@ -40,8 +57,19 @@ try {
       await expect(page.getByTestId("value")).toHaveText("2024-02-28");
       await day(basic, "2024-02-29").press("Enter");
       await expect(page.getByTestId("value")).toHaveText("2024-02-29");
+      expect(await readSweeps()).toHaveLength(0);
       await day(basic, "2024-02-29").press("PageDown");
       await expect(day(basic, "2024-03-29")).toBeFocused();
+      expect(await readSweeps()).toMatchObject([
+        {
+          keyframes: [
+            { clipPath: "inset(0 0 0 100%)" },
+            { clipPath: "inset(0 0 0 0)" },
+          ],
+          options: { duration: 180 },
+          active: 0,
+        },
+      ]);
       await day(basic, "2024-03-29").press("Space");
       await expect(page.getByTestId("value")).toHaveText("2024-03-29");
       // The header is mtone Select, not the browser's native dropdown.
@@ -50,14 +78,45 @@ try {
       await expect(page.getByRole("listbox")).toBeVisible();
       await page.getByRole("option", { name: "Feb", exact: true }).click();
       await expect(day(basic, "2024-02-29")).toBeVisible();
+      expect((await readSweeps()).at(-1)?.keyframes[0].clipPath).toBe(
+        "inset(0 100% 0 0)",
+      );
+      expect(await readSweeps()).toHaveLength(2);
       await basic.getByRole("button", { name: "Year", exact: true }).click();
       await expect(basic.getByRole("gridcell")).toHaveCount(12);
+      expect(await readSweeps()).toHaveLength(2);
       await basic
         .getByRole("button", { name: "Next year", exact: true })
         .click();
       await expect(page.getByTestId("value")).toHaveText("2025-02-28");
       await basic.getByRole("button", { name: "Month", exact: true }).click();
       await expect(basic.getByRole("gridcell")).toHaveCount(42);
+      expect(await readSweeps()).toHaveLength(3);
+      const nextMonth = basic.getByRole("button", {
+        name: "Next month",
+        exact: true,
+      });
+      const header = basic.locator(".mt-calendar-header");
+      const headerBox = await header.boundingBox();
+      await nextMonth.evaluate(async (button) => {
+        for (let i = 0; i < 3; i++) {
+          button.click();
+          await new Promise(requestAnimationFrame);
+        }
+      });
+      await expect(basic.getByRole("grid")).toHaveAccessibleName("May 2025");
+      expect(await header.boundingBox()).toEqual(headerBox);
+      expect((await readSweeps()).slice(3)).toMatchObject(
+        Array.from({ length: 3 }, () => ({ active: 0 })),
+      );
+      const noAnimation = page.getByTestId("no-animation");
+      await noAnimation
+        .getByRole("button", { name: "Next month", exact: true })
+        .click();
+      await expect(noAnimation.getByRole("grid")).toHaveAccessibleName(
+        "Mar 2024",
+      );
+      expect(await readSweeps()).toHaveLength(6);
       const card = page.getByTestId("card");
       await expect(day(card, "2024-02-09")).toBeDisabled();
       await expect(day(card, "2024-02-16")).toBeDisabled();

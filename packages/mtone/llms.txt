@@ -730,11 +730,12 @@ export default function Demo() {
 
 ### Calendar
 
-- [Calendar](https://xingjianxu.github.io/mtone/#/components/Calendar): 月历与年度概览视图，支持完整面板与紧凑卡片模式、日期范围限制及自定义单元格。
+- [Calendar](https://xingjianxu.github.io/mtone/#/components/Calendar): 月历与年度概览视图，支持时间扫页、紧凑卡片模式、日期范围限制及自定义单元格。
 - Import: Calendar from @bixlab/mtone
 - value / defaultValue: string (default: 当天). 受控日期 / 非受控初始日期；严格 YYYY-MM-DD，年份 0001–9999（不支持 0000）。
 - onChange / onValueChange: (date: string) => void. 日期确实变化时触发；两者都提供时都会调用。onValueChange 提供本库惯用命名。
 - mode / defaultMode: "month" | "year" (default: month). 受控面板模式 / 非受控初始面板模式。
+- animation: "sweep" | "none" (default: sweep). 切换显示月份或年份时，仅网格沿时间方向揭开。设为 none 可立即切换；视图粒度切换和同一范围内的日期选择不触发。
 - onPanelChange: (date: string, mode: CalendarMode) => void. 头部导航、跨面板选择或模式切换时触发；键盘仅移动焦点不触发选择。
 - onSelect: (date: string, info: { source: "date" | "month" | "year" | "customize" }) => void. 选择事件及触发来源。
 - validRange: readonly [string, string]. 包含首尾日期的可选范围。

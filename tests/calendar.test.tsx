@@ -232,3 +232,60 @@ test("does not reclaim grid focus after intentional blur to body", () => {
   rerender(<Calendar value="2024-05-15" />);
   expect(document.body).toHaveFocus();
 });
+
+test("sweeps only between time ranges and replaces in-progress motion", () => {
+  const cancel = vi.fn();
+  const animate = vi.fn(() => ({ cancel }));
+  const original = Object.getOwnPropertyDescriptor(
+    HTMLElement.prototype,
+    "animate",
+  );
+  Object.defineProperty(HTMLElement.prototype, "animate", {
+    value: animate,
+    configurable: true,
+  });
+  try {
+    const change = vi.fn();
+    const { rerender } = render(
+      <Calendar defaultValue="2024-02-15" locale="en" onChange={change} />,
+    );
+    expect(animate).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "2024-02-16" }));
+    expect(animate).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+    expect(animate).toHaveBeenNthCalledWith(
+      1,
+      [{ clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0)" }],
+      expect.objectContaining({ duration: 180 }),
+    );
+    expect(animate.mock.contexts[0]).toBe(
+      screen.getByRole("grid").querySelector("tbody"),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Previous month" }));
+    expect(cancel).toHaveBeenCalledTimes(1);
+    expect(animate).toHaveBeenNthCalledWith(
+      2,
+      [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+      expect.objectContaining({ duration: 180 }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Year", exact: true }));
+    expect(animate).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByRole("button", { name: "Next year" }));
+    expect(animate).toHaveBeenCalledTimes(3);
+    rerender(
+      <Calendar
+        defaultValue="2024-02-15"
+        locale="en"
+        animation="none"
+        onChange={change}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Next year" }));
+    expect(animate).toHaveBeenCalledTimes(3);
+    expect(change).toHaveBeenLastCalledWith("2026-02-16");
+  } finally {
+    if (original)
+      Object.defineProperty(HTMLElement.prototype, "animate", original);
+    else delete (HTMLElement.prototype as Partial<HTMLElement>).animate;
+  }
+});

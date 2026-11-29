@@ -35,6 +35,8 @@ export interface CalendarProps extends Omit<
   onValueChange?: (value: string) => void;
   mode?: CalendarMode;
   defaultMode?: CalendarMode;
+  /** Reveal the date grid when navigating, or switch ranges immediately. */
+  animation?: "sweep" | "none";
   onPanelChange?: (value: string, mode: CalendarMode) => void;
   onSelect?: (value: string, info: CalendarSelectInfo) => void;
   validRange?: readonly [string, string];
@@ -57,6 +59,7 @@ export function Calendar({
   onValueChange,
   mode,
   defaultMode = "month",
+  animation = "sweep",
   onPanelChange,
   onSelect,
   validRange,
@@ -127,6 +130,32 @@ export function Calendar({
       pending.current = false;
     }
   }, [focus, view, type, disabledDate, disabled]);
+  const body = React.useRef<HTMLTableSectionElement>(null);
+  const panel = view.slice(0, type === "month" ? 7 : 4);
+  const previousPanel = React.useRef({ type, panel });
+  React.useLayoutEffect(() => {
+    const previous = previousPanel.current;
+    previousPanel.current = { type, panel };
+    const grid = body.current;
+    if (
+      animation !== "sweep" ||
+      previous.type !== type ||
+      previous.panel === panel ||
+      typeof grid?.animate !== "function" ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+
+    // Animate only the painted rows, without duplicating grid cells or moving
+    // the header. Cleanup cancels the current sweep before a newer one starts.
+    const edge =
+      panel > previous.panel ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
+    const sweep = grid.animate(
+      [{ clipPath: edge }, { clipPath: "inset(0 0 0 0)" }],
+      { duration: 180, easing: "cubic-bezier(0.2, 0.65, 0.35, 1)" },
+    );
+    return () => sweep.cancel();
+  }, [animation, panel, type]);
   const date = parseCalendarDate(view)!;
   const year = date.getUTCFullYear();
   const month = date.getUTCMonth();
@@ -507,7 +536,7 @@ export function Calendar({
             </tr>
           )}
         </thead>
-        <tbody>
+        <tbody ref={body}>
           {Array.from({ length: values.length / columns }, (_, row) => (
             <tr key={row}>
               {showWeek && type === "month" && (

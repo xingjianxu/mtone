@@ -1721,7 +1721,7 @@ export default function Demo() {
 },
 {
   "name": "Calendar",
-  "description": "月历与年度概览视图，支持完整面板与紧凑卡片模式、日期范围限制及自定义单元格。",
+  "description": "月历与年度概览视图，支持时间扫页、紧凑卡片模式、日期范围限制及自定义单元格。",
   "importNames": [
     "Calendar"
   ],
@@ -1743,6 +1743,12 @@ export default function Demo() {
       "type": "\"month\" | \"year\"",
       "description": "受控面板模式 / 非受控初始面板模式。",
       "default": "month"
+    },
+    {
+      "name": "animation",
+      "type": "\"sweep\" | \"none\"",
+      "description": "切换显示月份或年份时，仅网格沿时间方向揭开。设为 none 可立即切换；视图粒度切换和同一范围内的日期选择不触发。",
+      "default": "sweep"
     },
     {
       "name": "onPanelChange",

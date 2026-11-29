@@ -34,6 +34,13 @@ function Fixture() {
             disabledDate={(date) => date === "2024-02-16"}
           />
         </section>
+        <section data-testid="no-animation">
+          <Calendar
+            animation="none"
+            fullscreen={false}
+            defaultValue="2024-02-15"
+          />
+        </section>
         <section data-testid="controlled">
           <Calendar fullscreen={false} value="2024-02-15" />
         </section>
