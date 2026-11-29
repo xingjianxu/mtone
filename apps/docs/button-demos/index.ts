@@ -1,10 +1,18 @@
 import type { DocSection } from "../doc-section";
+import VariantsDemo from "./button-variants";
+import variantsSource from "./button-variants.tsx?raw";
 import IconOnlyDemo from "./icon-only";
 import iconOnlySource from "./icon-only.tsx?raw";
 import ToggleDemo from "./button-toggle";
 import toggleSource from "./button-toggle.tsx?raw";
 
 export const buttonDocSections = [
+  {
+    id: "button-variants",
+    title: "按钮变体",
+    Demo: VariantsDemo,
+    source: variantsSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
+  },
   {
     id: "icon-only",
     title: "纯图标按钮",
