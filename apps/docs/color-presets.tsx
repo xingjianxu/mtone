@@ -14,6 +14,7 @@ const presetLabels: Record<MtoneAccent, string> = {
   purple: "紫色",
   teal: "青色",
   coral: "珊瑚色",
+  magenta: "洋红色",
 };
 
 const accentDotStyle = {
@@ -57,12 +58,12 @@ export function ColorPresets() {
       <div className="eyebrow">THEME COLOR PRESETS</div>
       <h1 id={colorPresetsHeading} tabIndex={-1}>颜色预设</h1>
       <p className="lead">
-        面向 Tabs 指示线、装饰点缀等需要直接选色的场景。组件状态色请查看「主题与样式」中的语义颜色。
+        面向 Button 配色、Tabs 指示线、装饰点缀等需要直接选色的场景。组件状态色请查看「主题与样式」中的语义颜色。
       </p>
 
       <section aria-labelledby="accent-palette-heading">
         <h2 id="accent-palette-heading">共享色板</h2>
-        <p>内置 8 种低饱和强调色，在浅色与深色模式下会自动切换对应的明度。</p>
+        <p>内置 9 种强调色，在浅色与深色模式下会自动切换对应的明度。</p>
         <ul className="accent-palette" role="list" aria-label="共享颜色预设">
           {Object.entries(presetLabels).map(([name, label]) => {
             const token = `--mt-accent-${name}`;

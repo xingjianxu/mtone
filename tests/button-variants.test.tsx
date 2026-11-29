@@ -71,3 +71,12 @@ it("keeps shape and tone independent without exposing the removed Button API", (
   expect(neutral).toHaveClass("mt-btn-solid");
   expect(neutral).toHaveAttribute("data-tone", "neutral");
 });
+
+it("applies a shared color without replacing the semantic tone or shape", () => {
+  render(<Button variant="outline" tone="accent" color="magenta">Preview</Button>);
+  const button = screen.getByRole("button", { name: "Preview" });
+  expect(button).toHaveAttribute("data-color", "magenta");
+  expect(button).toHaveAttribute("data-tone", "accent");
+  expect(button).not.toHaveAttribute("color");
+  expect(button).toHaveClass("mt-btn-outline");
+});
