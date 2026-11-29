@@ -128,3 +128,21 @@
   outline: 1px solid var(--mt-focus, #93b4dc);
   outline-offset: -1px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mt-toast-stack { --_mt-toast-enter-y: -8px; }
+  .mt-toast-stack[data-position^="bottom"] { --_mt-toast-enter-y: 8px; }
+  .mt-toast-stack[data-position="center"] { --_mt-toast-enter-y: 0px; }
+  .mt-toast {
+    translate: 0 0;
+    transition: opacity var(--mt-motion-fade-duration, 120ms) ease-out;
+  }
+  .mt-toast:not([data-ending-style]) {
+    transition: opacity var(--mt-motion-fade-duration, 120ms) ease-out, translate 180ms ease-out;
+  }
+  .mt-toast[data-starting-style] {
+    opacity: 0;
+    translate: 0 var(--_mt-toast-enter-y);
+  }
+  .mt-toast[data-ending-style] { opacity: 0; }
+}

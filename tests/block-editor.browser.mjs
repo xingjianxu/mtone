@@ -1042,6 +1042,11 @@ try {
   await mentionBody.pressSequentially("@lin");
   const people = page.getByRole("listbox", { name: "提及对象" });
   await expect(people.getByRole("option", { name: /林晓/ })).toBeVisible();
+  const suggestionFloat = page.locator(".mt-block-editor-suggestion-float").filter({ has: people });
+  await expect(suggestionFloat).toHaveCSS("transition-duration", "0.12s");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(suggestionFloat).toHaveCSS("transition-duration", "0s");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(people.getByRole("option", { name: /周然/ })).toHaveCount(0);
   await mentionBody.press("ArrowDown");
   await mentionBody.press("Enter");

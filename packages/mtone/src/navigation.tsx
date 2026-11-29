@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Collapsible } from "@base-ui/react/collapsible";
 import {
   ChevronRight,
   ChevronDown,
@@ -354,7 +355,8 @@ export function NavSubmenu({
   );
 
   return (
-    <div
+    <Collapsible.Root
+      open={!collapsed && inlineOpen}
       className="mt-nav-submenu"
       onFocusCapture={() => { focusedInside.current = true; }}
       onBlurCapture={(event) => {
@@ -406,12 +408,12 @@ export function NavSubmenu({
       ) : (
         <>
           {trigger}
-          <div id={panelId} className="mt-nav-submenu-children" hidden={!inlineOpen}>
-            {children}
-          </div>
+          <Collapsible.Panel id={panelId} keepMounted inert={!inlineOpen} aria-hidden={!inlineOpen || undefined} className="mt-motion-disclosure mt-nav-submenu-panel">
+            <div className="mt-nav-submenu-children">{children}</div>
+          </Collapsible.Panel>
         </>
       )}
-    </div>
+    </Collapsible.Root>
   );
 }
 

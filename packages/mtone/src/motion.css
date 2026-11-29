@@ -1,0 +1,51 @@
+/* Animate the painted surface, never its positioning wrapper. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    .mt-modal, .mt-backdrop:not(.mt-drawer-backdrop),
+    .mt-image-preview, .mt-image-backdrop,
+    .mt-floating-popup:not(.mt-popover-unstyled),
+    .mt-nav-submenu-popup, .mt-hover-card, .mt-popconfirm,
+    .mt-select-popup, .mt-auto-complete-popup, .mt-tree-select-popup, .mt-cascader-popup
+  ) {
+    transition: opacity var(--mt-motion-fade-duration, 120ms) ease-out;
+  }
+  :is(
+    .mt-modal, .mt-backdrop:not(.mt-drawer-backdrop),
+    .mt-image-preview, .mt-image-backdrop,
+    .mt-floating-popup:not(.mt-popover-unstyled),
+    .mt-nav-submenu-popup, .mt-hover-card, .mt-popconfirm,
+    .mt-select-popup, .mt-auto-complete-popup, .mt-tree-select-popup, .mt-cascader-popup
+  ):is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+
+  .mt-motion-disclosure {
+    transition: height 160ms ease-out;
+  }
+  .mt-nav-submenu-chevron {
+    transition: transform var(--mt-motion-fade-duration, 120ms) ease-out;
+  }
+  .mt-nav-item, .mt-nav-item-row {
+    transition: background-color var(--mt-motion-fade-duration, 120ms) ease-out;
+  }
+  .mt-nav-item:not(.mt-nav-submenu-trigger)::before {
+    transition: opacity var(--mt-motion-fade-duration, 120ms) ease-out;
+  }
+}
+.mt-motion-disclosure {
+  height: var(--collapsible-panel-height, auto);
+  overflow: clip;
+}
+.mt-motion-disclosure[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mt-motion-disclosure:is([data-starting-style], [data-ending-style]) {
+    height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-motion-disclosure {
+    height: auto;
+  }
+}

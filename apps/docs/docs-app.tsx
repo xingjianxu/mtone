@@ -347,6 +347,10 @@ function Theme() {
       </section>
       <ThemePlayground />
       <section>
+        <h2>动效与减少动态效果</h2>
+        <p>侧栏选中高亮和弹层原地淡入淡出，Toast 入场轻移而退场只淡出。子菜单和 AI 面板按内容高度展开或收起；不支持内容高度插值的浏览器中，原生 AI 证据面板直接切换。系统开启「减少动态效果」时跳过这些视觉过渡，不改变键盘操作或焦点。</p>
+      </section>
+      <section>
         <h2>同页混用明暗区域</h2>
         <p>使用 <code>MtoneScope</code> 为页面中的局部区域指定独立的明暗模式或预设。</p>
         <div className="theme-samples">

@@ -1205,7 +1205,7 @@ export function Drawer({
       {trigger && <BDrawer.Trigger render={trigger} />}
       <BDrawer.Portal>
         <MtoneScope>
-          <BDrawer.Backdrop className="mt-backdrop" />
+          <BDrawer.Backdrop className="mt-backdrop mt-drawer-backdrop" />
           <BDrawer.Viewport className="mt-drawer-viewport" data-placement={placement}>
             <BDrawer.Popup className={cn("mt-drawer", className)}>
               <BDrawer.Content>

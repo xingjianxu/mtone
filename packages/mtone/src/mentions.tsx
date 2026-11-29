@@ -1,5 +1,6 @@
 import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
+import { useMotionPresence } from "./motion-presence";
 import { createPortal } from "react-dom";
 import { X, LoaderCircle } from "lucide-react";
 import { cn, MtoneScope, useMtone } from "./basic";
@@ -385,10 +386,14 @@ export const MentionInput = React.forwardRef<MentionInputRef, MentionInputProps>
         }
       });
     }
-    const popup = open ? (
+    const popupPresent = useMotionPresence(open);
+    const popup = popupPresent ? (
       <MtoneScope
         ref={popupRef}
         className={cn("mt-mentions-popup", classNames?.popup)}
+        data-motion-exit={open ? undefined : ""}
+        inert={!open}
+        aria-hidden={!open || undefined}
         style={{
           ...styles?.popup,
           position: "fixed",

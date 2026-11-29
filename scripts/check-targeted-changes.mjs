@@ -48,6 +48,13 @@ const aliases = {
   "floating-owner": ["hover-card-portals", "dropdown", "menu", "select-layout"],
   "form-store": ["form"],
   input: ["auto-complete", "field-focus", "control-height"],
+  motion: [
+    "component-motion", "navigation", "nav-submenu", "interactive", "menu",
+    "menubar", "dropdown", "modal-layout", "select", "select-layout",
+    "hover-card", "image", "avatar-popconfirm", "date-picker", "tree-select",
+    "cascader", "auto-complete",
+  ],
+  "motion-presence": ["component-motion", "mentions", "loading-overlay"],
   interactive: [
     "menu",
     "menubar",

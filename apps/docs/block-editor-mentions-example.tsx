@@ -136,6 +136,11 @@ export default function BlockEditorMentionsExample() {
         renderExtensions={(editor) => (
           <SuggestionMenuController
             triggerCharacter="@"
+            floatingUIOptions={{
+              elementProps: { className: "mt-block-editor-suggestion-float" },
+              useTransitionStylesProps: { duration: 120 },
+              useTransitionStatusProps: { duration: 120 },
+            }}
             getItems={searchPeople}
             suggestionMenuComponent={PeopleList}
             onItemClick={({ id, label }) => {

@@ -83,7 +83,7 @@ const componentReferences: (Omit<ComponentDoc, "category"> & { name: DocumentedC
   {
     name: "BlockEditor",
     packageName: "@bixlab/mtone-blockeditor",
-    description: "基于 BlockNote 的富文本块编辑器（独立可选包 @bixlab/mtone-blockeditor），集成 mtone 工具栏、菜单与主题。",
+    description: "基于 BlockNote 的富文本块编辑器（独立可选包 @bixlab/mtone-blockeditor），集成 mtone 工具栏、菜单与主题。内置斜杠菜单与文档中的原生 @ 提及示例采用短淡入淡出，列表结果即时更新。",
     importNames: ["BlockEditor", "getBlockEditorStats"],
     code: `import { BlockEditor, getBlockEditorStats, type BlockEditorBlock } from "@bixlab/mtone-blockeditor";
 import "@bixlab/mtone/styles.css";
@@ -213,7 +213,7 @@ export default function Demo() {
 },
 {
   "name": "TreeSelect",
-  "description": "在紧凑下拉框中选择树形数据，支持单选、多选级联勾选、关键词搜索与异步展开子节点。",
+  "description": "在紧凑下拉框中选择树形数据，支持单选、多选级联勾选、关键词搜索与异步展开子节点。整个弹出层淡入淡出，不逐项播放动画。",
   "importNames": [
     "TreeSelect"
   ],
@@ -449,7 +449,7 @@ export default function Demo() {
 },
 {
   "name": "LoadingOverlay",
-  "description": "覆盖在局部内容区域之上的加载遮罩，支持透明度、背景模糊、圆角与自定义加载指示器。",
+  "description": "覆盖在局部内容区域之上的加载遮罩，支持透明度、背景模糊、圆角与自定义加载指示器。仅视觉延迟约 120ms 后淡入，短加载不会闪屏；关闭时立即恢复交互。",
   "importNames": [
     "LoadingOverlay"
   ],
@@ -561,7 +561,7 @@ export default function Demo() {
   },
   {
     name: "HoverCard",
-    description: "悬停或键盘聚焦触发元素时展示的富内容预览卡片。",
+    description: "悬停或键盘聚焦触发元素时展示的富内容预览卡片。预览浮层淡入淡出。",
     importNames: ["HoverCard", "Button"],
     code: '<HoverCard trigger={<Button>作者</Button>} title="mtone" withArrow content="简约紧凑的 React 组件库" />',
     props: [
@@ -585,7 +585,7 @@ export default function Demo() {
   {
     name: "Cascader",
     description:
-      "多级路径选择器，支持单选、多选父子联动、关键词搜索、异步加载与独立面板。",
+      "多级路径选择器，支持单选、多选父子联动、关键词搜索、异步加载与独立面板。整个弹出层淡入淡出，不延迟各级选项切换。",
     importNames: ["Cascader"],
     code: '<Cascader aria-label="地区" options={[{value:"zhejiang",label:"浙江",children:[{value:"hangzhou",label:"杭州"}]}]} searchable allowClear onValueChange={(path) => console.log(path)} />',
     props: [
@@ -959,7 +959,7 @@ export default function Demo() {
 },
 {
   "name": "AutoComplete",
-  "description": "允许自由输入的自动补全输入框，支持分组建议、自定义过滤与远程联想。",
+  "description": "允许自由输入的自动补全输入框，支持分组建议、自定义过滤与远程联想。建议浮层淡入淡出，输入和高亮即时更新。",
   "importNames": [
     "AutoComplete"
   ],
@@ -1220,7 +1220,7 @@ export default function Demo() {
 },
 {
   "name": "Image",
-  "description": "支持加载占位、失败回退图与模态大图灯箱预览的图片组件。",
+  "description": "支持加载占位、失败回退图与模态大图灯箱预览的图片组件。预览和遮罩淡入淡出。",
   "importNames": [
     "Image"
   ],
@@ -1538,7 +1538,7 @@ export default function Demo() {
 },
 {
   "name": "Popconfirm",
-  "description": "锚定在触发元素旁边的轻量确认浮层，支持异步确认、失败重试与边界避让。",
+  "description": "锚定在触发元素旁边的轻量确认浮层，支持异步确认、失败重试与边界避让。确认浮层淡入淡出。",
   "importNames": [
     "Popconfirm",
     "Button"
@@ -1823,7 +1823,7 @@ export default function Demo() {
 },
 {
   "name": "MentionInput",
-  "description": "纯文本提及输入框，支持多触发符（如 @ / #）、光标定位候选、键盘选择与异步搜索。",
+  "description": "纯文本提及输入框，支持多触发符（如 @ / #）、光标定位候选、键盘选择与异步搜索。建议浮层淡入淡出，过滤和高亮即时更新。",
   "importNames": [
     "MentionInput",
 
@@ -2097,7 +2097,7 @@ export default function Demo() {
 },
 {
   "name": "Spotlight",
-  "description": "支持快捷键呼出、关键词检索与分组导航的全局命令面板。",
+  "description": "支持快捷键呼出、关键词检索与分组导航的全局命令面板。窗口淡入淡出，顶部位置不随搜索结果改变。",
   "importNames": [
     "Spotlight"
   ],
@@ -3076,7 +3076,7 @@ export default function Demo() {
   },
   {
     name: "Select",
-    description: "带下拉浮层的选择器，支持单选、多选、自定义标签、框内/浮层搜索与选项分组。",
+    description: "带下拉浮层的选择器，支持单选、多选、自定义标签、框内/浮层搜索与选项分组。整个下拉层淡入淡出，搜索和高亮即时更新。",
     importNames: ["Select"],
     code: 'import { Select } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const options = [{value:"design",label:"设计"},{value:"code",label:"开发"}];\n  return (\n    <>\n      <Select label="类别" placeholder="选择类别" options={options} />\n      <Select label="分类" searchable clearable defaultValue="design" options={options} />\n      <Select label="切换分类" searchable="popup" popupTitle="分类" options={options} />\n      <Select mode="multiple" label="标签" clearable defaultValue={["design"]} options={options} />\n    </>\n  );\n}',
     props: [
@@ -3316,7 +3316,7 @@ export default function Demo() {
   },
   {
     name: "DatePicker",
-    description: "mtone 主题下的浮层日历，支持单选、范围、多选和多种日期粒度。",
+    description: "mtone 主题下的浮层日历，支持单选、范围、多选和多种日期粒度。日期面板浮层淡入淡出。",
     importNames: ["DatePicker"],
     code: `import { DatePicker } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -3449,7 +3449,7 @@ export default function Demo() {
   },
   {
     name: "SettingsDialog",
-    description: "带左侧分类导航与关键词检索的设置对话框，支持快速搜索并定位到目标设置项。",
+    description: "带左侧分类导航与关键词检索的设置对话框，支持快速搜索并定位到目标设置项。沿用 Dialog 的淡入淡出。",
     importNames: ["SettingsDialog", "SettingRow", "Button", "Switch", "Input", "Select"],
     code: "import React from \"react\";\nimport {\n  Button,\n  Input,\n  Select,\n  SettingRow,\n  SettingsDialog,\n  Switch,\n  type SettingsDialogSearchEntry,\n} from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nconst searchIndex = [\n  {\n    category: \"general\",\n    id: \"settings-auto-save\",\n    label: \"自动保存\",\n    keywords: [\"草稿\", \"autosave\"],\n  },\n  {\n    category: \"general\",\n    id: \"settings-notifications\",\n    label: \"通知\",\n    keywords: [\"提醒\"],\n  },\n  {\n    category: \"editor\",\n    id: \"settings-context\",\n    label: \"光标上下文行数\",\n    keywords: [\"光标\", \"cursor\"],\n  },\n  {\n    category: \"editor\",\n    id: \"settings-spaces\",\n    label: \"Tab 空格数\",\n    keywords: [\"缩进\", \"indent\"],\n  },\n  {\n    category: \"privacy\",\n    id: \"settings-analytics\",\n    label: \"使用情况统计\",\n    keywords: [\"匿名\", \"analytics\"],\n  },\n] satisfies readonly SettingsDialogSearchEntry[];\n\nexport default function Demo() {\n  return (\n    <SettingsDialog\n      title=\"应用设置\"\n      trigger={<Button>打开设置</Button>}\n      searchIndex={searchIndex}\n      categories={[\n        {\n          value: \"general\",\n          label: \"常规\",\n          content: (\n            <SettingRow.Group aria-label=\"常规设置\">\n              <SettingRow\n                id=\"settings-auto-save\"\n                title=\"自动保存\"\n                description=\"编辑时自动保存草稿。\"\n                control={(props) => <Switch {...props} defaultChecked />}\n              />\n              <SettingRow\n                id=\"settings-notifications\"\n                title=\"通知\"\n                description=\"在任务完成时发送提醒。\"\n                control={(props) => <Switch {...props} />}\n              />\n            </SettingRow.Group>\n          ),\n        },\n        {\n          value: \"editor\",\n          label: \"编辑器\",\n          content: (\n            <SettingRow.Group aria-label=\"编辑器设置\">\n              <SettingRow\n                id=\"settings-context\"\n                title=\"光标上下文行数\"\n                control={(props) => <Input.Number {...props} defaultValue={3} />}\n              />\n              <SettingRow\n                id=\"settings-spaces\"\n                title=\"Tab 空格数\"\n                control={(props) => (\n                  <Select\n                    {...props}\n                    defaultValue=\"4\"\n                    options={[2, 4, 8].map((value) => ({\n                      value: String(value),\n                      label: `${value} 个空格`,\n                    }))}\n                  />\n                )}\n              />\n            </SettingRow.Group>\n          ),\n        },\n        {\n          value: \"privacy\",\n          label: \"隐私\",\n          content: (\n            <SettingRow\n              id=\"settings-analytics\"\n              title=\"使用情况统计\"\n              description=\"发送匿名使用数据。\"\n              control={(props) => <Switch {...props} />}\n            />\n          ),\n        },\n      ]}\n    />\n  );\n}\n",
     props: [
@@ -3485,7 +3485,7 @@ export default function Demo() {
   },
   {
     name: "NavItem",
-    description: "侧栏与导航列表的单个条目，支持当前页高亮、图标、原生链接及尾部独立操作。",
+    description: "侧栏与导航列表的单个条目，支持当前页高亮、图标、原生链接及尾部独立操作。选中背景及侧边指示线原地渐变，不改变布局。",
     importNames: ["NavItem"],
     code: 'import { NavItem } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <NavItem active onClick={() => console.log("navigation")}>我的知识库</NavItem>\n  );\n}',
     props: [
@@ -3538,7 +3538,7 @@ export default function Demo() {
   },
   {
     name: "NavSubmenu",
-    description: "带一层子菜单的侧栏导航项：宽栏内联展开，图标窄栏中侧向弹出。",
+    description: "带一层子菜单的侧栏导航项：宽栏内联展开，图标窄栏中侧向弹出。行内子菜单按高度过渡，箭头平滑翻转；图标模式的浮层淡入淡出。",
     importNames: ["NavSubmenu", "NavItem", "Sidebar"],
     code: 'import { NavSubmenu, NavItem, Sidebar } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Sidebar collapsible><NavSubmenu label="账单与许可" defaultExpanded><NavItem active>用量</NavItem><NavItem>许可</NavItem></NavSubmenu></Sidebar>;\n}',
     props: [
@@ -3557,7 +3557,7 @@ export default function Demo() {
   },
   {
     name: "NavGroup",
-    description: "以可选分组标题与顶部细分隔线组织一组 NavItem，支持在标题右侧放置操作按钮。",
+    description: "以可选分组标题与顶部细分隔线组织一组 NavItem，支持在标题右侧放置操作按钮。组内选中高亮原地淡入淡出，不移动整行。",
     importNames: ["NavGroup", "NavItem", "Button"],
     code: `import { useState } from "react";
 import { NavGroup, NavItem, Button } from "@bixlab/mtone";
@@ -4091,7 +4091,7 @@ export default function Demo() {
   },
   {
     name: "Menubar",
-    description: "桌面应用式顶部菜单栏，协调多个下拉命令菜单并支持分组、子菜单、复选/单选项与键盘导航。",
+    description: "桌面应用式顶部菜单栏，协调多个下拉命令菜单并支持分组、子菜单、复选/单选项与键盘导航。菜单浮层淡入淡出，选项的键盘高亮即时更新。",
     importNames: ["Menubar"],
     code: 'import { Menubar } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Menubar aria-label="编辑器菜单" menus={[{key:"file",label:"文件",items:[{key:"new",label:"新建"},{key:"export",label:"导出",children:[{key:"pdf",label:"PDF"},{key:"md",label:"Markdown"}]}]},{key:"edit",label:"编辑",items:[{key:"undo",label:"撤销"}]}]} onSelect={(itemKey, menuKey) => console.log(menuKey, itemKey)} />;\n}',
     props: [
@@ -4114,7 +4114,7 @@ export default function Demo() {
   },
   {
     name: "Menu",
-    description: "不带触发按钮与外层浮层的内联操作菜单，支持分组、多级子菜单、复选与单选项。",
+    description: "不带触发按钮与外层浮层的内联操作菜单，支持分组、多级子菜单、复选与单选项。由 Popover.Menu、Menubar 或 ContextMenu 承载时，只有浮层淡入淡出。",
     importNames: ["Menu"],
     code: 'import { Menu } from "@bixlab/mtone";\nimport { FileText } from "lucide-react";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Menu label="文档操作" items={[{type:"group",key:"files",label:"文档",children:[{key:"open",label:"打开",icon:<FileText />},{key:"export",label:"导出",children:[{key:"pdf",label:"PDF"},{key:"markdown",label:"Markdown"}]}]},{type:"divider",key:"divider"},{key:"delete",label:"移至回收站",danger:true}]} onSelect={(key) => console.log(key)} />\n  );\n}',
     props: [
@@ -4147,7 +4147,7 @@ export default function Demo() {
   },
   {
     name: "ContextMenu",
-    description: "在指定区域内点击鼠标右键弹出的上下文操作菜单。",
+    description: "在指定区域内点击鼠标右键弹出的上下文操作菜单。菜单浮层淡入淡出。",
     importNames: ["ContextMenu"],
     code: 'import { ContextMenu } from "@bixlab/mtone";\nimport { Copy } from "lucide-react";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <ContextMenu items={[{key:"copy",label:"复制",icon:<Copy />},{key:"paste",label:"粘贴",shortcut:"⌘V"}]} onSelect={(key) => console.log(key)}><div style={{padding:24}}>在此区域点击右键</div></ContextMenu>\n  );\n}',
     props: [
@@ -4190,7 +4190,7 @@ export default function Demo() {
   },
   {
     name: "Popover",
-    description: "锚定在触发元素旁的非模态浮层，支持自定义内容以及内置的 Popover.Menu 操作菜单。",
+    description: "锚定在触发元素旁的非模态浮层，支持自定义内容以及内置的 Popover.Menu 操作菜单。弹层淡入淡出；unstyled 由调用方控制样式及动效。",
     importNames: ["Popover"],
     code: 'import { Popover } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <>\n      <Popover trigger="查看说明" title="提示" content="这里放置相关内容。" />\n      <Popover.Menu trigger="文档操作" items={[{ key: "open", label: "打开文档" }]} onSelect={(key) => console.log(key)} />\n    </>\n  );\n}',
     props: [
@@ -5561,7 +5561,7 @@ export default function Demo() {
   },
   {
     name: "Dialog",
-    description: "聚焦当前任务的模态对话框，支持标题、说明、自定义底部操作与关闭行为控制。",
+    description: "聚焦当前任务的模态对话框，支持标题、说明、自定义底部操作与关闭行为控制。弹窗和遮罩淡入淡出，不改变焦点或弹窗位置。",
     importNames: ["Dialog", "Button"],
     code: 'import { Dialog, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Dialog modal={true} title="文档信息" description="编辑当前文档的说明" trigger={<Button>打开 Dialog</Button>}><p>这里是内容区域。</p></Dialog>\n  );\n}',
     props: [
@@ -5704,7 +5704,7 @@ export default function Demo() {
   },
   {
     name: "ConfirmDialog",
-    description: "面向删除等重要或危险操作的模态确认框，支持等待异步 onConfirm 完成。",
+    description: "面向删除等重要或危险操作的模态确认框，支持等待异步 onConfirm 完成。弹窗和遮罩淡入淡出。",
     importNames: ["ConfirmDialog", "Button"],
     code: 'import { ConfirmDialog, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <ConfirmDialog title="移除文档？" description="这是演示，不会删除任何文件。" danger trigger={<Button danger>移除文档</Button>} onConfirm={async () => { console.log("confirmed"); }} />\n  );\n}',
     props: [
@@ -5935,7 +5935,7 @@ export default function Demo() {
   },
   {
     name: "ToastProvider",
-    description: "全局轻提示通知上下文，配合 useToast 支持多状态、多位置弹出、动态更新与 Promise 跟踪。",
+    description: "全局轻提示通知上下文，配合 useToast 支持多状态、多位置弹出、动态更新与 Promise 跟踪。通知轻滑淡入、原位淡出。",
     importNames: ["ToastProvider", "Button", "useToast"],
     code: 'import { ToastProvider, Button, useToast } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nfunction Action() {\n  const toast = useToast();\n  return <Button onClick={() => toast.success({\n    title: "更改已保存",\n    body: "文档已同步，可以继续编辑。",\n    position: "top-right",\n  })}>显示成功通知</Button>;\n}\n\nexport default function Demo() {\n  return <ToastProvider position="bottom-right" timeout={5000} limit={3}>\n    <Action />\n  </ToastProvider>;\n}',
     props: [
@@ -6348,7 +6348,7 @@ export default function Demo() {
   },
   {
     name: "AiPlan",
-    description: "以可折叠步骤列表和完成进度展示多步任务计划。",
+    description: "以可折叠步骤列表和完成进度展示多步任务计划。折叠内容平滑展开和收起。",
     importNames: ["AiPlan"],
     code: 'import { AiPlan } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiPlan\n      title="整理文档"\n      status="running"\n      items={[\n        { id: "read", title: "读取目录", status: "completed" },\n        { id: "write", title: "整理提纲", status: "running" },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6386,7 +6386,7 @@ export default function Demo() {
   },
   {
     name: "AiReasoning",
-    description: "可折叠的思考与说明展示面板，用于呈现应用提供的推理摘要。",
+    description: "可折叠的思考与说明展示面板，用于呈现应用提供的推理摘要。折叠内容平滑展开和收起。",
     importNames: ["AiReasoning"],
     code: 'import { AiReasoning } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiReasoning\n      defaultOpen\n      status="completed"\n      text="只比较发布时间和记录编号，结果仍需人工核对。"\n    />\n  );\n}',
     props: [
@@ -6425,7 +6425,7 @@ export default function Demo() {
   },
   {
     name: "AiTask",
-    description: "展示单个任务的状态、过程摘要与可选子步骤明细。",
+    description: "展示单个任务的状态、过程摘要与可选子步骤明细。折叠内容平滑展开和收起。",
     importNames: ["AiTask"],
     code: 'import { AiTask } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiTask\n      title="核对版本"\n      defaultOpen\n      status="running"\n      steps={[\n        { id: "tag", title: "查看发布标签", status: "completed" },\n        { id: "file", title: "比对内容", status: "running" },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6464,7 +6464,7 @@ export default function Demo() {
   },
   {
     name: "AiQueue",
-    description: "按执行状态分类展示待处理与已完成的任务队列。",
+    description: "按执行状态分类展示待处理与已完成的任务队列。折叠内容平滑展开和收起。",
     importNames: ["AiQueue"],
     code: 'import { AiQueue } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiQueue\n      items={[\n        { id: "first", title: "整理目录", status: "completed" },\n        { id: "second", title: "检查引用", status: "pending" },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6504,7 +6504,7 @@ export default function Demo() {
   },
   {
     name: "AiSubagent",
-    description: "展示子代理的名称、运行状态、任务描述与执行结果。",
+    description: "展示子代理的名称、运行状态、任务描述与执行结果。折叠内容平滑展开和收起。",
     importNames: ["AiSubagent"],
     code: 'import { AiSubagent } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiSubagent\n      name="文档校对"\n      status="completed"\n      defaultOpen\n      description="核对目录和页码"\n      result="发现一处需要核实的页码。"\n    />\n  );\n}',
     props: [
@@ -6543,7 +6543,7 @@ export default function Demo() {
   },
   {
     name: "AiTool",
-    description: "以纯文本折叠面板展示工具调用的输入参数、输出结果与执行状态。",
+    description: "以纯文本折叠面板展示工具调用的输入参数、输出结果与执行状态。折叠内容平滑展开和收起。",
     importNames: ["AiTool"],
     code: 'import { AiTool } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiTool\n      name="检索示例"\n      defaultOpen\n      status="completed"\n      input={JSON.stringify({ keyword: "目录" })}\n      output="匹配到 2 条示例记录"\n    />\n  );\n}',
     props: [
@@ -6639,7 +6639,7 @@ export default function Demo() {
   },
   {
     name: "AiSources",
-    description: "集中展示回答引用的资料来源列表，默认折叠并标注数量。",
+    description: "集中展示回答引用的资料来源列表，默认折叠并标注数量。折叠内容平滑展开和收起。",
     importNames: ["AiSources"],
     code: 'import { AiSources } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiSources\n      defaultOpen\n      sources={[\n        { id: "one", title: "项目准备说明", description: "示例来源一" },\n        { id: "two", title: "当前文档", url: "#/components/AiSources" },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6756,7 +6756,7 @@ export default function Demo() {
   },
   {
     name: "AiStackTrace",
-    description: "展示错误摘要与可折叠的代码堆栈帧列表。",
+    description: "展示错误摘要与可折叠的代码堆栈帧列表。折叠内容平滑展开和收起。",
     importNames: ["AiStackTrace"],
     code: 'import { AiStackTrace } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiStackTrace\n      defaultOpen\n      message="Error: Missing project name"\n      frames={[\n        {\n          file: "src/project.ts",\n          line: 24,\n          column: 8,\n          functionName: "readProject",\n        },\n      ]}\n    />\n  );\n}',
     props: [
@@ -6810,7 +6810,7 @@ export default function Demo() {
   },
   {
     name: "AiTestResults",
-    description: "可折叠的测试结果汇总面板，展示通过、失败、跳过与运行中的用例明细。",
+    description: "可折叠的测试结果汇总面板，展示通过、失败、跳过与运行中的用例明细。折叠内容平滑展开和收起。",
     importNames: ["AiTestResults"],
     code: 'import { AiTestResults } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <AiTestResults\n      defaultOpen\n      results={[\n        { id: "one", name: "保存标题", status: "passed", durationMs: 15 },\n        {\n          id: "two",\n          name: "空记录提示",\n          status: "failed",\n          details: "期望看到空状态提示",\n        },\n      ]}\n    />\n  );\n}',
     props: [

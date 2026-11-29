@@ -109,6 +109,12 @@ const blockKinds = [
   BlockEditorInput,
 ])[];
 
+const suggestionMotion = {
+  elementProps: { className: "mt-block-editor-suggestion-float" },
+  useTransitionStylesProps: { duration: 120 },
+  useTransitionStatusProps: { duration: 120 },
+};
+
 function SlashList({
   items,
   selectedIndex,
@@ -826,6 +832,7 @@ export function EditorControls({
       {!image && !media && !link && (
         <SuggestionMenuController
           triggerCharacter="/"
+          floatingUIOptions={suggestionMotion}
           getItems={getItems}
           suggestionMenuComponent={SuggestionList}
           onItemClick={(item) => {

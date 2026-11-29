@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Collapsible } from "@base-ui/react/collapsible";
 import {
   Check,
   ChevronRight,
@@ -79,8 +80,9 @@ function ActivityDisclosure({
   const expanded = open ?? internalOpen;
   const id = React.useId();
   return (
-    <div
+    <Collapsible.Root
       {...props}
+      open={expanded}
       className={cn("mt-ai-activity", className)}
       data-status={status}
     >
@@ -106,16 +108,17 @@ function ActivityDisclosure({
         </button>
         <ActivityStatus status={status} label={statusLabel} />
       </div>
-      <div
+      <Collapsible.Panel
         id={`${id}-content`}
         aria-labelledby={`${id}-trigger`}
         role="region"
-        hidden={!expanded}
-        className="mt-ai-activity-content"
+        inert={!expanded}
+        aria-hidden={!expanded || undefined}
+        className="mt-motion-disclosure mt-ai-activity-panel"
       >
-        {expanded && children}
-      </div>
-    </div>
+        <div className="mt-ai-activity-content">{children}</div>
+      </Collapsible.Panel>
+    </Collapsible.Root>
   );
 }
 function ActivitySteps({

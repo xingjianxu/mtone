@@ -678,3 +678,8 @@
 .mt-block-editor-media-form [role="alert"] {
   color: var(--mt-danger);
 }
+
+/* BlockNote owns suggestion positioning and entry/exit presence. */
+@media (prefers-reduced-motion: reduce) {
+  .mt-block-editor-suggestion-float { transition: none !important; }
+}

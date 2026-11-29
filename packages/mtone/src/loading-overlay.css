@@ -41,3 +41,19 @@
 .mt-loading-overlay-label {
   min-width: 0;
 }
+
+.mt-loading-overlay[data-motion-exit] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mt-loading-overlay {
+    transition: opacity 120ms ease-out;
+  }
+  .mt-loading-overlay:not([data-motion-exit]) {
+    transition-delay: 120ms;
+  }
+  @starting-style {
+    .mt-loading-overlay { opacity: 0; }
+  }
+}

@@ -30,7 +30,7 @@ try {
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto("http://127.0.0.1:5198/tests/fixtures/mentions.html");
       const basic = page.getByRole("combobox", { name: "Basic", exact: true }),
-        popup = page.locator(".mt-mentions-popup");
+        popup = page.locator(".mt-mentions-popup:not([data-motion-exit])");
       assert(
         (await basic.boundingBox()).height > 65,
         "rows=3 is a real multiline textarea",

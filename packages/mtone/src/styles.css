@@ -38,6 +38,7 @@
 @import "./data-list.css";
 @import "./toolbar.css";
 @import "./floating-window.css";
+@import "./motion.css";
 @import "tailwindcss/theme.css" prefix(mt);
 @import "tailwindcss/utilities.css" prefix(mt);
 @source "./**/*.{ts,tsx}";
@@ -682,7 +683,7 @@
   background: var(--mt-nav-selected, var(--mt-selected-bg, var(--_mt-original-nav-bg, #e5e5e5)));
   color: var(--mt-nav-current-text, var(--mt-selected-text, var(--_mt-original-nav-text, #262626)));
 }
-.mt-nav-item.mt-active::before {
+.mt-nav-item:not(.mt-nav-submenu-trigger)::before {
   content: "";
   position: absolute;
   inset-block: 4px;
@@ -690,8 +691,10 @@
   width: 3px;
   border-radius: 999px;
   background: var(--mt-nav-current-indicator, var(--mt-blue, #2383e2));
+  opacity: 0;
   pointer-events: none;
 }
+.mt-nav-item.mt-active::before { opacity: 1; }
 @media (forced-colors: active) {
   .mt-nav-item.mt-active::before {
     forced-color-adjust: none;
@@ -822,7 +825,7 @@ a.mt-nav-item {
 }
 .mt-nav-submenu-children {
   padding-inline-start: var(--mt-space-20, 20px);
-  margin-block-start: var(--mt-option-row-gap);
+  padding-block-start: var(--mt-option-row-gap);
 }
 .mt-popup.mt-nav-submenu-popup {
   min-width: min(160px, var(--available-width, 100vw), calc(100vw - 16px));

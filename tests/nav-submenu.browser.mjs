@@ -70,7 +70,10 @@ try {
     }
     if (!scenario.touch) {
       await leaf("Licensing").hover();
-      assert(await leaf("Licensing").evaluate((button) => getComputedStyle(button, "::before").content === "none" && getComputedStyle(button).backgroundColor !== "rgba(0, 0, 0, 0)"));
+      await expect.poll(() => leaf("Licensing").evaluate((button) =>
+        getComputedStyle(button, "::before").opacity === "0" &&
+        getComputedStyle(button).backgroundColor !== "rgba(0, 0, 0, 0)",
+      )).toBe(true);
     }
     await parent.focus();
     await page.keyboard.press("Enter");

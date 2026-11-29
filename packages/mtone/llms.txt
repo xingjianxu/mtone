@@ -43,7 +43,7 @@ This file describes this package checkout, not necessarily the latest published 
 
 ### BlockEditor
 
-- [BlockEditor](https://xingjianxu.github.io/mtone/#/components/BlockEditor): 基于 BlockNote 的富文本块编辑器（独立可选包 @bixlab/mtone-blockeditor），集成 mtone 工具栏、菜单与主题。
+- [BlockEditor](https://xingjianxu.github.io/mtone/#/components/BlockEditor): 基于 BlockNote 的富文本块编辑器（独立可选包 @bixlab/mtone-blockeditor），集成 mtone 工具栏、菜单与主题。内置斜杠菜单与文档中的原生 @ 提及示例采用短淡入淡出，列表结果即时更新。
 - Import: BlockEditor, getBlockEditorStats from @bixlab/mtone-blockeditor
 - initialContent: readonly BlockEditorInput[]. 仅在创建该文档时读取。支持正文、标题、列表、待办、引用、分割线、代码、表格、折叠、提示块、图片、视频、音频和附件。默认空段落。
 - documentKey: string | number. 换文档时修改键；新文档单独读取 initialContent，旧撤销历史不保留。
@@ -157,7 +157,7 @@ import { Questionnaire } from "@bixlab/mtone";
 
 ### TreeSelect
 
-- [TreeSelect](https://xingjianxu.github.io/mtone/#/components/TreeSelect): 在紧凑下拉框中选择树形数据，支持单选、多选级联勾选、关键词搜索与异步展开子节点。
+- [TreeSelect](https://xingjianxu.github.io/mtone/#/components/TreeSelect): 在紧凑下拉框中选择树形数据，支持单选、多选级联勾选、关键词搜索与异步展开子节点。整个弹出层淡入淡出，不逐项播放动画。
 - Import: TreeSelect from @bixlab/mtone
 - items: TreeItem[]. 树形选项；每个节点的 id 在整棵树中唯一。
 - multiple: boolean (default: false). 开启复选框多选；默认单选。
@@ -240,7 +240,7 @@ export default function Demo() {
 
 ### LoadingOverlay
 
-- [LoadingOverlay](https://xingjianxu.github.io/mtone/#/components/LoadingOverlay): 覆盖在局部内容区域之上的加载遮罩，支持透明度、背景模糊、圆角与自定义加载指示器。
+- [LoadingOverlay](https://xingjianxu.github.io/mtone/#/components/LoadingOverlay): 覆盖在局部内容区域之上的加载遮罩，支持透明度、背景模糊、圆角与自定义加载指示器。仅视觉延迟约 120ms 后淡入，短加载不会闪屏；关闭时立即恢复交互。
 - Import: LoadingOverlay from @bixlab/mtone
 - visible: boolean (default: false). 控制显示；隐藏时卸载整个遮罩，无退出延迟。
 - label: string. 可选的可见提示文字，同时用作状态名称；省略或空白时可访问名称为 Loading。
@@ -329,7 +329,7 @@ export default function Demo() {
 
 ### HoverCard
 
-- [HoverCard](https://xingjianxu.github.io/mtone/#/components/HoverCard): 悬停或键盘聚焦触发元素时展示的富内容预览卡片。
+- [HoverCard](https://xingjianxu.github.io/mtone/#/components/HoverCard): 悬停或键盘聚焦触发元素时展示的富内容预览卡片。预览浮层淡入淡出。
 - Import: HoverCard, Button from @bixlab/mtone
 - trigger: ReactElement. 必填，可聚焦触发元素；自定义组件需要传递 ref 和事件属性
 - content / title: ReactNode. 卡片内容（content 必填）和可选标题
@@ -351,7 +351,7 @@ export default function Demo() {
 
 ### Cascader
 
-- [Cascader](https://xingjianxu.github.io/mtone/#/components/Cascader): 多级路径选择器，支持单选、多选父子联动、关键词搜索、异步加载与独立面板。
+- [Cascader](https://xingjianxu.github.io/mtone/#/components/Cascader): 多级路径选择器，支持单选、多选父子联动、关键词搜索、异步加载与独立面板。整个弹出层淡入淡出，不延迟各级选项切换。
 - Import: Cascader from @bixlab/mtone
 - options: CascaderOption[]. 树形数据；同一父节点下 value 必须唯一
 - value / defaultValue: CascaderPath | CascaderPath[] (default: []). 单选为完整值路径；multiple 时为路径数组
@@ -444,7 +444,7 @@ export default function Demo() {
 
 ### AutoComplete
 
-- [AutoComplete](https://xingjianxu.github.io/mtone/#/components/AutoComplete): 允许自由输入的自动补全输入框，支持分组建议、自定义过滤与远程联想。
+- [AutoComplete](https://xingjianxu.github.io/mtone/#/components/AutoComplete): 允许自由输入的自动补全输入框，支持分组建议、自定义过滤与远程联想。建议浮层淡入淡出，输入和高亮即时更新。
 - Import: AutoComplete from @bixlab/mtone
 - options: (AutoCompleteOption | AutoCompleteGroup)[] (default: []). 候选项或分组
 - value / defaultValue: string (default: 空字符串). 受控值或初始值
@@ -523,7 +523,7 @@ export default function Demo() {
 
 ### Image
 
-- [Image](https://xingjianxu.github.io/mtone/#/components/Image): 支持加载占位、失败回退图与模态大图灯箱预览的图片组件。
+- [Image](https://xingjianxu.github.io/mtone/#/components/Image): 支持加载占位、失败回退图与模态大图灯箱预览的图片组件。预览和遮罩淡入淡出。
 - Import: Image from @bixlab/mtone
 - src: string. 图片地址，必填。
 - alt: string. 图片替代文本，也作为预览按钮和标题的说明。
@@ -666,7 +666,7 @@ export default function Demo() {
 
 ### Popconfirm
 
-- [Popconfirm](https://xingjianxu.github.io/mtone/#/components/Popconfirm): 锚定在触发元素旁边的轻量确认浮层，支持异步确认、失败重试与边界避让。
+- [Popconfirm](https://xingjianxu.github.io/mtone/#/components/Popconfirm): 锚定在触发元素旁边的轻量确认浮层，支持异步确认、失败重试与边界避让。确认浮层淡入淡出。
 - Import: Popconfirm, Button from @bixlab/mtone
 - trigger: ReactElement. 必填；触发元素，应是可聚焦按钮，并转发 ref、事件和 aria 属性。
 - title / description: ReactNode | (() => ReactNode). 确认标题必填，可选补充说明。
@@ -766,7 +766,7 @@ export default function Demo() {
 
 ### MentionInput
 
-- [MentionInput](https://xingjianxu.github.io/mtone/#/components/MentionInput): 纯文本提及输入框，支持多触发符（如 @ / #）、光标定位候选、键盘选择与异步搜索。
+- [MentionInput](https://xingjianxu.github.io/mtone/#/components/MentionInput): 纯文本提及输入框，支持多触发符（如 @ / #）、光标定位候选、键盘选择与异步搜索。建议浮层淡入淡出，过滤和高亮即时更新。
 - Import: MentionInput, getMentions from @bixlab/mtone
 - value / defaultValue: string (default: defaultValue: ""). 受控值 / 初始纯文本；value 为受控时需在 onChange 中更新。
 - onChange: (value: string) => void. 文本编辑、选择和清空后返回字符串，不是 textarea 的 ChangeEvent。
@@ -872,7 +872,7 @@ export default function Demo() {
 
 ### Spotlight
 
-- [Spotlight](https://xingjianxu.github.io/mtone/#/components/Spotlight): 支持快捷键呼出、关键词检索与分组导航的全局命令面板。
+- [Spotlight](https://xingjianxu.github.io/mtone/#/components/Spotlight): 支持快捷键呼出、关键词检索与分组导航的全局命令面板。窗口淡入淡出，顶部位置不随搜索结果改变。
 - Import: Spotlight from @bixlab/mtone
 - actions: SpotlightAction[]. 动作列表；id 与 label 必填。支持 description、keywords(string|string[])、group、icon、rightSection、disabled 和 onSelect。
 - trigger: ReactElement. 触发元素，建议使用 Button；省略时可通过快捷键或受控 open 打开。
@@ -1420,7 +1420,7 @@ export default function Demo() {
 
 ### Select
 
-- [Select](https://xingjianxu.github.io/mtone/#/components/Select): 带下拉浮层的选择器，支持单选、多选、自定义标签、框内/浮层搜索与选项分组。
+- [Select](https://xingjianxu.github.io/mtone/#/components/Select): 带下拉浮层的选择器，支持单选、多选、自定义标签、框内/浮层搜索与选项分组。整个下拉层淡入淡出，搜索和高亮即时更新。
 - Import: Select from @bixlab/mtone
 - size: "sm" | "md" | "lg" (default: "md"). 触发器高度分别为 28 / 32 / 36px；多选、标签模式可因换行增高。浮层选项随尺寸调整；自定义触发器自行定义尺寸。
 - label: string. 提供可访问名称。
@@ -1551,7 +1551,7 @@ export default function Demo() {
 
 ### DatePicker
 
-- [DatePicker](https://xingjianxu.github.io/mtone/#/components/DatePicker): mtone 主题下的浮层日历，支持单选、范围、多选和多种日期粒度。
+- [DatePicker](https://xingjianxu.github.io/mtone/#/components/DatePicker): mtone 主题下的浮层日历，支持单选、范围、多选和多种日期粒度。日期面板浮层淡入淡出。
 - Import: DatePicker from @bixlab/mtone
 - mode: "single" | "range" | "multiple" (default: single). 单选、选择起止端点或多选。范围与多选通过日历面板完成。
 - precision: "date" | "week" | "month" | "quarter" | "year" | "datetime" (default: date). 选择的粒度；日期时间精确到分钟。
@@ -1661,7 +1661,7 @@ export default function Demo() {
 
 ### SettingsDialog
 
-- [SettingsDialog](https://xingjianxu.github.io/mtone/#/components/SettingsDialog): 带左侧分类导航与关键词检索的设置对话框，支持快速搜索并定位到目标设置项。
+- [SettingsDialog](https://xingjianxu.github.io/mtone/#/components/SettingsDialog): 带左侧分类导航与关键词检索的设置对话框，支持快速搜索并定位到目标设置项。沿用 Dialog 的淡入淡出。
 - Import: SettingsDialog, SettingRow, Button, Switch, Input, Select from @bixlab/mtone
 - categories: readonly SettingsDialogCategory[]. 依次传入各分类的唯一 value、label、可选 icon 和 content。
 - value / defaultValue: string. 受控或非受控的当前分类；未提供或找不到对应分类时使用第一项。
@@ -1820,7 +1820,7 @@ export default function Demo() {
 
 ### NavItem
 
-- [NavItem](https://xingjianxu.github.io/mtone/#/components/NavItem): 侧栏与导航列表的单个条目，支持当前页高亮、图标、原生链接及尾部独立操作。
+- [NavItem](https://xingjianxu.github.io/mtone/#/components/NavItem): 侧栏与导航列表的单个条目，支持当前页高亮、图标、原生链接及尾部独立操作。选中背景及侧边指示线原地渐变，不改变布局。
 - Import: NavItem from @bixlab/mtone
 - active: boolean. 设置当前项样式和 aria-current。
 - icon: ReactNode. 前置图标。
@@ -1846,7 +1846,7 @@ export default function Demo() {
 
 ### NavSubmenu
 
-- [NavSubmenu](https://xingjianxu.github.io/mtone/#/components/NavSubmenu): 带一层子菜单的侧栏导航项：宽栏内联展开，图标窄栏中侧向弹出。
+- [NavSubmenu](https://xingjianxu.github.io/mtone/#/components/NavSubmenu): 带一层子菜单的侧栏导航项：宽栏内联展开，图标窄栏中侧向弹出。行内子菜单按高度过渡，箭头平滑翻转；图标模式的浮层淡入淡出。
 - Import: NavSubmenu, NavItem, Sidebar from @bixlab/mtone
 - label: ReactNode. 必填分支名称，窄栏下仍作为按钮的可访问名称。
 - children: ReactNode. 必填子导航，使用 NavItem。
@@ -1869,7 +1869,7 @@ export default function Demo() {
 
 ### NavGroup
 
-- [NavGroup](https://xingjianxu.github.io/mtone/#/components/NavGroup): 以可选分组标题与顶部细分隔线组织一组 NavItem，支持在标题右侧放置操作按钮。
+- [NavGroup](https://xingjianxu.github.io/mtone/#/components/NavGroup): 以可选分组标题与顶部细分隔线组织一组 NavItem，支持在标题右侧放置操作按钮。组内选中高亮原地淡入淡出，不移动整行。
 - Import: NavGroup, NavItem, Button from @bixlab/mtone
 - label: ReactNode. 可选分组标题。
 - divider: boolean (default: true). 仅在前一个兄弟元素也是 NavGroup 时绘制组前分隔线。设为 false 只隐藏这一条线，不改变间距。
@@ -2067,7 +2067,7 @@ export default function Demo() {
 
 ### Menubar
 
-- [Menubar](https://xingjianxu.github.io/mtone/#/components/Menubar): 桌面应用式顶部菜单栏，协调多个下拉命令菜单并支持分组、子菜单、复选/单选项与键盘导航。
+- [Menubar](https://xingjianxu.github.io/mtone/#/components/Menubar): 桌面应用式顶部菜单栏，协调多个下拉命令菜单并支持分组、子菜单、复选/单选项与键盘导航。菜单浮层淡入淡出，选项的键盘高亮即时更新。
 - Import: Menubar from @bixlab/mtone
 - menus: MenubarMenu[]. 必填；每个顶层菜单包含唯一 key、label、items: MenuEntry[]，可选 icon、disabled、width、align。items 与 Menu 共用，支持分组、分隔线、多级子菜单、复选项与单选组。
 - openKey / defaultOpenKey: string | null (default: null). 受控打开的顶层菜单 key / 非受控初始 key；null 表示全部关闭。受控时配合 onOpenChange 更新。
@@ -2094,7 +2094,7 @@ export default function Demo() {
 
 ### Menu
 
-- [Menu](https://xingjianxu.github.io/mtone/#/components/Menu): 不带触发按钮与外层浮层的内联操作菜单，支持分组、多级子菜单、复选与单选项。
+- [Menu](https://xingjianxu.github.io/mtone/#/components/Menu): 不带触发按钮与外层浮层的内联操作菜单，支持分组、多级子菜单、复选与单选项。由 Popover.Menu、Menubar 或 ContextMenu 承载时，只有浮层淡入淡出。
 - Import: Menu from @bixlab/mtone
 - items: MenuEntry[]. 必填；普通项 key、label，可选 icon、shortcut、disabled、danger、onSelect、children（非空时为子菜单）；也支持 group 分组、divider 分隔线、checkbox 复选项、radio-group 单选组。
 - label: string. 菜单的可访问名称，默认随语言显示为“菜单”或 Menu；同一页面有多个菜单时分别命名。
@@ -2118,7 +2118,7 @@ export default function Demo() {
 
 ### ContextMenu
 
-- [ContextMenu](https://xingjianxu.github.io/mtone/#/components/ContextMenu): 在指定区域内点击鼠标右键弹出的上下文操作菜单。
+- [ContextMenu](https://xingjianxu.github.io/mtone/#/components/ContextMenu): 在指定区域内点击鼠标右键弹出的上下文操作菜单。菜单浮层淡入淡出。
 - Import: ContextMenu from @bixlab/mtone
 - width: CSSProperties['width']. 主面板宽度；默认按内容，最小160px，受可用视口约束，子菜单独立按内容宽度。右键菜单不提供trigger左右对齐属性。
 - children: ReactNode. 组件内容。
@@ -2143,7 +2143,7 @@ export default function Demo() {
 
 ### Popover
 
-- [Popover](https://xingjianxu.github.io/mtone/#/components/Popover): 锚定在触发元素旁的非模态浮层，支持自定义内容以及内置的 Popover.Menu 操作菜单。
+- [Popover](https://xingjianxu.github.io/mtone/#/components/Popover): 锚定在触发元素旁的非模态浮层，支持自定义内容以及内置的 Popover.Menu 操作菜单。弹层淡入淡出；unstyled 由调用方控制样式及动效。
 - Import: Popover from @bixlab/mtone
 - trigger: string | ReactElement. 必填；字符串使用 Button 的 dropdown 预设，自定义触发器可传 React 元素。
 - content: ReactNode. 必填；浮层内容。
@@ -2869,7 +2869,7 @@ export default function Demo() {
 
 ### Dialog
 
-- [Dialog](https://xingjianxu.github.io/mtone/#/components/Dialog): 聚焦当前任务的模态对话框，支持标题、说明、自定义底部操作与关闭行为控制。
+- [Dialog](https://xingjianxu.github.io/mtone/#/components/Dialog): 聚焦当前任务的模态对话框，支持标题、说明、自定义底部操作与关闭行为控制。弹窗和遮罩淡入淡出，不改变焦点或弹窗位置。
 - Import: Dialog, Button from @bixlab/mtone
 - modal: boolean (default: true). 默认 true，点击外部不关闭；false 点击外部关闭。仅控制外部关闭，不影响焦点陷阱、遮罩、滚动锁定、Escape 或关闭按钮。
 - title: ReactNode. 对话框标题；传 null 隐藏可见标题，仍保留默认无障碍名称。
@@ -2955,7 +2955,7 @@ export default function Demo() {
 
 ### ConfirmDialog
 
-- [ConfirmDialog](https://xingjianxu.github.io/mtone/#/components/ConfirmDialog): 面向删除等重要或危险操作的模态确认框，支持等待异步 onConfirm 完成。
+- [ConfirmDialog](https://xingjianxu.github.io/mtone/#/components/ConfirmDialog): 面向删除等重要或危险操作的模态确认框，支持等待异步 onConfirm 完成。弹窗和遮罩淡入淡出。
 - Import: ConfirmDialog, Button from @bixlab/mtone
 - title: ReactNode. 必填；对话框标题。
 - description: ReactNode. 说明文本。
@@ -3114,7 +3114,7 @@ export default function Demo() {
 
 ### ToastProvider
 
-- [ToastProvider](https://xingjianxu.github.io/mtone/#/components/ToastProvider): 全局轻提示通知上下文，配合 useToast 支持多状态、多位置弹出、动态更新与 Promise 跟踪。
+- [ToastProvider](https://xingjianxu.github.io/mtone/#/components/ToastProvider): 全局轻提示通知上下文，配合 useToast 支持多状态、多位置弹出、动态更新与 Promise 跟踪。通知轻滑淡入、原位淡出。
 - Import: ToastProvider, Button, useToast from @bixlab/mtone
 - children: ReactNode. Provider 包裹的应用内容；不是单条通知正文。
 - position: ToastPosition (default: bottom-right). Provider 默认位置，单条通知可覆盖。
@@ -3418,7 +3418,7 @@ export default function Demo() {
 
 ### AiPlan
 
-- [AiPlan](https://xingjianxu.github.io/mtone/#/components/AiPlan): 以可折叠步骤列表和完成进度展示多步任务计划。
+- [AiPlan](https://xingjianxu.github.io/mtone/#/components/AiPlan): 以可折叠步骤列表和完成进度展示多步任务计划。折叠内容平滑展开和收起。
 - Import: AiPlan from @bixlab/mtone
 - items: AiActivityStep[]. 必填；计划步骤及状态。
 - title / statusLabel: string. 可覆盖折叠标题和状态文字。
@@ -3447,7 +3447,7 @@ export default function Demo() {
 
 ### AiReasoning
 
-- [AiReasoning](https://xingjianxu.github.io/mtone/#/components/AiReasoning): 可折叠的思考与说明展示面板，用于呈现应用提供的推理摘要。
+- [AiReasoning](https://xingjianxu.github.io/mtone/#/components/AiReasoning): 可折叠的思考与说明展示面板，用于呈现应用提供的推理摘要。折叠内容平滑展开和收起。
 - Import: AiReasoning from @bixlab/mtone
 - text: string. 必填；仅从调用方接收公开说明。
 - title / statusLabel: string. 可覆盖折叠标题和状态文字。
@@ -3473,7 +3473,7 @@ export default function Demo() {
 
 ### AiTask
 
-- [AiTask](https://xingjianxu.github.io/mtone/#/components/AiTask): 展示单个任务的状态、过程摘要与可选子步骤明细。
+- [AiTask](https://xingjianxu.github.io/mtone/#/components/AiTask): 展示单个任务的状态、过程摘要与可选子步骤明细。折叠内容平滑展开和收起。
 - Import: AiTask from @bixlab/mtone
 - steps: AiActivityStep[]. 步骤名称、说明及状态。
 - title / statusLabel: string. 可覆盖折叠标题和状态文字。
@@ -3503,7 +3503,7 @@ export default function Demo() {
 
 ### AiQueue
 
-- [AiQueue](https://xingjianxu.github.io/mtone/#/components/AiQueue): 按执行状态分类展示待处理与已完成的任务队列。
+- [AiQueue](https://xingjianxu.github.io/mtone/#/components/AiQueue): 按执行状态分类展示待处理与已完成的任务队列。折叠内容平滑展开和收起。
 - Import: AiQueue from @bixlab/mtone
 - items: AiActivityStep[]. 必填；completed 和 cancelled 分入已结束，其余分入待完成。
 - title / statusLabel: string. 可覆盖折叠标题和状态文字。
@@ -3530,7 +3530,7 @@ export default function Demo() {
 
 ### AiSubagent
 
-- [AiSubagent](https://xingjianxu.github.io/mtone/#/components/AiSubagent): 展示子代理的名称、运行状态、任务描述与执行结果。
+- [AiSubagent](https://xingjianxu.github.io/mtone/#/components/AiSubagent): 展示子代理的名称、运行状态、任务描述与执行结果。折叠内容平滑展开和收起。
 - Import: AiSubagent from @bixlab/mtone
 - name / description / result: string / ReactNode / ReactNode. name 必填，未传 title 时用作标题。
 - title / statusLabel: string. 可覆盖折叠标题和状态文字。
@@ -3558,7 +3558,7 @@ export default function Demo() {
 
 ### AiTool
 
-- [AiTool](https://xingjianxu.github.io/mtone/#/components/AiTool): 以纯文本折叠面板展示工具调用的输入参数、输出结果与执行状态。
+- [AiTool](https://xingjianxu.github.io/mtone/#/components/AiTool): 以纯文本折叠面板展示工具调用的输入参数、输出结果与执行状态。折叠内容平滑展开和收起。
 - Import: AiTool from @bixlab/mtone
 - name / input / output: string. name 必填；input 和 output 为纯文本，默认标题取 name。
 - title / statusLabel: string. 可覆盖折叠标题和状态文字。
@@ -3645,7 +3645,7 @@ export default function Demo() {
 
 ### AiSources
 
-- [AiSources](https://xingjianxu.github.io/mtone/#/components/AiSources): 集中展示回答引用的资料来源列表，默认折叠并标注数量。
+- [AiSources](https://xingjianxu.github.io/mtone/#/components/AiSources): 集中展示回答引用的资料来源列表，默认折叠并标注数量。折叠内容平滑展开和收起。
 - Import: AiSources from @bixlab/mtone
 - sources: AiSource[]. 必填；条目包含 id、title，及可选 url、description。
 - defaultOpen: boolean (default: false). 初始展开来源列表。
@@ -3768,7 +3768,7 @@ export default function Demo() {
 
 ### AiStackTrace
 
-- [AiStackTrace](https://xingjianxu.github.io/mtone/#/components/AiStackTrace): 展示错误摘要与可折叠的代码堆栈帧列表。
+- [AiStackTrace](https://xingjianxu.github.io/mtone/#/components/AiStackTrace): 展示错误摘要与可折叠的代码堆栈帧列表。折叠内容平滑展开和收起。
 - Import: AiStackTrace from @bixlab/mtone
 - message / frames: string / AiStackFrame[]. 必填；每帧含 file，可附 line、column、functionName。
 - defaultOpen: boolean (default: false). 初始展开。
@@ -3817,7 +3817,7 @@ export default function Demo() {
 
 ### AiTestResults
 
-- [AiTestResults](https://xingjianxu.github.io/mtone/#/components/AiTestResults): 可折叠的测试结果汇总面板，展示通过、失败、跳过与运行中的用例明细。
+- [AiTestResults](https://xingjianxu.github.io/mtone/#/components/AiTestResults): 可折叠的测试结果汇总面板，展示通过、失败、跳过与运行中的用例明细。折叠内容平滑展开和收起。
 - Import: AiTestResults from @bixlab/mtone
 - results: AiTestResult[]. 必填；每项含 id、name、status，可附 durationMs、details。
 - defaultOpen: boolean (default: false). 初始展开。

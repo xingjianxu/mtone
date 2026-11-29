@@ -175,3 +175,54 @@ a.mt-ai-citation:hover {
     outline-color: Highlight;
   }
 }
+
+/* Keep the native summary control; replace only its visual marker. */
+.mt-ai-evidence summary {
+  list-style: none;
+}
+.mt-ai-evidence summary::-webkit-details-marker {
+  display: none;
+}
+.mt-ai-evidence summary::before {
+  content: "";
+  display: inline-block;
+  inline-size: 5px;
+  block-size: 5px;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  margin-inline: 2px var(--mt-space-8, 8px);
+  margin-block-end: 2px;
+  rotate: 45deg;
+}
+.mt-ai-evidence summary:dir(rtl)::before {
+  rotate: -45deg;
+}
+.mt-ai-evidence details[open] > summary::before,
+details.mt-ai-evidence[open] > summary::before {
+  rotate: 135deg;
+}
+.mt-ai-evidence details[open] > summary:dir(rtl)::before,
+details.mt-ai-evidence[open] > summary:dir(rtl)::before {
+  rotate: -135deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mt-ai-evidence summary::before { transition: rotate 120ms ease-out; }
+}
+
+/* Keep native disclosure semantics. Browsers without intrinsic size
+   interpolation continue to open and close these details immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    .mt-ai-evidence:is(details), .mt-ai-evidence details {
+      interpolate-size: allow-keywords;
+    }
+    :is(details.mt-ai-evidence, .mt-ai-evidence details)::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 160ms ease-out, content-visibility 160ms allow-discrete;
+    }
+    :is(details.mt-ai-evidence, .mt-ai-evidence details)[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

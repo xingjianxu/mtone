@@ -1,11 +1,12 @@
 import * as React from "react";
 import { cn, Spinner } from "./basic";
+import { useMotionPresence } from "./motion-presence";
 
 export interface LoadingOverlayProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children"
 > {
-  /** Whether to mount the local overlay. Defaults to false. */
+  /** Whether loading is active. Begins blocking pointers immediately; paint may be delayed. Defaults to false. */
   visible?: boolean;
   /** Optional visible text, also used to name the loading status. */
   label?: string;
@@ -40,7 +41,8 @@ export const LoadingOverlay = React.forwardRef<
   },
   ref,
 ) {
-  if (!visible) return null;
+  const present = useMotionPresence(visible);
+  if (!present) return null;
   const statusLabel = label?.trim() || "Loading";
   const visualStyle = {
     "--mt-loading-overlay-color": overlayColor,
@@ -57,6 +59,9 @@ export const LoadingOverlay = React.forwardRef<
       {...props}
       ref={ref}
       className={cn("mt-loading-overlay", className)}
+      data-motion-exit={visible ? undefined : ""}
+      inert={visible ? props.inert : true}
+      aria-hidden={visible ? props["aria-hidden"] : true}
       style={visualStyle}
     >
       <div className="mt-loading-overlay-backdrop" aria-hidden="true" />

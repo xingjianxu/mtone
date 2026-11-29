@@ -99,3 +99,14 @@
 .mt-mentions-option + .mt-mentions-option {
   margin-top: var(--mt-option-row-gap);
 }
+
+.mt-mentions-popup[data-motion-exit] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mt-mentions-popup { transition: opacity 120ms ease-out; }
+  @starting-style {
+    .mt-mentions-popup { opacity: 0; }
+  }
+}
