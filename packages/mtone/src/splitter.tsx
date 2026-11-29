@@ -41,8 +41,8 @@ export interface SplitterProps extends Omit<
   bordered?: boolean;
   /** Outline both edges of each drag separator, independently of the outer frame. */
   separatorBordered?: boolean;
-  /** Show one centered hairline instead of the default separator surface. In line mode, separatorBordered is ignored. */
-  separatorVariant?: "default" | "line";
+  /** line and quiet use a centered hairline. quiet reveals the grip only on interaction or touch. Both ignore separatorBordered. */
+  separatorVariant?: "default" | "line" | "quiet";
   sizes?: SplitterSize[];
   /** Remember an uncontrolled layout after user adjustments. */
   storageKey?: string;
@@ -812,9 +812,10 @@ function SplitterRoot(props: SplitterProps) {
                 id={`${id}-separator`}
                 className={cn(
                   "mt-splitter-separator",
-                  separatorVariant === "line"
+                  separatorVariant !== "default"
                     ? "mt-splitter-separator-line"
                     : separatorBordered && "mt-splitter-separator-bordered",
+                  separatorVariant === "quiet" && "mt-splitter-separator-quiet",
                 )}
                 data-boundary={i}
                 disableDoubleClick

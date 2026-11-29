@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import { expect, it } from "vitest";
-import { Button } from "../packages/mtone/src";
+import { expect, expectTypeOf, it } from "vitest";
+import { Button, type ButtonProps } from "../packages/mtone/src";
 import { docSections } from "../apps/docs/docs-app";
 
 it("shows every Button variant at once in the second documentation demo", () => {
@@ -30,7 +30,9 @@ it("shows every Button variant at once in the second documentation demo", () => 
   expect(buttonDocSections.some(({ id }) => id === "icon-only")).toBe(true);
 });
 
-it("keeps shape and tone independent without changing legacy Button styling", () => {
+it("keeps shape and tone independent without exposing the removed Button API", () => {
+  expectTypeOf<"blue" extends NonNullable<ButtonProps["variant"]> ? true : false>().toEqualTypeOf<false>();
+  expectTypeOf<"danger" extends keyof ButtonProps ? true : false>().toEqualTypeOf<false>();
   render(
     <>
       <Button variant="dashed" tone="accent">
@@ -39,11 +41,11 @@ it("keeps shape and tone independent without changing legacy Button styling", ()
       <Button variant="link" tone="danger" type="button">
         Remove
       </Button>
-      <Button variant="blue" danger>
-        Legacy
+      <Button variant="solid" tone="danger">
+        Delete
       </Button>
-      <Button variant="blue" danger tone="neutral">
-        Override
+      <Button variant="solid" tone="neutral">
+        Neutral
       </Button>
     </>,
   );
@@ -62,13 +64,10 @@ it("keeps shape and tone independent without changing legacy Button styling", ()
     "type",
     "button",
   );
-  expect(screen.getByRole("button", { name: "Legacy" })).toHaveClass(
-    "mt-btn-blue",
-    "mt-danger",
-  );
-  const override = screen.getByRole("button", { name: "Override" });
-  expect(override).toHaveClass("mt-btn-solid");
-  expect(override).not.toHaveClass("mt-btn-blue");
-  expect(override).not.toHaveClass("mt-danger");
-  expect(override).toHaveAttribute("data-tone", "neutral");
+  const filledDanger = screen.getByRole("button", { name: "Delete" });
+  expect(filledDanger).toHaveClass("mt-btn-solid");
+  expect(filledDanger).toHaveAttribute("data-tone", "danger");
+  const neutral = screen.getByRole("button", { name: "Neutral" });
+  expect(neutral).toHaveClass("mt-btn-solid");
+  expect(neutral).toHaveAttribute("data-tone", "neutral");
 });

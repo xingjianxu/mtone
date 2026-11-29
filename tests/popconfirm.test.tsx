@@ -234,7 +234,7 @@ test("custom labels and button props remain supported", async () => {
       defaultOpen
       okText="Erase"
       cancelText="Keep"
-      okButtonProps={{ danger: true, disabled: true }}
+      okButtonProps={{ tone: "danger", disabled: true }}
       cancelButtonProps={{ variant: "ghost" }}
     />,
   );

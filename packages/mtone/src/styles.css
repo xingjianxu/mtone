@@ -100,15 +100,6 @@
 .mt-btn-solid:hover:not(:disabled) {
   background: var(--mt-solid-hover, #53514c);
 }
-.mt-btn-blue {
-  background: var(--mt-action-emphasis-bg, #2783de);
-  color: var(--mt-action-emphasis-ink, #f3f9fd);
-  border-color: transparent;
-  transition: background-color 100ms ease-in-out;
-}
-.mt-btn-blue:hover:not(:disabled) {
-  background: var(--mt-action-emphasis-hover-bg, #2276c9);
-}
 .mt-btn-soft {
   background: var(--mt-subtle, #f7f7f5);
   border-color: transparent;
@@ -119,18 +110,6 @@
 .mt-btn-ghost {
   background: transparent;
   border-color: transparent;
-}
-.mt-danger {
-  color: var(--mt-danger-text, #b6403b);
-}
-.mt-btn-solid.mt-danger,
-.mt-btn-blue.mt-danger {
-  background: var(--mt-action-danger-filled-bg, #b6403b);
-  color: var(--mt-action-danger-filled-ink, white);
-}
-.mt-btn-solid.mt-danger:hover:not(:disabled),
-.mt-btn-blue.mt-danger:hover:not(:disabled) {
-  background: var(--mt-action-danger-filled-hover-bg, #9e3632);
 }
 /* Keep selection feedback local to the button; only fade paint properties. */
 .mt-btn[data-toggle-mode="background"] {
@@ -163,22 +142,10 @@
   background: var(--mt-toggle-on-bg, color-mix(in srgb, var(--mt-solid-hover, #53514c) 88%, var(--mt-on-primary, white)));
   color: var(--mt-toggle-on-ink, var(--mt-on-primary, white));
 }
-.mt-btn.mt-btn-blue[data-toggle-mode="background"][aria-pressed="true"] {
-  background: var(--mt-toggle-on-bg, var(--mt-action-emphasis-pressed-bg, #185c9f));
-  color: var(--mt-toggle-on-ink, var(--mt-action-emphasis-ink, #f3f9fd));
-}
-.mt-btn:is(.mt-btn-solid, .mt-btn-blue).mt-danger[data-toggle-mode="background"][aria-pressed="true"] {
-  background: var(--mt-action-danger-filled-pressed-bg, #872c28);
-  color: var(--mt-action-danger-filled-ink, white);
-}
-.mt-btn.mt-danger:not(.mt-btn-solid, .mt-btn-blue)[data-toggle-mode="background"][aria-pressed="true"] {
-  color: var(--mt-toggle-on-ink, var(--mt-danger-text, #b6403b));
-}
-.mt-btn:not(.mt-btn-solid, .mt-btn-blue, .mt-danger)[data-toggle-mode="icon"][aria-pressed="true"] > .mt-btn-section-start {
+.mt-btn:not(.mt-btn-solid)[data-toggle-mode="icon"][aria-pressed="true"] > .mt-btn-section-start {
   color: var(--mt-select-ink, var(--mt-selected-text, inherit));
 }
-/* Shape and color are independent. Legacy classes still handle existing calls
- * without an explicit tone, including blue and danger. */
+/* Shape and color are independent. */
 .mt-btn-dashed {
   border-style: dashed;
 }
@@ -245,7 +212,7 @@
   }
 }
 @media (forced-colors: active) {
-  .mt-btn:is(.mt-btn, .mt-btn-solid.mt-danger)[data-toggle-mode="background"][aria-pressed="true"] {
+  .mt-btn:is(.mt-btn, .mt-btn[data-tone])[data-toggle-mode="background"][aria-pressed="true"] {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
@@ -307,13 +274,13 @@
   border-end-end-radius: 0;
 }
 /* Filled buttons still need a visible, single separator. */
-.mt-button-group-connected > .mt-btn:is(.mt-btn-blue, .mt-danger) {
+.mt-button-group-connected > .mt-btn:is([data-tone="accent"], [data-tone="danger"]) {
   --mt-button-separator: var(--mt-action-filled-separator, var(--mt-blue-button-separator, rgb(255 255 255 / 30%)));
 }
-.mt-button-group-connected > .mt-btn ~ .mt-btn:is(.mt-btn-solid, .mt-btn-blue) {
+.mt-button-group-connected > .mt-btn ~ .mt-btn-solid {
   border-inline-start-color: var(--mt-button-separator, rgb(255 255 255 / 30%));
 }
-.mt-button-group-connected > .mt-btn:is(.mt-btn-solid, .mt-btn-blue):has(~ .mt-btn) {
+.mt-button-group-connected > .mt-btn-solid:has(~ .mt-btn) {
   border-inline-end-color: var(--mt-button-separator, rgb(255 255 255 / 30%));
 }
 .mt-button-group-connected > .mt-btn:hover:not(:disabled) {

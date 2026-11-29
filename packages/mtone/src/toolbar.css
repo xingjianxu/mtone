@@ -54,8 +54,8 @@
       background-color: transparent;
       color: var(--mt-text, var(--mt-fg, #37352f));
 
-      &:where(.mt-danger) {
-        color: var(--mt-danger-text, #b6403b);
+      &:where([data-tone="accent"], [data-tone="danger"]) {
+        color: var(--_mt-btn-tone-ink);
       }
 
       &:is(:hover, [data-popup-open]):where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {

@@ -7,7 +7,7 @@ mtone distinguishes **an explicit choice of hue** from **the purpose of a compon
 | Family | Rule |
 | --- | --- |
 | Shared accents | The eight `MtoneAccent` keys and `--mt-accent-*` stay hue-named. Examples: Tabs and Tooltip opt in to preset colors. Passing a CSS color or palette key is still supported where documented. |
-| Named color variants | Existing Tag tones, Timeline color keys and `Button variant="blue"` remain public as before. Tag's blue/green/orange/red/purple paint pairs are choices, not Alert or validation states. The fixed paints used to render the blue Button now have action-role keys. |
+| Named color variants | Tag tones and Timeline color keys remain named palette choices. Buttons use independent appearance and tone props; use `variant="solid" tone="accent"` for the filled accent treatment. Tag's blue/green/orange/red/purple paint pairs are choices, not Alert or validation states. The accent Button fill uses action-role keys. |
 | Shared UI roles | Text uses `--mt-fg`. Use `--mt-hover` for generic surface hover and `--mt-option-hover-bg` for option rows, which fall back to general hover. `--mt-selected-bg` and `--mt-selected-text` unify navigation and choice selection. The Original preset retains neutral navigation as its default when neither shared role is overridden. Toggle colors, the legacy Upload drag surface and focus stay distinct. |
 | Feedback and focus | Use `--mt-field-warning-border` and `--mt-field-error-border` for field validation, `--mt-status-success-icon` and `--mt-status-error-icon` for feedback icons, and `--mt-status-error-text` for failure messages. They do not replace Alert surfaces, destructive controls or `--mt-focus`. Forced-color system names such as `Highlight` and `CanvasText` are retained. |
 | Component-owned effects | Image preview is deliberately dark independent of page theme; dialog backdrop, marked text, shadows, progress paints, and AI status colors preserve the original values and have separate roles. Transparent/currentColor, CSS fallback literals, brand/media artwork, Shiki syntax-theme output, and user-provided paint are not alternate theme palettes. |
@@ -26,9 +26,9 @@ Set a specific token in CSS or in `MtoneProvider tokens` to change only the list
 | `--mt-drop-target-edge` | Tree and Upload drag-target edges | `--mt-indicator`, then `#5378aa` |
 | `--mt-check-card-indicator-ink` | CheckCard control glyph | `--mt-indicator`, then `#5378aa` |
 | `--mt-toast-default-icon-ink` | Toast default icon (not success/error) | `--mt-indicator`, then `#5378aa` |
-| `--mt-action-emphasis-{bg,ink,hover-bg,pressed-bg}` | Blue Button fill, text, hover fill, pressed fill | `#2783de`, `#f3f9fd`, `#2276c9`, `#185c9f` |
+| `--mt-action-emphasis-{bg,ink,hover-bg,pressed-bg}` | Accent Button fill, text, hover fill, pressed fill | `#2563ad`, `#fff`, `#205898`, `#18538f` |
 | `--mt-action-danger-filled-{bg,ink,hover-bg,pressed-bg}` | Filled danger Button in those same states | `#b6403b`, white, `#9e3632`, `#872c28` |
-| `--mt-action-filled-separator` | Filled blue and danger group separator | `--mt-blue-button-separator`, then white at 30% opacity |
+| `--mt-action-filled-separator` | Filled accent and danger group separator | `--mt-blue-button-separator`, then white at 30% opacity |
 | `--mt-action-danger-ink` | Destructive action foreground in dialog controls | white (its existing fill uses `--mt-action-danger-bg`) |
 | `--mt-progress-{fill,failure-fill,success-fill,active-glint}` | Progress fallback fill, exception fill, successful portion, active sheen | `#7d9c84`, `#b6403b`, `#548164`, `#ffffff70`. Explicit color props still take precedence. |
 | `--mt-ai-evidence-{failure-ink,success-ink}` | Failed/passed status in AI evidence | `#b6403b`, `#548164` |

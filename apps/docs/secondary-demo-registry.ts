@@ -25,6 +25,8 @@ import AdminLayoutNotice from "./secondary-demos/admin-layout-notice";
 import AdminLayoutNoticeSource from "./secondary-demos/admin-layout-notice.tsx?raw";
 import AdminLayoutSidebarResize from "./secondary-demos/admin-layout-sidebar-resize";
 import AdminLayoutSidebarResizeSource from "./secondary-demos/admin-layout-sidebar-resize.tsx?raw";
+import SplitterVariants from "./secondary-demos/splitter-variants";
+import SplitterVariantsSource from "./secondary-demos/splitter-variants.tsx?raw";
 import SplitterPersistence from "./secondary-demos/splitter-persistence";
 import SplitterPersistenceSource from "./secondary-demos/splitter-persistence.tsx?raw";
 import Menubar1 from "./secondary-demos/menubar-controlled";
@@ -206,6 +208,12 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     },
   ],
   Splitter: [
+    {
+      id: "separator-variants",
+      title: "分隔条风格",
+      Demo: SplitterVariants,
+      source: source(SplitterVariantsSource),
+    },
     {
       id: "persistence",
       title: "持久化分栏尺寸",

@@ -344,8 +344,8 @@ export const layoutPlaygrounds = {
     {
       orientation: c("分割方向", "horizontal", ["horizontal", "vertical"]),
       bordered: f("外框", true),
-      separatorBordered: f("手柄两侧边线", true),
-      separatorVariant: c("分隔样式", "default", ["default", "line"], true),
+      separatorBordered: { ...f("手柄两侧边线", true), disabled: (o) => o.separatorVariant !== "default" },
+      separatorVariant: c("分隔样式", "default", ["default", "line", "quiet"], true),
       disabled: f("禁止拖动", false, true),
       lazy: f("松手再调整", false, true),
       collapsible: f("双击收起", true, true),

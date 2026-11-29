@@ -100,15 +100,15 @@ Other independent roles include `--mt-focus` for keyboard focus, `--mt-alert-inf
   "--mt-action-emphasis-bg": "#4a557d",
   "--mt-action-emphasis-hover-bg": "#3d496c",
 }}>
-  <Button variant="blue">Continue</Button>
+  <Button variant="solid" tone="accent">Continue</Button>
 </MtoneProvider>
 ```
 
-The public `blue` variant and existing palette keys still work. Existing `--mt-blue`, `--mt-indicator`, `--mt-accent-blue`, and `--mt-blue-button-separator` overrides still apply where they applied before unless a new, more specific role override is present. Optional role overrides are inherited CSS properties, not a second palette with independent registered defaults. For a property that has not been overridden, its legacy value or literal fallback is resolved on the component. See the [role and fallback inventory](COLOR-TOKENS.md) for the mapping.
+Existing `--mt-blue`, `--mt-indicator`, `--mt-accent-blue`, and `--mt-blue-button-separator` overrides still apply where they applied before unless a new, more specific role override is present. Optional role overrides are inherited CSS properties, not a second palette with independent registered defaults. For a property that has not been overridden, its legacy value or literal fallback is resolved on the component. See the [role and fallback inventory](COLOR-TOKENS.md) for the mapping.
 
 ## Buttons and forms
 
-- `Button`: `variant` blue/solid/outline/soft/ghost, `size` small / normal / large (28 / 32 / 36px, with sm / md / lg as aliases), `danger`, `loading`, `icon`, `leftSection`, `rightSection`, native/Base UI button props and ref. The optional sections accept React nodes and follow logical inline start/end (flipped in RTL); a supplied `leftSection` takes precedence over the legacy `icon`. Loading disables actions, displays a spinner instead of the leading content, and keeps the trailing section. Use `preset="dropdown"` for a decorative 14px trailing chevron only; an explicit `rightSection` replaces it, and `null` hides it. Menu behavior is separate.
+- `Button`: `variant` solid/outline/dashed/soft/ghost/link, `tone` neutral/accent/danger, `size` small / normal / large (28 / 32 / 36px, with sm / md / lg as aliases), `loading`, `icon`, `leftSection`, `rightSection`, native/Base UI button props and ref. The optional sections accept React nodes and follow logical inline start/end (flipped in RTL); a supplied `leftSection` takes precedence over the legacy `icon`. Loading disables actions, displays a spinner instead of the leading content, and keeps the trailing section. Use `preset="dropdown"` for a decorative 14px trailing chevron only; an explicit `rightSection` replaces it, and `null` hides it. Menu behavior is separate.
 - `Button iconOnly`: square icon-only mode with the same variants, sizes, loading, and toggle behavior. Give it an accessible name with either `aria-label` or `aria-labelledby`. See the [icon-only example](https://xingjianxu.github.io/mtone/#/components/Button?section=icon-only).
 - `ButtonGroup`: optional `size` using the same names as Button. Button descendants without an explicit size inherit it, including a Popover.Menu trigger composed from Button. A nested group can override its outer group; ungrouped buttons default to normal.
 - `Input`: native input attributes, native ref and `onChange(event)`, with `prefix`, `suffix`, `allowClear`, character counts and appearance options. `Input.Search`, `Input.Password`, `Input.TextArea` and `Input.OTP` are subcomponents; `SearchInput` and `Textarea` remain compatibility exports. See [Input family](#input-family).

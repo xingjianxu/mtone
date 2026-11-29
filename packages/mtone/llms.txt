@@ -689,7 +689,7 @@ import { Popconfirm, Button } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
-  return <Popconfirm trigger={<Button danger>移除</Button>} title="确认移除？" description="请核对后再执行。" onConfirm={() => Promise.resolve()} />;
+  return <Popconfirm trigger={<Button tone="danger">移除</Button>} title="确认移除？" description="请核对后再执行。" onConfirm={() => Promise.resolve()} />;
 }
 ```
 
@@ -828,7 +828,7 @@ export default function Demo() {
 - orientation: 'horizontal' | 'vertical' (default: 'horizontal'). 横向并排或纵向堆叠。容器必须有可测量的宽高。
 - bordered: boolean (default: false). 显示一圈主题外框，仅作用于 Splitter 根元素，不改变内部拖动分隔条。
 - separatorBordered: boolean (default: false). 为每个拖动分隔条的两侧添加 1px 边线：横向分栏画左右两边，纵向分栏画上下两边。与 bordered 外框独立。
-- separatorVariant: 'default' | 'line' (default: 'default'). line 仅绘制 1px 居中分隔线，保留三点手柄和原有拖动热区；悬停、拖动和键盘聚焦时变色。line 优先于 separatorBordered，不影响外框。
+- separatorVariant: 'default' | 'line' | 'quiet' (default: 'default'). default 保留分隔条和常显手柄；line 是 1px 居中细线与常显手柄；quiet 默认只显示浅灰细线，悬停、拖动、键盘聚焦时细线加深并显示三点；触屏常显手柄。line 和 quiet 忽略 separatorBordered，不影响外框与拖动区域。
 - sizes: SplitterSize[]. 整个布局的受控大小，按面板顺序一一对应；数量必须与面板数一致。数值为 px，字符串仅支持明确的 % 或 px。
 - onResize: (sizes: number[]) => void. 用户拖动、键盘或折叠交互中的大小请求，数组值为像素。受控时父组件接受并更新 sizes；不在首次挂载、容器变化或受控值同步时触发。
 - onResizeStart / onResizeEnd: (sizes: number[]) => void. 交互开始/结束回调；结束在后续帧报告最终接受/约束后的像素大小，无变化的交互也会结束。
@@ -1133,11 +1133,10 @@ export default function Demo() {
 
 - [Button](https://xingjianxu.github.io/mtone/#/components/Button): 基础操作按钮，提供多种视觉外观、尺寸、加载态、纯图标及开关按下态。开关背景和星标、图钉预设的填充轻微淡变。
 - Import: Button from @bixlab/mtone
-- variant: ButtonVariant | "blue" (default: outline). 外观：solid 实色、outline 实线、dashed 虚线、soft 浅底、ghost 无底无框、link 链接式文字。blue 保留为旧的蓝色实底预设。
-- tone: ButtonTone (default: neutral（使用旧预设时除外）). neutral（中性）、accent（强调）或 danger（危险），可与任意外观组合。显式 tone 优先于旧 danger；同时使用 blue 时按 solid 外观处理。
+- variant: ButtonVariant (default: outline). 外观：solid 实色、outline 实线、dashed 虚线、soft 浅底、ghost 无底无框、link 链接式文字。
+- tone: ButtonTone (default: neutral). neutral（中性）、accent（强调）或 danger（危险），可与任意外观组合。
 - size: ButtonSize (default: normal). small / normal / large 分别高 28 / 32 / 36px；接受旧别名 sm / md / lg。未设置时继承 ButtonGroup，组外为 normal。
 - iconOnly: boolean (default: false). 仅图标的等宽高模式；必须通过 aria-label 或 aria-labelledby 提供操作名称。复用 Button 的尺寸、变体、加载与切换行为。
-- danger: boolean. 旧的危险操作样式，仅在未设置 tone 时生效。新代码建议使用 tone="danger"。
 - loading: boolean. 显示加载图标并禁用点击。
 - icon: ReactNode. 旧版前置图标；未传 leftSection 时使用。
 - leftSection: ReactNode. 文字前的内容，可放图标或装饰；优先于 icon，传 null 可隐藏旧图标。
@@ -1153,7 +1152,7 @@ export default function Demo() {
 - link 只改变外观，仍是原生 button。导航请使用带 href 的链接。
 - 默认高度 32px（可通过 --mt-height 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。
 - 开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode="icon" 图标切换表达状态。
-- loading 状态会显示加载图标并禁用点击；danger 优先应用危险操作配色，blue 变体用于主强调操作。
+- loading 状态会显示加载图标并禁用点击；强调操作用 tone="accent"，危险操作用 tone="danger"。
 
 ```tsx
 import React from "react";
@@ -1359,7 +1358,7 @@ export default function Demo() {
       ]}>
         <Input type="email" />
       </Form.Item>
-      <Button type="submit" variant="blue">提交</Button>
+      <Button type="submit" variant="solid" tone="accent">提交</Button>
       <Button type="reset">重置</Button>
       <p role="status">{message}</p>
     </Form>
@@ -3007,7 +3006,7 @@ import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   return (
-    <ConfirmDialog title="移除文档？" description="这是演示，不会删除任何文件。" danger trigger={<Button danger>移除文档</Button>} onConfirm={async () => { console.log("confirmed"); }} />
+    <ConfirmDialog title="移除文档？" description="这是演示，不会删除任何文件。" danger trigger={<Button tone="danger">移除文档</Button>} onConfirm={async () => { console.log("confirmed"); }} />
   );
 }
 ```

@@ -5,7 +5,7 @@ export default function Demo() {
   const [clicked, setClicked] = React.useState(false);
   return (
     <div style={{ display: "grid", justifyItems: "start", gap: 8 }}>
-      <Button variant="blue" onClick={() => setClicked(true)}>
+      <Button variant="solid" tone="accent" onClick={() => setClicked(true)}>
         启用两步验证
       </Button>
       {clicked && (

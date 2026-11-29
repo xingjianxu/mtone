@@ -21,7 +21,7 @@ createRoot(document.getElementById("root")!).render(
       <Button>First</Button><Button>Middle</Button><Button>Last</Button>
     </ButtonGroup>)}
     <ButtonGroup connected data-testid="single"><Button>Only</Button></ButtonGroup>
-    <ButtonGroup connected data-testid="danger"><Button danger variant="solid">Delete</Button><Popover.Menu trigger={<Button danger variant="solid">Remove</Button>} items={[{ key: "confirm", label: "Confirm removal" }]} /><Button danger variant="solid" disabled>Disabled</Button></ButtonGroup>
+    <ButtonGroup connected data-testid="danger"><Button tone="danger" variant="solid">Delete</Button><Popover.Menu trigger={<Button tone="danger" variant="solid">Remove</Button>} items={[{ key: "confirm", label: "Confirm removal" }]} /><Button tone="danger" variant="solid" disabled>Disabled</Button></ButtonGroup>
     {["ltr", "rtl"].map(dir => (
       <ButtonGroup dir={dir} key={"sections-" + dir} data-testid={"sections-" + dir}>
         <Button leftSection={<Image size={14} aria-hidden="true" />}>Gallery</Button>
