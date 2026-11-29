@@ -189,12 +189,12 @@ try {
   await mode(page, "跟随系统").click();
   await page.getByText("高级颜色覆盖", { exact: true }).click();
   const advanced = page.getByRole("table", { name: "高级语义颜色" });
-  const emphasisRow = advanced.getByRole("row").filter({ hasText: "强调操作底色" });
-  await expect(emphasisRow.getByRole("cell", { name: "#2783DE" })).toHaveCount(2);
+  const emphasisRow = advanced.getByRole("row").filter({ hasText: "--mt-action-emphasis-bg" });
+  await expect(emphasisRow.getByRole("cell", { name: "#2563AD" })).toHaveCount(2);
 
   await page.goto(base + "#/theme/color-presets");
   const palette = page.getByRole("list", { name: "共享颜色预设" });
-  await expect(palette.getByRole("listitem")).toHaveCount(8);
+  await expect(palette.getByRole("listitem")).toHaveCount(9);
   const readPalette = () => palette.getByRole("listitem").evaluateAll((items) => items.map((item) => {
     const swatch = item.firstElementChild;
     const actual = getComputedStyle(swatch).backgroundColor;
@@ -209,8 +209,8 @@ try {
   await mode(page, "浅色").click();
   await expect(root).toHaveCSS("color-scheme", "light");
   const light = await readPalette();
-  expect(light).toHaveLength(8);
-  expect(dark).toHaveLength(8);
+  expect(light).toHaveLength(9);
+  expect(dark).toHaveLength(9);
   light.forEach(({ actual, expected }, index) => {
     expect(actual).toBe(expected);
     expect(dark[index].actual).toBe(dark[index].expected);
