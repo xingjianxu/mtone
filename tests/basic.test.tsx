@@ -33,9 +33,9 @@ describe("foundation", () => {
       "Required",
     );
   });
-  it("invokes Tag removal", () => {
+  it("invokes Tag closing", () => {
     const fn = vi.fn();
-    render(<Tag onRemove={fn}>Work</Tag>);
+    render(<Tag closable onClose={fn}>Work</Tag>);
     fireEvent.click(screen.getByRole("button"));
     expect(fn).toHaveBeenCalledOnce();
   });
@@ -75,7 +75,8 @@ it("exports Tag without a Badge compatibility alias", async () => {
 });
 it.each(["neutral", "blue", "green", "orange", "red", "purple"] as const)("preserves Tag %s tone and native attributes", (tone) => {
   render(<Tag tone={tone} title="label" className="custom" data-testid="tag">Work</Tag>);
-  expect(screen.getByTestId("tag")).toHaveClass("mt-tag", `mt-tone-${tone}`, "custom");
+  expect(screen.getByTestId("tag")).toHaveClass("mt-tag", "custom");
+  expect(screen.getByTestId("tag")).toHaveAttribute("data-tone", tone);
   expect(screen.getByTestId("tag")).toHaveAttribute("title", "label");
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
 });
@@ -104,7 +105,7 @@ it.each(["zh", "en"] as const)("keeps the filter Tag removable by the applicatio
   render(
     <MtoneProvider locale={locale}>
       <form onSubmit={submit}>
-        <Tag variant="filter" title="Active condition" data-testid="filter-tag" onRemove={remove}>
+        <Tag variant="filter" title="Active condition" data-testid="filter-tag" closable onClose={(event) => { event.preventDefault(); remove(); }}>
           分类：设计
         </Tag>
       </form>
@@ -130,7 +131,7 @@ it("exports only Tag for filtering and omits the optional remove button when unu
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
 });
 
-it.each(["default", "filter"] as const)("provides matching size presets for %s Tag", (variant) => {
+it.each(["filled", "filter"] as const)("provides matching size presets for %s Tag", (variant) => {
   const { rerender } = render(<Tag variant={variant} data-testid="sized-tag">设计评审</Tag>);
   expect(screen.getByTestId("sized-tag")).toHaveAttribute("data-size", "md");
   for (const size of ["sm", "md", "lg"] as const) {

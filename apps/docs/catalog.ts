@@ -3211,9 +3211,12 @@ export default function Demo() {
   ]} />;
 }`,
     props: [
-      { name: "options", type: "readonly TagToggleGroupOption[]", description: "每项包含唯一 value、可渲染 label，以及可选的 disabled 和 markerColor。markerColor 接受共享色盘名称或 CSS 颜色，不设置时不占位。" },
-      { name: "value / defaultValue", type: "readonly string[]", description: "受控值或初始选中值。" },
-      { name: "onValueChange", type: "(value: string[]) => void", description: "标签切换时返回选中的值。" },
+      { name: "selectionMode", type: '"single" | "multiple"', default: "multiple", description: "单选始终最多一个；再次点击清空。仅多选支持全选。"},
+      { name: "classNames / styles", type: "Partial<Record<TagToggleGroupSlot, string / CSSProperties>>", description: "root、viewport、options、option、trigger 的样式；单项也可定制 className / style。"},
+
+      { name: "options", type: "readonly TagToggleGroupOption<V>[]", description: "每项包含唯一的字符串或数值 value、label，以及可选的 icon、disabled、markerColor、className 和 style。markerColor 接受共享色盘名称或 CSS 颜色，不设置时不占位。" },
+      { name: "value / defaultValue", type: "readonly (string | number)[]", description: "受控值或初始选中值。" },
+      { name: "onValueChange", type: "(value: (string | number)[]) => void", description: "标签切换时返回选中的值。" },
       { name: "disabled", type: "boolean", description: "禁用整个控件，亦继承 Fieldset 禁用。" },
       { name: "selectAll", type: "boolean", default: "false", description: "在第一位显示全选按钮；选择或取消所有可用选项，包括折叠隐藏的选项，保留禁用选项的选中状态。" },
       { name: "selectAllLabel", type: "string", default: "全选", description: "全选按钮文字。" },
@@ -5282,47 +5285,24 @@ export default function Demo() {
   },
   {
     name: "Tag",
-    description: "紧凑的低饱和标签，支持三档尺寸、多种色调、筛选外观与可选移除。",
+    description: "内容标签与筛选条件，支持多种外观、状态色、自定义颜色、图标、链接、关闭及可切换标签。",
     importNames: ["Tag"],
-    code: 'import { Tag } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Tag tone="green">已完成</Tag>\n  );\n}',
+    code: 'import { Tag } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Tag tone="success" variant="outlined" closable>已完成</Tag>;\n}',
     props: [
-      {
-        name: "variant",
-        type: '"default" | "filter"',
-        default: "default",
-        description: "filter 用于显示已生效的筛选条件，长文本单行省略。",
-      },
-      {
-        name: "size",
-        type: '"sm" | "md" | "lg"',
-        default: "md",
-        description: "普通标签默认最小高度为 18 / 20 / 24px；筛选标签默认高度为 28 / 32 / 36px。",
-      },
-      {
-        name: "tone",
-        type: '"neutral" | "blue" | "green" | "orange" | "red" | "purple"',
-        description: "低饱和语义颜色。",
-        default: "neutral",
-      },
-      {
-        name: "onRemove",
-        type: "() => void",
-        description: "提供后显示移除按钮，应用负责移除内容。",
-      },
-      {
-        name: "children",
-        type: "ReactNode",
-        description: "组件内容。",
-      },
-      {
-        name: "原生属性",
-        type: "HTMLAttributes",
-        description:
-          "支持对应元素的 className、style 与适用的 DOM 属性；以 TypeScript 定义为准。",
-      },
+      { name: "variant", type: '"filled" | "solid" | "outlined" | "filter"', default: "filled", description: "浅色填充、实心、描边和筛选条件。"},
+      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "普通最小高度 18 / 20 / 24px；筛选高度 28 / 32 / 36px。"},
+      { name: "tone / color", type: "TagTone / string", default: "neutral", description: "共享色盘或 success / processing / error / warning / info。任何 CSS color 都可覆盖 tone。"},
+      { name: "icon / children", type: "ReactNode", description: "装饰图标及标签内容。"},
+      { name: "href / target / rel", type: "string", description: "可导航标签；关闭按钮与链接是兄弟节点。"},
+      { name: "disabled", type: "boolean", default: "false", description: "停止导航、切换和关闭，或继承 Fieldset 的禁用。"},
+      { name: "closable / closeIcon / closeLabel", type: "boolean / ReactNode / string", description: "显示关闭按钮，并可自定义图标和无障碍名称。"},
+      { name: "onClose", type: "(event: React.MouseEvent<HTMLButtonElement>) => void", description: "关闭回调；调用 event.preventDefault() 可保留标签。"},
+      { name: "classNames / styles", type: "Partial<Record<TagSlot, string / CSSProperties>>", description: "root、content、icon 和 close 四个部位的样式。"},
+      { name: "Tag.Checkable", type: "TagCheckableProps", description: "单个受控选择标签；checked / onCheckedChange，支持 icon、size 和 disabled。多个选项使用 TagToggleGroup。"},
     ],
     notes: [
-      "标签的增删状态由应用维护；filter 变体跟随主题的控件高度预设，移除按钮自带无障碍名称。Tag 适用于内容分类与筛选标记，而非未读数字角标。",
+      "标签分类与筛选标记不是未读数字角标。多个可切换标签优先用 TagToggleGroup，可单选或多选。",
+      "关闭默认隐藏该 Tag；动态列表可在 onClose 从应用状态删除该项。图标仅作装饰。自定义实心颜色时应验证文字对比度。",
     ],
   },
   {

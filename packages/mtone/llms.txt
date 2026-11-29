@@ -1502,9 +1502,11 @@ export default function Demo() {
 
 - [TagToggleGroup](https://xingjianxu.github.io/mtone/#/components/TagToggleGroup): 将多选选项平铺为可点击标签，支持可选颜色标记、全选按钮以及空间不足时的展开/收起。选中时背景和标记轻微淡变。
 - Import: TagToggleGroup from @bixlab/mtone
-- options: readonly TagToggleGroupOption[]. 每项包含唯一 value、可渲染 label，以及可选的 disabled 和 markerColor。markerColor 接受共享色盘名称或 CSS 颜色，不设置时不占位。
-- value / defaultValue: readonly string[]. 受控值或初始选中值。
-- onValueChange: (value: string[]) => void. 标签切换时返回选中的值。
+- selectionMode: "single" | "multiple" (default: multiple). 单选始终最多一个；再次点击清空。仅多选支持全选。
+- classNames / styles: Partial<Record<TagToggleGroupSlot, string / CSSProperties>>. root、viewport、options、option、trigger 的样式；单项也可定制 className / style。
+- options: readonly TagToggleGroupOption<V>[]. 每项包含唯一的字符串或数值 value、label，以及可选的 icon、disabled、markerColor、className 和 style。markerColor 接受共享色盘名称或 CSS 颜色，不设置时不占位。
+- value / defaultValue: readonly (string | number)[]. 受控值或初始选中值。
+- onValueChange: (value: (string | number)[]) => void. 标签切换时返回选中的值。
 - disabled: boolean. 禁用整个控件，亦继承 Fieldset 禁用。
 - selectAll: boolean (default: false). 在第一位显示全选按钮；选择或取消所有可用选项，包括折叠隐藏的选项，保留禁用选项的选中状态。
 - selectAllLabel: string (default: 全选). 全选按钮文字。
@@ -2738,24 +2740,27 @@ export default function Demo() {
 
 ### Tag
 
-- [Tag](https://xingjianxu.github.io/mtone/#/components/Tag): 紧凑的低饱和标签，支持三档尺寸、多种色调、筛选外观与可选移除。
+- [Tag](https://xingjianxu.github.io/mtone/#/components/Tag): 内容标签与筛选条件，支持多种外观、状态色、自定义颜色、图标、链接、关闭及可切换标签。
 - Import: Tag from @bixlab/mtone
-- variant: "default" | "filter" (default: default). filter 用于显示已生效的筛选条件，长文本单行省略。
-- size: "sm" | "md" | "lg" (default: md). 普通标签默认最小高度为 18 / 20 / 24px；筛选标签默认高度为 28 / 32 / 36px。
-- tone: "neutral" | "blue" | "green" | "orange" | "red" | "purple" (default: neutral). 低饱和语义颜色。
-- onRemove: () => void. 提供后显示移除按钮，应用负责移除内容。
-- children: ReactNode. 组件内容。
-- 原生属性: HTMLAttributes. 支持对应元素的 className、style 与适用的 DOM 属性；以 TypeScript 定义为准。
-- 标签的增删状态由应用维护；filter 变体跟随主题的控件高度预设，移除按钮自带无障碍名称。Tag 适用于内容分类与筛选标记，而非未读数字角标。
+- variant: "filled" | "solid" | "outlined" | "filter" (default: filled). 浅色填充、实心、描边和筛选条件。
+- size: "sm" | "md" | "lg" (default: md). 普通最小高度 18 / 20 / 24px；筛选高度 28 / 32 / 36px。
+- tone / color: TagTone / string (default: neutral). 共享色盘或 success / processing / error / warning / info。任何 CSS color 都可覆盖 tone。
+- icon / children: ReactNode. 装饰图标及标签内容。
+- href / target / rel: string. 可导航标签；关闭按钮与链接是兄弟节点。
+- disabled: boolean (default: false). 停止导航、切换和关闭，或继承 Fieldset 的禁用。
+- closable / closeIcon / closeLabel: boolean / ReactNode / string. 显示关闭按钮，并可自定义图标和无障碍名称。
+- onClose: (event: React.MouseEvent<HTMLButtonElement>) => void. 关闭回调；调用 event.preventDefault() 可保留标签。
+- classNames / styles: Partial<Record<TagSlot, string / CSSProperties>>. root、content、icon 和 close 四个部位的样式。
+- Tag.Checkable: TagCheckableProps. 单个受控选择标签；checked / onCheckedChange，支持 icon、size 和 disabled。多个选项使用 TagToggleGroup。
+- 标签分类与筛选标记不是未读数字角标。多个可切换标签优先用 TagToggleGroup，可单选或多选。
+- 关闭默认隐藏该 Tag；动态列表可在 onClose 从应用状态删除该项。图标仅作装饰。自定义实心颜色时应验证文字对比度。
 
 ```tsx
 import { Tag } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
-  return (
-    <Tag tone="green">已完成</Tag>
-  );
+  return <Tag tone="success" variant="outlined" closable>已完成</Tag>;
 }
 ```
 

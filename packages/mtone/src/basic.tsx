@@ -324,56 +324,8 @@ export type { InputProps, InputSearchProps, InputPasswordProps, InputTextAreaPro
 export { Form } from "./form";
 export type { FormProps, FormFieldProps, FormRule, FormInstance, FormValues, FormValidationError, FormValidateTrigger } from "./form";
 export type Tone = "neutral" | "blue" | "green" | "orange" | "red" | "purple";
-export type TagSize = "sm" | "md" | "lg";
-export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
-  tone?: Tone;
-  variant?: "default" | "filter";
-  size?: TagSize;
-  onRemove?: () => void;
-}
-export function Tag({
-  children,
-  tone = "neutral",
-  variant = "default",
-  size = "md",
-  onRemove,
-  className,
-  ...p
-}: TagProps) {
-  const { locale } = useMtone();
-  if (variant === "filter") {
-    return (
-      <span {...p} data-size={size} className={cn("mt-tag-filter", `mt-tone-${tone}`, className)}>
-        <span className="mt-tag-filter-label">{children}</span>
-        {onRemove && (
-          <Button
-            iconOnly
-            size="sm"
-            variant="ghost"
-            aria-label={locale === "zh" ? "移除筛选" : "Remove filter"}
-            onClick={onRemove}
-          >
-            <X size={12} aria-hidden="true" />
-          </Button>
-        )}
-      </span>
-    );
-  }
-  return (
-    <span {...p} data-size={size} className={cn("mt-tag", `mt-tone-${tone}`, className)}>
-      {children}
-      {onRemove && (
-        <button
-          type="button"
-          onClick={onRemove}
-          aria-label={locale === "zh" ? "移除标签" : "Remove tag"}
-        >
-          <X size={11} />
-        </button>
-      )}
-    </span>
-  );
-}
+export { Tag } from "./tag";
+export type { TagProps, TagSize, TagVariant, TagTone, TagSlot, TagCheckableProps } from "./tag";
 export const Status = ({
   children,
   tone = "neutral",

@@ -47,3 +47,12 @@ test("Tag demo keeps a realistic filter label and exposes sizes", async () => {
   await user.click(await screen.findByRole("option", { name: "尺寸：lg" }));
   expect(label.closest(".mt-tag-filter")).toHaveAttribute("data-size", "lg");
 });
+
+
+test("follows feature examples for Tag while preserving the interactive filter", () => {
+  const sections = docSections.Tag.map(({ id }) => id);
+  expect(sections.slice(0, 6)).toEqual([
+    "interactive", "usage", "colors", "dynamic", "checkable", "status-icons",
+  ]);
+  expect(sections).toContain("filter");
+});

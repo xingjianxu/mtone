@@ -3,22 +3,30 @@ import { Check, ChevronDown, Minus } from "lucide-react";
 import { resolveAccentColor } from "./accent-colors";
 import { useFieldsetDisabled } from "./fieldset-context";
 
-export interface TagToggleGroupOption {
-  value: string;
+export interface TagToggleGroupOption<V extends string | number = string> {
+  value: V;
   label: React.ReactNode;
   /** Optional color marker, using a shared preset or any CSS color. */
   markerColor?: string;
   disabled?: boolean;
+  icon?: React.ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
 }
 
-export interface TagToggleGroupProps extends Omit<
+export type TagToggleGroupSlot = "root" | "viewport" | "options" | "option" | "trigger";
+
+export interface TagToggleGroupProps<V extends string | number = string> extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  "children" | "onChange"
+  "children" | "onChange" | "defaultValue"
 > {
-  options: readonly TagToggleGroupOption[];
-  value?: readonly string[];
-  defaultValue?: readonly string[];
-  onValueChange?: (value: string[]) => void;
+  options: readonly TagToggleGroupOption<V>[];
+  value?: readonly V[];
+  defaultValue?: readonly V[];
+  onValueChange?: (value: V[]) => void;
+  selectionMode?: "single" | "multiple";
+  classNames?: Partial<Record<TagToggleGroupSlot, string>>;
+  styles?: Partial<Record<TagToggleGroupSlot, React.CSSProperties>>;
   disabled?: boolean;
   selectAll?: boolean;
   selectAllLabel?: string;
@@ -30,7 +38,8 @@ export interface TagToggleGroupProps extends Omit<
   collapseLabel?: string;
 }
 
-function TagToggleContent({ label, markerColor, mixed }: {
+function TagToggleContent({ label, markerColor, mixed, icon }: {
+  icon?: React.ReactNode;
   label: React.ReactNode;
   markerColor?: string;
   mixed?: boolean;
@@ -45,20 +54,22 @@ function TagToggleContent({ label, markerColor, mixed }: {
           aria-hidden="true"
         />
       )}
+      {icon != null && <span aria-hidden="true" className="mt-tag-icon">{icon}</span>}
       <span className="mt-tag-toggle-group-label">{label}</span>
       <Icon className="mt-tag-toggle-group-indicator" size={14} strokeWidth={1.5} aria-hidden="true" />
     </>
   );
 }
 
-/** An inline group of multi-select tags with optional responsive row disclosure. */
-export function TagToggleGroup({
+/** An inline group of selectable tags with optional responsive row disclosure. */
+export function TagToggleGroup<V extends string | number = string>({
   options,
   value,
   defaultValue = [],
   onValueChange,
   disabled,
-  selectAll = false,
+  selectAll: requestedSelectAll = false,
+  selectionMode = "multiple",
   selectAllLabel = "全选",
   expandable = true,
   expanded,
@@ -67,8 +78,13 @@ export function TagToggleGroup({
   expandLabel = "展开",
   collapseLabel = "收起",
   className,
+  style,
+  classNames,
+  styles,
   ...props
-}: TagToggleGroupProps) {
+}: TagToggleGroupProps<V>) {
+  const single = selectionMode === "single";
+  const selectAll = requestedSelectAll && !single;
   const isDisabled = useFieldsetDisabled(disabled);
   const [internalValue, setInternalValue] = React.useState(defaultValue);
   const [internalExpanded, setInternalExpanded] =
@@ -78,7 +94,7 @@ export function TagToggleGroup({
   );
   const [overflow, setOverflow] = React.useState(false);
   const isExpanded = expanded ?? internalExpanded;
-  const selected = new Set(value ?? internalValue);
+  const selected = new Set(single ? (value ?? internalValue).slice(0, 1) : value ?? internalValue);
   const enabledValues = selectAll
     ? options.filter((option) => !option.disabled).map((option) => option.value)
     : [];
@@ -87,7 +103,7 @@ export function TagToggleGroup({
   ).length;
   const allSelected =
     enabledValues.length > 0 && selectedEnabled === enabledValues.length;
-  const commitSelection = (next: string[]) => {
+  const commitSelection = (next: V[]) => {
     if (value === undefined) setInternalValue(next);
     onValueChange?.(next);
   };
@@ -152,17 +168,20 @@ export function TagToggleGroup({
     <div
       role="group"
       {...props}
-      className={["mt-tag-toggle-group", className].filter(Boolean).join(" ")}
+      className={["mt-tag-toggle-group", classNames?.root, className].filter(Boolean).join(" ")}
+      style={{ ...styles?.root, ...style }}
     >
       <div
-        className="mt-tag-toggle-group-viewport"
+        className={["mt-tag-toggle-group-viewport", classNames?.viewport].filter(Boolean).join(" ")}
+        style={styles?.viewport}
         data-collapsed={hasOverflow && !isExpanded ? "" : undefined}
       >
-        <div className="mt-tag-toggle-group-options" id={id} ref={list}>
+        <div className={["mt-tag-toggle-group-options", classNames?.options].filter(Boolean).join(" ")} style={styles?.options} id={id} ref={list}>
           {selectAll && (
             <button
               type="button"
-              className="mt-tag-toggle-group-option"
+              className={["mt-tag-toggle-group-option", classNames?.option].filter(Boolean).join(" ")}
+              style={styles?.option}
               aria-pressed={
                 allSelected ? true : selectedEnabled > 0 ? "mixed" : false
               }
@@ -187,9 +206,10 @@ export function TagToggleGroup({
               index + Number(selectAll) >= visibleCount;
             return (
               <button
-                key={option.value}
+                key={`${typeof option.value}:${option.value}`}
                 type="button"
-                className="mt-tag-toggle-group-option"
+                className={["mt-tag-toggle-group-option", classNames?.option, option.className].filter(Boolean).join(" ")}
+                style={{ ...styles?.option, ...option.style }}
                 aria-pressed={checked}
                 data-overflow={hidden ? "" : undefined}
                 tabIndex={hidden ? -1 : undefined}
@@ -199,11 +219,11 @@ export function TagToggleGroup({
                     ? Array.from(selected).filter(
                         (item) => item !== option.value,
                       )
-                    : [...selected, option.value];
+                    : single ? [option.value] : [...selected, option.value];
                   commitSelection(next);
                 }}
               >
-                <TagToggleContent label={option.label} markerColor={option.markerColor} />
+                <TagToggleContent label={option.label} markerColor={option.markerColor} icon={option.icon} />
               </button>
             );
           })}
@@ -213,7 +233,8 @@ export function TagToggleGroup({
         <button
           ref={trigger}
           hidden={!hasOverflow}
-          className="mt-tag-toggle-group-trigger"
+          className={["mt-tag-toggle-group-trigger", classNames?.trigger].filter(Boolean).join(" ")}
+          style={styles?.trigger}
           type="button"
           aria-controls={id}
           aria-expanded={isExpanded}

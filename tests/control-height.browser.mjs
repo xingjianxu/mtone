@@ -49,6 +49,15 @@ try {for(const [name,engine,dpi] of [['chromium',chromium,1],['chromium-hidpi',c
  const filter=page.locator('[data-case="wrap"] .mt-tag-filter');assert.equal((await filter.evaluate(measure)).height,32);assert((await filter.evaluate(measure)).width<=180);assert(await filter.getByRole('button').isVisible());
  const filterLabel=filter.locator('.mt-tag-filter-label');
  assert(await filterLabel.evaluate(el=>el.scrollWidth>el.clientWidth&&getComputedStyle(el).textOverflow==='ellipsis'),name+' filter label truncates before the visible remove button');
+ const tags=page.locator('[data-case="tag-modes"]');
+ for(const [size,height] of [['small',18],['medium',20],['large',24]]) assert.equal((await tags.getByTestId(size+'-tag').evaluate(measure)).height,height,name+' '+size+' Tag');
+ const largeTag=tags.getByTestId('large-tag');
+ assert.equal(await largeTag.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(37, 99, 173)',name+' solid custom color');
+ assert.equal(await largeTag.getByRole('link').getAttribute('href'),'/tag-link');
+ await largeTag.getByRole('button',{name:'Dismiss link tag'}).click();
+ assert.equal(await largeTag.count(),0,name+' dismiss without navigating');
+ assert(page.url().endsWith('/tests/fixtures/control-height.html'));
+ assert.equal(await tags.getByRole('button',{name:'Checked'}).getAttribute('aria-pressed'),'true');
  for(const selector of ['.mt-btn','.mt-input','.mt-select','.mt-number-group']) assert.equal((await page.locator('[data-case="unscoped"] '+selector).evaluate(measure)).height,32,name+' without Provider: '+selector);
  for(const [label,height] of [['Small input',24],['Large input',36]]) assert.equal((await page.getByLabel(label).evaluate(measure)).height,height,name+' '+label);
  for(const step of await page.locator('main > .mt-number .mt-number-step').all()) assert.equal((await step.evaluate(measure)).height,30,name+' number steps fill the inside');

@@ -21,7 +21,7 @@ createRoot(document.getElementById("root")!).render(
     </div>
     <Button size="normal">Normal text</Button>
     <Alert title="Review" onClose={() => {}}>A message</Alert>
-    <Tag variant="filter" onRemove={() => {}}>Project</Tag>
+    <Tag variant="filter" closable onClose={() => {}}>Project</Tag>
     <div style={{ "--mt-height": "40px" } as React.CSSProperties}>
       <Button iconOnly aria-label="Themed icon">
         {icon}

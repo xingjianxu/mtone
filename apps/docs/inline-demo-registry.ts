@@ -1,3 +1,13 @@
+import TagDemo4 from "./inline-demos/tag-status-icons";
+import TagDemoRaw4 from "./inline-demos/tag-status-icons.tsx?raw";
+import TagDemo3 from "./inline-demos/tag-checkable";
+import TagDemoRaw3 from "./inline-demos/tag-checkable.tsx?raw";
+import TagDemo2 from "./inline-demos/tag-removable";
+import TagDemoRaw2 from "./inline-demos/tag-removable.tsx?raw";
+import TagDemo1 from "./inline-demos/tag-colors";
+import TagDemoRaw1 from "./inline-demos/tag-colors.tsx?raw";
+import TagDemo0 from "./inline-demos/tag-usage";
+import TagDemoRaw0 from "./inline-demos/tag-usage.tsx?raw";
 import type { DocSection } from "./doc-section";
 import { popoverMenuPlayground } from "./playgrounds/overlays";
 import PanelIde from "./inline-demos/panel-ide";
@@ -207,6 +217,11 @@ export const inlineDocSections: Readonly<
     },
   ],
   Tag: [
+    { id: "usage", title: "基础标签与链接", Demo: TagDemo0, source: source(TagDemoRaw0) },
+    { id: "colors", title: "预设色、自定义颜色与外观", Demo: TagDemo1, source: source(TagDemoRaw1) },
+    { id: "dynamic", title: "动态添加与移除", Demo: TagDemo2, source: source(TagDemoRaw2) },
+    { id: "checkable", title: "可切换与标签组", Demo: TagDemo3, source: source(TagDemoRaw3) },
+    { id: "status-icons", title: "状态、图标和自定义关闭", Demo: TagDemo4, source: source(TagDemoRaw4) },
     {
       id: "filter",
       title: "筛选标签",

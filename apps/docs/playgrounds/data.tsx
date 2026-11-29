@@ -85,8 +85,10 @@ const date = "2026-11-18";
 
 function RemovableTag(props: {
   label: string;
-  tone: M.Tone;
-  variant: "default" | "filter";
+  tone: M.TagTone;
+  variant: M.TagVariant;
+  disabled: boolean;
+  showIcon: boolean;
   size: M.TagSize;
   removable: boolean;
 }) {
@@ -98,7 +100,10 @@ function RemovableTag(props: {
       tone={props.tone}
       variant={props.variant}
       size={props.size}
-      onRemove={props.removable ? () => setRemoved(true) : undefined}
+      closable={props.removable}
+      disabled={props.disabled}
+      icon={props.showIcon ? <Folder size={12} /> : undefined}
+      onClose={() => setRemoved(true)}
     >
       {props.variant === "filter" ? `分类：${props.label}` : props.label}
     </M.Tag>
@@ -743,26 +748,31 @@ export const dataPlaygrounds = {
   Tag: p(
     "Tag",
     {
-      tone,
-      variant: c("外观", "default", [
-        ["default", "普通"],
-        ["filter", "筛选"],
+      tone: c("色调", "neutral", ["neutral", "blue", "green", "orange", "red", "purple", "teal", "coral", "magenta", "success", "processing", "warning", "error", "info"]),
+      variant: c("外观", "filled", [
+        ["filled", "浅底"], ["solid", "实心"], ["outlined", "描边"], ["filter", "筛选"],
       ]),
       size: c("尺寸", "md", sizes),
       removable: f("可移除"),
+      disabled: f("禁用", false, true),
+      showIcon: f("图标", false, true),
       label: t("文字", "设计评审", true),
     },
     (props) => <RemovableTag {...props} />,
     {
-      code: ({ tone: tVal, variant: v, size, removable, label }) =>
+      code: ({ tone: tVal, variant: v, size, removable, disabled, showIcon, label }) =>
         demoCode(
           ["Tag"],
           `return <Tag${jsxAttrs({
             tone: tVal === "neutral" ? undefined : tVal,
-            variant: v === "default" ? undefined : v,
+            variant: v === "filled" ? undefined : v,
             size: size === "md" ? undefined : size,
-            onRemove: removable ? "{() => {}}" : undefined,
+            closable: removable,
+            disabled,
+            icon: showIcon ? "{<Folder size={12} />}" : undefined,
           })}>{${JSON.stringify(v === "filter" ? `分类：${label}` : label)}}</Tag>;`,
+          "@bixlab/mtone",
+          showIcon ? 'import { Folder } from "lucide-react";' : "",
         ),
     },
   ),

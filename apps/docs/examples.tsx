@@ -610,7 +610,7 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
             </M.Tag>
           ))}
           {visible ? (
-            <M.Tag onRemove={() => setVisible(false)}>可移除</M.Tag>
+            <M.Tag closable onClose={() => setVisible(false)}>可移除</M.Tag>
           ) : (
             <M.Button onClick={() => setVisible(true)}>恢复标签</M.Button>
           )}

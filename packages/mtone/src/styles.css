@@ -404,14 +404,6 @@
   line-height: 22px;
   padding-inline: var(--mt-space-8, 8px);
 }
-.mt-tag button {
-  display: inline-flex;
-  padding: 0;
-  background: none;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-}
 .mt-tag-filter {
   box-sizing: border-box;
   height: var(--mt-height, 32px);
@@ -436,7 +428,53 @@
 }
 .mt-tag-filter:has(> button) { padding-inline-end: var(--mt-space-4, 4px); }
 .mt-tag-filter-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mt-tag-filter > button { flex-shrink: 0; }
+.mt-tag-content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mt-space-4, 4px);
+  min-inline-size: 0;
+  color: inherit;
+  text-decoration: none;
+}
+a.mt-tag-content:hover { text-decoration: underline; }
+a.mt-tag-content:focus-visible,
+.mt-tag-checkable:focus-visible { outline: 1px solid var(--mt-focus, #93b4dc); }
+.mt-tag-icon { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; line-height: 1; }
+.mt-tag-icon > svg { display: block; }
+:is(.mt-tag, .mt-tag-filter)[data-colored] {
+  background: color-mix(in srgb, var(--mt-tag-color) 12%, var(--mt-bg, #fff));
+  color: var(--mt-tag-color);
+}
+.mt-tag[data-variant="outlined"] {
+  outline: 1px solid color-mix(in srgb, var(--mt-tag-color, var(--mt-muted, #787774)) 42%, transparent);
+  outline-offset: -1px;
+}
+.mt-tag[data-variant="solid"] {
+  background: var(--mt-tag-color, var(--mt-primary, #37352f));
+  color: var(--mt-on-primary, white);
+}
+:is(.mt-tag, .mt-tag-filter)[aria-disabled="true"],
+.mt-tag-checkable:disabled { opacity: .5; }
+.mt-tag > .mt-tag-close {
+  --_mt-button-height: 1em;
+  min-inline-size: 0;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  flex: 0 0 auto;
+  padding: 0;
+  color: inherit;
+}
+.mt-tag-filter > .mt-tag-close { flex: 0 0 auto; color: inherit; }
+.mt-tag-checkable { border: 0; font-family: inherit; cursor: pointer; color: var(--mt-fg, #37352f); }
+.mt-tag-checkable:hover:not(:disabled, [aria-pressed="true"]) { background: var(--mt-hover, #f1f1ef); }
+.mt-tag-checkable[aria-pressed="true"] {
+  background: var(--mt-selected-bg, var(--_mt-original-selected-bg, #e9eef4));
+  color: var(--mt-selected-text, var(--mt-fg, #37352f));
+}
+.mt-tag-checkable:disabled { cursor: not-allowed; }
+@media (forced-colors: active) {
+  .mt-tag-checkable[aria-pressed="true"] { outline: 1px solid Highlight; }
+}
 .mt-tone-blue {
   background: var(--mt-badge-blue-bg, #e7f0f9);
   color: var(--mt-badge-blue-fg, #32679b);

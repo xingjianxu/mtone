@@ -21,25 +21,39 @@ export default function Demo() {
 
   return (
     <div>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          gap: 8,
+        }}
+      >
         {applied.map((key) => (
           <M.Tag
             key={key}
             variant="filter"
-            onRemove={() => setApplied((current) => current.filter((item) => item !== key))}
+            closable
+            onClose={() =>
+              setApplied((current) => current.filter((item) => item !== key))
+            }
           >
             {conditions.find((condition) => condition.key === key)?.label}
           </M.Tag>
         ))}
         <M.Button
           disabled={!next}
-          onClick={() => next && setApplied((current) => [...current, next.key])}
+          onClick={() =>
+            next && setApplied((current) => [...current, next.key])
+          }
         >
           添加筛选
         </M.Button>
       </div>
       <ul aria-label="筛选结果">
-        {results.map(({ title }) => <li key={title}>{title}</li>)}
+        {results.map(({ title }) => (
+          <li key={title}>{title}</li>
+        ))}
       </ul>
     </div>
   );
