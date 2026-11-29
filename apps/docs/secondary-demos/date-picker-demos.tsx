@@ -9,6 +9,7 @@ function example(
   title: string,
   props: PickerProps,
   compact = true,
+  note?: string,
 ): DocSection {
   const attributes = Object.entries(props)
     .map(
@@ -20,6 +21,7 @@ function example(
     id,
     title,
     compact,
+    note,
     Demo: () => <DatePicker {...props} />,
     source: `import { DatePicker } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -89,14 +91,15 @@ export const datePickerDocSections: readonly DocSection[] = [
       }),
       example(
         "mode-multiple",
-        "多选",
+        "多选：可编辑标签",
         {
           mode: "multiple",
           precision: "datetime",
           label: "提醒时间",
-          defaultValue: ["2026-11-18T09:30", "2026-11-20T14:00"],
+          defaultValue: ["2026-11-18T09:30", "2026-11-20T14:00", "2026-11-22T10:00"],
         },
         false,
+        "点击空白处添加时间；点击标签文字修改这一项。标签上的 × 移除单项，右侧圆形 × 清空全部。",
       ),
     ],
   },

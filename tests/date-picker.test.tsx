@@ -267,3 +267,45 @@ it("retains a custom week cell as the full row label", () => {
   expect(week).toHaveTextContent("Custom 2026-W06");
   expect(week).not.toHaveClass("mt-date-week-cell");
 });
+
+it("edits one datetime chip using the common calendar and rejects duplicates", () => {
+  const changes = vi.fn();
+  render(
+    <MtoneProvider locale="en">
+      <DatePicker mode="multiple" precision="datetime" label="Reminders"
+        defaultValue={["2026-02-05T09:30", "2026-02-08T09:30"]}
+        onValueChange={changes} />
+    </MtoneProvider>,
+  );
+  const edit = () => fireEvent.click(screen.getByRole("button", { name: "Edit 2026-02-05 09:30" }));
+  edit();
+  const popup = () => within(screen.getByRole("dialog"));
+  expect(popup().getByLabelText("Time")).toHaveValue("09:30");
+  expect(popup().getByRole("gridcell", { name: "2026-02-08" })).toBeDisabled();
+  fireEvent.click(popup().getByRole("gridcell", { name: "2026-02-06" }));
+  fireEvent.click(popup().getByRole("button", { name: "Cancel" }));
+  expect(changes).not.toHaveBeenCalled();
+  edit();
+  fireEvent.change(popup().getByLabelText("Time"), { target: { value: "18:00" } });
+  fireEvent.click(popup().getByRole("button", { name: "Apply" }));
+  expect(changes).toHaveBeenCalledExactlyOnceWith(["2026-02-05T18:00", "2026-02-08T09:30"]);
+  expect(screen.getByRole("button", { name: "Edit 2026-02-05 18:00" })).toBeVisible();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+it("removes a date chip or clears all without opening the calendar", () => {
+  const change = vi.fn();
+  render(
+    <MtoneProvider locale="en">
+      <DatePicker mode="multiple" label="Days" name="days"
+        defaultValue={["2026-02-05", "2026-02-08"]} onValueChange={change} />
+    </MtoneProvider>,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Remove 2026-02-05" }));
+  expect(change).toHaveBeenLastCalledWith(["2026-02-08"]);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(document.querySelector('input[name="days"]')).toHaveValue('["2026-02-08"]');
+  fireEvent.click(screen.getByRole("button", { name: "Clear date" }));
+  expect(change).toHaveBeenLastCalledWith([]);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});

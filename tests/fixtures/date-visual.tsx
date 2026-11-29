@@ -19,6 +19,12 @@ createRoot(document.getElementById("root")!).render(
         presets={[{ label: "Morning", value: "2026-02-01T09:30" }]}
         footer={<div style={{ minHeight: 72 }}>Additional footer content</div>}
       />
+      <DatePicker
+        label="Editable reminders"
+        mode="multiple"
+        precision="datetime"
+        defaultValue={["2026-02-05T09:30", "2026-02-08T09:30", "2026-02-12T10:00"]}
+      />
       {precisions.flatMap((precision) =>
         modes.map((mode) => {
           const label = `${precision}-${mode}`;

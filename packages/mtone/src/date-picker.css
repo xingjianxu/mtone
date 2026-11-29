@@ -47,15 +47,6 @@
   font: inherit;
   font-size: 14px;
 }
-.mt-date-display {
-  align-content: center;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.mt-date-display > span {
-  color: var(--mt-muted, #787774);
-}
 .mt-date-action,
 .mt-date-decoration {
   display: grid;
@@ -185,23 +176,6 @@
 .mt-date-picker > .mt-error {
   font-size: 12px;
 }
-.mt-date-picker .mt-date-display {
-  text-align: start;
-  cursor: pointer;
-  padding-inline-end: 26px;
-  position: relative;
-}
-.mt-date-picker .mt-date-display > svg {
-  position: absolute;
-  inset-inline-end: 6px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--mt-muted, #787774);
-}
-.mt-date-picker .mt-date-display:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 @media (forced-colors: active) {
   .mt-date-picker .mt-date-field:focus-within {
     outline: 1px solid Highlight;
@@ -275,4 +249,56 @@
 }
 @container (max-width: 330px) {
   .mt-date-calendar .mt-date-navigation .mt-btn { width: 26px; min-width: 0; }
+}
+
+.mt-date-picker .mt-date-field--multiple {
+  height: auto;
+  min-height: var(--_mt-date-height);
+  padding-inline-start: var(--mt-space-4, 4px);
+}
+.mt-date-picker:not([data-status]) .mt-date-field--multiple[data-open] {
+  border-color: var(--mt-focus, #93b4dc);
+}
+.mt-date-chips {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mt-space-4, 4px);
+  min-width: 0;
+  padding-block: var(--mt-space-2, 2px);
+}
+.mt-date-chips .mt-chip {
+  flex-wrap: nowrap;
+}
+.mt-date-chip-label,
+.mt-date-chip-add {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--mt-space-2, 2px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.mt-date-chip-label:not(:disabled),
+.mt-date-chip-add:not(:disabled) {
+  cursor: pointer;
+}
+.mt-date-chip-label:hover:not(:disabled),
+.mt-date-chips .mt-chip-remove:hover {
+  color: var(--mt-selected-text, var(--mt-fg, #37352f));
+}
+.mt-date-chip-label:focus-visible,
+.mt-date-chip-add:focus-visible {
+  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline-offset: -1px;
+}
+.mt-date-chip-add {
+  flex: 1 0 var(--mt-space-16, 16px);
+  min-height: calc(var(--_mt-date-height) - 2 * var(--mt-space-2, 2px) - 2px);
+  padding-inline-start: var(--mt-space-4, 4px);
+  color: var(--mt-muted, #787774);
 }

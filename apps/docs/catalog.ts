@@ -3369,7 +3369,7 @@ export default function Demo() {
   );
 }`,
     props: [
-      { name: "mode", type: '"single" | "range" | "multiple"', default: "single", description: "单选、选择起止端点或多选。范围可分别输入开始值和结束值，或在日历面板选择；多选通过面板完成。" },
+      { name: "mode", type: '"single" | "range" | "multiple"', default: "single", description: "单选、选择起止端点或多选。范围可分别输入开始值和结束值，或在日历面板选择；多选以标签显示，点空白处新增，点标签编辑一项。" },
       { name: "precision", type: '"date" | "week" | "month" | "quarter" | "year" | "datetime"', default: "date", description: "选择的粒度；日期时间精确到分钟。" },
       { name: "value / defaultValue", type: "string | readonly [string, string] | readonly string[] | null", description: "受控或初始值。单选为空字符串，范围为空时使用 null，多选为空数组。" },
       { name: "onValueChange", type: "mode-dependent callback", description: "用户提交值时调用。范围返回排序后的两个端点，多选返回排序后的数组。" },
@@ -3389,6 +3389,7 @@ export default function Demo() {
       "日期为 YYYY-MM-DD。周、月、季度和年使用该周期的开始日期（周从周一开始）。日期时间使用 YYYY-MM-DDTHH:mm，不做时区转换。",
       "单选点击输入框打开日历，仍可直接键入日期；按 ↓ 可进入日历，Esc 关闭。有日期且可清除时，右侧图标悬停或键盘聚焦显示清除按钮，触屏直接显示清除图标。",
       "三种模式使用同一套日历布局：周面板显示周号和七天，按整周选择；选项行之间留有少量间距，范围高亮在同一行内连续。日期时间的时分在宽屏位于日历右侧，窄屏移到下方；取消和确定置于时分栏底部。可用方向键、Home/End、PageUp/PageDown 浏览，Enter/空格选择。",
+      "多选标签可分别编辑和移除。编辑保留原日期和时分供调整，须确定才提交；取消或 Esc 保留原值，重复值不会提交。右侧圆形清除按钮清空全部。",
       "范围保持完整、排序后的起止对，当前端点用主题强调色的直线标记。日、周对照两个月，月、季度对照两年，年份对照两个十年；窄屏只展示一组，可继续翻页。日期时间范围使用单日历和独立的起止时分，不支持秒。",
     ],
   },

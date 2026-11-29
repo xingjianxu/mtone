@@ -279,6 +279,39 @@ try {
       await expect(rangeEnd).toHaveValue("2026-03-04");
       await expect(rangeDialog).toBeHidden();
 
+      const chips = page.getByRole("group", { name: "Editable reminders" });
+      const add = chips.getByRole("button", { name: "Editable reminders", exact: true });
+      const edit = chips.getByRole("button", { name: "编辑 2026-02-05 09:30" });
+      const reminders = page.getByRole("dialog", { name: "Editable reminders · 日历" });
+      const time = reminders.locator("input[type=time]");
+      await edit.press("Enter");
+      await expect(reminders).toBeVisible();
+      await expect(time).toHaveValue("09:30");
+      await expect(reminders.getByRole("gridcell", { name: "2026-02-05" })).toBeFocused();
+      await expect(reminders.getByRole("gridcell", { name: "2026-02-08" })).toBeDisabled();
+      await page.keyboard.press("Escape");
+      await expect(reminders).toBeHidden();
+      await expect(edit).toBeFocused();
+      await edit.click();
+      const other = chips.getByRole("button", { name: "编辑 2026-02-12 10:00" });
+      await other.click();
+      await expect(time).toHaveValue("10:00");
+      await time.fill("18:45");
+      await reminders.getByRole("button", { name: "确定", exact: true }).click();
+      await expect(chips.getByRole("button", { name: "编辑 2026-02-12 18:45" })).toBeVisible();
+      await expect(reminders).toBeHidden();
+      await chips.getByRole("button", { name: "移除 2026-02-05 09:30" }).click();
+      await expect(edit).toHaveCount(0);
+      await expect(reminders).toBeHidden();
+      await add.click();
+      await expect(reminders).toBeVisible();
+      await reminders.getByRole("gridcell", { name: "2026-02-15", exact: true }).click();
+      await reminders.getByRole("button", { name: "确定", exact: true }).click();
+      await expect(chips.getByRole("button", { name: /编辑 2026-02-15/ })).toBeVisible();
+      await chips.locator("..").getByRole("button", { name: "清除日期" }).click();
+      await expect(chips.locator(".mt-chip")).toHaveCount(0);
+      await expect(reminders).toBeHidden();
+
       // Neither side of this anchor alone is tall enough, but the viewport is.
       await page.setViewportSize({ width: mobile ? 390 : 900, height: 640 });
       await page

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Popover } from "@base-ui/react/popover";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, CalendarDays, X } from "lucide-react";
 import { ClearMark } from "./clear-mark";
 import { cn, useMtone } from "./basic";
 import { useFieldsetDisabled } from "./fieldset-context";
@@ -104,6 +104,7 @@ export function DatePicker(props: DatePickerProps) {
   } = props;
   const mode = props.mode ?? "single";
   const isRange = mode === "range";
+  const isMultiple = mode === "multiple";
   const dualPeriod = isRange && precision !== "datetime";
   const disabled = useFieldsetDisabled(props.disabled);
   const zh = useMtone().locale === "zh";
@@ -145,6 +146,19 @@ export function DatePicker(props: DatePickerProps) {
     () => typeof window !== "undefined" && window.innerWidth >= 540,
   );
   const [open, setOpen] = React.useState(false);
+  const [chipEdit, setChipEdit] = React.useState<{
+    id: string;
+    original: string;
+    value: string;
+  } | null>(null);
+  const addRef = React.useRef<HTMLButtonElement>(null);
+  const restoreAddFocus = React.useRef(false);
+  React.useLayoutEffect(() => {
+    if (!open && restoreAddFocus.current) {
+      restoreAddFocus.current = false;
+      addRef.current?.focus();
+    }
+  });
   const [editing, setEditing] = React.useState<string | null>(null);
   const [invalid, setInvalid] = React.useState(false);
   const [draft, setDraft] = React.useState<readonly string[]>([]);
@@ -190,12 +204,10 @@ export function DatePicker(props: DatePickerProps) {
     setRangeEdits([null, null]);
     return true;
   };
-  const resetPanel = (endpoint = rangeEndpoint) => {
+  const resetPanel = (endpoint = rangeEndpoint, item?: string) => {
+    const initial = item ?? (isRange ? selected[endpoint] ?? selected[0] : selected[0]);
     const candidate =
-      (isRange ? (selected[endpoint] ?? selected[0]) : selected[0])?.slice(
-        0,
-        10,
-      ) ??
+      initial?.slice(0, 10) ??
       panelDate ??
       today;
     const d = clamp(parseCalendarDate(candidate) ? candidate : today);
@@ -209,7 +221,7 @@ export function DatePicker(props: DatePickerProps) {
       selected[1]?.slice(11) || "00:00",
     ]);
     setHover(undefined);
-    setTime(selected[0]?.slice(11) || "00:00");
+    setTime(initial?.slice(11) || "00:00");
     setLastChosen(selected[0]);
   };
   const requestOpen = (next: boolean, endpoint = rangeEndpoint) => {
@@ -218,7 +230,37 @@ export function DatePicker(props: DatePickerProps) {
     if (!next && isRange) setRangeEdits([null, null]);
     setOpen(next);
   };
+  const openMulti = (trigger?: Element) => {
+    if (disabled || readOnly) return;
+    const original = trigger?.getAttribute("data-mt-date-edit");
+    if (trigger?.id && original && selected.includes(original)) {
+      setChipEdit({ id: trigger.id, original, value: original });
+      resetPanel(rangeEndpoint, original);
+    } else {
+      setChipEdit(null);
+      resetPanel();
+    }
+    setOpen(true);
+  };
   const liveOpen = open && !disabled && !readOnly;
+  const editingChip = isMultiple ? chipEdit : null;
+  const isDuplicateEdit = (v: string) =>
+    !!editingChip && v !== editingChip.original && selected.includes(v);
+  const applyChipEdit = () => {
+    if (!editingChip || !selected.includes(editingChip.original) ||
+        !dateOk(editingChip.value) || isDuplicateEdit(editingChip.value)) return;
+    if (editingChip.original === editingChip.value) {
+      setOpen(false);
+      return;
+    }
+    const replacement = selected.map((v) =>
+      v === editingChip.original ? editingChip.value : v,
+    ).sort();
+    if (emit(replacement)) {
+      restoreAddFocus.current = true;
+      setOpen(false);
+    }
+  };
   React.useLayoutEffect(() => {
     if (focusNext.current) {
       initialCell.current?.focus();
@@ -361,7 +403,12 @@ export function DatePicker(props: DatePickerProps) {
       }
       return;
     }
-    if (!dateOk(v)) return;
+    if (!dateOk(v) || isDuplicateEdit(v)) return;
+    if (editingChip) {
+      setChipEdit({ ...editingChip, value: v });
+      setActive(d);
+      return;
+    }
     const next =
       mode === "multiple"
         ? draft.includes(v)
@@ -401,7 +448,7 @@ export function DatePicker(props: DatePickerProps) {
     return a <= last && b >= first;
   };
   const usable = (v: string) =>
-    dateOk(
+    !isDuplicateEdit(candidateValue(v)) && dateOk(
       candidateValue(v),
       isRange && rangeEndpoint === 1 ? rangeDraft[0] || undefined : undefined,
     );
@@ -530,8 +577,12 @@ export function DatePicker(props: DatePickerProps) {
       )}
       <Popover.Root
         open={liveOpen}
-        triggerId={isRange && rangeEndpoint === 1 ? endTriggerId : triggerId}
+        triggerId={isRange && rangeEndpoint === 1 ? endTriggerId : editingChip?.id ?? triggerId}
         onOpenChange={(next, details) => {
+          if (isMultiple && next) {
+            openMulti(details.trigger);
+            return;
+          }
           if (
             mode !== "multiple" &&
             !next &&
@@ -545,7 +596,11 @@ export function DatePicker(props: DatePickerProps) {
         }}
         modal={false}
       >
-        <span className="mt-date-field" ref={rangeFieldRef}>
+        <span
+          className={cn("mt-date-field", isMultiple && "mt-date-field--multiple")}
+          data-open={isMultiple && liveOpen || undefined}
+          ref={rangeFieldRef}
+        >
           {mode === "single" ? (
             <Popover.Trigger
               id={triggerId}
@@ -700,15 +755,57 @@ export function DatePicker(props: DatePickerProps) {
               })}
             </div>
           ) : (
-            <Popover.Trigger
-              id={triggerId}
-              className="mt-date-text mt-date-display"
-              disabled={disabled || readOnly}
-              aria-label={inputLabel}
-              title={shown}
+            <span className="mt-date-chips" role="group" aria-label={inputLabel}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) addRef.current?.click();
+              }}
             >
-              {shown || <span>{placeholder ?? inputLabel}</span>}
-            </Popover.Trigger>
+              {[...new Set(selected)].map((value) => {
+                const text = display(value);
+                return (
+                  <span className="mt-chip" key={value}>
+                    {disabled || readOnly ? <span>{text}</span> : (
+                      <Popover.Trigger
+                        id={triggerId + "-edit-" + value}
+                        className="mt-date-chip-label"
+                        data-mt-date-edit={value}
+                        aria-label={t("编辑", "Edit") + " " + text}
+                        title={text}
+                      >
+                        {text}
+                      </Popover.Trigger>
+                    )}
+                    {!disabled && !readOnly && (
+                      <button
+                        type="button"
+                        className="mt-chip-remove"
+                        aria-label={t("移除", "Remove") + " " + text}
+                        onClick={() => {
+                          const next = selected.filter((item) => item !== value);
+                          if (emit(next)) {
+                            setDraft(next);
+                            restoreAddFocus.current = true;
+                            setOpen(false);
+                          }
+                        }}
+                      >
+                        <X size={12} aria-hidden="true" />
+                      </button>
+                    )}
+                  </span>
+                );
+              })}
+              <Popover.Trigger
+                id={triggerId}
+                ref={addRef}
+                className="mt-date-chip-add"
+                disabled={disabled || readOnly}
+                aria-label={inputLabel}
+                title={t("添加日期", "Add date")}
+              >
+                {!selected.length && <span>{placeholder ?? inputLabel}</span>}
+              </Popover.Trigger>
+            </span>
           )}
           {clearable && selected.length > 0 && !disabled && !readOnly ? (
             <button
@@ -721,16 +818,17 @@ export function DatePicker(props: DatePickerProps) {
                   setRangeDraft(["", ""]);
                   setOpen(false);
                   if (isRange) rangeFocus(rangeEndpoint);
+                  else if (isMultiple) addRef.current?.focus();
                   else inputRef.current?.focus();
                 }
               }}
             >
-              <CalendarDays
+              {!isMultiple && <CalendarDays
                 className="mt-date-calendar-icon"
                 size={15}
                 aria-hidden="true"
-              />
-              <ClearMark className="mt-date-clear-icon" />
+              />}
+              <ClearMark className={isMultiple ? undefined : "mt-date-clear-icon"} />
             </button>
           ) : (
             <span className="mt-date-decoration" aria-hidden="true">
@@ -740,7 +838,7 @@ export function DatePicker(props: DatePickerProps) {
         </span>
         <DatePickerPopup
           surface={{
-            anchor: isRange ? rangeFieldRef : undefined,
+            anchor: isRange || isMultiple ? rangeFieldRef : undefined,
             side: placement,
             label: inputLabel + " · " + t("日历", "Calendar"),
             initialFocus: () => {
@@ -753,7 +851,7 @@ export function DatePicker(props: DatePickerProps) {
           panelRef={panelRef}
           panels={panels}
           precision={precision}
-          mode={mode}
+          mode={editingChip ? "single" : mode}
           zh={zh}
           navStep={navStep}
           today={today}
@@ -761,7 +859,9 @@ export function DatePicker(props: DatePickerProps) {
           tabPanel={tabPanel}
           initialCell={initialCell}
           getCellState={(key) => {
-            const picked = values.some((v) => v.slice(0, 10) === key);
+            const picked = editingChip
+              ? editingChip.value.slice(0, 10) === key
+              : values.some((v) => v.slice(0, 10) === key);
             return {
               selected: picked,
               disabled: !usable(key),
@@ -794,6 +894,13 @@ export function DatePicker(props: DatePickerProps) {
                       value: time,
                       onChange: (next: string) => {
                         setTime(next);
+                        if (editingChip) {
+                          setChipEdit({
+                            ...editingChip,
+                            value: editingChip.value.slice(0, 10) + "T" + next,
+                          });
+                          return;
+                        }
                         if (
                           confirm &&
                           lastChosen &&
@@ -815,7 +922,7 @@ export function DatePicker(props: DatePickerProps) {
                     },
                   ]
           }
-          presets={props.presets?.map((preset) => ({
+          presets={editingChip ? undefined : props.presets?.map((preset) => ({
             label: preset.label,
             choose: () => {
               const choices = asList(
@@ -849,7 +956,14 @@ export function DatePicker(props: DatePickerProps) {
           }))}
           footer={footer}
           confirmation={
-            confirm
+            editingChip
+              ? {
+                  disabled: !selected.includes(editingChip.original) ||
+                    !dateOk(editingChip.value) || isDuplicateEdit(editingChip.value),
+                  cancel: () => setOpen(false),
+                  apply: applyChipEdit,
+                }
+              : confirm
               ? {
                   disabled: isRange
                     ? !canApplyRange
