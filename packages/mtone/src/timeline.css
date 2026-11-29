@@ -215,7 +215,9 @@
 .mt-timeline[data-orientation="horizontal"] .mt-timeline-tail {
   grid-column: 1;
   grid-row: 2;
-  inset-block-start: calc(var(--_mt-marker-half) - var(--_mt-rail-half));
+  position: relative;
+  align-self: center;
+  inset-block-start: auto;
   inset-inline-start: var(--_mt-marker-half);
   width: calc(100% + var(--mt-space-16, 16px));
   height: 0;
