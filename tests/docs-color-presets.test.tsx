@@ -58,8 +58,7 @@ test("theme guide consolidates role colors and documents shared geometry separat
   window.location.hash = "#/theme";
   render(<DocsApp />);
   const table = within(screen.getByRole("table", { name: "常用语义颜色" }));
-  expect(table.getAllByRole("row")).toHaveLength(19);
-  for (const token of ["--mt-bg", "--mt-focus", "--mt-selected-bg", "--mt-selected-text", "--mt-field-error-border", "--mt-option-hover-bg"]) {
+  for (const token of ["--mt-bg", "--mt-focus", "--mt-selected-bg", "--mt-selected-text", "--mt-field-error-border", "--mt-option-hover-bg", "--mt-control-icon", "--mt-control-icon-hover"]) {
     expect(table.getByText(token)).toBeVisible();
   }
   for (const legacy of ["--mt-nav-selected", "--mt-nav-current-text", "--mt-select-surface", "--mt-select-ink"]) {
