@@ -30,7 +30,7 @@ try {
   await page.setContent(`
     <style>
       /* Sample token colors, not the transition from the unstyled browser button. */
-      [data-paint="action"] { transition: none !important; }
+      [data-paint="action"], .mt-btn[data-color] { transition: none !important; }
     </style>
     <div class="mt-scope" id="default"><input class="mt-input">${selectionSurfaces}</div>
     <div class="mt-scope" id="dark" data-mt-theme="dark">
@@ -58,6 +58,13 @@ try {
     <div class="mt-block-editor-media" data-media="default"><video></video></div>
     <div class="mt-block-editor-media" data-media="override" style="--mt-media-stage-bg: #28405a"><video></video></div>
     ${semanticColorMarkup}
+    <div class="mt-scope" id="button-palette" data-mt-theme="light" style="--mt-action-danger-filled-bg: #990000">
+      <button class="mt-btn mt-btn-solid" data-color="magenta" data-tone="danger">Palette override</button>
+      <button class="mt-btn mt-btn-solid" data-tone="danger">Theme danger</button>
+    </div>
+    <div class="mt-scope" id="button-palette-dark" data-mt-theme="dark">
+      <button class="mt-btn mt-btn-outline" data-color="magenta">Dark palette</button>
+    </div>
   `);
   await page.addStyleTag({ path: resolve(process.env.THEME_CSS_PATH ?? "packages/mtone/dist/styles.css") });
   // Resolve the editor's package @import as Vite does. An inline raw stylesheet
@@ -81,6 +88,23 @@ try {
     }
   };
   await expectSemanticColors(false);
+  const lightButton = page.getByRole("button", { name: "Palette override" });
+  const sample = (button, property) => button.evaluate((node, prop) => {
+    const ctx = document.createElement("canvas").getContext("2d");
+    ctx.fillStyle = getComputedStyle(node).getPropertyValue(prop);
+    ctx.fillRect(0, 0, 1, 1);
+    return Array.from(ctx.getImageData(0, 0, 1, 1).data).slice(0, 3);
+  }, property);
+  const expectSample = async (button, property, channels) => {
+    const actual = await sample(button, property);
+    for (const [index, channel] of channels.entries()) expect(Math.abs(actual[index] - channel)).toBeLessThanOrEqual(1);
+  };
+  await expectSample(lightButton, "background-color", [136, 41, 89]);
+  await lightButton.hover();
+  await expectSample(lightButton, "background-color", [125, 42, 84]);
+  await page.mouse.move(0, 0);
+  await expect(page.getByRole("button", { name: "Theme danger" })).toHaveCSS("background-color", "rgb(153, 0, 0)");
+  await expectSample(page.getByRole("button", { name: "Dark palette" }), "color", [242, 162, 206]);
   const expectCoral = async (selector, color) => {
     const swatch = await page.locator(selector).evaluate((root) => {
       const el = document.createElement("span");
