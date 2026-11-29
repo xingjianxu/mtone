@@ -662,6 +662,7 @@ export const layoutPlaygrounds = {
             ["purple", "紫色"],
             ["teal", "青色"],
             ["coral", "珊瑚色"],
+            ["magenta", "洋红色"],
           ],
           true,
         ),
