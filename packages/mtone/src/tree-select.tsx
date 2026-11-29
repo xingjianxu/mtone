@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Popover } from "@base-ui/react/popover";
 import { ChevronDown, X } from "lucide-react";
+import { ClearMark } from "./clear-mark";
 import { cn, MtoneScope, useMtone } from "./basic";
 import { useFieldsetDisabled } from "./fieldset-context";
 import { TreeViewport, type TreeProps, type TreeRef } from "./tree";
@@ -264,7 +265,7 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
                     button.current?.focus();
                   }}
                 >
-                  <X size={12} />
+                  <ClearMark />
                 </button>
               )}
             {props.name && (

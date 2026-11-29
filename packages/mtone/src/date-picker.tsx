@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Popover } from "@base-ui/react/popover";
-import { CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { ClearMark } from "./clear-mark";
 import { Button, cn, useMtone } from "./basic";
 import { useFieldsetDisabled } from "./fieldset-context";
 import { FloatingSurface } from "./floating-surface";
@@ -506,7 +507,7 @@ export function DatePicker(props: DatePickerProps) {
                 size={15}
                 aria-hidden="true"
               />
-              <X className="mt-date-clear-icon" size={14} aria-hidden="true" />
+              <ClearMark className="mt-date-clear-icon" />
             </button>
           ) : (
             <span className="mt-date-decoration" aria-hidden="true">

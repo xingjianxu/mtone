@@ -1,7 +1,8 @@
 import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
 import { Autocomplete as A } from "@base-ui/react/autocomplete";
-import { LoaderCircle, X } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
+import { ClearMark } from "./clear-mark";
 import { cn, MtoneScope, useMtone } from "./basic";
 export type AutoCompleteOption = {
   value: string;
@@ -198,7 +199,7 @@ export const AutoComplete = React.forwardRef<
             className="mt-auto-complete-clear"
             aria-label={zh ? "清除" : "Clear"}
           >
-            <X size={13} />
+            <ClearMark />
           </A.Clear>
         )}
         {suffix && <span className="mt-auto-complete-adornment">{suffix}</span>}

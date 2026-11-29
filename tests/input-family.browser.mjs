@@ -7,7 +7,13 @@ try{for(const[name,engine]of Object.entries({chromium,firefox,webkit})){
  const browser=await engine.launch({headless:true,...(name === "chromium" && process.env.CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}: {})});try{const page=await browser.newPage();await page.goto('http://127.0.0.1:5245/tests/fixtures/input-family.html');
  const basic=page.getByRole('textbox',{name:'Basic',exact:true});await basic.focus();await expect(basic).toHaveCSS('height','32px');await expect(basic).toHaveCSS('border-top-color','rgb(147, 180, 220)');
  const decorated=page.getByRole('textbox',{name:'Decorated'});const shell=page.locator('.mt-input-wrap').filter({has:decorated});const before=await shell.boundingBox();await decorated.focus();await expect(shell).toHaveCSS('border-top-width','1px');await expect(shell).toHaveCSS('border-top-color','rgb(147, 180, 220)');assert.equal(before.height,32);assert.deepEqual(await shell.boundingBox(),before);
- await page.getByRole('button',{name:'清除内容'}).click();await expect(decorated).toHaveValue('');await expect(decorated).toBeFocused();
+ const clear=page.getByRole('button',{name:'清除内容'});
+ const clearMark=clear.locator('.mt-clear-mark');
+ await expect(clearMark).toHaveCSS('width','14px');await expect(clearMark).toHaveCSS('height','14px');
+ await expect(clearMark).toHaveCSS('border-radius','50%');await expect(clearMark).toHaveCSS('color','rgb(255, 255, 255)');
+ await expect(clearMark.locator('svg')).toHaveCSS('width','8px');
+ assert((await clear.boundingBox()).width>(await clearMark.boundingBox()).width,'Visual mark does not shrink the button hit area');
+ await clear.click();await expect(decorated).toHaveValue('');await expect(decorated).toBeFocused();
  const search=page.getByRole('textbox',{name:'Search',exact:true});await search.fill('notes');await search.press('Enter');await expect(page.getByLabel('Result')).toHaveText('notes');
  await search.fill('next');await page.getByRole('button',{name:'Find',exact:true}).click();await expect(page.getByLabel('Result')).toHaveText('next');
  const password=page.getByLabel('Password',{exact:true});await page.getByRole('button',{name:'显示密码'}).click();await expect(password).toHaveAttribute('type','text');await expect(password).toBeFocused();

@@ -9,6 +9,7 @@ import {
   Minus,
   X,
 } from "lucide-react";
+import { ClearMark } from "./clear-mark";
 import { cn, MtoneScope, useMtone } from "./basic";
 
 export type CascaderKey = string | number;
@@ -779,7 +780,7 @@ export const Cascader = React.forwardRef<HTMLButtonElement, CascaderProps>(
                 aria-label={zh ? "清除选择" : "Clear selection"}
                 onClick={clear}
               >
-                <X size={12} />
+                <ClearMark />
               </button>
             )}
           {props.name && (

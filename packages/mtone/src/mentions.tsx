@@ -2,7 +2,8 @@ import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
 import { useMotionPresence } from "./motion-presence";
 import { createPortal } from "react-dom";
-import { X, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
+import { ClearMark } from "./clear-mark";
 import { cn, MtoneScope, useMtone } from "./basic";
 import {
   findMention,
@@ -575,7 +576,7 @@ export const MentionInput = React.forwardRef<MentionInputRef, MentionInputProps>
               inputRef.current?.focus();
             }}
           >
-            {clearConfig.clearIcon ?? <X size={13} aria-hidden />}
+            {clearConfig.clearIcon ?? <ClearMark />}
           </button>
         )}
         {popup &&
