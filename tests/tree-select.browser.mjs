@@ -34,7 +34,12 @@ try{for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await expect(page.getByRole('treeitem',{name:'Node 99',exact:true})).toBeFocused();
  await expect.poll(()=>longTree.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
  await page.keyboard.press('Escape');
- await page.setViewportSize({width:360,height:740});await single.click();const box=await page.getByRole('dialog').boundingBox();if(box.x<0||box.x+box.width>361)throw new Error('Popup exceeds viewport');
+ await page.setViewportSize({width:360,height:740});await single.click();
+ // The closing Long tree dialog can still be mounted during its exit transition.
+ const singlePopup=page.getByRole('dialog',{name:'Single',exact:true});
+ await expect(singlePopup).toBeVisible();
+ const box=await singlePopup.boundingBox();
+ if(!box||box.x<0||box.x+box.width>361)throw new Error('Popup exceeds viewport');
  await page.screenshot({path:`artifacts/tree-select-browser/${name}.png`});if(errors.length)throw new Error(errors.join('\n'));console.log(name,'TreeSelect keyboard, selection, search, focus, disabled and responsive checks passed');
  }finally{await browser.close();}
 }}finally{await server.close();}

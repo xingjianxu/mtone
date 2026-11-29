@@ -87,7 +87,7 @@ export default function Demo() {
 
 ### CheckCard
 
-- [CheckCard](https://xingjianxu.github.io/mtone/#/components/CheckCard): 以卡片形式呈现单选或多选项；独立使用为复选框，配合 CheckCard.Group 管理选项组，搭配 CardGroup 实现响应式列布局。选中时背景和标记轻微淡变，遵循系统减少动态效果设置。
+- [CheckCard](https://xingjianxu.github.io/mtone/#/components/CheckCard): 以卡片形式呈现单选或多选项；独立使用为复选框，配合 CheckCard.Group 管理选项组，搭配 CardGroup 实现响应式列布局。选中时背景和标记轻微淡变。
 - Import: CheckCard, CardGroup from @bixlab/mtone
 - checked / defaultChecked: boolean (default: false). 独立卡片的受控选中状态或非受控初始状态。放入 Group 时由组管理。
 - onChange: (checked: boolean) => void. 独立卡片切换时触发；组内选择使用 Group 的 onChange。
@@ -254,7 +254,7 @@ export default function Demo() {
 - ref / div attributes: Ref<HTMLDivElement> / HTMLAttributes<HTMLDivElement>. 透传到根 div；children 不受支持，使用 loader 自定义内容。
 - 父容器需设置定位（如 position: relative）并具有明确尺寸；遮罩使用绝对定位且默认继承父容器圆角。
 - 遮罩仅拦截指针事件，不会自动禁用下层键盘焦点；需要阻止操作时，请为内容区设置 aria-busy、inert 或禁用内部控件。
-- 默认使用 Spinner 并遵循系统减少动态效果设置；可通过 label 自定义读屏文本，按布局需要调整 zIndex。
+- 默认使用 Spinner；可通过 label 自定义读屏文本，按布局需要调整 zIndex。
 
 ```tsx
 import { useState } from "react";
@@ -289,7 +289,7 @@ export default function Demo() {
 - collapsed / defaultCollapsed / onCollapsedChange: boolean / boolean / (collapsed: boolean) => void (default: defaultCollapsed: false). 受控或非受控的收起状态，收起后只显示标签栏。
 - collapseOnTabClick: boolean (default: true). 再次激活已选中的展开标签时收起；收起时激活任一可用标签会展开。设为 false 时，激活标签只改变选中项。
 - 原生属性: ComponentPropsWithRef<'div'>. 支持 className、style 和原生属性；ref 指向根 div。
-- 上、下标签栏复用 Tabs 的滑动下划线，左右侧栏保留选中背景，仅做颜色过渡；遵从系统的减少动态效果设置。
+- 上、下标签栏复用 Tabs 的滑动下划线，左右侧栏保留选中背景，仅做颜色过渡。
 - Panel 聚焦面板标签切换与收起；与 Splitter 组合时可实现拖拽调宽，双击分隔条或聚焦后按 Enter 可快速收起与恢复。
 - 侧边标签位支持图标与文字提示；收起面板时会保留当前选中标签及已访问面板的内部状态。
 - 支持键盘方向键浏览标签、Enter 或空格激活，窄宽度下可通过溢出菜单切换。
@@ -312,7 +312,7 @@ export default function Demo() {
 - tabIndex: number. 默认仅内容溢出时可通过 Tab 聚焦；可覆盖。
 - 原生属性: ComponentPropsWithRef<'span'>. 支持 className、style、ARIA 属性，ref 指向外层 span。
 - 仅在内容实际溢出时启用滚动；循环模式在末尾短暂停顿后无缝回到开头，移开鼠标与焦点后恢复省略显示。
-- 当系统开启减少动态效果或设备不支持悬停时，不自动滚动，仍可通过键盘方向键或触屏横向滑动查看全文。
+- 不支持悬停的设备可触屏横向滑动查看全文；键盘操作可使用方向键。
 
 ```tsx
 import { HoverMarquee } from "@bixlab/mtone";
@@ -1131,7 +1131,7 @@ export default function Demo() {
 
 ### Button
 
-- [Button](https://xingjianxu.github.io/mtone/#/components/Button): 基础操作按钮，提供多种视觉外观、尺寸、加载态、纯图标及开关按下态。开关背景和星标、图钉预设的填充轻微淡变，遵循系统减少动态效果设置。
+- [Button](https://xingjianxu.github.io/mtone/#/components/Button): 基础操作按钮，提供多种视觉外观、尺寸、加载态、纯图标及开关按下态。开关背景和星标、图钉预设的填充轻微淡变。
 - Import: Button from @bixlab/mtone
 - variant: "blue" | "solid" | "outline" | "soft" | "ghost" (default: outline). 按钮外观。默认 outline；ghost 无可见边框和默认底色；soft 使用浅底，悬停采用当前主题的中性色反馈，禁用或加载时不变色。
 - size: ButtonSize (default: normal). small / normal / large 分别高 28 / 32 / 36px；接受旧别名 sm / md / lg。未设置时继承 ButtonGroup，组外为 normal。
@@ -1401,7 +1401,7 @@ export default function Demo() {
 - defaultValue: string. 非受控初始值。
 - onValueChange: (value: string) => void. 值变化回调。
 - variant: "default" | "segmented" (default: default). default 显示单选圆点，segmented 显示紧凑分段按钮。
-- animation: "slide" | "fade" | "none" (default: segmented: "slide"；default: "fade"). 分段高亮随选中项滑动并调整大小，也可改为淡入淡出或立即切换。普通圆点收到 slide 时按 fade 处理。尊重系统的减少动态效果设置。
+- animation: "slide" | "fade" | "none" (default: segmented: "slide"；default: "fade"). 分段高亮随选中项滑动并调整大小，也可改为淡入淡出或立即切换。普通圆点收到 slide 时按 fade 处理。
 - animated: boolean (default: true). 设为 false 时无条件关闭动画，覆盖 animation。
 - orientation: "horizontal" | "vertical". 普通单选默认纵向排列，分段按钮默认横向排列；两者都可覆盖。
 - 普通单选与分段按钮（variant="segmented"）共用同一套 options、value 与表单接口，可按需禁用单项。
@@ -1467,7 +1467,7 @@ export default function Demo() {
 
 ### TagToggleGroup
 
-- [TagToggleGroup](https://xingjianxu.github.io/mtone/#/components/TagToggleGroup): 将多选选项平铺为可点击标签，支持可选颜色标记、全选按钮以及空间不足时的展开/收起。选中时背景和标记轻微淡变，遵循系统减少动态效果设置。
+- [TagToggleGroup](https://xingjianxu.github.io/mtone/#/components/TagToggleGroup): 将多选选项平铺为可点击标签，支持可选颜色标记、全选按钮以及空间不足时的展开/收起。选中时背景和标记轻微淡变。
 - Import: TagToggleGroup from @bixlab/mtone
 - options: readonly TagToggleGroupOption[]. 每项包含唯一 value、可渲染 label，以及可选的 disabled 和 markerColor。markerColor 接受共享色盘名称或 CSS 颜色，不设置时不占位。
 - value / defaultValue: readonly string[]. 受控值或初始选中值。
@@ -1970,7 +1970,7 @@ export default function Demo() {
 - loadedKeys / defaultLoadedKeys: TreeKey[]. 受控或初始加载成功键；提供 loadedKeys 后需在 onLoad 中更新以防后续重复加载。
 - onLoad / onLoadError: (keys, { node }) => void / (error, node) => void. 加载成功或失败回调。失败显示错误提示并允许通过展开控件重试。
 - height / itemHeight / virtual: number / number / boolean (default: — / 32 / true). 正数 height 开启定高滚动；默认虚拟化，只挂载可见附近行。itemHeight 控制所有模式的实际行高，默认 32px，最小 24px，不包含 gap。非正数或非有限值回退到默认值；virtual=false 保留滚动容器但渲染全部节点。
-- draggable: boolean | (node: TreeItem) => boolean (default: false). 启用原生拖放，可按节点决定是否允许拖动。整行预览随鼠标移动，悬停时只绘制落点提示，不移动其他行；有效落下后才过渡到新位置。尊重系统的减少动态效果设置。
+- draggable: boolean | (node: TreeItem) => boolean (default: false). 启用原生拖放，可按节点决定是否允许拖动。整行预览随鼠标移动，悬停时只绘制落点提示，不移动其他行；有效落下后才过渡到新位置。
 - showDragHandle: boolean (default: false). 在可拖动节点悬停、键盘聚焦时和拖动预览中显示左侧六点句柄。默认隐藏，不影响整行拖动。需启用 draggable。
 - allowReparent: boolean (default: false). 默认只允许同一父节点下排序。开启后，目标行中间可追加为子节点，边缘可插到目标节点前后（允许跨父节点）。isLeaf=true 不接收子节点。有效落点悬停约 450ms 时可展开折叠分支。
 - allowDrop: ({ dragNode, dropNode, dropPosition, targetParentKey, targetIndex }) => boolean. 可限制落点。dropPosition=-1 / 0 / 1 分别表示目标前 / 内 / 后；自身及后代始终禁止。
@@ -2029,7 +2029,7 @@ export default function Demo() {
 - ref / 原生属性: Ref<HTMLDivElement> / HTMLAttributes<HTMLDivElement>. 根节点ref、className、style、dir和ARIA等。
 - 每项 value 须唯一；默认 destroyOnHidden={true} 隐藏时卸载面板，设为 false 或在单项设置 forceRender 可保留面板状态。
 - editable-card 模式的增删与 reorderable 拖拽排序仅发出回调（onEdit / onOrderChange），items 列表需由应用更新。
-- 线型下划线会滑到新选中的标签并匹配长度，可通过 indicatorColor 使用共享颜色预设或自定义 CSS 颜色。卡片样式只过渡颜色，不改变标签大小；两种效果均尊重系统的减少动态效果设置。标签过多时保留滚动与「更多」溢出菜单。
+- 线型下划线会滑到新选中的标签并匹配长度，可通过 indicatorColor 使用共享颜色预设或自定义 CSS 颜色。卡片样式只过渡颜色，不改变标签大小。标签过多时保留滚动与「更多」溢出菜单。
 - 默认方向键仅移动焦点、Enter / Space 激活（可设 activateOnFocus 自动激活）；请勿在标签 label 中嵌套交互按钮。
 
 ```tsx
@@ -2810,7 +2810,7 @@ export default function Demo() {
 - className / style: string / CSSProperties. 应用到根元素；线性宽度默认 100%，圆形可通过 size 设置直径。
 - HTML div attributes: React.HTMLAttributes<HTMLDivElement>（不含 children / color）. 支持 id、data-*、aria-label、aria-labelledby 和 aria-valuetext 等属性。组件固定提供 progressbar 角色及归一化后的 0–100 数值。
 - 默认渲染 5px 紧凑进度条；使用 format 自定义显示文案时，建议同步设置 label 与 aria-valuetext 方便读屏理解。
-- success 分段展示在总进度 value 之内；active 流动动画仅作用于连续线性进度，并自动尊重系统减少动态效果设置。
+- success 分段展示在总进度 value 之内；active 流动动画仅作用于连续线性进度。
 
 ```tsx
 import { Progress } from "@bixlab/mtone";
@@ -3164,7 +3164,7 @@ export default function Demo() {
 - onValueChange: (value: MtoneTheme) => void. 必填；请求切换时触发。应用负责更新 value 和主题，也可自行保存偏好。
 - label: string. 可访问组名，默认由 MtoneProvider 的界面语言决定。
 - disabled: boolean (default: false). 禁用交互；继承 Fieldset 禁用状态。
-- animated: boolean (default: true). 默认使用 RadioGroup 的滑动高亮；设为 false 可关闭，亦尊重系统的减少动态效果设置。
+- animated: boolean (default: true). 默认使用 RadioGroup 的滑动高亮；设为 false 可关闭。
 - className: string. 附加到组容器的样式类。
 - 组件不读取或写入 localStorage，不会自行修改 MtoneProvider。Tab 聚焦当前模式，方向键切换。
 

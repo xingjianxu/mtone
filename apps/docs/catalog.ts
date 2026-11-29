@@ -128,7 +128,7 @@ export default function Demo() {
   },
   {
     name: "CheckCard",
-    description: "以卡片形式呈现单选或多选项；独立使用为复选框，配合 CheckCard.Group 管理选项组，搭配 CardGroup 实现响应式列布局。选中时背景和标记轻微淡变，遵循系统减少动态效果设置。",
+    description: "以卡片形式呈现单选或多选项；独立使用为复选框，配合 CheckCard.Group 管理选项组，搭配 CardGroup 实现响应式列布局。选中时背景和标记轻微淡变。",
     importNames: ["CheckCard", "CardGroup"],
     code: `import { CheckCard, CardGroup } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -516,7 +516,7 @@ export default function Demo() {
   "notes": [
     "父容器需设置定位（如 position: relative）并具有明确尺寸；遮罩使用绝对定位且默认继承父容器圆角。",
     "遮罩仅拦截指针事件，不会自动禁用下层键盘焦点；需要阻止操作时，请为内容区设置 aria-busy、inert 或禁用内部控件。",
-    "默认使用 Spinner 并遵循系统减少动态效果设置；可通过 label 自定义读屏文本，按布局需要调整 zIndex。",
+    "默认使用 Spinner；可通过 label 自定义读屏文本，按布局需要调整 zIndex。",
   ]
 },
   {
@@ -537,7 +537,7 @@ export default function Demo() {
       { name: "原生属性", type: "ComponentPropsWithRef<'div'>", description: "支持 className、style 和原生属性；ref 指向根 div。" },
     ],
     notes: [
-      "上、下标签栏复用 Tabs 的滑动下划线，左右侧栏保留选中背景，仅做颜色过渡；遵从系统的减少动态效果设置。",
+      "上、下标签栏复用 Tabs 的滑动下划线，左右侧栏保留选中背景，仅做颜色过渡。",
       "Panel 聚焦面板标签切换与收起；与 Splitter 组合时可实现拖拽调宽，双击分隔条或聚焦后按 Enter 可快速收起与恢复。",
       "侧边标签位支持图标与文字提示；收起面板时会保留当前选中标签及已访问面板的内部状态。",
       "支持键盘方向键浏览标签、Enter 或空格激活，窄宽度下可通过溢出菜单切换。",
@@ -556,7 +556,7 @@ export default function Demo() {
     ],
     notes: [
       "仅在内容实际溢出时启用滚动；循环模式在末尾短暂停顿后无缝回到开头，移开鼠标与焦点后恢复省略显示。",
-      "当系统开启减少动态效果或设备不支持悬停时，不自动滚动，仍可通过键盘方向键或触屏横向滑动查看全文。",
+      "不支持悬停的设备可触屏横向滑动查看全文；键盘操作可使用方向键。",
     ],
   },
   {
@@ -2460,7 +2460,7 @@ export default function Demo() {
   },
   {
     name: "Button",
-    description: "基础操作按钮，提供多种视觉外观、尺寸、加载态、纯图标及开关按下态。开关背景和星标、图钉预设的填充轻微淡变，遵循系统减少动态效果设置。",
+    description: "基础操作按钮，提供多种视觉外观、尺寸、加载态、纯图标及开关按下态。开关背景和星标、图钉预设的填充轻微淡变。",
     importNames: ["Button"],
     code: "import React from \"react\";\nimport { ArrowRight, Download, Image, Plus } from \"lucide-react\";\nimport { Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ display: \"flex\", gap: 8, flexWrap: \"wrap\" }}>\n      <Button leftSection={<Image size={14} aria-hidden=\"true\" />}>图库</Button>\n      <Button\n        variant=\"solid\"\n        rightSection={<Download size={14} aria-hidden=\"true\" />}\n      >\n        下载\n      </Button>\n      <Button\n        variant=\"soft\"\n        leftSection={<Image size={14} aria-hidden=\"true\" />}\n        rightSection={<ArrowRight size={14} aria-hidden=\"true\" />}\n      >\n        查看图库\n      </Button>\n      <Button iconOnly aria-label=\"添加文档\">\n        <Plus size={16} aria-hidden=\"true\" />\n      </Button>\n    </div>\n  );\n}",
     props: [
@@ -3055,7 +3055,7 @@ export default function Demo() {
         name: "animation",
         type: '"slide" | "fade" | "none"',
         default: 'segmented: "slide"；default: "fade"',
-        description: "分段高亮随选中项滑动并调整大小，也可改为淡入淡出或立即切换。普通圆点收到 slide 时按 fade 处理。尊重系统的减少动态效果设置。",
+        description: "分段高亮随选中项滑动并调整大小，也可改为淡入淡出或立即切换。普通圆点收到 slide 时按 fade 处理。",
       },
       {
         name: "animated",
@@ -3160,7 +3160,7 @@ export default function Demo() {
   },
   {
     name: "TagToggleGroup",
-    description: "将多选选项平铺为可点击标签，支持可选颜色标记、全选按钮以及空间不足时的展开/收起。选中时背景和标记轻微淡变，遵循系统减少动态效果设置。",
+    description: "将多选选项平铺为可点击标签，支持可选颜色标记、全选按钮以及空间不足时的展开/收起。选中时背景和标记轻微淡变。",
     importNames: ["TagToggleGroup"],
     code: `import { TagToggleGroup } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -3864,7 +3864,7 @@ export default function Demo() {
       {
         name: "draggable",
         type: "boolean | (node: TreeItem) => boolean",
-        description: "启用原生拖放，可按节点决定是否允许拖动。整行预览随鼠标移动，悬停时只绘制落点提示，不移动其他行；有效落下后才过渡到新位置。尊重系统的减少动态效果设置。",
+        description: "启用原生拖放，可按节点决定是否允许拖动。整行预览随鼠标移动，悬停时只绘制落点提示，不移动其他行；有效落下后才过渡到新位置。",
         default: "false",
       },
       {
@@ -4048,7 +4048,7 @@ export default function Demo() {
     notes: [
       "每项 value 须唯一；默认 destroyOnHidden={true} 隐藏时卸载面板，设为 false 或在单项设置 forceRender 可保留面板状态。",
       "editable-card 模式的增删与 reorderable 拖拽排序仅发出回调（onEdit / onOrderChange），items 列表需由应用更新。",
-      "线型下划线会滑到新选中的标签并匹配长度，可通过 indicatorColor 使用共享颜色预设或自定义 CSS 颜色。卡片样式只过渡颜色，不改变标签大小；两种效果均尊重系统的减少动态效果设置。标签过多时保留滚动与「更多」溢出菜单。",
+      "线型下划线会滑到新选中的标签并匹配长度，可通过 indicatorColor 使用共享颜色预设或自定义 CSS 颜色。卡片样式只过渡颜色，不改变标签大小。标签过多时保留滚动与「更多」溢出菜单。",
       "默认方向键仅移动焦点、Enter / Space 激活（可设 activateOnFocus 自动激活）；请勿在标签 label 中嵌套交互按钮。",
     ],
   },
@@ -5517,7 +5517,7 @@ export default function Demo() {
   ],
   "notes": [
     "默认渲染 5px 紧凑进度条；使用 format 自定义显示文案时，建议同步设置 label 与 aria-valuetext 方便读屏理解。",
-    "success 分段展示在总进度 value 之内；active 流动动画仅作用于连续线性进度，并自动尊重系统减少动态效果设置。",
+    "success 分段展示在总进度 value 之内；active 流动动画仅作用于连续线性进度。",
   ]
 },
   {
@@ -6056,7 +6056,7 @@ export default function Demo() {
       { name: "onValueChange", type: "(value: MtoneTheme) => void", description: "必填；请求切换时触发。应用负责更新 value 和主题，也可自行保存偏好。" },
       { name: "label", type: "string", description: "可访问组名，默认由 MtoneProvider 的界面语言决定。" },
       { name: "disabled", type: "boolean", default: "false", description: "禁用交互；继承 Fieldset 禁用状态。" },
-      { name: "animated", type: "boolean", default: "true", description: "默认使用 RadioGroup 的滑动高亮；设为 false 可关闭，亦尊重系统的减少动态效果设置。" },
+      { name: "animated", type: "boolean", default: "true", description: "默认使用 RadioGroup 的滑动高亮；设为 false 可关闭。" },
       { name: "className", type: "string", description: "附加到组容器的样式类。" },
     ],
     notes: ["组件不读取或写入 localStorage，不会自行修改 MtoneProvider。Tab 聚焦当前模式，方向键切换。"],

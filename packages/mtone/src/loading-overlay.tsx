@@ -42,6 +42,17 @@ export const LoadingOverlay = React.forwardRef<
   ref,
 ) {
   const present = useMotionPresence(visible);
+  const [paintReady, setPaintReady] = React.useState(false);
+  React.useEffect(() => {
+    if (!present) {
+      setPaintReady(false);
+      return;
+    }
+    if (!visible || paintReady) return;
+    // Delay the first reveal, not a reversal of an overlay already painted.
+    const timer = window.setTimeout(() => setPaintReady(true), 120);
+    return () => window.clearTimeout(timer);
+  }, [present, visible, paintReady]);
   if (!present) return null;
   const statusLabel = label?.trim() || "Loading";
   const visualStyle = {
@@ -60,6 +71,7 @@ export const LoadingOverlay = React.forwardRef<
       ref={ref}
       className={cn("mt-loading-overlay", className)}
       data-motion-exit={visible ? undefined : ""}
+      data-motion-waiting={paintReady ? undefined : ""}
       inert={visible ? props.inert : true}
       aria-hidden={visible ? props["aria-hidden"] : true}
       style={visualStyle}
