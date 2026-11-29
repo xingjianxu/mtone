@@ -119,3 +119,88 @@ export function monthMove(value: string, count: number): string {
   const date = parseCalendarDate(value)!;
   return setMonth(value, date.getUTCFullYear(), date.getUTCMonth() + count);
 }
+
+export function buildPickerPanel(
+  view: string,
+  precision: DatePickerPrecision,
+  zh: boolean,
+) {
+  const date = parseCalendarDate(view)!;
+  const year = date.getUTCFullYear();
+  const decade = Math.floor(year / 10) * 10;
+  const dayGrid =
+    precision === "date" || precision === "datetime" || precision === "week";
+  const start = view.slice(0, 7) + "-01";
+  const prefix = String(year).padStart(4, "0");
+  const offset = (parseCalendarDate(start)!.getUTCDay() + 6) % 7;
+  const caption = dayGrid
+    ? new Intl.DateTimeFormat(zh ? "zh-CN" : "en", {
+        year: "numeric",
+        month: "long",
+        timeZone: "UTC",
+      }).format(date)
+    : precision === "year"
+      ? `${decade || 1} – ${Math.min(9999, decade + 9)}`
+      : zh
+        ? `${year} 年`
+        : String(year);
+  const cols =
+    precision === "week" ? 1 : dayGrid ? 7 : precision === "quarter" ? 4 : 3;
+  type Cell = { key: string; label: string | number; outside?: boolean };
+  const cells: (Cell | null)[] = dayGrid
+    ? Array.from({ length: precision === "week" ? 6 : 42 }, (_, i) => {
+        const d = addDays(start, (precision === "week" ? i * 7 : i) - offset);
+        if (!parseCalendarDate(d)) return null;
+        return {
+          key: d,
+          label:
+            precision === "week"
+              ? formatPickerValue(d, "week")
+              : Number(d.slice(-2)),
+          outside: precision !== "week" && d.slice(0, 7) !== start.slice(0, 7),
+        };
+      })
+    : Array.from(
+        {
+          length: precision === "year" ? 12 : precision === "quarter" ? 4 : 12,
+        },
+        (_, i) => {
+          if (precision === "year") {
+            const y = decade + i - 1;
+            return y > 0 && y <= 9999
+              ? {
+                  key: String(y).padStart(4, "0") + "-01-01",
+                  label: y,
+                  outside: y < decade || y >= decade + 10,
+                }
+              : null;
+          }
+          const d =
+            prefix +
+            "-" +
+            String(precision === "quarter" ? i * 3 + 1 : i + 1).padStart(
+              2,
+              "0",
+            ) +
+            "-01";
+          return {
+            key: d,
+            label:
+              precision === "quarter"
+                ? "Q" + (i + 1)
+                : new Intl.DateTimeFormat(zh ? "zh-CN" : "en", {
+                    month: "short",
+                    timeZone: "UTC",
+                  }).format(parseCalendarDate(d)!),
+          };
+        },
+      );
+  return {
+    caption,
+    cells,
+    cols,
+    groups: Array.from({ length: Math.ceil(cells.length / cols) }, (_, i) =>
+      cells.slice(i * cols, (i + 1) * cols),
+    ),
+  };
+}

@@ -80,13 +80,15 @@ try {
         label,
         mode,
         precision,
-        width = mode === "range"
+        width = precision === "datetime"
           ? mobile
             ? 374
-            : precision === "datetime"
-              ? 464
+            : 464
+          : mode === "range"
+            ? mobile
+              ? 374
               : 620
-          : 352,
+            : 352,
       ) => {
         const trigger =
           mode === "range"
@@ -104,6 +106,18 @@ try {
         const expectedPanels =
           mode === "range" && precision !== "datetime" && !mobile ? 2 : 1;
         await expect(grids).toHaveCount(expectedPanels);
+        if (precision === "week") {
+          await expect(grids.first().getByRole("columnheader")).toHaveCount(8);
+          await expect(
+            grids.first().locator(".mt-date-week-cell").first().locator("span"),
+          ).toHaveCount(8);
+        }
+        if (["date", "week", "datetime"].includes(precision)) {
+          await expect(
+            popup.getByRole("button", { name: "下一年", exact: true }),
+          ).toBeVisible();
+        }
+
         for (const grid of await grids.all())
           await expect(grid).toBeInViewport({ ratio: 1 });
         await expect(
@@ -112,6 +126,20 @@ try {
         if (precision === "datetime") {
           const times = popup.locator("input[type=time]");
           await expect(times).toHaveCount(mode === "range" ? 2 : 1);
+          const stacked = width < 400;
+          const calendar = await grids.first().boundingBox();
+          const timeBox = await times.first().boundingBox();
+          if (
+            !calendar ||
+            !timeBox ||
+            (stacked
+              ? timeBox.y < calendar.y + calendar.height
+              : timeBox.x < calendar.x + calendar.width)
+          )
+            throw new Error(
+              `${label}: time fields should be ${stacked ? "below" : "beside"} the calendar`,
+            );
+
           for (const time of await times.all())
             await expect(time).toBeInViewport({ ratio: 1 });
         }

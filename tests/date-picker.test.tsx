@@ -211,3 +211,42 @@ it("uses both years in range month mode and connects the range across them", () 
     "true",
   );
 });
+
+it.each(["single", "multiple", "range"] as const)(
+  "shares the full week grid and year navigation in %s mode",
+  (mode) => {
+    const props = {
+      label: "Release",
+      precision: "week" as const,
+      panelDate: "2026-02-01",
+      confirm: true,
+    };
+    render(
+      <MtoneProvider locale="en">
+        {mode === "range" ? (
+          <DatePicker {...props} mode="range" />
+        ) : mode === "multiple" ? (
+          <DatePicker {...props} mode="multiple" />
+        ) : (
+          <DatePicker {...props} />
+        )}
+      </MtoneProvider>,
+    );
+    const trigger =
+      mode === "range"
+        ? screen.getByRole("combobox", { name: "Release · Start week" })
+        : screen.getByRole(mode === "single" ? "combobox" : "button", {
+            name: "Release",
+          });
+    fireEvent.click(trigger);
+    const dialog = within(screen.getByRole("dialog"));
+    const grid = within(dialog.getAllByRole("grid")[0]);
+    expect(grid.getAllByRole("columnheader")).toHaveLength(8);
+    const week = grid.getByRole("gridcell", { name: "2026-02-02" });
+    expect(week.querySelector(".mt-date-week-number")).toHaveTextContent("06");
+    expect(week.children).toHaveLength(8);
+    fireEvent.click(week);
+    expect(week).toHaveAttribute("aria-selected", "true");
+    expect(dialog.getByRole("button", { name: "Next year" })).toBeEnabled();
+  },
+);
