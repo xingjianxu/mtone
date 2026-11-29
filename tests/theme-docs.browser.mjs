@@ -90,6 +90,7 @@ try {
   const selected = preview.getByRole("button", { name: "文档", exact: true });
   await expect(preview).toHaveAttribute("data-mt-theme-preset", "azure");
   await expect(save).toHaveCSS("height", "32px");
+  await expect(save).toHaveCSS("background-color", "rgb(37, 99, 173)");
   await expect(save).toHaveCSS("border-radius", "4px");
   await expect(selected).toHaveCSS("background-color", "rgb(233, 242, 255)");
   await expect(selected).toHaveCSS("color", "rgb(37, 97, 173)");
@@ -98,11 +99,14 @@ try {
   await design.getByRole("button", { name: "苔绿（自定义示例）" }).click();
   await expect(preview).toHaveAttribute("data-mt-theme-preset", "meadow");
   await expect(save).toHaveCSS("height", "36px");
+  await expect(save).toHaveCSS("background-color", "rgb(49, 93, 72)");
   await expect(save).toHaveCSS("border-radius", "8px");
   await expect(selected).toHaveCSS("background-color", "rgb(220, 236, 224)");
   await expect(selected).toHaveCSS("color", "rgb(37, 74, 56)");
   await expect(preview.getByRole("button", { name: "收藏" })).toHaveCSS("margin-top", "6px");
   await previewMode.getByRole("button", { name: "深色", exact: true }).click();
+  await expect(save).toHaveCSS("background-color", "rgb(175, 218, 187)");
+  await expect(save).toHaveCSS("color", "rgb(32, 40, 36)");
   await expect(selected).toHaveCSS("background-color", "rgb(49, 70, 58)");
   await expect(selected).toHaveCSS("color", "rgb(214, 240, 222)");
   await preview.getByRole("combobox", { name: "范围", exact: true }).click();
