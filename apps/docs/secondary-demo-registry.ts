@@ -1,4 +1,5 @@
 import { colorPresetsHref } from "./color-presets";
+import { datePickerDocSections } from "./secondary-demos/date-picker-demos";
 import PageLayoutSidebar from "./secondary-demos/page-layout-sidebar";
 import PageLayoutSidebarRaw from "./secondary-demos/page-layout-sidebar.tsx?raw";
 import PlaygroundToolbarRaw from "./playgrounds/toolbar-frame.tsx?raw";
@@ -375,6 +376,7 @@ export default function Demo() {
       source: source(List6Source),
     },
   ],
+  DatePicker: datePickerDocSections,
   Calendar: [
     {
       id: "custom",
