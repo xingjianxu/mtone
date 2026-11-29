@@ -5,12 +5,12 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background-color: #747371;
+  background-color: #949391;
   color: #fff;
   pointer-events: none;
 }
 button:hover:not(:disabled) > .mt-clear-mark {
-  background-color: #555452;
+  background-color: #747371;
 }
 .mt-clear-mark > svg {
   width: 8px;
