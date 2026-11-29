@@ -85,6 +85,7 @@ jobs:
       - run: node tests/menubar.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/loading-overlay.browser.mjs
+      - run: node tests/component-motion.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: Docs search browser regressions
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
