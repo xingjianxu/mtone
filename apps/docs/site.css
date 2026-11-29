@@ -653,7 +653,7 @@ section:not(:where(.example-stage *)) > p {
    the space left by both sidebars, not the browser's viewport width. */
 .component-doc-pair {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
   gap: var(--mt-space-32, 32px) var(--mt-space-16, 16px);
   align-items: start;
   margin: var(--mt-space-40, 40px) 0 50px;

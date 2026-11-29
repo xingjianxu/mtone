@@ -49,7 +49,7 @@ try {
     const first = await demoBounds("precision-date");
     const second = await demoBounds("precision-week");
     assert(Math.abs(first.x - second.x) < 1 && second.y > first.y + first.height,
-      `DatePicker examples stack in the available column at ${width}px`);
+      `DatePicker examples stack at ${width}px: ${JSON.stringify({ first, second })}`);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 
