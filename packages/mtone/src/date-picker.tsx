@@ -598,7 +598,7 @@ export function DatePicker(props: DatePickerProps) {
       >
         <span
           className={cn("mt-date-field", isMultiple && "mt-date-field--multiple")}
-          data-open={isMultiple && liveOpen || undefined}
+          data-open={liveOpen || undefined}
           ref={rangeFieldRef}
         >
           {mode === "single" ? (
@@ -675,7 +675,7 @@ export function DatePicker(props: DatePickerProps) {
                     {endpoint === 1 && (
                       <ArrowRight
                         size={14}
-                        className="mt-date-range-arrow"
+                        className="mt-date-range-arrow mt-control-icon"
                         aria-hidden="true"
                       />
                     )}
@@ -824,7 +824,7 @@ export function DatePicker(props: DatePickerProps) {
               }}
             >
               {!isMultiple && <CalendarDays
-                className="mt-date-calendar-icon"
+                className="mt-date-calendar-icon mt-control-icon"
                 size={15}
                 aria-hidden="true"
               />}
@@ -832,7 +832,7 @@ export function DatePicker(props: DatePickerProps) {
             </button>
           ) : (
             <span className="mt-date-decoration" aria-hidden="true">
-              <CalendarDays size={15} />
+              <CalendarDays className="mt-control-icon" size={15} />
             </span>
           )}
         </span>

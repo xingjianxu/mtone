@@ -5,13 +5,13 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: rgb(191, 191, 191);
+  background-color: var(--mt-control-icon);
   color: #fff;
   pointer-events: none;
   transition: background-color 120ms ease-out;
 }
-button:hover:not(:disabled) > .mt-clear-mark {
-  background-color: rgb(140, 140, 140);
+button:is(:hover, :focus-visible):not(:disabled) > .mt-clear-mark {
+  background-color: var(--mt-control-icon-hover);
 }
 .mt-clear-mark > svg {
   width: 8px;
@@ -24,7 +24,7 @@ button:hover:not(:disabled) > .mt-clear-mark {
     background-color: CanvasText;
     color: Canvas;
   }
-  button:hover:not(:disabled) > .mt-clear-mark {
+  button:is(:hover, :focus-visible):not(:disabled) > .mt-clear-mark {
     background-color: Highlight;
     color: HighlightText;
   }

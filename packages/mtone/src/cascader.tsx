@@ -768,7 +768,7 @@ export const Cascader = React.forwardRef<HTMLButtonElement, CascaderProps>(
                   ? renderPath(state.selected[0])
                   : (props.placeholder ?? (zh ? "请选择" : "Select…"))}
             </span>
-            <ChevronDown size={14} aria-hidden />
+            <ChevronDown className="mt-control-icon" size={14} aria-hidden />
           </Popover.Trigger>
           {props.allowClear &&
             state.selected.length > 0 &&

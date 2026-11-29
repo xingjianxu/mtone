@@ -235,7 +235,7 @@ function SelectSingle({ options, clearable, emptyContent, renderOption,
               ? optionData.byValue.get(selection.value)?.label ?? selection.value : undefined}
           </BSelect.Value>
           <span className="mt-select-measure" aria-hidden="true" data-labels={measureText} />
-          <BSelect.Icon className="mt-select-icon"><ChevronDown size={16} aria-hidden="true" /></BSelect.Icon>
+          <BSelect.Icon className="mt-select-icon"><ChevronDown className="mt-control-icon" size={16} aria-hidden="true" /></BSelect.Icon>
         </BSelect.Trigger>,
       )}
       <BSelect.Portal>
@@ -368,7 +368,7 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
         <span className="mt-select-action-slot mt-select-inline-action">
           <Combobox.Trigger className="mt-select-icon mt-select-inline-trigger" tabIndex={-1}
             aria-label={locale === "zh" ? "展开选项" : "Show options"}>
-            <ChevronDown size={16} aria-hidden="true" />
+            <ChevronDown className="mt-control-icon" size={16} aria-hidden="true" />
           </Combobox.Trigger>
           {clearable && !disabled && selection.value !== null && (
             <Combobox.Clear className="mt-select-clear" tabIndex={popup.open ? -1 : 0}
@@ -451,7 +451,7 @@ function SelectPopupSearch({ options, renderOption, trigger, popupWidth = 320, p
           className={cn(!renderTrigger && "mt-select", className)} data-size={renderTrigger ? undefined : size}>
           {!renderTrigger && <>
             <span className="mt-select-value">{selectedLabel}</span>
-            <Combobox.Icon className="mt-select-icon"><ChevronDown size={16} aria-hidden="true" /></Combobox.Icon>
+            <Combobox.Icon className="mt-select-icon"><ChevronDown className="mt-control-icon" size={16} aria-hidden="true" /></Combobox.Icon>
           </>}
         </Combobox.Trigger>
         {clear}
@@ -677,7 +677,7 @@ function SelectMultiple({ mode, options, clearable, emptyContent, renderOption, 
             </Combobox.Clear>
           )}
           <Combobox.Trigger className="mt-combobox-trigger" aria-label={locale === "zh" ? "展开选项" : "Show options"}>
-            <ChevronDown size={16} aria-hidden="true" />
+            <ChevronDown className="mt-control-icon" size={16} aria-hidden="true" />
           </Combobox.Trigger>
         </span>
       </Combobox.Chips>

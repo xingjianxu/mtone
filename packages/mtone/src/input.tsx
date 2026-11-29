@@ -201,7 +201,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, InputSearchProps>(
           "mt-search mt-input-search",
           wrapperClassName,
         )}
-        prefix={prefix ?? <Search size={15} aria-hidden="true" />}
+        prefix={prefix ?? <Search className="mt-control-icon" size={15} aria-hidden="true" />}
         aria-busy={loading || props["aria-busy"]}
         onCompositionStart={(event) => {
           composing.current = true;
@@ -311,7 +311,7 @@ export const InputPassword = React.forwardRef<
               ref.current?.focus();
             }}
           >
-            {shown ? <EyeOff size={14} /> : <Eye size={14} />}
+            {shown ? <EyeOff className="mt-control-icon" size={14} /> : <Eye className="mt-control-icon" size={14} />}
           </button>
         </>
       }

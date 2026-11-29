@@ -9,6 +9,8 @@ type ColorRole = readonly [label: string, token: string, fallback?: string];
 const semanticColors = [
   ["正文", "--mt-fg"],
   ["次要文字", "--mt-muted"],
+  ["控件附属图标", "--mt-control-icon"],
+  ["控件附属图标交互态", "--mt-control-icon-hover"],
   ["页面与浮层底色", "--mt-bg"],
   ["轻底色", "--mt-subtle"],
   ["边框", "--mt-border"],
@@ -197,6 +199,11 @@ export function ThemeTokens() {
           上方色块对应默认「澄蓝」主题。同时覆盖 <code>--mt-selected-bg</code> 和{" "}
           <code>--mt-selected-text</code>{" "}
           可统一调整导航、树节点与选择列表的选中态，不影响焦点环和开关状态。
+        </p>
+        <p>
+          <code>--mt-control-icon</code> 与 <code>--mt-control-icon-hover</code>{" "}
+          用于输入控件自带的日历、箭头和清除等图标。线形图标用它们做描边；圆形清除图标用它们做底色，叉仍为白色。
+          可在主题下分别覆盖两色，不影响选中对勾、校验反馈或自定义图标。
         </p>
         <details className="theme-token-advanced">
           <summary>高级颜色覆盖</summary>

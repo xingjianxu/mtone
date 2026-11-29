@@ -1,0 +1,30 @@
+/* Explicit marker: user-provided icons and state indicators do not inherit
+ * this role unless they opt in. */
+.mt-control-icon {
+  color: var(--mt-control-icon);
+}
+:is(.mt-control-icon, .mt-chip-remove) {
+  transition: color 120ms ease-out;
+}
+:where(
+  .mt-date-field,
+  .mt-select,
+  .mt-select-multiple,
+  .mt-select-inline-trigger,
+  .mt-combobox-trigger,
+  .mt-tree-select-trigger,
+  .mt-cascader-trigger,
+  .mt-input-search,
+  .mt-input-action,
+  .mt-tag-toggle-group-trigger
+):is(:hover, :focus-within, [aria-expanded="true"], [data-open], [data-popup-open]):not(
+  :disabled, [aria-disabled="true"], [data-disabled]
+) .mt-control-icon,
+.mt-chip-remove:is(:hover, :focus-visible):not(:disabled) {
+  color: var(--mt-control-icon-hover);
+}
+@media (forced-colors: active) {
+  :is(.mt-control-icon, .mt-chip-remove) {
+    transition: none;
+  }
+}

@@ -475,6 +475,7 @@
   cursor: pointer;
 }
 .mt-chip-remove {
+  color: var(--mt-control-icon);
   display: inline-grid;
   place-items: center;
   width: 16px;

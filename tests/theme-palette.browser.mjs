@@ -62,11 +62,31 @@ try {
       <button class="mt-btn mt-btn-solid" data-color="magenta" data-tone="danger">Palette override</button>
       <button class="mt-btn mt-btn-solid" data-tone="danger">Theme danger</button>
     </div>
+    <div class="mt-scope" id="control-icons">
+      <button type="button" class="mt-tree-select-trigger"><span class="mt-control-icon">Arrow</span></button>
+      <button type="button" aria-label="Clear"><span class="mt-clear-mark"></span></button>
+    </div>
+    <div class="mt-scope" data-mt-theme="dark" id="custom-control-icons"
+      style="--mt-control-icon: #abc123; --mt-control-icon-hover: #def456">
+      <button type="button" class="mt-tree-select-trigger" aria-expanded="true"><span class="mt-control-icon">Arrow</span></button>
+    </div>
     <div class="mt-scope" id="button-palette-dark" data-mt-theme="dark">
       <button class="mt-btn mt-btn-outline" data-color="magenta">Dark palette</button>
     </div>
   `);
   await page.addStyleTag({ path: resolve(process.env.THEME_CSS_PATH ?? "packages/mtone/dist/styles.css") });
+  const affordance = page.locator("#control-icons .mt-control-icon");
+  const clear = page.getByRole("button", { name: "Clear", exact: true });
+  const mark = clear.locator(".mt-clear-mark");
+  await expect(affordance).toHaveCSS("color", "rgb(191, 191, 191)");
+  await expect(mark).toHaveCSS("background-color", "rgb(191, 191, 191)");
+  await affordance.hover();
+  await expect(affordance).toHaveCSS("color", "rgb(140, 140, 140)");
+  await clear.focus();
+  await expect(mark).toHaveCSS("background-color", "rgb(140, 140, 140)");
+  await expect(mark).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(page.locator("#custom-control-icons .mt-control-icon"))
+    .toHaveCSS("color", "rgb(222, 244, 86)");
   // Resolve the editor's package @import as Vite does. An inline raw stylesheet
   // in about:blank cannot resolve a bare package specifier, notably in WebKit.
   const editorStyles = resolve("packages/mtone-blockeditor/src/styles.css");

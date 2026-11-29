@@ -211,8 +211,11 @@ it('paints hover feedback on the circular field clear mark rather than the Input
   const mark = readFileSync('packages/mtone/src/clear-mark.css', 'utf8');
   const input = readFileSync('packages/mtone/src/input.css', 'utf8');
   expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*width:\s*12px;[^}]*height:\s*12px;/);
-  expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*background-color:\s*rgb\(191, 191, 191\)/);
-  expect(mark).toMatch(/button:hover:not\(:disabled\)\s*>\s*\.mt-clear-mark\s*\{[^}]*background-color:\s*rgb\(140, 140, 140\)/);
+  const theme = readFileSync('packages/mtone/src/theme.css', 'utf8');
+  expect(theme).toContain('--mt-control-icon: #bfbfbf;');
+  expect(theme).toContain('--mt-control-icon-hover: #8c8c8c;');
+  expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*background-color:\s*var\(--mt-control-icon\)/);
+  expect(mark).toMatch(/button:is\(:hover, :focus-visible\):not\(:disabled\)\s*>\s*\.mt-clear-mark\s*\{[^}]*background-color:\s*var\(--mt-control-icon-hover\)/);
   expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*transition:\s*background-color 120ms ease-out;/);
   expect(input).toContain('.mt-input-action:hover:not(:disabled, :has(> .mt-clear-mark))');
 });

@@ -53,7 +53,9 @@
   outline: none; /* The enclosing field already draws the focus border. */
   border-radius: 3px;
 }
-.mt-tree-select-trigger > svg,
+.mt-tree-select-trigger > svg {
+  flex: none;
+}
 .mt-tree-select-option > svg {
   flex: none;
   color: var(--mt-muted, #787774);

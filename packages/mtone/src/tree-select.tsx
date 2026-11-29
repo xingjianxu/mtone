@@ -249,7 +249,7 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
                     : valueLabel(display[0])
                   : (props.placeholder ?? (zh ? "请选择" : "Select…"))}
               </span>
-              <ChevronDown size={14} aria-hidden />
+              <ChevronDown className="mt-control-icon" size={14} aria-hidden />
             </Popover.Trigger>
             {props.allowClear &&
               selected.length > 0 &&

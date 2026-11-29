@@ -53,7 +53,9 @@
   outline: none; /* The enclosing field already draws the focus border. */
   border-radius: 3px;
 }
-.mt-cascader-trigger > svg,
+.mt-cascader-trigger > svg {
+  flex: none;
+}
 .mt-cascader-option > svg {
   flex: none;
   color: var(--mt-muted, #787774);

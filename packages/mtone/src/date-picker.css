@@ -205,7 +205,7 @@
     border-block-end: 2px solid Highlight;
   }
 }
-.mt-date-range-arrow { align-self: center; color: var(--mt-muted, #787774); }
+.mt-date-range-arrow { align-self: center; }
 .mt-date-calendars { display: flex; gap: var(--mt-space-16, 16px); min-width: 0; }
 .mt-date-calendar { flex: 1 1 0; min-width: 0; }
 .mt-date-navigation-actions { display: flex; align-items: center; }
@@ -287,8 +287,7 @@
 .mt-date-chip-add:not(:disabled) {
   cursor: pointer;
 }
-.mt-date-chip-label:hover:not(:disabled),
-.mt-date-chips .mt-chip-remove:hover {
+.mt-date-chip-label:hover:not(:disabled) {
   color: var(--mt-selected-text, var(--mt-fg, #37352f));
 }
 .mt-date-chip-label:focus-visible,

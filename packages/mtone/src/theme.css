@@ -14,6 +14,10 @@
 }
 
 :where(:root) {
+  /* Shared control affordances. Themes may override these on any scope. */
+  --mt-control-icon: #bfbfbf;
+  --mt-control-icon-hover: #8c8c8c;
+
   /* Shared geometry: defaults are stable in both themes and modes.
    * Override a scale step for a whole scope; keep structural offsets local. */
   --mt-control-height-xs: 24px;
