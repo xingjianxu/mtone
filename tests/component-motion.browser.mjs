@@ -116,17 +116,25 @@ try {
         const before = opacity();
         toggle.click();
         await frame();
-        const restarted = opacity();
         const enter = node
           .getAnimations()
           .find((animation) => animation.transitionProperty === "opacity");
-        return { before, restarted, delay: enter?.effect.getTiming().delay };
+        // Read the transition's starting keyframe, not the later paint
+        // sampled on a potentially slow requestAnimationFrame.
+        const [first, last] = enter?.effect.getKeyframes() ?? [];
+        return {
+          before,
+          start: Number(first?.opacity),
+          end: Number(last?.opacity),
+          delay: enter?.effect.getTiming().delay,
+        };
       });
       assert(samples.before > 0 && samples.before < 1, JSON.stringify(samples));
       assert(
-        Math.abs(samples.restarted - samples.before) < 0.2,
+        Math.abs(samples.start - samples.before) < 0.02,
         JSON.stringify(samples),
       );
+      assert.equal(samples.end, 1, "the reversal returns to full opacity");
       assert.equal(
         samples.delay,
         0,
