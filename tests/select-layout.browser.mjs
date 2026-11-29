@@ -127,18 +127,21 @@ try {
     "Short",
   );
   await check();
-  await page
-    .getByRole("combobox", { name: "light-160", exact: true })
-    .click();
-  await page.getByRole("listbox").waitFor();
-  await checkSelection();
-  await page.keyboard.press("Escape");
-  await page.getByRole("listbox").waitFor({state:"hidden"});
-  await page.getByRole("combobox", {name:"dark-160", exact:true}).click();
-  await page.getByRole("listbox").waitFor();
-  await checkSelection();
-  await page.keyboard.press("Escape");
-  await page.getByRole("listbox").waitFor({state:"hidden"});
+  for (const name of ["light-160", "dark-160"]) {
+    const trigger = page.getByRole("combobox", { name, exact: true });
+    await trigger.click();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    // During a rapid reopen Base UI can report data-open and the previous
+    // data-ending-style in the same frame, before list navigation owns focus.
+    const popup = page.locator(".mt-select-popup[data-open]:not([data-ending-style])");
+    const selected = popup.getByRole("option", { selected: true });
+    await expect(selected).toBeFocused();
+    await checkSelection();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(trigger).toBeFocused();
+    await expect(popup).toHaveCount(0);
+  }
   assert.equal(
     await page
       .getByRole("combobox", { name: "light-disabled", exact: true })
