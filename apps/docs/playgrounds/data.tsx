@@ -64,10 +64,10 @@ const tabs = [
   { key: "records", label: "记录", content: "已更新组件目录" },
 ];
 const milestones = [
-  { title: "启动项目", content: "明确范围" },
-  { title: "完成设计", content: "评审组件规范" },
-  { title: "交付", content: "发布项目文档" },
-];
+  { key: "start", time: "09:00", title: "启动项目", content: "明确范围", tone: "primary" },
+  { key: "review", time: "10:30", title: "完成设计", content: "评审组件规范", tone: "success" },
+  { key: "publish", time: "11:20", title: "准备发布", content: "正在验证文档", tone: "info", loading: true },
+] as const;
 const samplePhoto = { src: photo, alt: "几何图形示意" };
 const galleryPhotos = [
   { src: photo, alt: "几何构图一" },
@@ -951,31 +951,29 @@ export const dataPlaygrounds = {
     {
       orientation: c("方向", "vertical", ["vertical", "horizontal"]),
       mode: c("排列", "start", ["start", "end", "alternate"]),
-      variant: c("圆点", "outlined", ["outlined", "filled"]),
-      titleSpan: n("标题列宽（0 为自动）", 0, 0, 160, true, 20),
-      reverse: f("倒序", false, true),
-      pending: f("进行中节点", false, true),
+      variant: c("节点", "outlined", [["outlined", "空心"], ["filled", "实心"]]),
+      reverse: f("倒序"),
+      timeWidth: { ...n("时间列宽（0 为自动）", 0, 0, 240, true, 20), when: (o: Record<string, boolean | number | string>) => o.orientation === "vertical" },
+      rail: c("连接线", "solid", [["solid", "实线"], ["dashed", "虚线"], ["none", "隐藏"]], true),
+      loading: f("显示加载节点", true, true),
     },
-    ({ pending, titleSpan, ...props }) => (
+    ({ loading, rail, timeWidth, ...props }) => (
       <M.Timeline
         {...props}
-        titleSpan={titleSpan || undefined}
-        items={milestones}
-        pending={pending ? "等待回访" : undefined}
+        timeWidth={timeWidth || undefined}
+        items={milestones.filter((_, i) => loading || i !== 2).map((item) => ({ ...item, rail }))}
       />
     ),
     {
-      code: ({ orientation, mode, variant: v, titleSpan, reverse, pending }) =>
-        demoCode(
-          ["Timeline"],
+      code: ({ orientation, mode, variant, timeWidth, reverse, rail, loading }) =>
+        demoCode(["Timeline"],
           `return (\n  <Timeline${jsxAttrs({
             orientation: orientation === "vertical" ? undefined : orientation,
             mode: mode === "start" ? undefined : mode,
-            variant: v === "outlined" ? undefined : v,
-            titleSpan: titleSpan || undefined,
+            variant: variant === "outlined" ? undefined : variant,
+            timeWidth: orientation === "vertical" ? timeWidth || undefined : undefined,
             reverse,
-            pending: pending ? "等待回访" : undefined,
-          })}\n    items={[\n      { title: "启动项目", content: "明确范围" },\n      { title: "完成设计", content: "评审组件规范" },\n      { title: "交付", content: "发布项目文档" },\n    ]}\n  />\n);`,
+          })}\n    items={${JSON.stringify(milestones.filter((_, i) => loading || i !== 2).map((item) => rail === "solid" ? item : { ...item, rail }), null, 2)}}\n  />\n);`,
         ),
     },
   ),

@@ -1,15 +1,21 @@
 import { Timeline } from "../../../packages/mtone/src";
-import { Check } from "lucide-react";
 
 export default function Demo() {
-  const items = [
-    { title: "09:00", content: "创建项目", color: "green" },
-    { title: "10:30", content: "完成代码审查", icon: <Check size={14} /> },
-    { title: "现在", content: "正在运行测试", loading: true },
-  ];
   return (
-    <div style={{ display: "grid", gap: 24 }}>
-      <Timeline orientation="horizontal" mode="alternate" items={items} />
-    </div>
+    <Timeline
+      orientation="horizontal"
+      mode="alternate"
+      items={[
+        { time: "周一", title: "启动", content: "确定目标" },
+        { time: "周二", title: "研究", content: "对比可行方案" },
+        { time: "周三", title: "交付", content: "提供第一版", tone: "primary" },
+        {
+          time: "周五",
+          title: "复盘",
+          content: "汇总优化建议",
+          tone: "success",
+        },
+      ]}
+    />
   );
 }

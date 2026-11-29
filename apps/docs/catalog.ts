@@ -1409,57 +1409,52 @@ export default function Demo() {
 },
 {
   "name": "Timeline",
-  "description": "紧凑的时间线组件，支持纵向、横向、交替排列、进行中节点与倒序展示。",
+  "description": "展示按顺序排列的事件，支持语义色、自定义节点、连接线、纵横布局及窄屏堆叠。",
   "importNames": [
     "Timeline"
   ],
-  "code": "import { Timeline } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n return <Timeline items={[{title:\"09:00\",content:\"已创建\",color:\"green\"},{content:\"处理中\",loading:true}]} />;\n}",
+  "code": "import { Timeline } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return <Timeline items={[{ time: \"09:00\", title: \"已创建\", tone: \"success\" }, { time: \"09:30\", title: \"处理中\", loading: true }]} />;\n}",
   "props": [
     {
       "name": "items",
       "type": "readonly TimelineItem[]",
-      "default": "[]",
-      "description": "节点数组，支持 key、title、content、icon、color、loading、placement、className、style 及 li 属性。"
+      "description": "节点可设置 time、title、content、icon、tone、color、loading、placement、variant、rail 及单项语义样式。",
+      "default": "[]"
     },
     {
       "name": "mode",
       "type": "\"start\" | \"end\" | \"alternate\"",
-      "default": "start",
-      "description": "内容侧边；start 为逻辑起点轴后，end 在轴前，alternate 交替。兼容 left/right。"
+      "description": "排列使用逻辑方向；单个节点可用 placement 覆盖。",
+      "default": "start"
     },
     {
       "name": "orientation",
       "type": "\"vertical\" | \"horizontal\"",
-      "default": "vertical",
-      "description": "水平布局在窄容器内部滚动。"
-    },
-    {
-      "name": "reverse",
-      "type": "boolean",
-      "default": "false",
-      "description": "倒序展示，不修改输入数组。"
+      "description": "横向在宽度不足时于组件内滚动。",
+      "default": "vertical"
     },
     {
       "name": "variant",
       "type": "\"outlined\" | \"filled\"",
-      "default": "outlined",
-      "description": "默认节点的描边/实心样式。"
+      "description": "默认圆点外观；节点自己的 variant 优先。",
+      "default": "outlined"
     },
     {
-      "name": "titleSpan",
+      "name": "reverse",
+      "type": "boolean",
+      "description": "倒序展示，不修改输入数组。",
+      "default": "false"
+    },
+    {
+      "name": "timeWidth",
       "type": "number | string",
-      "default": "120px（窄屏72px）",
-      "description": "纵向 start 布局标题宽度，上限40%；数字表示px，不是栅格份数。"
-    },
-    {
-      "name": "pending / pendingDot",
-      "type": "ReactNode",
-      "description": "兼容末尾待办节点和图标；推荐显式 item.loading。倒序时待办节点位于开头。"
+      "description": "纵向时间列宽，支持 px 和百分比。交错时还可改变轴线偏移；窄容器时将时间移到正文上方。",
+      "default": "常规 120px；交错默认居中"
     },
     {
       "name": "classNames / styles",
       "type": "Partial<Record<TimelineSemantic, string / CSSProperties>>",
-      "description": "对象形式的 root/item/tail/icon/title/content 样式。"
+      "description": "root/item/rail/icon/time/title/content 样式；单项可覆盖除 root 外的部位。"
     },
     {
       "name": "原生属性 / ref",
@@ -1468,8 +1463,9 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "节点颜色支持 blue、red、green、gray 或任意 CSS 颜色；自定义 icon 仅作视觉装饰，请勿放入交互控件。",
-    "加载节点自动标记 aria-busy；titleSpan 仅作用于纵向 start 对齐模式。",
+    "time 放时间，title 放事件名称，content 放详情。",
+    "tone 支持 neutral / primary / info / success / warning / error 和共享色盘；color 接受任意 CSS 颜色并覆盖 tone。icon 为装饰，不可放交互元素。",
+    "loading 标记 aria-busy 并显示加载图标，可自定义 icon。rail 支持 solid / dashed / none，描述节点到下一可见节点的连接，末项不画线。"
   ]
 },
 {

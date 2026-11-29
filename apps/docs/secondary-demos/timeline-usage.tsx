@@ -1,20 +1,34 @@
-import * as React from "react";
-import { Timeline, Button } from "../../../packages/mtone/src";
-import { Check } from "lucide-react";
+import { useState } from "react";
+import { Button, Timeline } from "../../../packages/mtone/src";
 
 export default function Demo() {
-  const [reverse, setReverse] = React.useState(false);
-  const items = [
-    { title: "09:00", content: "创建项目", color: "green" },
-    { title: "10:30", content: "完成代码审查", icon: <Check size={14} /> },
-    { title: "现在", content: "正在运行测试", loading: true },
-  ];
+  const [reverse, setReverse] = useState(false);
   return (
-    <div style={{ display: "grid", gap: 24 }}>
+    <div style={{ display: "grid", gap: 16 }}>
       <div>
-        <Button onClick={() => setReverse(!reverse)}>切换顺序</Button>
-        <Timeline style={{ marginTop: 16 }} reverse={reverse} items={items} />
+        <Button toggle pressed={reverse} onPressedChange={setReverse}>
+          倒序
+        </Button>
       </div>
+      <Timeline
+        reverse={reverse}
+        items={[
+          { key: "created", time: "09:00", title: "创建项目" },
+          {
+            key: "approved",
+            time: "10:30",
+            title: "审查通过",
+            tone: "success",
+          },
+          {
+            key: "testing",
+            time: "11:00",
+            title: "回归测试中",
+            tone: "info",
+            loading: true,
+          },
+        ]}
+      />
     </div>
   );
 }

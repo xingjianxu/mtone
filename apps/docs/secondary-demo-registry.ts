@@ -1,3 +1,13 @@
+import Timeline4 from "./secondary-demos/timeline-horizontal";
+import Timeline4Source from "./secondary-demos/timeline-horizontal.tsx?raw";
+import Timeline3 from "./secondary-demos/timeline-end";
+import Timeline3Source from "./secondary-demos/timeline-end.tsx?raw";
+import Timeline2 from "./secondary-demos/timeline-custom";
+import Timeline2Source from "./secondary-demos/timeline-custom.tsx?raw";
+import Timeline1 from "./secondary-demos/timeline-alternating";
+import Timeline1Source from "./secondary-demos/timeline-alternating.tsx?raw";
+import Timeline0 from "./secondary-demos/timeline-usage";
+import Timeline0Source from "./secondary-demos/timeline-usage.tsx?raw";
 import { colorPresetsHref } from "./color-presets";
 import { datePickerDocSections } from "./secondary-demos/date-picker-demos";
 import PageLayoutSidebar from "./secondary-demos/page-layout-sidebar";
@@ -383,6 +393,13 @@ export default function Demo() {
     },
   ],
   DatePicker: datePickerDocSections,
+  Timeline: [
+    { id: "loading-reverse", title: "加载与倒序", Demo: Timeline0, source: source(Timeline0Source) },
+    { id: "alternate", title: "交错与单项侧边", Demo: Timeline1, source: source(Timeline1Source) },
+    { id: "custom-markers", title: "自定义节点与连接线", Demo: Timeline2, source: source(Timeline2Source) },
+    { id: "time-width", title: "末端排列与时间列宽", Demo: Timeline3, source: source(Timeline3Source) },
+    { id: "horizontal", title: "横向时间线", Demo: Timeline4, source: source(Timeline4Source) },
+  ],
   Calendar: [
     {
       id: "custom",

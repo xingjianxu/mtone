@@ -16,9 +16,13 @@ try {
     ["firefox", firefox],
     ["webkit", webkit],
   ]) {
+    if (process.env.BROWSER && process.env.BROWSER !== name) continue;
     let browser, page;
     try {
-      browser = await engine.launch();
+      browser = await engine.launch({
+        executablePath:
+          name === "chromium" ? process.env.CHROMIUM_PATH : undefined,
+      });
       page = await browser.newPage({ viewport: { width: 900, height: 900 } });
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -26,13 +30,51 @@ try {
       await expect(
         page.getByTestId("vertical").getByRole("listitem"),
       ).toHaveCount(3);
+      const alt = page.getByTestId("alternate");
+      const offset = page.getByTestId("offset");
+      const markerX = (timeline) =>
+        timeline
+          .locator(".mt-timeline-icon")
+          .first()
+          .evaluate((e) => e.getBoundingClientRect().x);
+      expect(await markerX(offset)).toBeLessThan(await markerX(alt));
+      await expect(
+        alt.locator(".mt-timeline-item").nth(1).locator(".mt-timeline-tail"),
+      ).toHaveCSS("border-inline-start-style", "dashed");
+      await expect(alt.locator(".mt-timeline-dot").last()).toHaveCSS(
+        "background-color",
+        "rgb(102, 51, 153)",
+      );
+      await expect(alt.locator(".mt-timeline-tail")).toHaveCount(2);
       await page.getByRole("button", { name: "Reverse" }).click();
       await expect(
         page.getByTestId("vertical").getByRole("listitem").first(),
       ).toContainText("Last");
       for (const width of [900, 375, 320]) {
         await page.setViewportSize({ width, height: 900 });
-        await page.waitForTimeout(80);
+        if (width < 480) {
+          const rows = await alt
+            .locator(".mt-timeline-item")
+            .evaluateAll((items) =>
+              items.map((row) => {
+                const time = row
+                  .querySelector(".mt-timeline-time")
+                  .getBoundingClientRect();
+                const details = row
+                  .querySelector(".mt-timeline-details")
+                  .getBoundingClientRect();
+                return (
+                  time.bottom <= details.top &&
+                  Math.abs(time.left - details.left) < 1
+                );
+              }),
+            );
+          expect(rows).toEqual([true, true, true]);
+          await expect(page.getByTestId("horizontal")).toHaveCSS(
+            "overflow-x",
+            "auto",
+          );
+        }
         assert(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= window.innerWidth + 1,
