@@ -36,7 +36,11 @@ try { for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['we
   await page.keyboard.press('Escape');
   await page.setViewportSize({width:320,height:600});
   const bar=page.getByRole('menubar'); const box=await bar.boundingBox(); assert(box.width<=280);
-  await file.click(); const popup=await page.getByRole('menu').boundingBox(); assert(popup.x>=0 && popup.x+popup.width<=320);
+  await expect(page.getByRole('menu')).toBeHidden();
+  await file.click();
+  const openMenu=page.locator('.mt-menu-popup[data-open]');
+  await expect(openMenu).toBeVisible();
+  const popup=await openMenu.boundingBox(); assert(popup && popup.x>=0 && popup.x+popup.width<=320);
  }
  await page.goto('http://127.0.0.1:5198/tests/fixtures/menubar.html?hover=1');
  const hoverFile=page.getByRole('menuitem',{name:'File',exact:true});

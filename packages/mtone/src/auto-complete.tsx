@@ -212,6 +212,7 @@ export const AutoComplete = React.forwardRef<
             style={popupWidth ? { width: popupWidth } : undefined}
           >
             <A.Popup
+              render={(props, state) => <div {...props} inert={!state.open} />}
               className={cn("mt-popup mt-auto-complete-popup", popupClassName)}
               style={popupStyle}
             >

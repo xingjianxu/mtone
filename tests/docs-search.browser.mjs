@@ -98,10 +98,10 @@ try {
       return getComputedStyle(anchor).backgroundColor === bg
         && getComputedStyle(anchor, "::before").backgroundColor === marker;
     });
-    assert(await paletteMatches());
+    await expect.poll(paletteMatches).toBe(true);
     if (width === 1280) {
       await page.emulateMedia({ colorScheme: "dark" });
-      assert(await paletteMatches());
+      await expect.poll(paletteMatches).toBe(true);
       await page.emulateMedia({ colorScheme: "light" });
       const themeLink = sidebar.getByRole("link", { name: "主题与样式", exact: true });
       if (engine === "chromium") {

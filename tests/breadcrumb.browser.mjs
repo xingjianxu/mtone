@@ -22,7 +22,12 @@ try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['web
  // Click the actual backdrop at the outside control position; modal Menu intentionally intercepts it.
  await page.mouse.click(outside.x+outside.width/2,outside.y+outside.height/2); await expect(page.getByRole('menu')).toHaveCount(0);
  const link=page.getByRole('link',{name:'Projects'}); await link.hover(); assert.deepEqual(await link.evaluate(el=>{const s=getComputedStyle(el);return {color:s.color,background:s.backgroundColor,decoration:s.textDecorationLine};}),{color:'rgb(55, 53, 47)',background:'rgb(241, 241, 239)',decoration:'none'});
- await page.mouse.move(800,500); await link.focus(); assert.equal(await link.evaluate(el=>getComputedStyle(el).outlineStyle),'solid');
+ await page.mouse.move(800,500);
+ await link.focus();
+ await page.keyboard.press('Shift+Tab');
+ await page.keyboard.press('Tab');
+ await expect(link).toBeFocused();
+ await expect(link).toHaveCSS('outline-style','solid');
  await expect(page.getByText('Current',{exact:true})).toHaveAttribute('aria-current','page');
  await link.click(); assert.equal(new URL(page.url()).hash,'#projects'); await expect(page.getByRole('menu')).toHaveCount(0);
  const icon=page.getByRole('link',{name:'Home'}).locator('svg'); const ib=await icon.boundingBox(), lb=await page.getByRole('link',{name:'Home'}).boundingBox(); assert(Math.abs((ib.y+ib.height/2)-(lb.y+lb.height/2))<1);

@@ -68,11 +68,11 @@ try {
       await expect(page.getByText("People")).toBeVisible();
       expect(
         await page
-          .locator(".mt-auto-complete-empty")
+          .locator(".mt-auto-complete-popup[data-open] .mt-auto-complete-empty")
           .evaluate((el) => el.getBoundingClientRect().height),
       ).toBe(0);
       const popupTop = (
-        await page.locator(".mt-auto-complete-popup").boundingBox()
+        await page.locator(".mt-auto-complete-popup[data-open]").boundingBox()
       ).y;
       const labelTop = (await page.getByText("People").boundingBox()).y;
       expect(labelTop - popupTop).toBeLessThan(10);
@@ -92,7 +92,7 @@ try {
       ]) {
         await page.keyboard.press("Escape");
         await page.getByRole("combobox", { name: label, exact: true }).click();
-        const message = page.locator(".mt-auto-complete-empty");
+        const message = page.locator(".mt-auto-complete-popup[data-open] .mt-auto-complete-empty");
         await expect(message).toHaveText(text);
         expect(
           await message.evaluate((el) => getComputedStyle(el).paddingTop),
@@ -105,7 +105,7 @@ try {
       ]) {
         await page.keyboard.press("Escape");
         await page.getByRole("combobox", { name: label, exact: true }).click();
-        const empty = page.locator(".mt-auto-complete-empty");
+        const empty = page.locator(".mt-auto-complete-popup[data-open] .mt-auto-complete-empty");
         await expect(empty).toHaveText("");
         expect(
           await empty.evaluate((el) => el.getBoundingClientRect().height),

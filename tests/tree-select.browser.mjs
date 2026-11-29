@@ -26,10 +26,11 @@ try{for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await expect(page.getByRole('combobox',{name:'Disabled',exact:true})).toBeDisabled();
  await multi.click();await page.getByRole('searchbox').fill('missing');await expect(page.getByRole('status')).toHaveText('No matching nodes');await page.getByRole('button',{name:'After',exact:true}).click();await expect(multi).toHaveAttribute('aria-expanded','false');
  const long=page.getByRole('combobox',{name:'Long tree',exact:true});
- await long.click();await expect(tree).toHaveCSS('height','96px');
+ const longTree=page.getByRole('tree',{name:'Long tree',exact:true});
+ await long.click();await expect(longTree).toHaveCSS('height','96px');
  await page.getByRole('treeitem',{name:'Node 0',exact:true}).press('End');
  await expect(page.getByRole('treeitem',{name:'Node 99',exact:true})).toBeFocused();
- await expect.poll(()=>tree.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
+ await expect.poll(()=>longTree.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
  await page.keyboard.press('Escape');
  await page.setViewportSize({width:360,height:740});await single.click();const box=await page.getByRole('dialog').boundingBox();if(box.x<0||box.x+box.width>361)throw new Error('Popup exceeds viewport');
  await page.screenshot({path:`artifacts/tree-select-browser/${name}.png`});if(errors.length)throw new Error(errors.join('\n'));console.log(name,'TreeSelect keyboard, selection, search, focus, disabled and responsive checks passed');

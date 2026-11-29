@@ -18,6 +18,11 @@
   ):is([data-starting-style], [data-ending-style]) {
     opacity: 0;
   }
+  :is(.mt-floating-popup:not(.mt-popover-unstyled), .mt-nav-submenu-popup,
+    .mt-hover-card, .mt-popconfirm, .mt-select-popup, .mt-auto-complete-popup,
+    .mt-tree-select-popup, .mt-cascader-popup)[data-ending-style] {
+    pointer-events: none;
+  }
 
   .mt-motion-disclosure {
     transition: height 160ms ease-out;

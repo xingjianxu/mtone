@@ -321,6 +321,7 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
                 sideOffset={4}
               >
                 <Popover.Popup
+                  render={(props, state) => <div {...props} inert={!state.open} />}
                   className="mt-popup mt-tree-select-popup"
                   style={{ width: props.dropdownWidth }}
                   aria-label={label}

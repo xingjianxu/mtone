@@ -75,7 +75,7 @@ try {
           : button(trigger);
       await open.click();
       await expect(page.locator(popup)).toBeVisible();
-      assert.equal((await ms(popup)) > 0, animated && !reduced, trigger);
+      await expect.poll(async () => (await ms(popup)) > 0, { message: trigger }).toBe(animated && !reduced);
       await page.keyboard.press("Escape");
       await expect(page.locator(popup)).toBeHidden();
       await expect(open).toBeFocused();

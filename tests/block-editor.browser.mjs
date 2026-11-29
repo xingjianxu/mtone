@@ -129,10 +129,14 @@ try {
     // floating toolbar doesn't flip at the sticky header during a click.
     const heading = headingAtLevel(level);
     await expect(heading).toBeVisible();
-    await editor.press("Control+Home");
+    await heading.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+    await heading.click();
+    await editor.press("Home");
     // Do not let Playwright click a closing snapshot from the previous selection.
     await expect(formatting).toHaveCount(0);
-    await heading.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect.poll(() => editor.evaluate((node) =>
+      node.ownerDocument.getSelection()?.isCollapsed,
+    )).toBe(true);
     await editor.press("Shift+ArrowRight");
     await expect.poll(() => editor.evaluate((node) =>
       node.ownerDocument.getSelection()?.toString(),
@@ -259,6 +263,9 @@ try {
   );
   await historyButton.click();
   await history.waitFor({ state: "hidden" });
+  // Use a short viewport to force vertical overflow, not just a narrow toolbar.
+  await page.setViewportSize({ width: 360, height: 420 });
+  await headingAtLevel(1).evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
   const colorButton = formatting.getByRole("button", {
     name: "颜色",
     exact: true,
@@ -268,9 +275,9 @@ try {
   const menuFrame = palette.locator("..");
   const colorBounds = await menuFrame.boundingBox();
   assert(colorBounds.x >= 0 && colorBounds.x + colorBounds.width <= 360);
-  assert(
-    await menuFrame.evaluate((node) => node.scrollHeight > node.clientHeight),
-  );
+  await expect.poll(() => menuFrame.evaluate((node) =>
+    node.scrollHeight > node.clientHeight,
+  )).toBe(true);
   await palette.press("Escape");
   await palette.waitFor({ state: "hidden" });
   await page.setViewportSize({ width: 1280, height: 800 });
