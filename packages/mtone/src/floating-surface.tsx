@@ -76,6 +76,9 @@ export function FloatingSurface({
           align={kind === "submenu" ? "start" : resolvedAlign}
         >
           <Primitive.Popup
+            render={(props: React.ComponentPropsWithRef<"div">, state: { open: boolean }) => (
+              <div {...props} inert={!state.open} />
+            )}
             ref={popupRef}
             onKeyDown={onKeyDown}
             finalFocus={finalFocus}

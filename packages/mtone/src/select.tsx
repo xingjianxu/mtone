@@ -240,7 +240,11 @@ function SelectSingle({ options, clearable, emptyContent, renderOption,
       <BSelect.Portal>
         <MtoneScope>
           <BSelect.Positioner className="mt-positioner" sideOffset={4} alignItemWithTrigger={false}>
-            <BSelect.Popup className="mt-popup mt-select-popup" data-size={size}>
+            <BSelect.Popup
+              render={(props, state) => <div {...props} inert={!state.open} />}
+              className="mt-popup mt-select-popup"
+              data-size={size}
+            >
               {!optionData.items.length && <div className="mt-combobox-empty" role="status">{empty}</div>}
               <BSelect.List>
                 {optionData.sections.map((section, index) => section.grouped ? (
@@ -539,6 +543,7 @@ function ComboboxPopup({ size, data, empty, popupRef, label, searchable, renderO
         <Combobox.Positioner className="mt-positioner" sideOffset={4} anchor={chipsAnchor}
           align={searchPanel || chipsAnchor ? "start" : undefined}>
           <Combobox.Popup ref={popupRef}
+            render={(props, state) => <div {...props} inert={!state.open} />}
             data-size={size} className={cn("mt-popup", "mt-select-popup", searchable && "mt-select-inline-popup",
               searchPanel && "mt-select-popup-search", chipsAnchor && "mt-select-multiple-popup")}
             aria-labelledby={searchPanel?.titleId}

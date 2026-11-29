@@ -68,10 +68,9 @@ try {
       .evaluate((el) => el.scrollWidth > el.clientWidth),
     "Long value should truncate within narrow trigger",
   );
-  await page
-    .getByRole("combobox", { name: "light-160", exact: true })
-    .click();
-  await page.getByRole("listbox").waitFor();
+  const light = page.getByRole("combobox", { name: "light-160", exact: true });
+  await light.click();
+  await page.locator(".mt-select-popup[data-open]").getByRole("listbox").waitFor();
   const checkSelection = async () => {
     // Base UI may retain an aria-hidden exiting popup during its lifecycle.
     // Selection uniqueness applies to the active accessible listbox, not all DOM portals.
@@ -119,6 +118,8 @@ try {
   await checkSelection();
   await check();
   await page.getByRole("option", { name: "Short", exact: true }).click();
+  // Single selection closes the popup. Its exit DOM may still be painted.
+  await page.locator(".mt-select-popup[data-open]").waitFor({ state: "hidden" });
   assert.equal(
     await page
       .getByRole("combobox", { name: "light-160", exact: true })
