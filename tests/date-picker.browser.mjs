@@ -118,8 +118,55 @@ try {
           ).toBeVisible();
         }
 
-        for (const grid of await grids.all())
+        if (precision === "datetime") {
+          const timeColumn = popup.locator(".mt-date-times");
+          const cancel = timeColumn.getByRole("button", {
+            name: "取消",
+            exact: true,
+          });
+          const apply = timeColumn.getByRole("button", {
+            name: "确定",
+            exact: true,
+          });
+          await expect(cancel).toBeVisible({ timeout: 1500 });
+          await expect(apply).toBeVisible();
+          await expect(cancel).toBeInViewport({ ratio: 1 });
+          const cancelBox = await cancel.boundingBox();
+          const applyBox = await apply.boundingBox();
+          expect(cancelBox.y).toBeCloseTo(applyBox.y);
+          expect(cancelBox.x + cancelBox.width).toBeLessThan(applyBox.x);
+          const positions = await timeColumn.evaluate((column) => {
+            const fields = [...column.querySelectorAll("input[type=time]")];
+            const actions = column.querySelector(".mt-date-footer");
+            return {
+              inputBottom: fields.at(-1).getBoundingClientRect().bottom,
+              actionsTop: actions.getBoundingClientRect().top,
+              actionsBottom: actions.getBoundingClientRect().bottom,
+              columnBottom: column.getBoundingClientRect().bottom,
+            };
+          });
+          expect(positions.actionsTop).toBeGreaterThan(positions.inputBottom);
+          expect(positions.actionsBottom).toBeCloseTo(positions.columnBottom);
+        }
+        for (const grid of await grids.all()) {
           await expect(grid).toBeInViewport({ ratio: 1 });
+          const gaps = await grid.evaluate((element) => {
+            const rows = [...element.querySelectorAll(".mt-date-row")].filter(
+              (row) => row.querySelector(".mt-date-cell"),
+            );
+            return rows.slice(1).map((row, index) =>
+              row.getBoundingClientRect().top -
+              rows[index].getBoundingClientRect().bottom,
+            );
+          });
+          if (precision === "quarter") {
+            expect(gaps, `${label}: one option row`).toEqual([]);
+          } else {
+            expect(gaps.length, `${label}: multiple option rows`).toBeGreaterThan(0);
+            for (const gap of gaps)
+              expect(gap, `${label}: vertical gap between option rows`).toBeCloseTo(3);
+          }
+        }
         await expect(
           popup.getByRole("button", { name: "确定", exact: true }),
         ).toBeInViewport({ ratio: 1 });
@@ -178,6 +225,28 @@ try {
         name: "date-range · 结束日期",
         exact: true,
       });
+      const datetimeRangeStart = page.getByRole("combobox", {
+        name: "datetime-range · 开始日期时间",
+        exact: true,
+      });
+      await datetimeRangeStart.click();
+      await expect(datetimeRangeStart).toHaveAttribute("data-active", "true");
+      const underline = await datetimeRangeStart.evaluate((input) => {
+        const style = getComputedStyle(input);
+        return {
+          image: style.backgroundImage,
+          position: style.backgroundPosition,
+          repeat: style.backgroundRepeat,
+          shadow: style.boxShadow,
+          size: style.backgroundSize,
+        };
+      });
+      expect(underline.image).toMatch(/^linear-gradient/);
+      expect(underline.position).toBe("50% 100%");
+      expect(underline.repeat).toBe("no-repeat");
+      expect(underline.shadow).toBe("none");
+      expect(underline.size).toBe("calc(100% - 16px) 2px");
+      await datetimeRangeStart.press("Escape");
       await rangeStart.click();
       const rangeDialog = page.getByRole("dialog", {
         name: "date-range · 日历",
@@ -195,6 +264,14 @@ try {
       await expect(
         rangeDialog.getByRole("gridcell", { name: "2026-03-02", exact: true }),
       ).toHaveAttribute("data-in-range", "true");
+      const march2 = await rangeDialog
+        .getByRole("gridcell", { name: "2026-03-02", exact: true })
+        .boundingBox();
+      const march3 = await rangeDialog
+        .getByRole("gridcell", { name: "2026-03-03", exact: true })
+        .boundingBox();
+      expect(march2.y).toBeCloseTo(march3.y);
+      expect(march2.x + march2.width).toBeCloseTo(march3.x);
       await rangeDialog
         .getByRole("button", { name: "确定", exact: true })
         .click();

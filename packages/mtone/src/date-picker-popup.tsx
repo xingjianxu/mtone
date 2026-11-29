@@ -91,6 +91,20 @@ export function DatePickerPopup({
   const weekdays = zh
     ? ["一", "二", "三", "四", "五", "六", "日"]
     : ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+  const actions = confirmation && (
+    <div className="mt-date-footer">
+      <Button variant="ghost" onClick={confirmation.cancel}>
+        {t("取消", "Cancel")}
+      </Button>
+      <Button
+        variant="solid"
+        disabled={confirmation.disabled}
+        onClick={confirmation.apply}
+      >
+        {t("确定", "Apply")}
+      </Button>
+    </div>
+  );
   return (
     <FloatingSurface
       {...surface}
@@ -298,6 +312,7 @@ export function DatePickerPopup({
                   />
                 </label>
               ))}
+              {actions}
             </div>
           )}
         </div>
@@ -311,20 +326,7 @@ export function DatePickerPopup({
           </div>
         )}
         {footer}
-        {confirmation && (
-          <div className="mt-date-footer">
-            <Button variant="ghost" onClick={confirmation.cancel}>
-              {t("取消", "Cancel")}
-            </Button>
-            <Button
-              variant="solid"
-              disabled={confirmation.disabled}
-              onClick={confirmation.apply}
-            >
-              {t("确定", "Apply")}
-            </Button>
-          </div>
-        )}
+        {times.length === 0 && actions}
       </div>
     </FloatingSurface>
   );
