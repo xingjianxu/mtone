@@ -150,6 +150,9 @@ export type ButtonToggleOptions =
       onIcon: React.ReactNode;
     };
 
+export type ButtonVariant = "solid" | "outline" | "dashed" | "soft" | "ghost" | "link";
+export type ButtonTone = "neutral" | "accent" | "danger";
+
 export type ButtonSize = "small" | "normal" | "large" | "sm" | "md" | "lg";
 
 const buttonSizeClass = {
@@ -163,7 +166,9 @@ export type ButtonProps = Omit<
   "className"
 > & {
   className?: string;
-  variant?: "blue" | "solid" | "outline" | "soft" | "ghost";
+  /** Visual style. "blue" is a legacy accent-fill preset. */
+  variant?: ButtonVariant | "blue";
+  tone?: ButtonTone;
   size?: ButtonSize;
   /** Square icon-only mode. Provide aria-label or aria-labelledby for its accessible name. */
   iconOnly?: boolean;
@@ -190,6 +195,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(
     {
       variant = "outline",
+      tone,
       size,
       iconOnly,
       danger,
@@ -211,6 +217,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) {
     const groupSize = React.useContext(ButtonSizeContext);
+    const visualVariant = variant === "blue" && tone !== undefined ? "solid" : variant;
+    const dangerous = tone === undefined ? danger : tone === "danger";
     const [localPressed, setLocalPressed] = React.useState(defaultPressed);
     const isPressed = pressed ?? localPressed;
     const effectiveDisabled = useFieldsetDisabled(disabled) || loading;
@@ -252,6 +260,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={effectiveDisabled}
         aria-busy={loading || undefined}
+        data-tone={tone}
         {...(mode ? { "aria-pressed": isPressed, "data-toggle-mode": mode } : {})}
         onClick={
           mode
@@ -267,10 +276,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         }
         className={cn(
           "mt-btn",
-          `mt-btn-${variant}`,
+          `mt-btn-${visualVariant}`,
           `mt-size-${buttonSizeClass[size ?? groupSize]}`,
           iconOnly && "mt-icon-btn",
-          danger && "mt-danger",
+          dangerous && "mt-danger",
           className,
         )}
       >

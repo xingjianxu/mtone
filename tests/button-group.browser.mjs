@@ -153,6 +153,36 @@ try {
         await expect(docs.getByRole("status")).toHaveText("已选择导出 HTML");
         await assertSeam();
       }
+      const showcase = page.getByTestId("variants-demo");
+      await showcase.getByRole("radio", {name: "强调"}).click();
+      await expect(showcase.locator("button.mt-btn[data-tone=accent]")).toHaveCount(6);
+      await showcase.getByRole("radio", {name: "危险"}).click();
+      await expect(showcase.locator("button.mt-btn[data-tone=danger]")).toHaveCount(6);
+      const toneInk = [];
+      for (const theme of ["light", "dark"]) {
+        const scope = page.getByTestId("tones-" + theme);
+        const add = scope.getByRole("button", {name: "Add"});
+        const keep = scope.getByRole("button", {name: "Keep"});
+        await expect(add).toHaveCSS("border-top-style", "dashed");
+        toneInk.push(await add.evaluate(el => getComputedStyle(el).color));
+        const seam = await scope.getByTestId("tone-group").getByRole("button").evaluateAll(([left,right]) => left.getBoundingClientRect().right-right.getBoundingClientRect().left);
+        assert(Math.abs(seam - 1) < 0.1, "Toned connected buttons should keep one shared edge");
+        await expect(keep).toHaveCSS("border-inline-start-color", "rgba(255, 255, 255, 0.3)");
+        await keep.click();
+        await expect(keep).toHaveAttribute("aria-pressed", "true");
+        await expect(keep).toHaveCSS("background-color", "rgb(24, 83, 143)");
+        const details = scope.getByRole("button", {name: "Details"});
+        await page.keyboard.press("Tab");
+        await expect(details).toBeFocused();
+        await expect(details).toHaveCSS("outline-style", "solid");
+        await details.hover();
+        await expect(details).toHaveCSS("text-decoration-line", "underline");
+        await expect(details).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+        const pending = scope.getByRole("button", {name: "Pending"});
+        await expect(pending).toBeDisabled();
+        await expect(pending).toHaveAttribute("aria-busy", "true");
+      }
+      assert.notEqual(...toneInk, "Accent ink should adapt to the active theme");
       await page.getByTestId("docs-ltr").getByRole("button", { name: "更多导出格式" }).click();
       await expect(menu).toBeVisible();
       await page.screenshot({ path: "artifacts/button-group-browser/" + name + ".png", fullPage: true });

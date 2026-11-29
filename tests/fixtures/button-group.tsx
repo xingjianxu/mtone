@@ -1,3 +1,4 @@
+import VariantsDemo from "../../apps/docs/button-demos/button-variants";
 import { ComponentExample } from "../../apps/docs/examples";
 import * as React from "react";
 import { createRoot } from "react-dom/client";
@@ -40,6 +41,19 @@ createRoot(document.getElementById("root")!).render(
     ))}
     {["ltr", "rtl"].map(dir => (
       <section key={dir} dir={dir} data-testid={"docs-" + dir}><ComponentExample name="ButtonGroup" /></section>
+    ))}
+    <section data-testid="variants-demo"><VariantsDemo /></section>
+    {(["light", "dark"] as const).map(theme => (
+      <MtoneProvider theme={theme} key={theme}>
+        <section data-testid={"tones-" + theme}>
+          <ButtonGroup connected data-testid="tone-group">
+            <Button variant="dashed" tone="accent">Add</Button>
+            <Button variant="solid" tone="accent" toggle>Keep</Button>
+          </ButtonGroup>
+          <Button variant="link" tone="danger">Details</Button>
+          <Button variant="soft" tone="danger" loading>Pending</Button>
+        </section>
+      </MtoneProvider>
     ))}
   </main></MtoneProvider>
 );

@@ -175,6 +175,73 @@
 .mt-btn:not(.mt-btn-solid, .mt-btn-blue, .mt-danger)[data-toggle-mode="icon"][aria-pressed="true"] > .mt-btn-section-start {
   color: var(--mt-select-ink, var(--mt-selected-text, inherit));
 }
+/* Shape and color are independent. Legacy classes still handle existing calls
+ * without an explicit tone, including blue and danger. */
+.mt-btn-dashed {
+  border-style: dashed;
+}
+.mt-btn-link,
+.mt-btn-link:hover:not(:disabled),
+.mt-btn-link[data-toggle-mode="background"][aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+.mt-btn-link:is(:hover, :focus-visible, [aria-pressed="true"]):not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.mt-btn[data-tone="accent"] {
+  --_mt-btn-tone-ink: var(--mt-accent-blue, #2563ad);
+  --_mt-btn-tone-fill: var(--mt-action-emphasis-bg, #2563ad);
+  --_mt-btn-tone-fill-ink: var(--mt-action-emphasis-ink, #fff);
+  --_mt-btn-tone-hover: var(--mt-action-emphasis-hover-bg, #205898);
+  --_mt-btn-tone-pressed: var(--mt-action-emphasis-pressed-bg, #18538f);
+}
+.mt-btn[data-tone="danger"] {
+  --_mt-btn-tone-ink: var(--mt-danger-text, #b6403b);
+  --_mt-btn-tone-fill: var(--mt-action-danger-filled-bg, #b6403b);
+  --_mt-btn-tone-fill-ink: var(--mt-action-danger-filled-ink, #fff);
+  --_mt-btn-tone-hover: var(--mt-action-danger-filled-hover-bg, #9e3632);
+  --_mt-btn-tone-pressed: var(--mt-action-danger-filled-pressed-bg, #872c28);
+}
+.mt-btn:is([data-tone="accent"], [data-tone="danger"]) {
+  --_mt-btn-tone-surface: color-mix(in srgb, var(--_mt-btn-tone-ink) 12%, var(--mt-bg, #fff));
+  --_mt-btn-tone-hover-surface: color-mix(in srgb, var(--_mt-btn-tone-ink) 18%, var(--mt-bg, #fff));
+  --_mt-btn-tone-pressed-surface: color-mix(in srgb, var(--_mt-btn-tone-ink) 24%, var(--mt-bg, #fff));
+  color: var(--_mt-btn-tone-ink);
+
+  &:is(.mt-btn-outline, .mt-btn-dashed) {
+    border-color: var(--_mt-btn-tone-ink);
+  }
+  &.mt-btn-soft {
+    background: var(--_mt-btn-tone-surface);
+  }
+  &:not(.mt-btn-solid, .mt-btn-link):hover:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+    background: var(--_mt-btn-tone-hover-surface);
+  }
+  &:not(.mt-btn-solid)[data-toggle-mode="background"][aria-pressed="true"] {
+    background: var(--_mt-btn-tone-pressed-surface);
+    color: var(--_mt-btn-tone-ink);
+  }
+  &.mt-btn-link[data-toggle-mode="background"][aria-pressed="true"] {
+    background: transparent;
+  }
+  &.mt-btn-solid {
+    background: var(--_mt-btn-tone-fill);
+    color: var(--_mt-btn-tone-fill-ink);
+  }
+  &.mt-btn-solid:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    background: var(--_mt-btn-tone-hover);
+  }
+  &.mt-btn-solid[data-toggle-mode="background"][aria-pressed="true"] {
+    background: var(--_mt-btn-tone-pressed);
+    color: var(--_mt-btn-tone-fill-ink);
+  }
+  &[data-toggle-mode="icon"][aria-pressed="true"] > .mt-btn-section-start {
+    color: currentColor;
+  }
+}
 @media (forced-colors: active) {
   .mt-btn:is(.mt-btn, .mt-btn-solid.mt-danger)[data-toggle-mode="background"][aria-pressed="true"] {
     forced-color-adjust: none;

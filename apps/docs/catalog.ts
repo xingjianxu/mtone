@@ -2466,9 +2466,15 @@ export default function Demo() {
     props: [
       {
         name: "variant",
-        type: '"blue" | "solid" | "outline" | "soft" | "ghost"',
-        description: "按钮外观。默认 outline；ghost 无可见边框和默认底色；soft 使用浅底，悬停采用当前主题的中性色反馈，禁用或加载时不变色。",
+        type: 'ButtonVariant | "blue"',
+        description: "外观：solid 实色、outline 实线、dashed 虚线、soft 浅底、ghost 无底无框、link 链接式文字。blue 保留为旧的蓝色实底预设。",
         default: "outline",
+      },
+      {
+        name: "tone",
+        type: 'ButtonTone',
+        description: "neutral（中性）、accent（强调）或 danger（危险），可与任意外观组合。显式 tone 优先于旧 danger；同时使用 blue 时按 solid 外观处理。",
+        default: "neutral（使用旧预设时除外）",
       },
       {
         name: "size",
@@ -2485,7 +2491,7 @@ export default function Demo() {
       {
         name: "danger",
         type: "boolean",
-        description: '危险操作样式；搭配 variant="solid" 显示红色背景、白色文字，悬停保持深红色。',
+        description: '旧的危险操作样式，仅在未设置 tone 时生效。新代码建议使用 tone="danger"。',
       },
       {
         name: "loading",
@@ -2551,6 +2557,7 @@ export default function Demo() {
       },
     ],
     notes: [
+      "link 只改变外观，仍是原生 button。导航请使用带 href 的链接。",
       "默认高度 32px（可通过 --mt-height 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。",
       "开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode=\"icon\" 图标切换表达状态。",
       "loading 状态会显示加载图标并禁用点击；danger 优先应用危险操作配色，blue 变体用于主强调操作。",

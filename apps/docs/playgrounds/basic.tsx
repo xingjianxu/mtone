@@ -266,6 +266,8 @@ export const basicPlaygrounds = {
         "outline",
         "soft",
         "ghost",
+        "dashed",
+        "link",
       ]),
       size: c("尺寸", "md", sizes),
       danger: f("危险操作"),
