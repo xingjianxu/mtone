@@ -80,9 +80,10 @@
   line-height: var(--mt-control-line-height, 20px);
   padding-block: max(0px, calc((var(--_mt-button-height) - var(--mt-control-line-height, 20px) - 2px) / 2));
   padding-inline: var(--_mt-button-inline-padding);
-  border: 1px solid var(--mt-border, #e9e9e7);
+  border: 1px solid var(--mt-action-neutral-border, var(--mt-border, #e9e9e7));
+  color: var(--mt-action-neutral-text, inherit);
   border-radius: var(--mt-radius, 4px);
-  background: var(--mt-bg, #fff);
+  background: var(--mt-action-neutral-bg, var(--mt-bg, #fff));
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
@@ -90,22 +91,22 @@
   transition: background 0.12s;
 }
 .mt-btn:hover:not(:disabled) {
-  background: var(--mt-subtle, #f7f7f5);
+  background: var(--mt-action-neutral-hover-bg, var(--mt-subtle, #f7f7f5));
 }
 .mt-btn-solid {
-  background: var(--mt-fg, #37352f);
-  color: var(--mt-on-primary, white);
+  background: var(--mt-action-neutral-filled-bg, var(--mt-fg, #37352f));
+  color: var(--mt-action-neutral-filled-ink, var(--mt-on-primary, white));
   border-color: transparent;
 }
 .mt-btn-solid:hover:not(:disabled) {
-  background: var(--mt-solid-hover, #53514c);
+  background: var(--mt-action-neutral-filled-hover-bg, var(--mt-solid-hover, #53514c));
 }
 .mt-btn-soft {
-  background: var(--mt-subtle, #f7f7f5);
+  background: var(--mt-action-neutral-subtle-bg, var(--mt-subtle, #f7f7f5));
   border-color: transparent;
 }
 .mt-btn-soft:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
-  background: var(--mt-hover, #f1f1ef);
+  background: var(--mt-action-neutral-subtle-hover-bg, var(--mt-hover, #f1f1ef));
 }
 .mt-btn-ghost {
   background: transparent;
@@ -161,7 +162,7 @@
 }
 
 .mt-btn[data-tone="accent"] {
-  --_mt-btn-tone-ink: var(--mt-accent-blue, #2563ad);
+  --_mt-btn-tone-ink: var(--mt-action-emphasis-text, var(--mt-accent-blue, #2563ad));
   --_mt-btn-tone-fill: var(--mt-action-emphasis-bg, #2563ad);
   --_mt-btn-tone-fill-ink: var(--mt-action-emphasis-ink, #fff);
   --_mt-btn-tone-hover: var(--mt-action-emphasis-hover-bg, #205898);
@@ -174,7 +175,23 @@
   --_mt-btn-tone-hover: var(--mt-action-danger-filled-hover-bg, #9e3632);
   --_mt-btn-tone-pressed: var(--mt-action-danger-filled-pressed-bg, #872c28);
 }
-.mt-btn:is([data-tone="accent"], [data-tone="danger"]) {
+.mt-btn[data-color="neutral"] { --_mt-btn-hue: var(--mt-accent-neutral); }
+.mt-btn[data-color="blue"] { --_mt-btn-hue: var(--mt-accent-blue); }
+.mt-btn[data-color="green"] { --_mt-btn-hue: var(--mt-accent-green); }
+.mt-btn[data-color="orange"] { --_mt-btn-hue: var(--mt-accent-orange); }
+.mt-btn[data-color="red"] { --_mt-btn-hue: var(--mt-accent-red); }
+.mt-btn[data-color="purple"] { --_mt-btn-hue: var(--mt-accent-purple); }
+.mt-btn[data-color="teal"] { --_mt-btn-hue: var(--mt-accent-teal); }
+.mt-btn[data-color="coral"] { --_mt-btn-hue: var(--mt-accent-coral); }
+.mt-btn[data-color="magenta"] { --_mt-btn-hue: var(--mt-accent-magenta); }
+.mt-btn[data-color] {
+  --_mt-btn-tone-ink: color-mix(in srgb, var(--_mt-btn-hue) var(--_mt-palette-button-strength, 75%), black);
+  --_mt-btn-tone-fill: var(--_mt-btn-tone-ink);
+  --_mt-btn-tone-fill-ink: var(--_mt-palette-button-on-fill, #fff);
+  --_mt-btn-tone-hover: color-mix(in srgb, var(--_mt-btn-tone-fill) 87%, var(--mt-fg, #37352f));
+  --_mt-btn-tone-pressed: color-mix(in srgb, var(--_mt-btn-tone-fill) 74%, var(--mt-fg, #37352f));
+}
+.mt-btn:is([data-tone="accent"], [data-tone="danger"], [data-color]) {
   --_mt-btn-tone-surface: color-mix(in srgb, var(--_mt-btn-tone-ink) 12%, var(--mt-bg, #fff));
   --_mt-btn-tone-hover-surface: color-mix(in srgb, var(--_mt-btn-tone-ink) 18%, var(--mt-bg, #fff));
   --_mt-btn-tone-pressed-surface: color-mix(in srgb, var(--_mt-btn-tone-ink) 24%, var(--mt-bg, #fff));
@@ -212,7 +229,7 @@
   }
 }
 @media (forced-colors: active) {
-  .mt-btn:is(.mt-btn, .mt-btn[data-tone])[data-toggle-mode="background"][aria-pressed="true"] {
+  .mt-btn:is(.mt-btn, .mt-btn[data-tone], .mt-btn[data-color])[data-toggle-mode="background"][aria-pressed="true"] {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
@@ -274,7 +291,7 @@
   border-end-end-radius: 0;
 }
 /* Filled buttons still need a visible, single separator. */
-.mt-button-group-connected > .mt-btn-solid:is([data-tone="accent"], [data-tone="danger"]) {
+.mt-button-group-connected > .mt-btn-solid:is([data-tone="accent"], [data-tone="danger"], [data-color]) {
   --_mt-button-group-separator: var(--mt-action-filled-separator, var(--mt-button-separator));
 }
 .mt-button-group-connected > .mt-btn ~ .mt-btn-solid {

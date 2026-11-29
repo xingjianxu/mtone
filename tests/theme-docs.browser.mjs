@@ -90,6 +90,7 @@ try {
   const selected = preview.getByRole("button", { name: "文档", exact: true });
   await expect(preview).toHaveAttribute("data-mt-theme-preset", "azure");
   await expect(save).toHaveCSS("height", "32px");
+  await expect(save).toHaveCSS("background-color", "rgb(37, 99, 173)");
   await expect(save).toHaveCSS("border-radius", "4px");
   await expect(selected).toHaveCSS("background-color", "rgb(233, 242, 255)");
   await expect(selected).toHaveCSS("color", "rgb(37, 97, 173)");
@@ -98,11 +99,14 @@ try {
   await design.getByRole("button", { name: "苔绿（自定义示例）" }).click();
   await expect(preview).toHaveAttribute("data-mt-theme-preset", "meadow");
   await expect(save).toHaveCSS("height", "36px");
+  await expect(save).toHaveCSS("background-color", "rgb(49, 93, 72)");
   await expect(save).toHaveCSS("border-radius", "8px");
   await expect(selected).toHaveCSS("background-color", "rgb(220, 236, 224)");
   await expect(selected).toHaveCSS("color", "rgb(37, 74, 56)");
   await expect(preview.getByRole("button", { name: "收藏" })).toHaveCSS("margin-top", "6px");
   await previewMode.getByRole("button", { name: "深色", exact: true }).click();
+  await expect(save).toHaveCSS("background-color", "rgb(175, 218, 187)");
+  await expect(save).toHaveCSS("color", "rgb(32, 40, 36)");
   await expect(selected).toHaveCSS("background-color", "rgb(49, 70, 58)");
   await expect(selected).toHaveCSS("color", "rgb(214, 240, 222)");
   await preview.getByRole("combobox", { name: "范围", exact: true }).click();
@@ -185,12 +189,12 @@ try {
   await mode(page, "跟随系统").click();
   await page.getByText("高级颜色覆盖", { exact: true }).click();
   const advanced = page.getByRole("table", { name: "高级语义颜色" });
-  const emphasisRow = advanced.getByRole("row").filter({ hasText: "强调操作底色" });
-  await expect(emphasisRow.getByRole("cell", { name: "#2783DE" })).toHaveCount(2);
+  const emphasisRow = advanced.getByRole("row").filter({ hasText: "--mt-action-emphasis-bg" });
+  await expect(emphasisRow.getByRole("cell", { name: "#2563AD" })).toHaveCount(2);
 
   await page.goto(base + "#/theme/color-presets");
   const palette = page.getByRole("list", { name: "共享颜色预设" });
-  await expect(palette.getByRole("listitem")).toHaveCount(8);
+  await expect(palette.getByRole("listitem")).toHaveCount(9);
   const readPalette = () => palette.getByRole("listitem").evaluateAll((items) => items.map((item) => {
     const swatch = item.firstElementChild;
     const actual = getComputedStyle(swatch).backgroundColor;
@@ -205,8 +209,8 @@ try {
   await mode(page, "浅色").click();
   await expect(root).toHaveCSS("color-scheme", "light");
   const light = await readPalette();
-  expect(light).toHaveLength(8);
-  expect(dark).toHaveLength(8);
+  expect(light).toHaveLength(9);
+  expect(dark).toHaveLength(9);
   light.forEach(({ actual, expected }, index) => {
     expect(actual).toBe(expected);
     expect(dark[index].actual).toBe(dark[index].expected);

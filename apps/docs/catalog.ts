@@ -2473,8 +2473,13 @@ export default function Demo() {
       {
         name: "tone",
         type: 'ButtonTone',
-        description: "neutral（中性）、accent（强调）或 danger（危险），可与任意外观组合。",
+        description: "neutral（中性）、accent（强调）或 danger（危险）；各主题可覆盖对应语义颜色。适用于任意外观。",
         default: "neutral",
+      },
+      {
+        name: "color",
+        type: "MtoneAccent",
+        description: "可选共享色盘：neutral、blue、green、orange、red、purple、teal、coral、magenta。传入时配色优先于 tone；表达强调或危险操作时，建议只传 tone，保留主题语义。",
       },
       {
         name: "size",
@@ -4024,7 +4029,7 @@ export default function Demo() {
         name: "indicatorColor",
         type: "TabsIndicatorColor",
         default: "currentColor",
-        description: "使用 line 样式时的选中指示线颜色，包含 attached 在非顶部位置的线型回退。支持主题预设 neutral/blue/green/orange/red/purple/teal/coral，或任意有效 CSS 颜色；不改变基准线和文字颜色。",
+        description: "使用 line 样式时的选中指示线颜色，包含 attached 在非顶部位置的线型回退。支持主题预设 neutral/blue/green/orange/red/purple/teal/coral/magenta，或任意有效 CSS 颜色；不改变基准线和文字颜色。",
       },
       {
         name: "centered / gap",

@@ -1,6 +1,8 @@
 import type { DocSection } from "../doc-section";
 import VariantsDemo from "./button-variants";
 import variantsSource from "./button-variants.tsx?raw";
+import PaletteDemo from "./button-palette";
+import paletteSource from "./button-palette.tsx?raw";
 import IconOnlyDemo from "./icon-only";
 import iconOnlySource from "./icon-only.tsx?raw";
 import ToggleDemo from "./button-toggle";
@@ -12,6 +14,13 @@ export const buttonDocSections = [
     title: "按钮变体",
     Demo: VariantsDemo,
     source: variantsSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
+  },
+  {
+    id: "button-palette",
+    title: "颜色预设",
+    note: "用 color 选配色；用 tone 表达强调或危险。两者同时传入时，color 优先。",
+    Demo: PaletteDemo,
+    source: paletteSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
   },
   {
     id: "icon-only",

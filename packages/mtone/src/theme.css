@@ -56,6 +56,9 @@
   --mt-accent-purple: #7951a3;
   --mt-accent-teal: #157768;
   --mt-accent-coral: #D1634B;
+  --mt-accent-magenta: #b53677;
+  --_mt-palette-button-strength: 75%;
+  --_mt-palette-button-on-fill: #fff;
 }
 
 /* Fixed semantics and the configurable accent palette are separate layers.
@@ -148,6 +151,9 @@
   --mt-accent-purple: #caa7ee;
   --mt-accent-teal: #77d0bd;
   --mt-accent-coral: #FD8C73;
+  --mt-accent-magenta: #f2a2ce;
+  --_mt-palette-button-strength: 100%;
+  --_mt-palette-button-on-fill: #20201f;
   --mt-fg: #eeece8;
   --mt-bg: #20201f;
   --mt-primary: #eeece8;
@@ -228,6 +234,9 @@
     --mt-accent-purple: #caa7ee;
     --mt-accent-teal: #77d0bd;
     --mt-accent-coral: #FD8C73;
+    --mt-accent-magenta: #f2a2ce;
+    --_mt-palette-button-strength: 100%;
+    --_mt-palette-button-on-fill: #20201f;
     --mt-fg: #eeece8;
     --mt-bg: #20201f;
     --mt-primary: #eeece8;
