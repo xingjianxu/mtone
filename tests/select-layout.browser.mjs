@@ -205,7 +205,7 @@ try {
     const field = page.locator(`.date-${theme}`);
     const input = field.getByLabel(`${theme}-date`, {exact:true});
     await input.scrollIntoViewIfNeeded();
-    await field.getByRole("button",{name:"打开日历",exact:true}).click();
+    await input.click();
     await page.getByRole("dialog").waitFor();
     await page.keyboard.press("Escape");
     await input.fill("2026-07-01");

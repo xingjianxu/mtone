@@ -111,6 +111,7 @@ export function DatePicker(props: DatePickerProps) {
   const today = todayKey();
   const clamp = (v: string) => (v < first ? first : v > last ? last : v);
   const noteId = React.useId();
+  const triggerId = React.useId();
   const [open, setOpen] = React.useState(false);
   const [editing, setEditing] = React.useState<string | null>(null);
   const [invalid, setInvalid] = React.useState(false);
@@ -121,6 +122,8 @@ export function DatePicker(props: DatePickerProps) {
   const [lastChosen, setLastChosen] = React.useState<string>();
   const [hover, setHover] = React.useState<string>();
   const initialCell = React.useRef<HTMLButtonElement>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const focusCalendarOnOpen = React.useRef(false);
   const focusNext = React.useRef(false);
   const dateOk = (v: string, from?: string) => {
     if (!validPickerValue(v, precision)) return false;
@@ -392,96 +395,135 @@ export function DatePicker(props: DatePickerProps) {
           }
         />
       )}
-      <Popover.Root open={liveOpen} onOpenChange={requestOpen} modal={false}>
+      <Popover.Root
+        open={liveOpen}
+        triggerId={triggerId}
+        onOpenChange={(next, details) => {
+          if (
+            mode === "single" &&
+            !next &&
+            details.reason === "trigger-press"
+          ) {
+            // Repositioning the caret is not a request to close the calendar.
+            details.cancel();
+            return;
+          }
+          requestOpen(next);
+        }}
+        modal={false}
+      >
         <span className="mt-date-field">
           {mode === "single" ? (
-            <input
-              className="mt-input mt-date-text"
-              type="text"
-              disabled={disabled}
-              readOnly={readOnly}
-              aria-label={inputLabel}
-              aria-invalid={invalid || status === "error" || undefined}
-              aria-describedby={invalid ? noteId : undefined}
-              value={editing ?? shown}
-              placeholder={
-                placeholder ??
-                {
-                  date: "YYYY-MM-DD",
-                  week: "YYYY-Www",
-                  month: "YYYY-MM",
-                  quarter: "YYYY-Qn",
-                  year: "YYYY",
-                  datetime: "YYYY-MM-DD HH:mm",
-                }[precision]
-              }
-              onChange={(event) => {
-                const next = event.target.value;
-                setEditing(next);
-                setInvalid(false);
-                if (next.length >= 4) validateText(next);
-              }}
-              onBlur={(event) => {
-                if (editing !== null && !validateText(event.target.value))
-                  setInvalid(true);
-              }}
+            <Popover.Trigger
+              id={triggerId}
+              nativeButton={false}
+              role="combobox"
+              disabled={disabled || readOnly}
               onKeyDown={(event) => {
-                if (event.key === "ArrowDown" && !liveOpen) {
+                if (event.key === " " || event.key === "Enter")
+                  event.preventBaseUIHandler();
+                if (event.key === "ArrowDown" && !disabled && !readOnly) {
                   event.preventDefault();
-                  requestOpen(true);
+                  if (liveOpen) initialCell.current?.focus();
+                  else {
+                    focusCalendarOnOpen.current = true;
+                    requestOpen(true);
+                  }
                 }
                 if (event.key === "Enter" && editing !== null) {
                   event.preventDefault();
-                  setInvalid(!validateText(event.currentTarget.value));
+                  setInvalid(!validateText(inputRef.current?.value ?? editing));
                 }
                 if (event.key === "Escape" && !liveOpen) {
                   setEditing(null);
                   setInvalid(false);
                 }
               }}
+              onKeyUp={(event) => {
+                if (event.key === " ") event.preventBaseUIHandler();
+              }}
+              render={
+                <input
+                  ref={inputRef}
+                  className="mt-input mt-date-text"
+                  type="text"
+                  disabled={disabled}
+                  readOnly={readOnly}
+                  aria-label={inputLabel}
+                  aria-invalid={invalid || status === "error" || undefined}
+                  aria-describedby={invalid ? noteId : undefined}
+                  value={editing ?? shown}
+                  placeholder={
+                    placeholder ??
+                    {
+                      date: "YYYY-MM-DD",
+                      week: "YYYY-Www",
+                      month: "YYYY-MM",
+                      quarter: "YYYY-Qn",
+                      year: "YYYY",
+                      datetime: "YYYY-MM-DD HH:mm",
+                    }[precision]
+                  }
+                  onChange={(event) => {
+                    const next = event.target.value;
+                    setEditing(next);
+                    setInvalid(false);
+                    if (next.length >= 4) validateText(next);
+                  }}
+                  onBlur={(event) => {
+                    if (editing !== null && !validateText(event.target.value))
+                      setInvalid(true);
+                  }}
+                />
+              }
             />
           ) : (
             <Popover.Trigger
+              id={triggerId}
               className="mt-date-text mt-date-display"
               disabled={disabled || readOnly}
               aria-label={inputLabel}
               title={shown}
             >
               {shown || <span>{placeholder ?? inputLabel}</span>}
-              <CalendarDays size={15} aria-hidden="true" />
             </Popover.Trigger>
           )}
-          {clearable && selected.length > 0 && (
+          {clearable && selected.length > 0 && !disabled && !readOnly ? (
             <button
               type="button"
               className="mt-date-action"
-              disabled={disabled || readOnly}
               aria-label={t("清除日期", "Clear date")}
               onClick={() => {
                 if (emit(blank)) {
                   setDraft([]);
                   setOpen(false);
+                  inputRef.current?.focus();
                 }
               }}
             >
-              <X size={14} aria-hidden="true" />
+              <CalendarDays
+                className="mt-date-calendar-icon"
+                size={15}
+                aria-hidden="true"
+              />
+              <X className="mt-date-clear-icon" size={14} aria-hidden="true" />
             </button>
-          )}
-          {mode === "single" && (
-            <Popover.Trigger
-              className="mt-date-action"
-              disabled={disabled || readOnly}
-              aria-label={t("打开日历", "Open calendar")}
-            >
-              <CalendarDays size={15} aria-hidden="true" />
-            </Popover.Trigger>
+          ) : (
+            <span className="mt-date-decoration" aria-hidden="true">
+              <CalendarDays size={15} />
+            </span>
           )}
         </span>
         <FloatingSurface
           side={placement}
           align="start"
           label={inputLabel + " · " + t("日历", "Calendar")}
-          initialFocus={initialCell}
+          initialFocus={() => {
+            if (mode !== "single") return initialCell.current;
+            const moveFocus = focusCalendarOnOpen.current;
+            focusCalendarOnOpen.current = false;
+            return moveFocus ? initialCell.current : false;
+          }}
         >
           <div className="mt-date-panel">
             <div className="mt-date-navigation">

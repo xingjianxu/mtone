@@ -53,7 +53,7 @@ it("disables unavailable days in the grid and skips them with arrows", () => {
       />
     </MtoneProvider>,
   );
-  fireEvent.click(screen.getByRole("button", { name: "Open calendar" }));
+  fireEvent.click(screen.getByRole("combobox", { name: "Ship" }));
   const popup = within(screen.getByRole("dialog"));
   const from = popup.getByRole("gridcell", { name: "2026-02-05" });
   const next = popup.getByRole("gridcell", { name: "2026-02-07" });
@@ -108,4 +108,50 @@ it("supports multi-select, quick presets and dates with distinct range times", (
     "2026-02-05T12:30",
     "2026-02-06T18:30",
   ]);
+});
+
+it("opens on input click without stealing focus or exposing an icon button", () => {
+  render(<DatePicker label="Dispatch" panelDate="2026-02-01" />);
+  const input = screen.getByLabelText("Dispatch");
+  input.focus();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  fireEvent.click(input);
+  expect(input).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByRole("dialog")).toHaveAttribute("data-open");
+  expect(input).toHaveFocus();
+  fireEvent.click(input);
+  expect(screen.getByRole("dialog")).toHaveAttribute("data-open");
+  expect(input).toHaveFocus();
+});
+
+it("does not open from read-only or disabled inputs", () => {
+  render(
+    <>
+      <DatePicker label="Read only" readOnly />
+      <DatePicker label="Unavailable" disabled />
+    </>,
+  );
+  fireEvent.click(screen.getByLabelText("Read only"));
+  fireEvent.click(screen.getByLabelText("Unavailable"));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+it("clears the date from the shared trailing icon without opening the calendar", () => {
+  render(
+    <MtoneProvider locale="en">
+      <DatePicker label="Dispatch" defaultValue="2026-02-01" />
+    </MtoneProvider>,
+  );
+  const input = screen.getByRole("combobox", { name: "Dispatch" });
+  const clear = screen.getByRole("button", { name: "Clear date" });
+  expect(clear.querySelector(".mt-date-calendar-icon")).toBeInTheDocument();
+  expect(clear.querySelector(".mt-date-clear-icon")).toBeInTheDocument();
+  fireEvent.click(clear);
+  expect(input).toHaveValue("");
+  expect(input).toHaveFocus();
+  expect(input).toHaveAttribute("aria-expanded", "false");
+  expect(
+    screen.queryByRole("button", { name: "Clear date" }),
+  ).not.toBeInTheDocument();
 });

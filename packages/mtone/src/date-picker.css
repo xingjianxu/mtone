@@ -56,7 +56,8 @@
 .mt-date-display > span {
   color: var(--mt-muted, #787774);
 }
-.mt-date-action {
+.mt-date-action,
+.mt-date-decoration {
   display: grid;
   place-items: center;
   flex: 0 0 24px;
@@ -66,14 +67,32 @@
   border-radius: var(--mt-radius, 4px);
   background: transparent;
   color: var(--mt-muted, #787774);
+}
+.mt-date-decoration {
+  pointer-events: none;
+}
+.mt-date-action {
   cursor: pointer;
 }
-.mt-date-action:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.mt-date-action .mt-date-clear-icon {
+  display: none;
 }
-.mt-date-action:hover:not(:disabled) {
+.mt-date-action:is(:hover, :focus-visible) {
   background: var(--mt-hover, #f1f1ef);
+}
+.mt-date-action:is(:hover, :focus-visible) .mt-date-calendar-icon {
+  display: none;
+}
+.mt-date-action:is(:hover, :focus-visible) .mt-date-clear-icon {
+  display: block;
+}
+@media (hover: none) {
+  .mt-date-action .mt-date-calendar-icon {
+    display: none;
+  }
+  .mt-date-action .mt-date-clear-icon {
+    display: block;
+  }
 }
 .mt-date-action:focus-visible,
 .mt-date-cell:focus-visible {
