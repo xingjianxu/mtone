@@ -69,6 +69,9 @@ test("docs expose one 32px control baseline without density API or switches", as
   for (const name of ["Input", "Select", "Input.Number", "DatePicker"]) {
     expect(docs.find((entry) => entry.name === name)?.notes?.join(" ")).toContain("32px");
   }
-  const filterVariant = docs.find((entry) => entry.name === "Tag")?.props.find((prop) => prop.name === "variant");
-  expect(filterVariant?.description).toContain("32px");
+  const tagProps = docs.find((entry) => entry.name === "Tag")?.props;
+  expect(tagProps?.find((prop) => prop.name === "variant")?.type).toContain('"filter"');
+  const tagSize = tagProps?.find((prop) => prop.name === "size");
+  expect(tagSize?.default).toBe("md");
+  expect(tagSize?.description).toContain("筛选高度 28 / 32 / 36px");
 });
