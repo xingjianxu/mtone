@@ -2467,7 +2467,7 @@ export default function Demo() {
       {
         name: "variant",
         type: '"blue" | "solid" | "outline" | "soft" | "ghost"',
-        description: "按钮外观。soft 使用浅底，悬停采用当前主题的中性色反馈；禁用或加载时不变色。",
+        description: "按钮外观。默认 outline；ghost 无可见边框和默认底色；soft 使用浅底，悬停采用当前主题的中性色反馈，禁用或加载时不变色。",
         default: "outline",
       },
       {
