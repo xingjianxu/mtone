@@ -24,6 +24,17 @@ test("default hover and keyboard focus retain the trigger and its descriptions",
   expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
 });
 
+test.each([
+  [undefined, true],
+  [true, true],
+  [false, false],
+])("renders the tooltip arrow with arrow=%s", async (arrow, expected) => {
+  const options = arrow === undefined ? {} : { arrow };
+  render(<Tooltip open content="Hint" {...options}><button>Target</button></Tooltip>);
+  const popup = await screen.findByRole("tooltip");
+  expect(Boolean(popup.querySelector(".mt-tooltip-arrow"))).toBe(expected);
+});
+
 test("click and context-menu open explicitly and ignore pointer hover", async () => {
   const user = userEvent.setup();
   render(<TooltipProvider delay={0}>

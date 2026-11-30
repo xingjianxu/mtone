@@ -4351,7 +4351,7 @@ import "@bixlab/mtone/styles.css";
 export default function Demo() {
   return (
     <TooltipProvider delay={250}>
-      <Tooltip content="复制当前链接" side="top" arrow>
+      <Tooltip content="复制当前链接" side="top">
         <Button>复制链接</Button>
       </Tooltip>
     </TooltipProvider>
@@ -4367,7 +4367,7 @@ export default function Demo() {
       { name: "offset / alignOffset", type: "number", default: "6 / 0 px", description: "沿主轴离开触发元素的距离与沿对齐轴的偏移。" },
       { name: "avoidCollisions", type: "boolean", default: "true", description: "空间不足时自动调整首选方向或对齐方式；false 关闭全部避让。" },
       { name: "shift", type: "boolean", description: "省略时保留默认避让规则；true 启用沿对齐轴移动，false 仅允许翻转方向。avoidCollisions 为 false 时不生效。" },
-      { name: "arrow / arrowPadding", type: "boolean / number", default: "false / 5 px", description: "是否显示指向触发元素的箭头，以及箭头距离提示边缘的最小间距。" },
+      { name: "arrow / arrowPadding", type: "boolean / number", default: "true / 5 px", description: "默认显示箭头，传入 arrow={false} 可隐藏；arrowPadding 调整箭头距提示边缘的最小间距。" },
       { name: "tone", type: '"default" | MtoneAccent', default: '"default"', description: "使用默认配色或 mtone 的色调预设。" },
       { name: "classNames / styles", type: "各部位 CSS 类 / CSSProperties", description: "可为 trigger、positioner、popup 与 arrow 指定独立样式。" },
       { name: "disabled / wrapDisabledTrigger", type: "boolean", default: "false", description: "前者禁用提示但不禁用触发元素；后者可包装原生 disabled 元素，使其提示仍可用。" },
@@ -4378,7 +4378,7 @@ export default function Demo() {
     ],
     notes: [
       "Tooltip 仅用于补充说明，不能替代控件名称（纯图标按钮仍须设置 aria-label），也不应放置交互控件或唯一关键信息。",
-      "默认不显示箭头；空间不足时会自动翻转避让。使用 TooltipProvider 包裹一组提示可在相邻元素间平滑切换。",
+      "默认显示箭头；空间不足时会自动翻转避让。使用 TooltipProvider 包裹一组提示可在相邻元素间平滑切换。",
     ],
   },
 {

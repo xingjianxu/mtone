@@ -25,6 +25,7 @@ export interface TooltipProps extends OpenProps {
   alignOffset?: number;
   avoidCollisions?: boolean;
   shift?: boolean;
+  /** Show the pointer from the popup to its trigger. Defaults to true. */
   arrow?: boolean;
   arrowPadding?: number;
   disabled?: boolean;
@@ -96,7 +97,7 @@ function TooltipInstance({
   alignOffset = 0,
   avoidCollisions = true,
   shift,
-  arrow = false,
+  arrow = true,
   arrowPadding,
   disabled = false,
   keepMounted = false,
