@@ -117,6 +117,22 @@ try {
     }
   }
   await page.setViewportSize({ width: 980, height: 800 });
+  await go("Collapse?section=interactive");
+  const collapseDemo = page.locator('main [data-playground="Collapse"]');
+  const access = collapseDemo.getByRole("button", { name: "访问权限", exact: true });
+  const archive = collapseDemo.getByRole("button", { name: "归档规则", exact: true });
+  await expect(access).toHaveAttribute("aria-expanded", "true");
+  await archive.press("Enter");
+  await expect(archive).toHaveAttribute("aria-expanded", "true");
+  await expect(access).toHaveAttribute("aria-expanded", "true");
+  await go("Collapse?section=actions");
+  const actions = page.locator("section").filter({ has: page.getByRole("heading", { name: "图标、触发范围与操作区", exact: true }) }).last();
+  const activities = actions.getByRole("button", { name: "活动记录", exact: true });
+  await actions.getByRole("button", { name: "刷新 0", exact: true }).click();
+  await expect(activities).toHaveAttribute("aria-expanded", "false");
+  await activities.click();
+  await expect(activities).toHaveAttribute("aria-expanded", "true");
+  await expect(actions.getByRole("button", { name: "暂不可用", exact: true })).toBeDisabled();
   await go("Carousel?section=playground");
   const carouselDemo = page.locator('main [data-playground="Carousel"]');
   const carousel = carouselDemo.getByRole("region", { name: "互动轮播预览" });

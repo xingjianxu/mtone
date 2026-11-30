@@ -17,7 +17,7 @@ const taxonomy = {
   "布局容器": [
     "AppLayout", "AdminLayout", "PageLayout", "Container",
     "Topbar", "Toolbar", "SectionGroup", "Panel", "Splitter",
-    "Divider", "Affix",
+    "Divider", "Affix", "Collapse",
   ],
   "导航切换": [
     "Sidebar", "NavGroup", "NavItem", "NavSubmenu",
@@ -5266,6 +5266,28 @@ export default function Demo() {
       "多列排序时 sorter.multiple 数值越大的列优先级越高；单元格合并通过列 onCell 返回 rowSpan / colSpan（0 表示隐藏被合并格）。",
       "行内编辑与拖拽排序可通过 render、onRow 与 onHeaderCell 自由组合；虚拟滚动需提供明确的数值 scroll.x 与 scroll.y。",
       "每行 rowKey 必须稳定唯一；对接服务端分页与排序时请开启 manual，由应用维护请求与总条数。",
+    ],
+  },
+  {
+    name: "Collapse",
+    description: "折叠或展开分组内容，支持多项展开、单项手风琴、嵌套和独立操作。用于 FAQ、说明与分组设置。",
+    importNames: ["Collapse"],
+    code: 'import { Collapse } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Collapse defaultValue={["access"]} items={[{ value: "access", label: "访问权限", content: "仅团队成员可见。" }, { value: "archive", label: "归档规则", content: "停用项目可归档。" }]} />;\n}',
+    props: [
+      { name: "items", type: "readonly CollapseItem[]", description: "面板列表。每项有唯一字符串 value、label 和 content，可选标题 icon、独立 extra 操作与 disabled。" },
+      { name: "value / defaultValue / onValueChange", type: "readonly string[] / readonly string[] / (value: string[]) => void", description: "受控或初始展开项；未提供时默认全部收起。两种模式统一使用数组。" },
+      { name: "accordion", type: "boolean", default: "false", description: "最多展开一项；再次点当前项可全部收起。" },
+      { name: "variant / size", type: "bordered | borderless | ghost / sm | md | lg", default: "bordered / md", description: "有边框、仅分组线或透明；标题最小高度 28 / 32 / 36px，长标题可换行。" },
+      { name: "indicatorPlacement / showIndicator", type: "start | end / boolean", default: "start / true", description: "指示图标位置与可见性，可用单项 showIndicator 覆盖。" },
+      { name: "renderIndicator", type: "({ open, disabled, item }) => ReactNode", description: "按展开状态替换装饰图标；返回空值时仍使用默认图标。" },
+      { name: "item.trigger / item.triggerLabel", type: "header | icon / string", default: "header", description: "整标题或仅图标触发。仅图标模式始终保留指示器；标题无可读文字时提供 triggerLabel。" },
+      { name: "keepMounted / item.keepMounted", type: "boolean / boolean", default: "false", description: "保留收起内容的内部状态，单项可覆盖；收起内容不可聚焦。" },
+      { name: "disabled / animated / headingLevel", type: "boolean / boolean / 2 | 3 | 4 | 5 | 6", default: "false / true / 3", description: "禁用切换、控制展开动画、指定当前页文档结构对应的标题层级。" },
+      { name: "classNames / styles", type: "Partial<Record<CollapseSlot, string / CSSProperties>>", description: "支持 root、item、header、trigger、title、indicator、extra、panel、content；单项覆盖除 root 外各部位。" },
+    ],
+    notes: [
+      "标题只放非交互内容；按钮和链接请放进 extra，操作时不会折叠。任意面板正文可以嵌套另一个 Collapse。",
+      "收起只影响显示；如果正文要保留表单状态，启用 keepMounted。系统减少动态效果偏好会关闭展开动画。",
     ],
   },
   {

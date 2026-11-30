@@ -41,6 +41,7 @@ const aliases = {
   ],
   "calendar-model": ["calendar"],
   carousel: ["component-playgrounds-docs"],
+  collapse: ["component-playgrounds-docs"],
   "slide-navigation": ["carousel", "image"],
   "confirm-transaction": ["interactive", "popconfirm", "avatar-popconfirm", "modal-layout"],
   data: ["list", "data-list", "table-advanced"],

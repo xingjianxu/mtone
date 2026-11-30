@@ -648,6 +648,37 @@ export const dataPlaygrounds = {
       },
     },
   ),
+  Collapse: p(
+    "Collapse",
+    {
+      accordion: f("手风琴"),
+      variant: c("外观", "bordered", [["bordered", "有边框"], ["borderless", "无外框"], ["ghost", "透明"]]),
+      size: c("尺寸", "md", sizes),
+      indicatorPlacement: c("指示器位置", "start", [["start", "起始侧"], ["end", "末尾侧"]]),
+      trigger: c("触发区", "header", [["header", "标题"], ["icon", "仅图标"]]),
+      showIndicator: f("指示图标", true),
+      disabled: f("禁用", false, true),
+      keepMounted: f("保留内容", false, true),
+      animated: f("动画", true, true),
+    },
+    ({ trigger, ...props }) => (
+      <M.Collapse
+        {...props}
+        defaultValue={["access"]}
+        items={[
+          { value: "access", label: "访问权限", content: "仅工作区成员可以访问。", trigger },
+          { value: "archive", label: "归档规则", content: "已结束的项目可以归档。", trigger },
+          { value: "history", label: "操作记录", content: "该项暂不可展开。", disabled: true },
+        ]}
+      />
+    ),
+    {
+      code: ({ trigger, ...props }) => demoCode(
+        ["Collapse"],
+        `return <Collapse${jsxAttrs({ ...props, showIndicator: undefined, animated: undefined })}${props.showIndicator ? "" : " showIndicator={false}"}${props.animated ? "" : " animated={false}"} defaultValue={["access"]} items={[{ value: "access", label: "访问权限", content: "仅工作区成员可以访问。", trigger: "${trigger}" }, { value: "archive", label: "归档规则", content: "已结束的项目可以归档。", trigger: "${trigger}" }]} />;`,
+      ),
+    },
+  ),
   Card: p(
     "Card",
     {

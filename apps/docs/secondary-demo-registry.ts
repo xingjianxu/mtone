@@ -2,6 +2,18 @@ import SwitchStates from "./secondary-demos/switch-states";
 import SwitchStatesSource from "./secondary-demos/switch-states.tsx?raw";
 import SwitchCustom from "./secondary-demos/switch-custom";
 import SwitchCustomSource from "./secondary-demos/switch-custom.tsx?raw";
+import CollapseSizes from "./secondary-demos/collapse-sizes";
+import CollapseSizesSource from "./secondary-demos/collapse-sizes.tsx?raw";
+import CollapseAccordion from "./secondary-demos/collapse-accordion";
+import CollapseAccordionSource from "./secondary-demos/collapse-accordion.tsx?raw";
+import CollapseNested from "./secondary-demos/collapse-nested";
+import CollapseNestedSource from "./secondary-demos/collapse-nested.tsx?raw";
+import CollapseVariants from "./secondary-demos/collapse-variants";
+import CollapseVariantsSource from "./secondary-demos/collapse-variants.tsx?raw";
+import CollapseActions from "./secondary-demos/collapse-actions";
+import CollapseActionsSource from "./secondary-demos/collapse-actions.tsx?raw";
+import CollapseStyles from "./secondary-demos/collapse-styles";
+import CollapseStylesSource from "./secondary-demos/collapse-styles.tsx?raw";
 import CarouselBasic from "./secondary-demos/carousel-basic";
 import CarouselBasicSource from "./secondary-demos/carousel-basic.tsx?raw";
 import CarouselPosition from "./secondary-demos/carousel-position";
@@ -172,6 +184,14 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
   Switch: [
     { id: "states", title: "文字、图标与状态", note: "保持外部标签不变，轨道可按状态展示内容。", Demo: SwitchStates, source: standaloneSource(SwitchStatesSource), compact: true },
     { id: "sizes-and-slots", title: "尺寸、聚焦与自定义样式", note: "对比三个尺寸，并为滑块提供按状态计算的样式。", Demo: SwitchCustom, source: standaloneSource(SwitchCustomSource), compact: true },
+  ],
+  Collapse: [
+    { id: "sizes", title: "三种尺寸", note: "标题最小高度随 mtone 控件尺寸变化。", Demo: CollapseSizes, source: standaloneSource(CollapseSizesSource), compact: true },
+    { id: "accordion", title: "手风琴模式", note: "同一组最多展开一项；支持受控管理。", Demo: CollapseAccordion, source: standaloneSource(CollapseAccordionSource), compact: true },
+    { id: "nested", title: "嵌套面板", note: "父组与子组独立管理展开状态。", Demo: CollapseNested, source: standaloneSource(CollapseNestedSource), compact: true },
+    { id: "variants", title: "无边框与透明外观", note: "有边框、仅分组线、透明三种外观对照。", Demo: CollapseVariants, source: standaloneSource(CollapseVariantsSource), compact: true },
+    { id: "actions", title: "图标、触发范围与操作区", note: "标题图标和切换图标独立，右侧操作不会切换面板。", Demo: CollapseActions, source: standaloneSource(CollapseActionsSource), compact: true },
+    { id: "styles", title: "部位样式和保留状态", note: "定制标题与内容样式，收起后仍保留表单输入。", Demo: CollapseStyles, source: standaloneSource(CollapseStylesSource), compact: true },
   ],
   Carousel: [
     { id: "basic", title: "基础轮播", note: "使用无底框的圆角短条切换；深色背景搭配 inverse 指示器。", Demo: CarouselBasic, source: standaloneSource(CarouselBasicSource), compact: true },

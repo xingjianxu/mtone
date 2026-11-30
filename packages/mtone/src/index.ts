@@ -3,6 +3,7 @@ export * from "./basic";
 export * from "./icon";
 export * from "./badge";
 export * from "./carousel";
+export * from "./collapse";
 export type { MtoneAccent } from "./accent-colors";
 export * from "./navigation";
 export * from "./interactive";

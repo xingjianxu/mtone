@@ -2748,6 +2748,32 @@ export default function Demo() {
 }
 ```
 
+### Collapse
+
+- [Collapse](https://xingjianxu.github.io/mtone/#/components/Collapse): 折叠或展开分组内容，支持多项展开、单项手风琴、嵌套和独立操作。用于 FAQ、说明与分组设置。
+- Import: Collapse from @bixlab/mtone
+- items: readonly CollapseItem[]. 面板列表。每项有唯一字符串 value、label 和 content，可选标题 icon、独立 extra 操作与 disabled。
+- value / defaultValue / onValueChange: readonly string[] / readonly string[] / (value: string[]) => void. 受控或初始展开项；未提供时默认全部收起。两种模式统一使用数组。
+- accordion: boolean (default: false). 最多展开一项；再次点当前项可全部收起。
+- variant / size: bordered | borderless | ghost / sm | md | lg (default: bordered / md). 有边框、仅分组线或透明；标题最小高度 28 / 32 / 36px，长标题可换行。
+- indicatorPlacement / showIndicator: start | end / boolean (default: start / true). 指示图标位置与可见性，可用单项 showIndicator 覆盖。
+- renderIndicator: ({ open, disabled, item }) => ReactNode. 按展开状态替换装饰图标；返回空值时仍使用默认图标。
+- item.trigger / item.triggerLabel: header | icon / string (default: header). 整标题或仅图标触发。仅图标模式始终保留指示器；标题无可读文字时提供 triggerLabel。
+- keepMounted / item.keepMounted: boolean / boolean (default: false). 保留收起内容的内部状态，单项可覆盖；收起内容不可聚焦。
+- disabled / animated / headingLevel: boolean / boolean / 2 | 3 | 4 | 5 | 6 (default: false / true / 3). 禁用切换、控制展开动画、指定当前页文档结构对应的标题层级。
+- classNames / styles: Partial<Record<CollapseSlot, string / CSSProperties>>. 支持 root、item、header、trigger、title、indicator、extra、panel、content；单项覆盖除 root 外各部位。
+- 标题只放非交互内容；按钮和链接请放进 extra，操作时不会折叠。任意面板正文可以嵌套另一个 Collapse。
+- 收起只影响显示；如果正文要保留表单状态，启用 keepMounted。系统减少动态效果偏好会关闭展开动画。
+
+```tsx
+import { Collapse } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return <Collapse defaultValue={["access"]} items={[{ value: "access", label: "访问权限", content: "仅团队成员可见。" }, { value: "archive", label: "归档规则", content: "停用项目可归档。" }]} />;
+}
+```
+
 ### Carousel
 
 - [Carousel](https://xingjianxu.github.io/mtone/#/components/Carousel): 在同一区域轮播图片、卡片或任意内容。支持触摸滑动、方向键、自动播放与进度指示。
