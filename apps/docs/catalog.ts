@@ -5880,34 +5880,28 @@ export default function Demo() {
   },
   {
     name: "Alert",
-    description: "页面内联提示横幅，支持信息、成功、警告与错误四种状态及可选关闭按钮。",
+    description: "页面内联提示，支持主题状态、两种外观、横幅、自定义图标与操作、平滑关闭和 React 错误边界。",
     importNames: ["Alert"],
-    code: 'import { Alert } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Alert tone="success" title="已保存">你的更改已保存。</Alert>\n  );\n}',
+    code: 'import { Alert } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Alert tone="success" title="已保存" description="你的更改已保存。" closable />;\n}',
     props: [
-      {
-        name: "tone",
-        type: '"info" | "success" | "warning" | "error"',
-        description: "提示类型。",
-        default: "info",
-      },
-      {
-        name: "title",
-        type: "ReactNode",
-        description: "标题。",
-      },
-      {
-        name: "children",
-        type: "ReactNode",
-        description: "组件内容。",
-      },
-      {
-        name: "onClose",
-        type: "() => void",
-        description: "提供后显示关闭按钮，应用负责隐藏。",
-      },
+      { name: "tone", type: '"info" | "success" | "warning" | "error"', description: "提示状态。横幅未指定状态时使用 warning。", default: "info / warning（横幅）" },
+      { name: "variant", type: '"outlined" | "filled"', description: "浅色描边或无可见边框的填充外观。", default: "outlined" },
+      { name: "banner", type: "boolean", description: "横幅铺满可用宽度，取消圆角与左右描边。", default: "false" },
+      { name: "title", type: "ReactNode", description: "标题，支持长文本折行。" },
+      { name: "titleAlign", type: '"start" | "center" | "end"', description: "标题在正文列内的对齐方式。", default: "start" },
+      { name: "description / children", type: "ReactNode", description: "提示正文；同时提供时 description 优先。图标对齐标题首行，无标题则对齐正文首行。" },
+      { name: "showIcon / icon", type: "boolean / ReactNode", description: "默认显示状态图标；传入 icon 替换，showIcon={false} 可关闭。", default: "true / 状态图标" },
+      { name: "action", type: "ReactNode", description: "右侧操作内容，与关闭按钮独立。" },
+      { name: "closable", type: "boolean | AlertCloseOptions", description: "开启自动关闭。对象支持 closeIcon（图标或文字）、disabled、aria-*、onClose(event) 和动画结束并移除后的 afterClose()；在 onClose 中调用 preventDefault() 可取消。" },
+      { name: "onClose", type: "() => void", description: "已有应用控制用法：未传 closable 时提供按钮，应用负责移除；新用法请使用 closable。" },
+      { name: "classNames / styles", type: "AlertSlotConfig<string> / AlertSlotConfig<CSSProperties>", description: "可给 root、icon、container、title、description、action、close 指定对象样式，或按解析后的状态计算。" },
+      { name: "Alert.ErrorBoundary", type: "AlertErrorBoundaryProps", description: "捕获子树渲染错误。支持 title、description、onError(error, info)、resetKey、showErrorDetails；默认不公开堆栈。" },
     ],
     notes: [
-      "error 状态使用 role=\"alert\" 立即播报，其余状态使用 role=\"status\" 礼貌播报。",
+      "error 使用 role=alert，其他状态使用 role=status；可传 role 覆盖。mtone 保留默认状态图标，不沿用 Ant Design 默认隐藏图标的约定。",
+      "使用 MtoneProvider 的 alert={{ icons: { info: ... }, closeIcon, showIcon, variant }} 为子树配置默认值；实例值优先。",
+      "可通过 --mt-alert-radius、--mt-alert-padding、--mt-alert-line-height 及主题状态令牌定制；循环横幅组合 Carousel，不重复实现自动播放。",
+      "ErrorBoundary 捕获子树渲染错误，不拦截异步请求或点击事件本身；只有显式开启 showErrorDetails 时才会展示异常文本及堆栈。",
     ],
   },
   {
@@ -6234,6 +6228,11 @@ export default function Demo() {
         type: "Tokens",
         description:
           "CSS 自定义属性与 CSSProperties，常用 --mt-fg、--mt-bg、--mt-primary。",
+      },
+      {
+        name: "alert",
+        type: "AlertDefaults",
+        description: "配置子树内 Alert 的状态图标、关闭图标及 showIcon / variant 默认值；实例可覆写。",
       },
     ],
     notes: [

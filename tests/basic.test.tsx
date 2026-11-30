@@ -1,13 +1,13 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, test, expect, vi } from "vitest";
 import {
-  Alert,
   Button,
   Input,
   Form,
   Tag,
   MtoneProvider,
 } from "../packages/mtone/src/basic";
+import { Alert } from "../packages/mtone/src/alert";
 describe("foundation", () => {
   it("blocks loading button action", () => {
     const fn = vi.fn();

@@ -1,5 +1,6 @@
 "use client";
 export * from "./basic";
+export * from "./alert";
 export * from "./icon";
 export * from "./kbd";
 export * from "./badge";

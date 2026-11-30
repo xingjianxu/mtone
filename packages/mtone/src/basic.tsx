@@ -1,3 +1,4 @@
+import type { AlertDefaults } from "./alert";
 import { SpinIndicator } from "./spin-indicator";
 import { List, ListItem } from "./list";
 import { useFieldsetDisabled } from "./fieldset-context";
@@ -11,13 +12,8 @@ import {
   LoaderCircle,
   Pin,
   Star,
-  X,
   FileText,
   Inbox,
-  Info,
-  CheckCircle,
-  TriangleAlert,
-  AlertCircle,
 } from "lucide-react";
 export const cn = (...v: (string | false | null | undefined)[]) =>
   v.filter(Boolean).join(" ");
@@ -63,6 +59,7 @@ type Context = {
   themePreset: MtoneThemePreset;
   locale: Locale;
   tokens?: Tokens;
+  alert?: AlertDefaults;
 };
 const MtoneContext = React.createContext<Context>({
   locale: "zh",
@@ -127,13 +124,15 @@ export function MtoneProvider({
   tokens,
   theme,
   themePreset,
+  alert,
 }: MtoneProviderProps) {
   const inherited = useMtone();
   const resolvedTheme = theme ?? inherited.theme;
   const preset = themePreset ?? inherited.themePreset;
+  const alertDefaults = alert ?? inherited.alert;
   const value = React.useMemo(
-    () => ({ locale, tokens, theme: resolvedTheme, themePreset: preset }),
-    [locale, tokens, resolvedTheme, preset],
+    () => ({ locale, tokens, theme: resolvedTheme, themePreset: preset, alert: alertDefaults }),
+    [locale, tokens, resolvedTheme, preset, alertDefaults],
   );
   return (
     <MtoneContext.Provider value={value}>
@@ -409,41 +408,6 @@ export const PropertyItem = ({
     <dd>{children}</dd>
   </div>
 );
-export function Alert({
-  tone = "info",
-  title,
-  children,
-  onClose,
-}: {
-  tone?: "info" | "success" | "warning" | "error";
-  title?: React.ReactNode;
-  children?: React.ReactNode;
-  onClose?: () => void;
-}) {
-  const Icon = {
-    info: Info,
-    success: CheckCircle,
-    warning: TriangleAlert,
-    error: AlertCircle,
-  }[tone];
-  return (
-    <div
-      role={tone === "error" ? "alert" : "status"}
-      className={cn("mt-alert", `mt-alert-${tone}`)}
-    >
-      <Icon size={16} />
-      <div>
-        {title && <strong>{title}</strong>}
-        {children && <div>{children}</div>}
-      </div>
-      {onClose && (
-        <Button iconOnly aria-label="Close" variant="ghost" onClick={onClose}>
-          <X size={14} aria-hidden="true" />
-        </Button>
-      )}
-    </div>
-  );
-}
 export function Empty({
   title,
   description,

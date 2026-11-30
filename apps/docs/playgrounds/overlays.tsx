@@ -97,26 +97,43 @@ function Feedback({
 }
 function AlertPreview({
   dismissible,
-  icon,
-  ...props
+  showIcon,
+  action,
+  customIcon,
+  title,
+  message,
+  tone,
+  variant,
+  banner,
+  titleAlign,
 }: {
-  tone: "info" | "success" | "warning" | "error";
+  tone: M.AlertTone;
+  variant: M.AlertVariant;
+  titleAlign: "start" | "center" | "end";
+  banner: boolean;
   title: string;
   message: string;
   dismissible: boolean;
-  icon: boolean;
+  showIcon: boolean;
+  action: boolean;
+  customIcon: boolean;
 }) {
   const [closed, set] = useState(false);
   return closed ? (
     <M.Button onClick={() => set(false)}>恢复提醒</M.Button>
   ) : (
     <M.Alert
-      tone={props.tone}
-      title={props.title}
-      onClose={dismissible ? () => set(true) : undefined}
-    >
-      {icon && <Info size={13} />} {props.message}
-    </M.Alert>
+      tone={tone}
+      variant={variant}
+      banner={banner}
+      title={title}
+      titleAlign={titleAlign}
+      description={message}
+      showIcon={showIcon}
+      icon={customIcon ? <Bell size={16} /> : undefined}
+      action={action ? <M.Button variant="ghost" onClick={() => set(true)}>已读</M.Button> : undefined}
+      closable={dismissible ? { afterClose: () => set(true) } : false}
+    />
   );
 }
 function NoticePreview({
@@ -800,21 +817,35 @@ export const overlayPlaygrounds = {
     "Alert",
     {
       tone: notify,
+      variant: c("外观", "outlined", [["outlined", "描边"], ["filled", "填充"]]),
       dismissible: f("可关闭", true),
-      icon: f("信息图标", false, true),
+      showIcon: f("状态图标", true),
+      banner: f("横幅", false, true),
+      customIcon: f("自定义图标", false, true),
+      action: f("操作按钮", false, true),
+      titleAlign: c("标题对齐", "start", [["start", "起始"], ["center", "居中"], ["end", "末尾"]], true),
       title: t("标题", "项目提醒"),
       message: t("正文", "文档将在下午同步。", true),
     },
     (props) => <AlertPreview {...props} />,
     {
-      code: ({ tone, dismissible, title, message }) =>
+      code: ({ tone, variant, dismissible, title, message, showIcon, banner, customIcon, action, titleAlign }) =>
         demoCode(
-          ["Alert"],
-          `return (\n  <Alert${jsxAttrs({
-            tone: tone === "info" ? undefined : tone,
+          action ? ["Alert", "Button"] : ["Alert"],
+          `return <Alert${jsxAttrs({
+            tone,
+            variant,
+            banner,
             title,
-            onClose: dismissible ? "{() => {}}" : undefined,
-          })}>\n    ${message}\n  </Alert>\n);`,
+            description: message,
+            titleAlign,
+            closable: dismissible,
+            showIcon: showIcon ? undefined : "{false}",
+            icon: customIcon ? "{<Bell size={16} />}" : undefined,
+            action: action ? '{<Button variant="ghost">已读</Button>}' : undefined,
+          })} />;`,
+          undefined,
+          customIcon ? 'import { Bell } from "lucide-react";' : "",
         ),
     },
   ),

@@ -1,3 +1,15 @@
+import AlertStates from "./secondary-demos/alert-states";
+import AlertStatesSource from "./secondary-demos/alert-states.tsx?raw";
+import AlertDescription from "./secondary-demos/alert-description";
+import AlertDescriptionSource from "./secondary-demos/alert-description.tsx?raw";
+import AlertClose from "./secondary-demos/alert-close";
+import AlertCloseSource from "./secondary-demos/alert-close.tsx?raw";
+import AlertBanner from "./secondary-demos/alert-banner";
+import AlertBannerSource from "./secondary-demos/alert-banner.tsx?raw";
+import AlertActions from "./secondary-demos/alert-actions";
+import AlertActionsSource from "./secondary-demos/alert-actions.tsx?raw";
+import AlertErrorBoundary from "./secondary-demos/alert-error-boundary";
+import AlertErrorBoundarySource from "./secondary-demos/alert-error-boundary.tsx?raw";
 import SpinSizes from "./secondary-demos/spin-sizes";
 import SpinSizesSource from "./secondary-demos/spin-sizes.tsx?raw";
 import SpinEmbedded from "./secondary-demos/spin-embedded";
@@ -259,6 +271,14 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
   Switch: [
     { id: "states", title: "文字、图标与状态", note: "保持外部标签不变，轨道可按状态展示内容。", Demo: SwitchStates, source: standaloneSource(SwitchStatesSource), compact: true },
     { id: "sizes-and-slots", title: "尺寸、聚焦与自定义样式", note: "对比三个尺寸，并为滑块提供按状态计算的样式。", Demo: SwitchCustom, source: standaloneSource(SwitchCustomSource), compact: true },
+  ],
+  Alert: [
+    { id: "states", title: "基础与状态外观", note: "四种状态、填充外观及无图标提示。", Demo: AlertStates, source: standaloneSource(AlertStatesSource) },
+    { id: "description", title: "描述、自定义图标与首行对齐", note: "含描述、长标题和紧凑正文时，图标都对齐首行。", Demo: AlertDescription, source: standaloneSource(AlertDescriptionSource) },
+    { id: "close", title: "关闭与退场动效", note: "自定义关闭文字、禁用按钮，以及真正移除后的通知。", Demo: AlertClose, source: standaloneSource(AlertCloseSource) },
+    { id: "banner", title: "横幅与循环公告", note: "使用 Carousel 轮播公告，可手动暂停。", Demo: AlertBanner, source: standaloneSource(AlertBannerSource) },
+    { id: "actions", title: "自定义操作、标题对齐与部位样式", note: "操作区独立于关闭条件，可自定义语义部位的样式。", Demo: AlertActions, source: standaloneSource(AlertActionsSource) },
+    { id: "error-boundary", title: "错误边界", note: "捕获子区域渲染异常，并允许用户重试。", Demo: AlertErrorBoundary, source: standaloneSource(AlertErrorBoundarySource) },
   ],
   Spin: [
     { id: "sizes", title: "三种尺寸", note: "独立加载指示可与周边控件匹配。", Demo: SpinSizes, source: standaloneSource(SpinSizesSource), compact: true },
