@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0
+
+- Add Badge, Carousel, Collapse, Accordion, Watermark, Spin, ActionBar, Kbd, Icon, and ThemeModeSwitch.
+- Expand Drawer placement and controls, calendar and date selection, Tooltip and HoverCard, Tag, Rate, Switch, and Result.
+- Separate Button appearance (`variant`) from color (`tone`): migrate `variant="blue"` to `variant="solid" tone="accent"` and use `tone="danger"` for destructive buttons. Replace the former Tag filter variant with TagToggleGroup.
+
+### BlockEditor 1.1.1 (separate package)
+
+- Keep media forms visible in short viewports and smooth suggestion menu transitions.
+- Support mtone 2.x as a peer in addition to the existing ranges.
+
 ## 1.2.0
 
 - Enable the new `PageLayout` bordered layout by default. It features a full-height sidebar, single shared borders, and both full-width and main-column headers. Use `bordered={false}` for the previous unframed layout.
