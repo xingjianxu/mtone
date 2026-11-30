@@ -17,9 +17,15 @@ try {
     ["firefox", firefox],
     ["webkit", webkit],
   ]) {
+    if (process.env.RESULT_BROWSER && process.env.RESULT_BROWSER !== name)
+      continue;
     let browser, page;
     try {
-      browser = await engine.launch({ headless: true });
+      browser = await engine.launch({
+        headless: true,
+        executablePath:
+          name === "chromium" ? process.env.CHROMIUM_PATH : undefined,
+      });
       page = await browser.newPage({ viewport: { width: 1000, height: 900 } });
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -35,6 +41,16 @@ try {
       );
       await page.getByRole("link", { name: "Details" }).click();
       assert(page.url().endsWith("#details"));
+      const exception = page.getByTestId("not-found");
+      await expect(
+        exception.getByRole("heading", { name: "Page not found", level: 1 }),
+      ).toHaveCSS("font-size", "23px");
+      await expect(exception.locator(".mt-result-illustration")).toHaveText(
+        "404",
+      );
+      await expect(
+        exception.locator(".mt-result-illustration"),
+      ).toHaveAttribute("aria-hidden", "true");
       for (const width of [375, 320]) {
         await page.setViewportSize({ width, height: 1000 });
         assert(

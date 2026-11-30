@@ -649,14 +649,15 @@ export default function Demo() { return <Affix offsetTop={16}><Button>保存</Bu
 
 - [Result](https://xingjianxu.github.io/mtone/#/components/Result): 用于展示操作成功、失败、警告或常见 HTTP 状态（403 / 404 / 500）的结果反馈页。
 - Import: Result, Button from @bixlab/mtone
-- status: "success" | "error" | "info" | "warning" | "403" | "404" | "500" (default: info). 状态决定默认图标与配色。403/404/500 使用简洁线性图标，不附带插画或自动标题。
+- status: "success" | "error" | "info" | "warning" | "403" | "404" | "500" (default: info). 状态决定默认图标与配色。403 / 404 / 500 显示主题化状态图示，不会自动填充业务标题。
 - title / subTitle: ReactNode. 标题和辅助说明；支持富文本与数字 0，未传入不渲染该区域。
+- headingLevel: 1 | 2 | 3 | 4 | 5 | 6. 可选。把标题渲染为对应级别的原生 h1–h6；不传时保留普通文本容器。
 - icon: ReactNode. 覆盖默认图标；null 或 false 隐藏图标。
 - extra / children: ReactNode. 操作区与详细内容区，传入本库 Button 等内容。
 - classNames / styles: Partial<Record<ResultSemantic, string | CSSProperties>> | callback. 分别传 class 字符串或样式对象；语义键 root/icon/title/subTitle/extra/body。回调接收 { props }，status 已解析默认值。
 - ref / 原生 div 属性: Ref<HTMLDivElement> / HTMLAttributes<HTMLDivElement>. 转发 ref、id、aria-*、role 等；原生 title 属性由 ReactNode 标题取代。className 与 root 类合并，style 覆盖 styles.root。
 - Result 为静态反馈布局，不会主动抢占焦点；动态出现的结果可显式添加 role="status" 或 aria-live。
-- title 默认渲染为 div，可按页面大纲需要传入 h1 / h2 等标题元素。
+- 使用 headingLevel 适配页面大纲。通过 --mt-result-icon-size、--mt-result-title-size、--mt-result-subtitle-size、--mt-result-actions-gap 可在作用域内统一调整尺寸和操作区间距。
 
 ```tsx
 import { Result, Button } from "@bixlab/mtone";

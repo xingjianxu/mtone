@@ -1,3 +1,19 @@
+import ResultSuccess from "./secondary-demos/result-success";
+import ResultSuccessSource from "./secondary-demos/result-success.tsx?raw";
+import ResultInfo from "./secondary-demos/result-info";
+import ResultInfoSource from "./secondary-demos/result-info.tsx?raw";
+import ResultWarning from "./secondary-demos/result-warning";
+import ResultWarningSource from "./secondary-demos/result-warning.tsx?raw";
+import ResultForbidden from "./secondary-demos/result-forbidden";
+import ResultForbiddenSource from "./secondary-demos/result-forbidden.tsx?raw";
+import ResultNotFound from "./secondary-demos/result-not-found";
+import ResultNotFoundSource from "./secondary-demos/result-not-found.tsx?raw";
+import ResultUnavailable from "./secondary-demos/result-unavailable";
+import ResultUnavailableSource from "./secondary-demos/result-unavailable.tsx?raw";
+import ResultError from "./secondary-demos/result-error";
+import ResultErrorSource from "./secondary-demos/result-error.tsx?raw";
+import ResultCustom from "./secondary-demos/result-custom";
+import ResultCustomSource from "./secondary-demos/result-custom.tsx?raw";
 import AlertStates from "./secondary-demos/alert-states";
 import AlertStatesSource from "./secondary-demos/alert-states.tsx?raw";
 import AlertDescription from "./secondary-demos/alert-description";
@@ -268,6 +284,16 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     { id: "escape", title: "Escape 关闭", note: "默认不捕获 Escape，可按场景开启。", Demo: ActionBarEscape, source: standaloneSource(ActionBarEscapeSource), compact: true },
     { id: "transition", title: "入场与退场动画", note: "调整动效，并观察不同的入场和退场时长。", Demo: ActionBarTransition, source: standaloneSource(ActionBarTransitionSource), compact: true },
     { id: "keep-mounted", title: "关闭后保留状态", note: "输入一段备注，关闭再打开，草稿仍会保留。", Demo: ActionBarRetention, source: standaloneSource(ActionBarRetentionSource), compact: true },
+  ],
+  Result: [
+    { id: "success", title: "成功", Demo: ResultSuccess, source: standaloneSource(ResultSuccessSource), compact: true },
+    { id: "info", title: "信息提示", Demo: ResultInfo, source: standaloneSource(ResultInfoSource), compact: true },
+    { id: "warning", title: "警告", Demo: ResultWarning, source: standaloneSource(ResultWarningSource), compact: true },
+    { id: "forbidden", title: "403 · 无权访问", Demo: ResultForbidden, source: standaloneSource(ResultForbiddenSource), compact: true },
+    { id: "not-found", title: "404 · 页面未找到", Demo: ResultNotFound, source: standaloneSource(ResultNotFoundSource), compact: true },
+    { id: "unavailable", title: "500 · 服务不可用", Demo: ResultUnavailable, source: standaloneSource(ResultUnavailableSource), compact: true },
+    { id: "error", title: "失败与详细原因", Demo: ResultError, source: standaloneSource(ResultErrorSource), compact: true },
+    { id: "custom", title: "自定义图标和语义样式", Demo: ResultCustom, source: standaloneSource(ResultCustomSource), compact: true },
   ],
   Kbd: [
     { id: "group", title: "组合键与连续按键", Demo: KbdGroup, source: standaloneSource(KbdGroupSource), compact: true },

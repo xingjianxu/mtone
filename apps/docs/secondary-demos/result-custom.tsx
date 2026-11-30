@@ -1,19 +1,19 @@
-import { Result } from "../../../packages/mtone/src";
+import { Rocket } from "lucide-react";
+import { Button, Result } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   return (
-    <div style={{ display: "grid", gap: 20 }}>
-      <Result
-        icon={
-          <span aria-label="庆祝" role="img">
-            ✦
-          </span>
-        }
-        title="自定义图标"
-        subTitle="沿用项目配色，也可以单独调整语义区域。"
-        classNames={{ title: "result-custom-title" }}
-        styles={{ icon: { color: "#8064a2" } }}
-      />
-    </div>
+    <Result
+      status="info"
+      title="工作区已准备就绪"
+      subTitle="替换默认图标，并调整标题和操作区。"
+      icon={<Rocket aria-hidden="true" />}
+      styles={{
+        icon: { color: "var(--mt-result-info)" },
+        title: { fontWeight: 700 },
+      }}
+      extra={<Button>打开工作区</Button>}
+    />
   );
 }

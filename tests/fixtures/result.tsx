@@ -20,8 +20,11 @@ function Fixture() {
         <a href="#details">Details</a>
       </Result>
       <Result
+        data-testid="not-found"
         status="404"
-        title="404"
+        headingLevel={1}
+        title="Page not found"
+        style={{ "--mt-result-title-size": "23px" } as React.CSSProperties}
         subTitle={"LongDescriptionWithoutSpaces".repeat(12)}
         extra={<Button>{"LongActionLabel".repeat(6)}</Button>}
       >

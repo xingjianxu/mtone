@@ -34,6 +34,29 @@ describe("Result", () => {
     expect(container.querySelector(".mt-result-icon")).toBeTruthy();
     expect(container.querySelector('[role="alert"], [aria-live]')).toBeNull();
   });
+  it("provides a real document heading and a decorative HTTP illustration", () => {
+    const { container } = render(
+      <mtone.Result status="404" headingLevel={1} title="Page not found" />,
+    );
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Page not found" }),
+    ).toBeVisible();
+    const illustration = container.querySelector(".mt-result-illustration");
+    expect(illustration).toHaveAttribute("aria-hidden", "true");
+    expect(illustration).toHaveTextContent("404");
+  });
+  it("does not force a heading or an illustration when using a custom HTTP icon", () => {
+    const { container } = render(
+      <mtone.Result
+        status="403"
+        title="Forbidden"
+        icon={<span>Custom</span>}
+      />,
+    );
+    expect(screen.queryByRole("heading")).toBeNull();
+    expect(container.querySelector(".mt-result-illustration")).toBeNull();
+    expect(screen.getByText("Custom")).toBeVisible();
+  });
   it("supports custom or omitted icon and removes absent slots", () => {
     const { container, rerender } = render(
       <mtone.Result icon={<span>Custom</span>} title={0} />,

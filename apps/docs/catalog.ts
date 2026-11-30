@@ -1501,12 +1501,17 @@ export default function Demo() {
       "name": "status",
       "type": "\"success\" | \"error\" | \"info\" | \"warning\" | \"403\" | \"404\" | \"500\"",
       "default": "info",
-      "description": "状态决定默认图标与配色。403/404/500 使用简洁线性图标，不附带插画或自动标题。"
+      "description": "状态决定默认图标与配色。403 / 404 / 500 显示主题化状态图示，不会自动填充业务标题。"
     },
     {
       "name": "title / subTitle",
       "type": "ReactNode",
       "description": "标题和辅助说明；支持富文本与数字 0，未传入不渲染该区域。"
+    },
+    {
+      "name": "headingLevel",
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "description": "可选。把标题渲染为对应级别的原生 h1–h6；不传时保留普通文本容器。"
     },
     {
       "name": "icon",
@@ -1531,7 +1536,7 @@ export default function Demo() {
   ],
   "notes": [
     "Result 为静态反馈布局，不会主动抢占焦点；动态出现的结果可显式添加 role=\"status\" 或 aria-live。",
-    "title 默认渲染为 div，可按页面大纲需要传入 h1 / h2 等标题元素。",
+    "使用 headingLevel 适配页面大纲。通过 --mt-result-icon-size、--mt-result-title-size、--mt-result-subtitle-size、--mt-result-actions-gap 可在作用域内统一调整尺寸和操作区间距。",
   ]
 },
 {

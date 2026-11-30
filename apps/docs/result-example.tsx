@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Button, Result, type ResultStatus } from "../../packages/mtone/src";
+import { Button, Result } from "../../packages/mtone/src";
 export function ResultExample({ compact = false }: { compact?: boolean }) {
   const [retried, setRetried] = React.useState(false);
   if (compact)
@@ -19,24 +19,30 @@ export function ResultExample({ compact = false }: { compact?: boolean }) {
         subTitle="内容已保存，可以继续编辑。"
         extra={<Button>继续编辑</Button>}
       />
-      {(["info", "warning", "403", "404", "500"] as ResultStatus[]).map(
-        (status) => (
-          <Result
-            key={status}
-            status={status}
-            title={status}
-            subTitle={
-              status === "403"
-                ? "当前账号没有访问权限。"
-                : status === "404"
-                  ? "没有找到此页面。"
-                  : status === "500"
-                    ? "服务暂时不可用，请稍后再试。"
-                    : "请根据提示继续处理。"
-            }
-          />
-        ),
-      )}
+      {(["info", "warning", "403", "404", "500"] as const).map((status) => (
+        <Result
+          key={status}
+          status={status}
+          title={
+            {
+              info: "等待审批",
+              warning: "存储空间不足",
+              "403": "无权访问",
+              "404": "未找到页面",
+              "500": "服务不可用",
+            }[status]
+          }
+          subTitle={
+            status === "403"
+              ? "当前账号没有访问权限。"
+              : status === "404"
+                ? "没有找到此页面。"
+                : status === "500"
+                  ? "服务暂时不可用，请稍后再试。"
+                  : "请根据提示继续处理。"
+          }
+        />
+      ))}
       <Result
         status={retried ? "success" : "error"}
         title={retried ? "重试成功" : "提交失败"}

@@ -25,6 +25,8 @@ export interface ResultProps extends Omit<
 > {
   status?: ResultStatus;
   title?: React.ReactNode;
+  /** Render the title as an actual document heading. Omit for a neutral div. */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   subTitle?: React.ReactNode;
   icon?: React.ReactNode;
   extra?: React.ReactNode;
@@ -48,6 +50,7 @@ export const Result = React.forwardRef<HTMLDivElement, ResultProps>(
     const {
       status = "info",
       title,
+      headingLevel,
       subTitle,
       icon,
       extra,
@@ -63,8 +66,19 @@ export const Result = React.forwardRef<HTMLDivElement, ResultProps>(
       typeof classNames === "function" ? classNames(info) : classNames;
     const slotStyles = typeof styles === "function" ? styles(info) : styles;
     const Icon = icons[status] ?? Info;
+    const httpStatus = status === "403" || status === "404" || status === "500";
+    const TitleTag = headingLevel ? (`h${headingLevel}` as const) : "div";
     const resolvedIcon =
-      icon === undefined ? <Icon aria-hidden="true" /> : icon;
+      icon !== undefined ? (
+        icon
+      ) : httpStatus ? (
+        <div className="mt-result-illustration" aria-hidden="true">
+          <span>{status}</span>
+          <Icon />
+        </div>
+      ) : (
+        <Icon aria-hidden="true" />
+      );
     const slot = (key: ResultSemantic, base: string) => ({
       className: cn(base, classes?.[key]),
       style: slotStyles?.[key],
@@ -81,7 +95,7 @@ export const Result = React.forwardRef<HTMLDivElement, ResultProps>(
           <div {...slot("icon", "mt-result-icon")}>{resolvedIcon}</div>
         )}
         {hasContent(title) && (
-          <div {...slot("title", "mt-result-title")}>{title}</div>
+          <TitleTag {...slot("title", "mt-result-title")}>{title}</TitleTag>
         )}
         {hasContent(subTitle) && (
           <div {...slot("subTitle", "mt-result-subtitle")}>{subTitle}</div>
