@@ -11,7 +11,7 @@ export type PropDoc = {
  */
 const taxonomy = {
   "基础组件": [
-    "Button", "ButtonGroup", "Icon", "Typography", "Title", "Text",
+    "Button", "ButtonGroup", "Icon", "Kbd", "Typography", "Title", "Text",
     "Paragraph", "Link", "Blockquote", "HoverMarquee",
   ],
   "布局容器": [
@@ -2602,6 +2602,32 @@ export default function Demo() {
     ],
     notes: [
       "图标不进入 Tab 顺序，在 flex 容器中不被缩小。纯图标操作使用 Button iconOnly，在按钮上设置 aria-label，图标不重复标注。",
+    ],
+  },
+  {
+    name: "Kbd",
+    description: "用键帽显示按键、组合键与连续按键，可与按钮、输入框和提示搭配。",
+    importNames: ["Kbd"],
+    code: `import { Kbd } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return (
+    <p>
+      按 <Kbd>Esc</Kbd> 退出，或按{" "}
+      <Kbd.Group separator="+"><Kbd>Ctrl</Kbd><Kbd>K</Kbd></Kbd.Group>{" "}
+      打开搜索。
+    </p>
+  );
+}`,
+    props: [
+      { name: "Kbd.children", type: "ReactNode", description: "要显示的按键文字或符号；渲染为原生 <kbd>。可传入原生属性、className 与 ref。" },
+      { name: "Kbd.Group.children", type: "ReactNode", description: "一个或多个键帽、文本或嵌套分组；渲染为原生 <span>。可传入 className、dir 和 ref。" },
+      { name: "Kbd.Group.separator", type: "ReactNode", default: "省略", description: "可选分隔符，自动放在每两个直接子项之间。例如用 + 表示同时按，用顿号表示先后按。不指定时也可手写分隔符。" },
+    ],
+    notes: [
+      "Kbd 只显示按键，不绑定快捷键。需要响应键盘时使用 useShortcut；已用 formatShortcut 格式化的文本也可以直接作为 Kbd 的内容。",
+      "默认跟随所在区域的明暗主题与文本方向。如果 RTL 段落中的快捷键应保留从左到右的顺序，给 Kbd.Group 加 dir=\"ltr\"。",
     ],
   },
   {

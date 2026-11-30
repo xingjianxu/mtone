@@ -72,6 +72,7 @@ const aliases = {
     "dropdown",
     "button-group",
   ],
+  kbd: ["component-playgrounds-docs"],
   layout: [
     "admin-layout",
     "sidebar-navigation",

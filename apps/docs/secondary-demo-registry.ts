@@ -23,6 +23,16 @@ import ActionBarTransition from "./secondary-demos/action-bar-transition";
 import ActionBarTransitionSource from "./secondary-demos/action-bar-transition.tsx?raw";
 import ActionBarRetention from "./secondary-demos/action-bar-retention";
 import ActionBarRetentionSource from "./secondary-demos/action-bar-retention.tsx?raw";
+import KbdGroup from "./secondary-demos/kbd-group";
+import KbdGroupSource from "./secondary-demos/kbd-group.tsx?raw";
+import KbdButton from "./secondary-demos/kbd-button";
+import KbdButtonSource from "./secondary-demos/kbd-button.tsx?raw";
+import KbdTooltip from "./secondary-demos/kbd-tooltip";
+import KbdTooltipSource from "./secondary-demos/kbd-tooltip.tsx?raw";
+import KbdInput from "./secondary-demos/kbd-input";
+import KbdInputSource from "./secondary-demos/kbd-input.tsx?raw";
+import KbdRtl from "./secondary-demos/kbd-rtl";
+import KbdRtlSource from "./secondary-demos/kbd-rtl.tsx?raw";
 import SwitchStates from "./secondary-demos/switch-states";
 import SwitchStatesSource from "./secondary-demos/switch-states.tsx?raw";
 import SwitchCustom from "./secondary-demos/switch-custom";
@@ -238,6 +248,13 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     { id: "escape", title: "Escape 关闭", note: "默认不捕获 Escape，可按场景开启。", Demo: ActionBarEscape, source: standaloneSource(ActionBarEscapeSource), compact: true },
     { id: "transition", title: "入场与退场动画", note: "调整动效，并观察不同的入场和退场时长。", Demo: ActionBarTransition, source: standaloneSource(ActionBarTransitionSource), compact: true },
     { id: "keep-mounted", title: "关闭后保留状态", note: "输入一段备注，关闭再打开，草稿仍会保留。", Demo: ActionBarRetention, source: standaloneSource(ActionBarRetentionSource), compact: true },
+  ],
+  Kbd: [
+    { id: "group", title: "组合键与连续按键", Demo: KbdGroup, source: standaloneSource(KbdGroupSource), compact: true },
+    { id: "button", title: "按钮中的按键", Demo: KbdButton, source: standaloneSource(KbdButtonSource), compact: true },
+    { id: "tooltip", title: "提示中的快捷键", Demo: KbdTooltip, source: standaloneSource(KbdTooltipSource), compact: true },
+    { id: "input", title: "输入框中的快捷键", Demo: KbdInput, source: standaloneSource(KbdInputSource), compact: true },
+    { id: "rtl", title: "从右到左的排版", Demo: KbdRtl, source: standaloneSource(KbdRtlSource), compact: true },
   ],
   Switch: [
     { id: "states", title: "文字、图标与状态", note: "保持外部标签不变，轨道可按状态展示内容。", Demo: SwitchStates, source: standaloneSource(SwitchStatesSource), compact: true },

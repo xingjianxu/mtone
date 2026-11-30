@@ -24,6 +24,28 @@ try {
   });
   const base = server.resolvedUrls.local[0];
   const go = (name) => page.goto(new URL(`#/components/${name}`, base).href);
+  await go("Kbd");
+  const kbdDemo = page.locator('[data-playground="Kbd"]');
+  await expect(kbdDemo.locator("kbd.mt-kbd").first()).toHaveText("Ctrl");
+  await expect(kbdDemo.locator(".mt-kbd-separator")).toHaveText("+");
+  await kbdDemo.getByRole("combobox", { name: "方向" }).click();
+  await page.getByRole("option", { name: "方向：rtl", exact: true }).click();
+  await expect(kbdDemo.locator(".mt-kbd-group")).toHaveCSS("direction", "rtl");
+  await kbdDemo.getByRole("button", { name: "组合键", exact: true }).click();
+  await expect(kbdDemo.locator("kbd.mt-kbd")).toHaveText("K");
+  await expect(kbdDemo.locator(".mt-kbd-group")).toHaveCount(0);
+  const kbdInput = page.getByRole("textbox", { name: "搜索文档", exact: true });
+  await page.keyboard.press("Control+k");
+  await expect(kbdInput).toBeFocused();
+  const kbdButton = page.getByRole("button", { name: "确认", exact: true });
+  await kbdButton.click();
+  await expect(page.getByText("已确认", { exact: true })).toBeVisible();
+  const saveButton = page.getByRole("button", { name: "保存", exact: true });
+  await saveButton.hover();
+  await expect(page.getByRole("tooltip").locator("kbd").last()).toHaveText("S");
+  await expect(page.getByRole("tooltip").locator("kbd").last()).toHaveCSS("color",
+    await page.getByRole("tooltip").evaluate((node) => getComputedStyle(node).color));
+
   await go("Tree?section=playground");
   const treeDemo = page.locator('main [data-playground="Tree"]');
   const tree = treeDemo.getByRole("tree", { name: "树形配置预览" });
@@ -61,6 +83,7 @@ try {
 
   for (const name of [
     "Tree",
+    "Kbd",
     "Button",
     "Select",
     "PageLayout",

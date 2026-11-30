@@ -7,7 +7,7 @@ import { componentDocHref, DocsApp, parseRoute, searchDocs } from "../apps/docs/
 // Independent expected taxonomy. Within each group names are in reading order.
 const expected: Record<string, string[]> = {
   "基础组件": [
-    "Button", "ButtonGroup", "Icon", "Typography", "Title", "Text",
+    "Button", "ButtonGroup", "Icon", "Kbd", "Typography", "Title", "Text",
     "Paragraph", "Link", "Blockquote", "HoverMarquee",
   ],
   "布局容器": [

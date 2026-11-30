@@ -1,6 +1,7 @@
 "use client";
 export * from "./basic";
 export * from "./icon";
+export * from "./kbd";
 export * from "./badge";
 export { Watermark } from "./watermark";
 export type { WatermarkContent, WatermarkFont, WatermarkProps, WatermarkText } from "./watermark";

@@ -257,6 +257,33 @@ const providerSample = (
   <M.DatePicker label="选择日期" defaultValue="2026-11-18" clearable />
 );
 export const basicPlaygrounds = {
+  Kbd: p(
+    "Kbd",
+    {
+      grouped: f("组合键", true),
+      keyLabel: t("按键文字", "K"),
+      prefix: c("修饰键", "Ctrl", ["Ctrl", "Alt", "Shift", "⌘", "⇧", "⌥", "⌃"]),
+      separator: c("分隔符", "+", ["+", "·", "无"]),
+      direction: c("方向", "ltr", ["ltr", "rtl"]),
+    },
+    ({ grouped, keyLabel, prefix, separator, direction }) => grouped ? (
+      <M.Kbd.Group dir={direction} separator={separator === "无" ? undefined : separator}>
+        <M.Kbd>{prefix}</M.Kbd><M.Kbd>{keyLabel}</M.Kbd>
+      </M.Kbd.Group>
+    ) : <M.Kbd dir={direction}>{keyLabel}</M.Kbd>,
+    {
+      code: ({ grouped, keyLabel, prefix, separator, direction }) => {
+        if (!grouped) return demoCode(["Kbd"], `return <Kbd${jsxAttrs({ dir: direction })}>{${JSON.stringify(keyLabel)}}</Kbd>;`);
+        const attrs = jsxAttrs({ dir: direction, separator: separator === "无" ? undefined : separator });
+        return demoCode(["Kbd"], `return (
+  <Kbd.Group${attrs}>
+    <Kbd>{${JSON.stringify(prefix)}}</Kbd>
+    <Kbd>{${JSON.stringify(keyLabel)}}</Kbd>
+  </Kbd.Group>
+);`);
+      },
+    },
+  ),
   Icon: p(
     "Icon",
     {
