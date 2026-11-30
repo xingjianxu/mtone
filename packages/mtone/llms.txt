@@ -2749,7 +2749,7 @@ export default function Demo() {
 - [Tag](https://xingjianxu.github.io/mtone/#/components/Tag): 内容标签与筛选条件，支持多种外观、状态色、自定义颜色、图标、链接、关闭及可切换标签。
 - Import: Tag from @bixlab/mtone
 - variant: "filled" | "solid" | "outlined" (default: filled). 浅色填充、实心和描边。
-- size: "sm" | "md" | "lg" (default: md). 紧凑尺寸的最小高度 18 / 20 / 24px；表单控件尺寸默认 28 / 32 / 36px。
+- size: "sm" | "md" | "lg" (default: md). 紧凑尺寸的最小高度默认 18 / 20 / 24px，可分别覆盖主题的 --mt-inline-height-sm、--mt-inline-height-md、--mt-inline-height-lg；表单控件尺寸默认 28 / 32 / 36px。
 - sizeScale: "compact" | "control" (default: compact). compact 保持紧凑；control 复用主题控件高度，可与同尺寸的 Button、Select 对齐。不改变外观或交互。
 - tone / color: TagTone / string (default: neutral). 共享色盘或 success / processing / error / warning / info。任何 CSS color 都可覆盖 tone。
 - icon / children: ReactNode. 装饰图标及标签内容。

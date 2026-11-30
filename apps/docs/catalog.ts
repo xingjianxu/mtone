@@ -5301,7 +5301,7 @@ export default function Demo() {
     code: 'import { Tag } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Tag tone="success" variant="outlined" closable>已完成</Tag>;\n}',
     props: [
       { name: "variant", type: '"filled" | "solid" | "outlined"', default: "filled", description: "浅色填充、实心和描边。"},
-      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "紧凑尺寸的最小高度 18 / 20 / 24px；表单控件尺寸默认 28 / 32 / 36px。"},
+      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "紧凑尺寸的最小高度默认 18 / 20 / 24px，可分别覆盖主题的 --mt-inline-height-sm、--mt-inline-height-md、--mt-inline-height-lg；表单控件尺寸默认 28 / 32 / 36px。"},
       { name: "sizeScale", type: '"compact" | "control"', default: "compact", description: "compact 保持紧凑；control 复用主题控件高度，可与同尺寸的 Button、Select 对齐。不改变外观或交互。"},
       { name: "tone / color", type: "TagTone / string", default: "neutral", description: "共享色盘或 success / processing / error / warning / info。任何 CSS color 都可覆盖 tone。"},
       { name: "icon / children", type: "ReactNode", description: "装饰图标及标签内容。"},

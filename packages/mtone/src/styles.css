@@ -382,26 +382,34 @@
   color: var(--mt-muted, #787774);
 }
 .mt-tag {
+  --_mt-tag-inline-height: var(--mt-inline-height-md, 20px);
+  --_mt-tag-inline-line-height: 18px;
+  --_mt-tag-padding-block: 1px;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: var(--mt-space-4, 4px);
-  min-height: 20px;
-  line-height: 18px;
-  padding: 1px var(--mt-space-6, 6px);
+  min-height: var(--_mt-tag-inline-height);
+  /* Keep the original text metrics when growing, while allowing compact overrides to shrink. */
+  line-height: clamp(
+    1em,
+    calc(var(--_mt-tag-inline-height) - 2 * var(--_mt-tag-padding-block)),
+    var(--_mt-tag-inline-line-height)
+  );
+  padding: var(--_mt-tag-padding-block) var(--mt-space-6, 6px);
   border-radius: 3px;
   background: var(--mt-neutral-raised, #efefed);
   font-size: 12px;
   white-space: nowrap;
 }
 .mt-tag[data-size="sm"] {
-  min-height: 18px;
-  line-height: 16px;
+  --_mt-tag-inline-height: var(--mt-inline-height-sm, 18px);
+  --_mt-tag-inline-line-height: 16px;
   padding-inline: var(--mt-space-4, 4px);
 }
 .mt-tag[data-size="lg"] {
-  min-height: 24px;
-  line-height: 22px;
+  --_mt-tag-inline-height: var(--mt-inline-height-lg, 24px);
+  --_mt-tag-inline-line-height: 22px;
   padding-inline: var(--mt-space-8, 8px);
 }
 .mt-tag[data-size-scale="control"] {

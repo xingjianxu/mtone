@@ -32,6 +32,12 @@ const sharedSelections = `
   <nav class="mt-toc mt-toc-subtle"><a href="#subtle" class="mt-toc-link" aria-current="location" data-persistent="toc-subtle">Subtle heading</a></nav>
 `;
 
+const sizeSamples = ["sm", "md", "lg"].map((size) => `
+  <span data-geometry="tag" class="mt-tag" data-size="${size}" data-size-scale="compact">Tag</span>
+  <button data-geometry="checkable" class="mt-tag mt-tag-checkable" data-size="${size}" data-size-scale="compact">Checkable</button>
+  <span data-geometry="control" class="mt-tag" data-size="${size}" data-size-scale="control">Control Tag</span>
+`).join("");
+
 const browserName = process.env.BROWSER ?? "chromium";
 const browser = await { chromium, firefox, webkit }[browserName].launch({
   headless: true,
@@ -68,6 +74,11 @@ try {
     <div class="mt-scope" id="selection-light" data-mt-theme="light">${sharedSelections}</div>
     <div class="mt-scope" id="selection-dark" data-mt-theme="dark">${sharedSelections}</div>
     <div class="mt-popup" id="global">Browser-level overlay</div>
+    <div class="mt-scope" id="inline-geometry">${sizeSamples}</div>
+    <div class="mt-scope" id="custom-inline-geometry"
+      style="--mt-inline-height-sm: 16px; --mt-inline-height-md: 23px; --mt-inline-height-lg: 27px">
+      ${sizeSamples}
+    </div>
     <div class="mt-scope" id="custom-geometry"
       style="--mt-height: 34px; --mt-control-height-sm: 26px; --mt-control-height-lg: 40px; --mt-space-8: 11px; --mt-option-row-gap: 5px">
       <button class="mt-btn mt-size-sm">Compact button</button>
@@ -116,6 +127,21 @@ try {
   await page.addStyleTag({ content: css });
   await expect(page.locator('[data-media="default"] video')).toHaveCSS("background-color", "rgb(21, 21, 21)");
   await expect(page.locator('[data-media="override"] video')).toHaveCSS("background-color", "rgb(40, 64, 90)");
+  const inlineGeometry = [["#inline-geometry", [18, 20, 24]], ["#custom-inline-geometry", [16, 23, 27]]];
+  const controlHeights = [28, 32, 36];
+  for (const [scope, compactHeights] of inlineGeometry) {
+    for (const [index, size] of ["sm", "md", "lg"].entries()) {
+      for (const [kind, height] of [
+        ["tag", compactHeights[index]],
+        ["checkable", compactHeights[index]],
+        ["control", controlHeights[index]],
+      ]) {
+        const tag = page.locator(`${scope} [data-geometry="${kind}"][data-size="${size}"]`);
+        await expect(tag).toHaveCSS("min-height", `${height}px`);
+        await expect(tag).toHaveCSS("height", `${height}px`);
+      }
+    }
+  }
   const geometry = page.locator("#custom-geometry");
   await expect(geometry.locator(".mt-btn")).toHaveCSS("height", "26px");
   await expect(geometry.locator(".mt-tab")).toHaveCSS("height", "34px");

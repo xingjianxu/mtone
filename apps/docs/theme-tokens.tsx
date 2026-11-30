@@ -164,6 +164,9 @@ const geometry = [
     "20px",
     "单行 Button、Input、Tabs、Select 等控件的文字行高。",
   ],
+  ["--mt-inline-height-sm", "18px", "紧凑 Tag、Tag.Checkable 的小尺寸最小高度。"],
+  ["--mt-inline-height-md", "20px", "紧凑 Tag、Tag.Checkable 的标准尺寸最小高度。"],
+  ["--mt-inline-height-lg", "24px", "紧凑 Tag、Tag.Checkable 的大尺寸最小高度。"],
   ["--mt-radius", "4px", "基础控件圆角，不影响卡片和浮层的独立圆角。"],
   ["--mt-option-height", "28px", "下拉菜单和 Select 中选项行的最小高度。"],
   [
@@ -250,6 +253,17 @@ export function ThemeTokens() {
             </tbody>
           </table>
         </div>
+        <p>
+          行内高度与表单控件高度可独立配置。仅想调高紧凑标签时，在主题预设的 <code>tokens</code> 或{" "}
+          <code>MtoneProvider</code> 的 <code>tokens</code> 中覆盖对应的行内高度变量，
+          不会改变 <code>sizeScale="control"</code> 的标签或其他表单控件。
+        </p>
+        <CodeBlock
+          code={`<MtoneProvider tokens={{ "--mt-inline-height-md": "22px" }}>
+  <Tag>紧凑标签</Tag>
+  <Tag sizeScale="control">仍与表单控件等高</Tag>
+</MtoneProvider>`}
+        />
         <p>
           仅需调整选项行间距时，优先覆盖 <code>--mt-option-row-gap</code>，无需改动全局间距档位。
         </p>

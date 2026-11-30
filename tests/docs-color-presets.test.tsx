@@ -72,6 +72,10 @@ test("theme guide consolidates role colors and documents shared geometry separat
   for (const token of ["--mt-height", "--mt-control-height-sm", "--mt-radius", "--mt-space-8", "--mt-option-row-gap"]) {
     expect(geometry.getByText(token)).toBeVisible();
   }
+  for (const [size, height] of [["sm", "18px"], ["md", "20px"], ["lg", "24px"]]) {
+    const row = geometry.getByRole("row", { name: new RegExp(`--mt-inline-height-${size}`) });
+    expect(within(row).getByText(height)).toBeVisible();
+  }
 });
 
 test("switches only the demo's named design and mode", () => {
