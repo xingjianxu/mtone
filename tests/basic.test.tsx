@@ -68,10 +68,11 @@ it('renders blue buttons and preserves disabled/loading behavior', () => {
 });
 
 
-it("exports Tag without a Badge compatibility alias", async () => {
+it("exports Tag and a distinct notification Badge", async () => {
   const api = await import("../packages/mtone/src");
   expect(api).toHaveProperty("Tag");
-  expect(api).not.toHaveProperty("Badge");
+  expect(api.Badge).not.toBe(api.Tag);
+  expect(api.Badge).toHaveProperty("Ribbon");
 });
 it.each(["neutral", "blue", "green", "orange", "red", "purple"] as const)("preserves Tag %s tone and native attributes", (tone) => {
   render(<Tag tone={tone} title="label" className="custom" data-testid="tag">Work</Tag>);

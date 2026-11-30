@@ -1,6 +1,7 @@
 "use client";
 export * from "./basic";
 export * from "./icon";
+export * from "./badge";
 export type { MtoneAccent } from "./accent-colors";
 export * from "./navigation";
 export * from "./interactive";

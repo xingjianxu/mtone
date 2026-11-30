@@ -31,7 +31,7 @@ const expected: Record<string, string[]> = {
     "List", "ListItem", "DataList", "DocumentList", "DocumentCard",
     "Table", "DataTable", "Tree",
     "Timeline", "Calendar",
-    "Image", "ImageGroup", "ImagePreview", "Avatar", "AvatarGroup", "Tag",
+    "Image", "ImageGroup", "ImagePreview", "Avatar", "AvatarGroup", "Badge", "Tag",
   ],
   "弹层与菜单": [
     "Tooltip", "HoverCard", "Popover", "Popconfirm",
@@ -153,10 +153,8 @@ describe("documentation taxonomy", () => {
     expect(inlineDocSections[owner]?.find((section) => section.id === id)?.source)
       .toContain(snippet);
   });
-  it("documents Tag without a Badge route or search entry", () => {
-    expect(parseRoute("#/components/Badge?section=removable")).toEqual({ kind: "not-found" });
-    expect(searchDocs("Badge").map((doc) => doc.name)).not.toContain("Badge");
-    expect(inlineDocSections.Badge).toBeUndefined();
+  it("documents Tag and the new notification Badge as distinct routes", () => {
+    expect(searchDocs("Badge").map((doc) => doc.name)).toContain("Badge");
     expect(inlineDocSections.Tag?.find((section) => section.id === "filter")?.source)
       .toContain("<M.Tag");
     window.location.hash = "#/components/Tag?section=filter";

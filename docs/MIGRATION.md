@@ -288,10 +288,10 @@ targeting those releases; the current source uses `Tag` again.
 - Replace `Dropzone` with `Upload` without changing props. Click-to-select and drag-and-drop use the same upload area.
 - Replace `Segmented` with `RadioGroup variant="segmented"`. Keep the existing options and value props; the segmented style defaults to horizontal.
 
-## Unreleased: Badge renamed to Tag
+## Migrating legacy Badge to Tag
 
-- Replace the `Badge` import and JSX with `Tag`. The `tone`, `onRemove`, children, and native span attributes are unchanged.
-- Replace custom selectors for `.mt-badge` with `.mt-tag`. Use the new Tag documentation page; the old page is not redirected.
+- Replace the import and JSX for the legacy text label with `Tag`. Replace `onRemove` with `closable` and `onClose`; use the event's `preventDefault()` if the application owns dismissal. The newly introduced `Badge` is for notification indicators and ribbons, not a compatibility alias.
+- Replace custom selectors for `.mt-badge` with `.mt-tag`. Use the Tag documentation page for the legacy label. The Badge documentation now describes the notification component.
 
 ## Unreleased: filter controls are composed with Tag
 

@@ -116,6 +116,27 @@ try {
       await expect(preview.locator('[contenteditable="true"]')).toHaveCount(0);
     }
   }
+  await go("Badge?section=dynamic");
+  const badgeDynamic = page.locator(".component-doc-section").filter({ has: page.locator("#dynamic") });
+  const badgeCount = badgeDynamic.locator('[data-kind="count"]');
+  await expect(badgeCount).toHaveText("98");
+  await badgeDynamic.getByRole("button", { name: "多一条" }).click();
+  await badgeDynamic.getByRole("button", { name: "多一条" }).click();
+  await expect(badgeCount).toHaveText("99+");
+  await expect(badgeCount).toHaveAttribute("aria-label", "100 条未读消息");
+  await badgeDynamic.getByRole("button", { name: "全部已读" }).click();
+  await expect(badgeCount).toHaveCount(0);
+  await expect(badgeDynamic.getByRole("link", { name: "消息中心" })).toBeVisible();
+  await go("Badge?section=ribbon");
+  const ribbon = page.locator(".mt-badge-ribbon[data-placement=start]").first();
+  await expect(ribbon.locator(".mt-badge-ribbon-indicator")).toHaveCSS("position", "absolute");
+  await ribbon.evaluate((node) => node.setAttribute("dir", "rtl"));
+  const position = await ribbon.evaluate((node) => {
+    const label = node.querySelector(".mt-badge-ribbon-indicator");
+    return label.getBoundingClientRect().right - node.getBoundingClientRect().right;
+  });
+  assert(position >= 5 && position <= 7, "RTL start ribbon should overlap the right edge");
+
   await go("AdminLayout?section=sidebar-resize");
   const resizeDemo = page.locator(".component-doc-section").filter({ has: page.locator("#sidebar-resize") }).locator(".mt-layout").first();
   await expect(resizeDemo).toBeVisible();
