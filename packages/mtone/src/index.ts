@@ -81,3 +81,6 @@ export { ShortcutsProvider, ShortcutScope, useShortcut, formatShortcut } from ".
 export type { ShortcutsProviderProps, ShortcutScopeProps, ShortcutOptions } from "./shortcuts";
 
 export * from "./hover-marquee";
+
+export { ActionBar } from "./action-bar";
+export type { ActionBarProps, ActionBarPlacement, ActionBarOffset, ActionBarPart, ActionBarMotion, ActionBarTransition } from "./action-bar";

@@ -22,6 +22,7 @@ const testName = (path) =>
 const unique = (items) => [...new Set(items)].sort();
 
 const aliases = {
+  "action-bar": ["component-playgrounds-docs"],
   "admin-layout": [
     "navigation",
     "nav-submenu",
@@ -60,7 +61,7 @@ const aliases = {
     "hover-card", "image", "avatar-popconfirm", "date-picker", "tree-select",
     "cascader", "auto-complete",
   ],
-  "motion-presence": ["component-motion", "mentions", "loading-overlay"],
+  "motion-presence": ["action-bar", "component-motion", "mentions", "loading-overlay"],
   interactive: [
     "menu",
     "menubar",

@@ -41,7 +41,7 @@ const taxonomy = {
     "Tooltip", "HoverCard", "Popover", "Popconfirm",
     "Menu", "ContextMenu", "Menubar",
     "Dialog", "ConfirmDialog", "Drawer", "SettingsDialog",
-    "FloatingWindow", "Spotlight",
+    "FloatingWindow", "ActionBar", "Spotlight",
   ],
   "状态反馈": [
     "Alert", "GlobalNotice", "ToastProvider",
@@ -5742,6 +5742,29 @@ export default function Demo() {
     notes: [
       "正文独立滚动，顶栏与页脚保持可见；页脚的提交按钮可通过原生 form 属性提交正文表单。",
       "新 API 不提供已弃用的 width、height、maskClosable 等别名；统一使用 size 和 mask 配置。容器用元素或 ref，不用全局 CSS 选择器。",
+    ],
+  },
+  {
+    name: "ActionBar",
+    description: "在选中文档、列表或表格项时，显示固定在视口边缘的非模态批量操作浮栏。",
+    importNames: ["ActionBar"],
+    code: 'import { ActionBar, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() { return <ActionBar open aria-label="文档批量操作"><span>已选 2 项</span><ActionBar.Divider /><Button>归档</Button></ActionBar>; }',
+    props: [
+      { name: "open / onClose", type: "boolean / () => void", description: "受控可见性；关闭按钮和可选的 Escape 仅请求关闭，应用自己更新 open 或清空选中项。" },
+      { name: "children / aria-label", type: "ReactNode / string", default: "aria-label 随 locale", description: "任意内容；根节点默认为 group，可用 aria-label 或 aria-labelledby 描述操作对象。" },
+      { name: "placement / offset", type: "left | center | right / number | string | ActionBarOffset", default: "center / 16px", description: "默认停靠底部。简写设置底部间距；对象可指定上、下、左、右偏移（数字单位 px），top、left 优先于相对边。" },
+      { name: "closeOnEscape", type: "boolean", default: "false", description: "启用未被其它控件处理的 Escape 关闭，在多个开启此项的操作栏中优先关闭层级最高的一个。" },
+      { name: "withBorder / radius / shadow", type: "boolean / CSSProperties['borderRadius'] / CSSProperties['boxShadow']", default: "true / 主题 / 主题", description: "独立定制浮栏边框、圆角、投影，支持 CSS 值。" },
+      { name: "transition", type: "ActionBarMotion | ActionBarTransition", default: "pop / 200ms", description: "支持 pop、slide、fade、none，可分别设置入退场时长、缓动、变换中心及隐藏态透明度与变换。" },
+      { name: "keepMounted / keepMountedMode", type: "boolean / activity | display-none", default: "false / activity", description: "默认退场后卸载。启用后保留子项状态；activity 暂停隐藏子项 Effect，display-none 则保持 Effect。" },
+      { name: "withinPortal / container / zIndex", type: "boolean / HTMLElement | ShadowRoot | RefObject / number", default: "true / 文档 body / 1050", description: "可指定门户容器或禁用门户原处渲染；保持主题作用域，可调整层级。" },
+      { name: "classNames / styles", type: "Partial<Record<ActionBarPart, string / CSSProperties>>", description: "可分别覆盖 root、divider、closeButton 部位；也支持根节点 className、style 与 ref。" },
+      { name: "ActionBar.Divider / ActionBar.CloseButton", type: "DividerProps / ButtonProps", description: "分别复用竖向 Divider 与图标 Button；关闭按钮的 onClick 可通过 preventDefault 取消默认的关闭请求。" },
+    ],
+    notes: [
+      "操作栏不包含选择状态，也不阻止操作页面其他区域。头部的常驻搜索或筛选控件请使用 Toolbar。",
+      "只用图标作为操作时，应为按钮提供 aria-label；可搭配 Tooltip 给出可见说明。",
+      "退场时操作栏立即停止响应指针与键盘，然后按配置卸载或隐藏。页面其他位置仍可操作。",
     ],
   },
   {

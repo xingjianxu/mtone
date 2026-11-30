@@ -37,7 +37,7 @@ const expected: Record<string, string[]> = {
     "Tooltip", "HoverCard", "Popover", "Popconfirm",
     "Menu", "ContextMenu", "Menubar",
     "Dialog", "ConfirmDialog", "Drawer", "SettingsDialog",
-    "FloatingWindow", "Spotlight",
+    "FloatingWindow", "ActionBar", "Spotlight",
   ],
   "状态反馈": [
     "Alert", "GlobalNotice", "ToastProvider",

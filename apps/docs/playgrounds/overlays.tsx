@@ -1,3 +1,5 @@
+import ActionBarUsage from "../secondary-demos/action-bar-usage";
+import ActionBarUsageRaw from "../secondary-demos/action-bar-usage.tsx?raw";
 import { useState, type ReactNode } from "react";
 import { AlertCircle, Bell, FileText, Info, MoreHorizontal } from "lucide-react";
 import * as M from "../../../packages/mtone/src";
@@ -337,6 +339,38 @@ export const popoverMenuPlayground = p(
 );
 
 export const overlayPlaygrounds = {
+  ActionBar: p(
+    "ActionBar",
+    {
+      placement: c("停靠", "center", [
+        ["left", "左"], ["center", "居中"], ["right", "右"],
+      ]),
+      transition: c("动画", "pop", [
+        ["pop", "缩放"], ["slide", "滑入"], ["fade", "淡入"], ["none", "无"],
+      ]),
+      offset: n("底部间距", 16, 0, 120, true, 4),
+      icons: f("图标操作"),
+      closeOnEscape: f("Esc 关闭"),
+      withBorder: f("外框", true, true),
+      keepMounted: f("保留状态", false, true),
+      withinPortal: f("门户挂载", true, true),
+    },
+    (props) => <ActionBarUsage {...props} />,
+    {
+      code: (props) => {
+        const source = ActionBarUsageRaw
+          .replaceAll("../../../packages/mtone/src", "@bixlab/mtone")
+          .replace("export default function Demo(", "function SelectionExample(");
+        const settings = jsxAttrs({
+          ...props,
+          withBorder: props.withBorder ? undefined : "{false}",
+          withinPortal: props.withinPortal ? undefined : "{false}",
+        });
+        return `import "@bixlab/mtone/styles.css";\n${source}\nexport default function Demo() {\n  return <SelectionExample${settings} />;\n}`;
+      },
+    },
+  ),
+
   Dialog: p(
     "Dialog",
     {

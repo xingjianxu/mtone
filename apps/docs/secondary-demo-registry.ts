@@ -12,6 +12,17 @@ import SpinStyles from "./secondary-demos/spin-styles";
 import SpinStylesSource from "./secondary-demos/spin-styles.tsx?raw";
 import SpinFullscreen from "./secondary-demos/spin-fullscreen";
 import SpinFullscreenSource from "./secondary-demos/spin-fullscreen.tsx?raw";
+import { createElement } from "react";
+import ActionBarUsage, { type ActionBarUsageProps } from "./secondary-demos/action-bar-usage";
+import ActionBarUsageSource from "./secondary-demos/action-bar-usage.tsx?raw";
+import ActionBarPlacement from "./secondary-demos/action-bar-placement";
+import ActionBarPlacementSource from "./secondary-demos/action-bar-placement.tsx?raw";
+import ActionBarEscape from "./secondary-demos/action-bar-escape";
+import ActionBarEscapeSource from "./secondary-demos/action-bar-escape.tsx?raw";
+import ActionBarTransition from "./secondary-demos/action-bar-transition";
+import ActionBarTransitionSource from "./secondary-demos/action-bar-transition.tsx?raw";
+import ActionBarRetention from "./secondary-demos/action-bar-retention";
+import ActionBarRetentionSource from "./secondary-demos/action-bar-retention.tsx?raw";
 import SwitchStates from "./secondary-demos/switch-states";
 import SwitchStatesSource from "./secondary-demos/switch-states.tsx?raw";
 import SwitchCustom from "./secondary-demos/switch-custom";
@@ -221,6 +232,13 @@ const pageLayoutSidebarSource = standaloneSource(
 );
 
 export const secondaryDocSections: Record<string, readonly DocSection[]> = {
+  ActionBar: [
+    { id: "icon-actions", title: "图标操作", note: "勾选文档后显示带提示的图标按钮。", Demo: () => createElement<ActionBarUsageProps>(ActionBarUsage, { icons: true }), source: standaloneSource(ActionBarUsageSource.replace("export default function Demo(", "function SelectionExample(") + '\nexport default function Demo() { return <SelectionExample icons />; }\n') },
+    { id: "placement", title: "停靠位置", note: "默认底部居中，也可以直接停靠在左下或右下。", Demo: ActionBarPlacement, source: standaloneSource(ActionBarPlacementSource), compact: true },
+    { id: "escape", title: "Escape 关闭", note: "默认不捕获 Escape，可按场景开启。", Demo: ActionBarEscape, source: standaloneSource(ActionBarEscapeSource), compact: true },
+    { id: "transition", title: "入场与退场动画", note: "调整动效，并观察不同的入场和退场时长。", Demo: ActionBarTransition, source: standaloneSource(ActionBarTransitionSource), compact: true },
+    { id: "keep-mounted", title: "关闭后保留状态", note: "输入一段备注，关闭再打开，草稿仍会保留。", Demo: ActionBarRetention, source: standaloneSource(ActionBarRetentionSource), compact: true },
+  ],
   Switch: [
     { id: "states", title: "文字、图标与状态", note: "保持外部标签不变，轨道可按状态展示内容。", Demo: SwitchStates, source: standaloneSource(SwitchStatesSource), compact: true },
     { id: "sizes-and-slots", title: "尺寸、聚焦与自定义样式", note: "对比三个尺寸，并为滑块提供按状态计算的样式。", Demo: SwitchCustom, source: standaloneSource(SwitchCustomSource), compact: true },
