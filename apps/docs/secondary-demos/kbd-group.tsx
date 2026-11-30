@@ -3,19 +3,27 @@ import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   return (
-    <p>
-      依次按下{" "}
-      <Kbd.Group separator="，">
+    <p
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--mt-space-4, 4px)",
+      }}
+    >
+      <span>依次按下</span>{" "}
+      <span style={{ display: "inline-flex", alignItems: "center" }}>
         <Kbd.Group separator="+">
           <Kbd>Ctrl</Kbd>
           <Kbd>K</Kbd>
         </Kbd.Group>
-        <Kbd.Group separator="+">
-          <Kbd>Ctrl</Kbd>
-          <Kbd>S</Kbd>
-        </Kbd.Group>
+        <span>，</span>
+      </span>{" "}
+      <Kbd.Group separator="+">
+        <Kbd>Ctrl</Kbd>
+        <Kbd>S</Kbd>
       </Kbd.Group>{" "}
-      打开快捷键设置。
+      <span>打开快捷键设置。</span>
     </p>
   );
 }

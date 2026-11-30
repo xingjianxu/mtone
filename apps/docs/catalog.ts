@@ -2626,6 +2626,7 @@ export default function Demo() {
       { name: "Kbd.Group.separator", type: "ReactNode", default: "省略", description: "可选分隔符，自动放在每两个直接子项之间。例如用 + 表示同时按，用顿号表示先后按。不指定时也可手写分隔符。" },
     ],
     notes: [
+      "组合键与说明文字需要垂直居中时，可在示例行使用 flex、align-items: center 和 flex-wrap: wrap，让完整的按键组合在窄屏换行。",
       "Kbd 只显示按键，不绑定快捷键。需要响应键盘时使用 useShortcut；已用 formatShortcut 格式化的文本也可以直接作为 Kbd 的内容。",
       "默认跟随所在区域的明暗主题与文本方向。如果 RTL 段落中的快捷键应保留从左到右的顺序，给 Kbd.Group 加 dir=\"ltr\"。",
     ],

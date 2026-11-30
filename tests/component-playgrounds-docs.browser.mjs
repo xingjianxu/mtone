@@ -25,6 +25,41 @@ try {
   const base = server.resolvedUrls.local[0];
   const go = (name) => page.goto(new URL(`#/components/${name}`, base).href);
   await go("Kbd");
+  const instruction = page.locator("main p").filter({
+    hasText: "依次按下",
+  }).filter({ has: page.locator("kbd.mt-kbd") });
+  await expect(instruction).toBeVisible();
+  const measureInstruction = () => instruction.evaluate((node) => {
+    const center = (rect) => rect.top + rect.height / 2;
+    const groups = Array.from(node.querySelectorAll(".mt-kbd-group")).filter(
+      (group) => !group.querySelector(".mt-kbd-group"),
+    );
+    return {
+      rowCenters: groups.map((group) => center(group.getBoundingClientRect())),
+      keyOffsets: groups.flatMap((group) => Array.from(group.querySelectorAll("kbd"), (key) =>
+        center(key.getBoundingClientRect()) - center(group.getBoundingClientRect()),
+      )),
+      center: center(node.getBoundingClientRect()),
+      overflows: node.scrollWidth > node.clientWidth + 1,
+    };
+  });
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  const wideInstruction = await measureInstruction();
+  assert.equal(wideInstruction.rowCenters.length, 2);
+  assert(
+    wideInstruction.rowCenters.every((y) => Math.abs(y - wideInstruction.center) <= 0.5),
+    `Kbd chords must be centered in the prose line: ${JSON.stringify(wideInstruction)}`,
+  );
+  await page.setViewportSize({ width: 390, height: 800 });
+  await instruction.evaluate((node) => { node.style.maxInlineSize = "128px"; });
+  const narrowInstruction = await measureInstruction();
+  assert(narrowInstruction.rowCenters[1] > narrowInstruction.rowCenters[0],
+    "Kbd chords should be able to wrap independently");
+  assert(!narrowInstruction.overflows, "Kbd instructions must not overflow");
+  assert(narrowInstruction.keyOffsets.every((offset) => Math.abs(offset) <= 0.5),
+    "Keys inside each chord must stay centered on one line");
+  await instruction.evaluate((node) => { node.style.removeProperty("max-inline-size"); });
+  await page.setViewportSize({ width: 1360, height: 860 });
   const kbdDemo = page.locator('[data-playground="Kbd"]');
   await expect(kbdDemo.locator("kbd.mt-kbd").first()).toHaveText("Ctrl");
   await expect(kbdDemo.locator(".mt-kbd-separator")).toHaveText("+");
