@@ -8,6 +8,8 @@
   --mt-timeline-column-gap: var(--mt-space-10, 10px);
   --_mt-marker-half: calc(var(--mt-timeline-marker-size) / 2);
   --_mt-rail-half: calc(var(--mt-timeline-rail-width) / 2);
+  --_mt-rail-icon-clearance: calc(var(--_mt-marker-half) + 3px);
+  --_mt-rail-dot-clearance: calc(var(--mt-timeline-dot-size) / 2 + 3px);
   container: mt-timeline / inline-size;
   margin: 0;
   padding: 0;
@@ -18,12 +20,23 @@
   min-width: 0;
 }
 .mt-timeline-item {
+  --_mt-rail-start: var(--_mt-rail-icon-clearance);
+  --_mt-rail-end: var(--_mt-rail-icon-clearance);
   position: relative;
   display: grid;
   grid-template-columns: var(--mt-timeline-marker-size) minmax(0, 1fr);
   column-gap: var(--mt-timeline-column-gap);
   min-width: 0;
   padding-block-end: var(--mt-timeline-item-gap);
+}
+/* Stop outside each marker, including transparent custom SVG icons. */
+.mt-timeline-item:has(> .mt-timeline-icon > .mt-timeline-dot) {
+  --_mt-rail-start: var(--_mt-rail-dot-clearance);
+}
+.mt-timeline-item:has(
+  + .mt-timeline-item > .mt-timeline-icon > .mt-timeline-dot
+) {
+  --_mt-rail-end: var(--_mt-rail-dot-clearance);
 }
 .mt-timeline-item:last-child {
   padding-block-end: 0;
@@ -56,16 +69,17 @@
 }
 .mt-timeline-tail {
   position: absolute;
-  inset-block-start: var(--_mt-marker-half);
+  inset-block-start: calc(var(--_mt-marker-half) + var(--_mt-rail-start));
   inset-inline-start: calc(var(--_mt-marker-half) - var(--_mt-rail-half));
-  height: 100%;
+  height: max(0px, calc(100% - var(--_mt-rail-start) - var(--_mt-rail-end)));
   width: 0;
   border-inline-start: var(--mt-timeline-rail-width) solid
     var(--mt-timeline-rail-color);
   pointer-events: none;
 }
-.mt-timeline-tail[data-rail="dashed"] {
-  border-style: dashed;
+.mt-timeline[data-orientation="vertical"]
+  .mt-timeline-tail[data-rail="dashed"] {
+  border-inline-start-style: dashed;
 }
 .mt-timeline-time,
 .mt-timeline-details {
@@ -122,9 +136,9 @@
 @container mt-timeline (width > 480px) {
   .mt-timeline[data-orientation="vertical"]:is([data-timed], [data-balanced])
     .mt-timeline-item {
-    grid-template-columns: minmax(0, var(--_mt-time-track)) var(
-        --mt-timeline-marker-size
-      ) minmax(0, 1fr);
+    grid-template-columns:
+      minmax(0, var(--_mt-time-track)) var(--mt-timeline-marker-size)
+      minmax(0, 1fr);
     grid-template-areas: "time marker details";
   }
   .mt-timeline[data-orientation="vertical"][data-balanced]
@@ -219,8 +233,14 @@
   position: relative;
   align-self: center;
   inset-block-start: auto;
-  inset-inline-start: var(--_mt-marker-half);
-  width: calc(100% + var(--mt-space-16, 16px));
+  inset-inline-start: calc(var(--_mt-marker-half) + var(--_mt-rail-start));
+  width: max(
+    0px,
+    calc(
+      100% + var(--mt-space-16, 16px) - var(--_mt-rail-start) -
+        var(--_mt-rail-end)
+    )
+  );
   height: 0;
   border-inline-start: 0;
   border-block-start: var(--mt-timeline-rail-width) solid

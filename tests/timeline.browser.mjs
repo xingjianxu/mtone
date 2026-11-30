@@ -46,6 +46,60 @@ try {
         "rgb(102, 51, 153)",
       );
       await expect(alt.locator(".mt-timeline-tail")).toHaveCount(2);
+      for (const id of ["vertical", "horizontal", "rtl"]) {
+        const rails = await page.getByTestId(id).evaluate((timeline) => {
+          const horizontal = timeline.dataset.orientation === "horizontal";
+          const rows = Array.from(
+            timeline.querySelectorAll(".mt-timeline-item"),
+          );
+          const marker = (row) => {
+            const slot = row.querySelector(".mt-timeline-icon");
+            return (slot.firstElementChild ?? slot).getBoundingClientRect();
+          };
+          return rows.slice(0, -1).map((row, i) => {
+            const rail = row.querySelector(".mt-timeline-tail");
+            const css = getComputedStyle(rail);
+            const box = rail.getBoundingClientRect();
+            const previous = marker(row);
+            const next = marker(rows[i + 1]);
+            const inlineRTL = horizontal && css.direction === "rtl";
+            return {
+              thickness: horizontal ? box.height : box.width,
+              color: horizontal
+                ? css.borderBlockStartColor
+                : css.borderInlineStartColor,
+              style: horizontal
+                ? css.borderBlockStartStyle
+                : css.borderInlineStartStyle,
+              offAxis: horizontal
+                ? Math.abs(
+                    (box.top + box.bottom - previous.top - previous.bottom) / 2,
+                  )
+                : Math.abs(
+                    (box.left + box.right - previous.left - previous.right) / 2,
+                  ),
+              clear: horizontal
+                ? inlineRTL
+                  ? next.right < box.left && box.right < previous.left
+                  : previous.right < box.left && box.right < next.left
+                : previous.bottom < box.top && box.bottom < next.top,
+            };
+          });
+        });
+        expect(
+          rails.map(({ style }) => style),
+          id,
+        ).toEqual(["solid", "dashed"]);
+        expect(
+          rails.map(({ thickness }) => thickness),
+          id,
+        ).toEqual([1, 1]);
+        expect(rails[1].color, id).toBe(rails[0].color);
+        for (const rail of rails) {
+          expect(rail.offAxis, id).toBeLessThan(1);
+          expect(rail.clear, id).toBe(true);
+        }
+      }
       await page.getByRole("button", { name: "Reverse" }).click();
       await expect(
         page.getByTestId("vertical").getByRole("listitem").first(),

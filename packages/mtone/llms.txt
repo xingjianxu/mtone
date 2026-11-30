@@ -614,7 +614,7 @@ export default function Demo() {
 - 原生属性 / ref: HTMLAttributes<HTMLOListElement> / Ref<HTMLOListElement>. 支持 ol 属性；节点支持 li 属性。
 - time 放时间，title 放事件名称，content 放详情。
 - tone 支持 neutral / primary / info / success / warning / error 和共享色盘；color 接受任意 CSS 颜色并覆盖 tone。icon 为装饰，不可放交互元素。
-- loading 标记 aria-busy 并显示加载图标，可自定义 icon。rail 支持 solid / dashed / none，描述节点到下一可见节点的连接，末项不画线。
+- loading 标记 aria-busy 并显示加载图标，可自定义 icon。rail 支持 solid / dashed / none，描述节点到下一可见节点的连接。实线与虚线使用相同的主题边框色和线宽，两端避开节点；末项不画线。
 
 ```tsx
 import { Timeline } from "@bixlab/mtone";

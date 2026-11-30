@@ -1,4 +1,4 @@
-import { Check, CircleAlert } from "lucide-react";
+import { CircleAlert, CircleCheck } from "lucide-react";
 import { Timeline } from "../../../packages/mtone/src";
 
 export default function Demo() {
@@ -8,16 +8,15 @@ export default function Demo() {
         {
           time: "09:00",
           title: "版本已构建",
-          icon: <Check size={16} />,
+          icon: <CircleCheck size={20} strokeWidth={1.5} />,
           tone: "success",
         },
         {
           time: "10:30",
           title: "发现一条告警",
-          icon: <CircleAlert size={16} />,
+          icon: <CircleAlert size={20} strokeWidth={1.5} />,
           tone: "warning",
           rail: "dashed",
-          styles: { title: { fontWeight: 700 } },
         },
         {
           time: "11:20",
@@ -25,6 +24,7 @@ export default function Demo() {
           color: "#9471bd",
           variant: "filled",
           content: "这个圆点使用自定义 CSS 颜色。",
+          styles: { content: { color: "var(--mt-muted)" } },
         },
       ]}
     />
