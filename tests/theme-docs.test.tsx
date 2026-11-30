@@ -73,5 +73,8 @@ test("docs expose one 32px control baseline without density API or switches", as
   expect(tagProps?.find((prop) => prop.name === "variant")?.type).toBe('"filled" | "solid" | "outlined"');
   const tagSize = tagProps?.find((prop) => prop.name === "size");
   expect(tagSize?.default).toBe("md");
-  expect(tagSize?.description).toContain("最小高度 18 / 20 / 24px");
+  expect(tagSize?.description).toContain("最小高度默认 18 / 20 / 24px");
+  for (const size of ["sm", "md", "lg"]) {
+    expect(tagSize?.description).toContain(`--mt-inline-height-${size}`);
+  }
 });
