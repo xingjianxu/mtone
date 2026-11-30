@@ -325,7 +325,7 @@ export { Form } from "./form";
 export type { FormProps, FormFieldProps, FormRule, FormInstance, FormValues, FormValidationError, FormValidateTrigger } from "./form";
 export type Tone = "neutral" | "blue" | "green" | "orange" | "red" | "purple";
 export { Tag } from "./tag";
-export type { TagProps, TagSize, TagVariant, TagTone, TagSlot, TagCheckableProps } from "./tag";
+export type { TagProps, TagSize, TagSizeScale, TagVariant, TagTone, TagSlot, TagCheckableProps } from "./tag";
 export const Status = ({
   children,
   tone = "neutral",

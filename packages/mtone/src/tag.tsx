@@ -5,6 +5,7 @@ import { resolveAccentColor, type MtoneAccent } from "./accent-colors";
 import { useFieldsetDisabled } from "./fieldset-context";
 
 export type TagSize = "sm" | "md" | "lg";
+export type TagSizeScale = "compact" | "control";
 export type TagVariant = "filled" | "solid" | "outlined";
 export type TagTone =
   MtoneAccent | "success" | "processing" | "error" | "warning" | "info";
@@ -19,6 +20,7 @@ export interface TagProps extends Omit<
   tone?: TagTone;
   variant?: TagVariant;
   size?: TagSize;
+  sizeScale?: TagSizeScale;
   color?: string;
   icon?: React.ReactNode;
   href?: string;
@@ -72,6 +74,7 @@ function TagBase({
   tone = "neutral",
   variant = "filled",
   size = "md",
+  sizeScale = "compact",
   color,
   icon,
   href,
@@ -107,6 +110,7 @@ function TagBase({
     <span
       {...props}
       data-size={size}
+      data-size-scale={sizeScale}
       data-tone={tone}
       data-variant={variant}
       data-colored={hasColor || undefined}
@@ -167,6 +171,7 @@ export interface TagCheckableProps extends Omit<
   checked: boolean;
   onCheckedChange?: (checked: boolean) => void;
   size?: TagSize;
+  sizeScale?: TagSizeScale;
   icon?: React.ReactNode;
 }
 
@@ -174,6 +179,7 @@ function TagCheckable({
   checked,
   onCheckedChange,
   size = "md",
+  sizeScale = "compact",
   icon,
   disabled,
   onClick,
@@ -190,6 +196,7 @@ function TagCheckable({
       aria-pressed={checked}
       className={cn("mt-tag", "mt-tag-checkable", className)}
       data-size={size}
+      data-size-scale={sizeScale}
       onClick={(event) => {
         onClick?.(event);
         if (!event.defaultPrevented) onCheckedChange?.(!checked);

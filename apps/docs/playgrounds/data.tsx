@@ -90,6 +90,7 @@ function RemovableTag(props: {
   disabled: boolean;
   showIcon: boolean;
   size: M.TagSize;
+  sizeScale: M.TagSizeScale;
   removable: boolean;
 }) {
   const [removed, setRemoved] = useState(false);
@@ -100,6 +101,7 @@ function RemovableTag(props: {
       tone={props.tone}
       variant={props.variant}
       size={props.size}
+      sizeScale={props.sizeScale}
       closable={props.removable}
       disabled={props.disabled}
       icon={props.showIcon ? <Folder size={12} /> : undefined}
@@ -753,6 +755,7 @@ export const dataPlaygrounds = {
         ["filled", "浅底"], ["solid", "实心"], ["outlined", "描边"],
       ]),
       size: c("尺寸", "md", sizes),
+      sizeScale: c("高度体系", "compact", [["compact", "紧凑"], ["control", "表单控件"]]),
       removable: f("可移除"),
       disabled: f("禁用", false, true),
       showIcon: f("图标", false, true),
@@ -760,13 +763,14 @@ export const dataPlaygrounds = {
     },
     (props) => <RemovableTag {...props} />,
     {
-      code: ({ tone: tVal, variant: v, size, removable, disabled, showIcon, label }) =>
+      code: ({ tone: tVal, variant: v, size, sizeScale, removable, disabled, showIcon, label }) =>
         demoCode(
           ["Tag"],
           `return <Tag${jsxAttrs({
             tone: tVal === "neutral" ? undefined : tVal,
             variant: v === "filled" ? undefined : v,
             size: size === "md" ? undefined : size,
+            sizeScale: sizeScale === "compact" ? undefined : sizeScale,
             closable: removable,
             disabled,
             icon: showIcon ? "{<Folder size={12} />}" : undefined,

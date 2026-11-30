@@ -1,15 +1,22 @@
 .mt-tag-toggle-group {
+  --_mt-tag-toggle-height: var(--mt-height, 32px);
   display: flex;
   align-items: flex-start;
   gap: var(--mt-space-8, 8px);
   min-inline-size: 0;
+}
+.mt-tag-toggle-group[data-size="sm"] {
+  --_mt-tag-toggle-height: var(--mt-control-height-sm, 28px);
+}
+.mt-tag-toggle-group[data-size="lg"] {
+  --_mt-tag-toggle-height: var(--mt-control-height-lg, 36px);
 }
 .mt-tag-toggle-group-viewport {
   flex: 1 1 auto;
   min-inline-size: 0;
 }
 .mt-tag-toggle-group-viewport[data-collapsed] {
-  block-size: var(--mt-height, 32px);
+  block-size: var(--_mt-tag-toggle-height);
   overflow: hidden;
 }
 .mt-tag-toggle-group-options {
@@ -23,9 +30,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--mt-space-6, 6px);
-  height: var(--mt-height, 32px);
+  box-sizing: border-box;
+  height: var(--_mt-tag-toggle-height);
   padding-inline: var(--mt-space-8, 8px);
-  padding-block: clamp(0px, calc((var(--mt-height, 32px) - var(--mt-control-line-height, 20px) - 2px) / 2), 5px);
+  padding-block: clamp(0px, calc((var(--_mt-tag-toggle-height) - var(--mt-control-line-height, 20px) - 2px) / 2), 5px);
   border: 1px solid transparent;
   border-radius: 5px;
   background: transparent;

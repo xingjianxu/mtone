@@ -636,6 +636,7 @@ export const formPlaygrounds = {
       expandable: f("允许折叠", true),
       disabled: f("禁用"),
       markers: f("颜色标记", true),
+      size: c("尺寸", "md", sizes),
       selectAllLabel: t("全选文案", "全部", true),
     },
     ({ markers, ...props }) => (
@@ -655,11 +656,12 @@ export const formPlaygrounds = {
       </div>
     ),
     {
-      code: ({ selectAll, expandable, disabled, markers, selectAllLabel }) =>
+      code: ({ selectAll, expandable, disabled, markers, selectAllLabel, size }) =>
         demoCode(
           ["TagToggleGroup"],
           `return (\n  <TagToggleGroup${jsxAttrs({
             selectAll,
+            size: size === "md" ? undefined : size,
             expandable: expandable ? undefined : "{false}",
             disabled,
             selectAllLabel:

@@ -95,3 +95,17 @@ test("supports checkable standalone tags and numeric single-select groups", () =
   fireEvent.click(two);
   expect(two).toHaveAttribute("aria-pressed", "false");
 });
+
+test("uses compact sizing unless control sizing is selected for either Tag", () => {
+  const { rerender } = render(<><Tag data-testid="tag">标签</Tag><Tag.Checkable checked={false}>可选</Tag.Checkable></>);
+  expect(screen.getByTestId("tag")).toHaveAttribute("data-size-scale", "compact");
+  expect(screen.getByRole("button", { name: "可选" })).toHaveAttribute("data-size-scale", "compact");
+  for (const size of ["sm", "md", "lg"] as const) {
+    rerender(<><Tag data-testid="tag" sizeScale="control" size={size}>标签</Tag><Tag.Checkable checked={false} sizeScale="control" size={size}>可选</Tag.Checkable></>);
+    for (const element of [screen.getByTestId("tag"), screen.getByRole("button", { name: "可选" })]) {
+      expect(element).toHaveAttribute("data-size-scale", "control");
+      expect(element).toHaveAttribute("data-size", size);
+      expect(element).not.toHaveAttribute("sizescale");
+    }
+  }
+});

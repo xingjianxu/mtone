@@ -71,7 +71,25 @@ try {
       expect(await design.boundingBox()).toEqual(before);
       await interactive.getByRole("button", { name: "颜色标记", exact: true }).click();
       await expect(marker).toHaveCount(0);
-      console.log("TagToggleGroup verified:", name);
+      const interactiveGroup = interactive.locator(".mt-tag-toggle-group");
+      for (const [size, height] of [["sm", 28], ["lg", 36], ["md", 32]]) {
+        await interactive.getByRole("combobox", { name: "尺寸" }).click();
+        await page.getByRole("option", { name: `尺寸：${size}` }).click();
+        await expect(design).toHaveCSS("height", `${height}px`);
+        await expect(interactiveGroup.getByRole("button", { name: "全部", exact: true })).toHaveCSS("height", `${height}px`);
+        await expect(interactiveGroup.getByRole("button", { name: "展开" })).toHaveCSS("height", `${height}px`);
+        await expect(interactiveGroup.locator(".mt-tag-toggle-group-viewport")).toHaveCSS("height", `${height}px`);
+      }
+      await page.goto("http://127.0.0.1:5196/#/components/Tag?section=control-sizes");
+      const controlTag = page.locator('.mt-tag[data-size-scale="control"]');
+      for (const [size, height, compact] of [["sm", 28, 18], ["md", 32, 20], ["lg", 36, 24]]) {
+        const sized = controlTag.and(page.locator(`[data-size="${size}"]`));
+        await expect(sized.getByText("表单尺寸", { exact: true })).toBeVisible();
+        await expect(sized.filter({ hasText: "表单尺寸" })).toHaveCSS("height", `${height}px`);
+        await expect(sized.filter({ hasText: "可切换" })).toHaveCSS("height", `${height}px`);
+        await expect(page.locator(`.mt-tag[data-size-scale="compact"][data-size="${size}"]`).filter({ hasText: "紧凑" })).toHaveCSS("height", `${compact}px`);
+      }
+      console.log("Tag and TagToggleGroup sizes verified:", name);
     } finally {
       await browser.close();
     }

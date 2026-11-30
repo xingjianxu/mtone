@@ -25,6 +25,7 @@ export interface TagToggleGroupProps<V extends string | number = string> extends
   defaultValue?: readonly V[];
   onValueChange?: (value: V[]) => void;
   selectionMode?: "single" | "multiple";
+  size?: "sm" | "md" | "lg";
   classNames?: Partial<Record<TagToggleGroupSlot, string>>;
   styles?: Partial<Record<TagToggleGroupSlot, React.CSSProperties>>;
   disabled?: boolean;
@@ -70,6 +71,7 @@ export function TagToggleGroup<V extends string | number = string>({
   disabled,
   selectAll: requestedSelectAll = false,
   selectionMode = "multiple",
+  size = "md",
   selectAllLabel = "全选",
   expandable = true,
   expanded,
@@ -161,13 +163,14 @@ export function TagToggleGroup<V extends string | number = string>({
     observer.observe(row);
     for (const child of row.children) observer.observe(child);
     return () => observer.disconnect();
-  }, [options, expandable, isExpanded, isDisabled, selectAll, selectAllLabel]);
+  }, [options, expandable, isExpanded, isDisabled, selectAll, selectAllLabel, size]);
 
   const hasOverflow = expandable && overflow;
   return (
     <div
       role="group"
       {...props}
+      data-size={size}
       className={["mt-tag-toggle-group", classNames?.root, className].filter(Boolean).join(" ")}
       style={{ ...styles?.root, ...style }}
     >

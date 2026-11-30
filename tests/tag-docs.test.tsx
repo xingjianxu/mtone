@@ -50,6 +50,10 @@ test("Tag playground offers only supported appearances and keeps size settings",
   await user.click(screen.getByRole("combobox", { name: "尺寸" }));
   await user.click(await screen.findByRole("option", { name: "尺寸：lg" }));
   expect(label.closest(".mt-tag")).toHaveAttribute("data-size", "lg");
+  await user.click(screen.getByRole("combobox", { name: "高度体系" }));
+  await user.click(await screen.findByRole("option", { name: "高度体系：表单控件" }));
+  expect(label.closest(".mt-tag")).toHaveAttribute("data-size-scale", "control");
+  expect(label.closest(".mt-tag")).toHaveAttribute("data-variant", "outlined");
 });
 
 
@@ -58,5 +62,6 @@ test("follows feature examples for Tag while preserving the interactive filter",
   expect(sections.slice(0, 6)).toEqual([
     "interactive", "usage", "colors", "dynamic", "checkable", "status-icons",
   ]);
+  expect(sections).toContain("control-sizes");
   expect(sections).toContain("filter");
 });

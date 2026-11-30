@@ -129,3 +129,14 @@ it("renders optional decorative markers and an always reserved selection indicat
   expect(alpha).toHaveAttribute("aria-pressed", "true");
   expect(alpha.querySelector(".mt-tag-toggle-group-indicator")).toBe(tick);
 });
+
+it("defaults to md and accepts the three shared control sizes", () => {
+  const { rerender } = render(<TagToggleGroup options={options} selectAll />);
+  const group = screen.getByRole("group");
+  expect(group).toHaveAttribute("data-size", "md");
+  for (const size of ["sm", "md", "lg"] as const) {
+    rerender(<TagToggleGroup options={options} selectAll size={size} />);
+    expect(group).toHaveAttribute("data-size", size);
+    expect(group).not.toHaveAttribute("size");
+  }
+});

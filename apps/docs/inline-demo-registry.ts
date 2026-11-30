@@ -1,3 +1,5 @@
+import TagControlSizes from "./inline-demos/tag-control-sizes";
+import TagControlSizesSource from "./inline-demos/tag-control-sizes.tsx?raw";
 import TagDemo4 from "./inline-demos/tag-status-icons";
 import TagDemoRaw4 from "./inline-demos/tag-status-icons.tsx?raw";
 import TagDemo3 from "./inline-demos/tag-checkable";
@@ -222,6 +224,7 @@ export const inlineDocSections: Readonly<
     { id: "dynamic", title: "动态添加与移除", Demo: TagDemo2, source: source(TagDemoRaw2) },
     { id: "checkable", title: "可切换与标签组", Demo: TagDemo3, source: source(TagDemoRaw3) },
     { id: "status-icons", title: "状态、图标和自定义关闭", Demo: TagDemo4, source: source(TagDemoRaw4) },
+    { id: "control-sizes", title: "与表单控件对齐", Demo: TagControlSizes, source: source(TagControlSizesSource) },
     {
       id: "filter",
       title: "筛选标签",

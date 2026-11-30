@@ -3215,6 +3215,7 @@ export default function Demo() {
 }`,
     props: [
       { name: "selectionMode", type: '"single" | "multiple"', default: "multiple", description: "单选始终最多一个；再次点击清空。仅多选支持全选。"},
+      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "选项、全选及折叠按钮共用主题控件高度，默认 28 / 32 / 36px。"},
       { name: "classNames / styles", type: "Partial<Record<TagToggleGroupSlot, string / CSSProperties>>", description: "root、viewport、options、option、trigger 的样式；单项也可定制 className / style。"},
 
       { name: "options", type: "readonly TagToggleGroupOption<V>[]", description: "每项包含唯一的字符串或数值 value、label，以及可选的 icon、disabled、markerColor、className 和 style。markerColor 接受共享色盘名称或 CSS 颜色，不设置时不占位。" },
@@ -3229,7 +3230,7 @@ export default function Demo() {
       { name: "expandLabel / collapseLabel", type: "string", description: "展开与收起按钮文字，默认「展开」与「收起」。" },
     ],
     notes: [
-      "选项按钮与折叠视口均采用 32px 基准高度；收起多余行不会清除已选项，建议为整组提供 aria-label。",
+      "折叠后只显示当前尺寸的一行；收起多余行不会清除已选项，建议为整组提供 aria-label。",
     ],
   },
   {
@@ -5294,7 +5295,8 @@ export default function Demo() {
     code: 'import { Tag } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Tag tone="success" variant="outlined" closable>已完成</Tag>;\n}',
     props: [
       { name: "variant", type: '"filled" | "solid" | "outlined"', default: "filled", description: "浅色填充、实心和描边。"},
-      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "最小高度 18 / 20 / 24px。"},
+      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "紧凑尺寸的最小高度 18 / 20 / 24px；表单控件尺寸默认 28 / 32 / 36px。"},
+      { name: "sizeScale", type: '"compact" | "control"', default: "compact", description: "compact 保持紧凑；control 复用主题控件高度，可与同尺寸的 Button、Select 对齐。不改变外观或交互。"},
       { name: "tone / color", type: "TagTone / string", default: "neutral", description: "共享色盘或 success / processing / error / warning / info。任何 CSS color 都可覆盖 tone。"},
       { name: "icon / children", type: "ReactNode", description: "装饰图标及标签内容。"},
       { name: "href / target / rel", type: "string", description: "可导航标签；关闭按钮与链接是兄弟节点。"},
@@ -5302,7 +5304,7 @@ export default function Demo() {
       { name: "closable / closeIcon / closeLabel", type: "boolean / ReactNode / string", description: "显示关闭按钮，并可自定义图标和无障碍名称。"},
       { name: "onClose", type: "(event: React.MouseEvent<HTMLButtonElement>) => void", description: "关闭回调；调用 event.preventDefault() 可保留标签。"},
       { name: "classNames / styles", type: "Partial<Record<TagSlot, string / CSSProperties>>", description: "root、content、icon 和 close 四个部位的样式。"},
-      { name: "Tag.Checkable", type: "TagCheckableProps", description: "单个受控选择标签；checked / onCheckedChange，支持 icon、size 和 disabled。多个选项使用 TagToggleGroup。"},
+      { name: "Tag.Checkable", type: "TagCheckableProps", description: "单个受控选择标签；checked / onCheckedChange，支持 icon、size、sizeScale 和 disabled。多个选项使用 TagToggleGroup。"},
     ],
     notes: [
       "标签分类与筛选标记不是未读数字角标。已应用的筛选条件用普通 Tag closable 展示和移除；从多个可见选项中筛选用 TagToggleGroup。",

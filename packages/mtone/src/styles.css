@@ -404,6 +404,19 @@
   line-height: 22px;
   padding-inline: var(--mt-space-8, 8px);
 }
+.mt-tag[data-size-scale="control"] {
+  min-height: var(--mt-height, 32px);
+  line-height: var(--mt-control-line-height, 20px);
+  padding: 0 var(--mt-space-8, 8px);
+}
+.mt-tag[data-size-scale="control"][data-size="sm"] {
+  min-height: var(--mt-control-height-sm, 28px);
+  padding-inline: var(--mt-space-6, 6px);
+}
+.mt-tag[data-size-scale="control"][data-size="lg"] {
+  min-height: var(--mt-control-height-lg, 36px);
+  padding-inline: var(--mt-space-10, 10px);
+}
 .mt-tag-content {
   display: inline-flex;
   align-items: center;

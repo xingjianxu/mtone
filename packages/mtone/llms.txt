@@ -1506,6 +1506,7 @@ export default function Demo() {
 - [TagToggleGroup](https://xingjianxu.github.io/mtone/#/components/TagToggleGroup): 将多选选项平铺为可点击标签，支持可选颜色标记、全选按钮以及空间不足时的展开/收起。选中时背景和标记轻微淡变。
 - Import: TagToggleGroup from @bixlab/mtone
 - selectionMode: "single" | "multiple" (default: multiple). 单选始终最多一个；再次点击清空。仅多选支持全选。
+- size: "sm" | "md" | "lg" (default: md). 选项、全选及折叠按钮共用主题控件高度，默认 28 / 32 / 36px。
 - classNames / styles: Partial<Record<TagToggleGroupSlot, string / CSSProperties>>. root、viewport、options、option、trigger 的样式；单项也可定制 className / style。
 - options: readonly TagToggleGroupOption<V>[]. 每项包含唯一的字符串或数值 value、label，以及可选的 icon、disabled、markerColor、className 和 style。markerColor 接受共享色盘名称或 CSS 颜色，不设置时不占位。
 - value / defaultValue: readonly (string | number)[]. 受控值或初始选中值。
@@ -1517,7 +1518,7 @@ export default function Demo() {
 - expanded / defaultExpanded: boolean. 受控展开状态或初始展开状态，默认折叠。
 - onExpandedChange: (expanded: boolean) => void. 请求切换展开状态时触发。
 - expandLabel / collapseLabel: string. 展开与收起按钮文字，默认「展开」与「收起」。
-- 选项按钮与折叠视口均采用 32px 基准高度；收起多余行不会清除已选项，建议为整组提供 aria-label。
+- 折叠后只显示当前尺寸的一行；收起多余行不会清除已选项，建议为整组提供 aria-label。
 
 ```tsx
 import { TagToggleGroup } from "@bixlab/mtone";
@@ -2747,7 +2748,8 @@ export default function Demo() {
 - [Tag](https://xingjianxu.github.io/mtone/#/components/Tag): 内容标签与筛选条件，支持多种外观、状态色、自定义颜色、图标、链接、关闭及可切换标签。
 - Import: Tag from @bixlab/mtone
 - variant: "filled" | "solid" | "outlined" (default: filled). 浅色填充、实心和描边。
-- size: "sm" | "md" | "lg" (default: md). 最小高度 18 / 20 / 24px。
+- size: "sm" | "md" | "lg" (default: md). 紧凑尺寸的最小高度 18 / 20 / 24px；表单控件尺寸默认 28 / 32 / 36px。
+- sizeScale: "compact" | "control" (default: compact). compact 保持紧凑；control 复用主题控件高度，可与同尺寸的 Button、Select 对齐。不改变外观或交互。
 - tone / color: TagTone / string (default: neutral). 共享色盘或 success / processing / error / warning / info。任何 CSS color 都可覆盖 tone。
 - icon / children: ReactNode. 装饰图标及标签内容。
 - href / target / rel: string. 可导航标签；关闭按钮与链接是兄弟节点。
@@ -2755,7 +2757,7 @@ export default function Demo() {
 - closable / closeIcon / closeLabel: boolean / ReactNode / string. 显示关闭按钮，并可自定义图标和无障碍名称。
 - onClose: (event: React.MouseEvent<HTMLButtonElement>) => void. 关闭回调；调用 event.preventDefault() 可保留标签。
 - classNames / styles: Partial<Record<TagSlot, string / CSSProperties>>. root、content、icon 和 close 四个部位的样式。
-- Tag.Checkable: TagCheckableProps. 单个受控选择标签；checked / onCheckedChange，支持 icon、size 和 disabled。多个选项使用 TagToggleGroup。
+- Tag.Checkable: TagCheckableProps. 单个受控选择标签；checked / onCheckedChange，支持 icon、size、sizeScale 和 disabled。多个选项使用 TagToggleGroup。
 - 标签分类与筛选标记不是未读数字角标。已应用的筛选条件用普通 Tag closable 展示和移除；从多个可见选项中筛选用 TagToggleGroup。
 - 关闭默认隐藏该 Tag；动态列表可在 onClose 从应用状态删除该项。图标仅作装饰。自定义实心颜色时应验证文字对比度。
 
