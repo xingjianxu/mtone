@@ -14,6 +14,22 @@ import {
 } from "./frame";
 import { treeItems } from "./forms";
 
+function AccordionPreview(props: Omit<M.AccordionProps, "items">) {
+  const [active, setActive] = useState<string[]>(["general"]);
+  return (
+    <M.Accordion
+      {...props}
+      value={props.multiple ? active : active.slice(0, 1)}
+      onValueChange={setActive}
+      items={[
+        { value: "general", label: "常规设置", content: <M.Input aria-label="站点名称" placeholder="输入后收起，再展开查看" /> },
+        { value: "notifications", label: "消息通知", content: "订阅项目更新与重要提醒。" },
+        { value: "advanced", label: "高级设置", content: "请联系管理员。", disabled: true },
+      ]}
+    />
+  );
+}
+
 export const tone = c("色调", "neutral", [
   "neutral",
   "blue",
@@ -676,6 +692,36 @@ export const dataPlaygrounds = {
       code: ({ trigger, ...props }) => demoCode(
         ["Collapse"],
         `return <Collapse${jsxAttrs({ ...props, showIndicator: undefined, animated: undefined })}${props.showIndicator ? "" : " showIndicator={false}"}${props.animated ? "" : " animated={false}"} defaultValue={["access"]} items={[{ value: "access", label: "访问权限", content: "仅工作区成员可以访问。", trigger: "${trigger}" }, { value: "archive", label: "归档规则", content: "已结束的项目可以归档。", trigger: "${trigger}" }]} />;`,
+      ),
+    },
+  ),
+  Accordion: p(
+    "Accordion",
+    {
+      multiple: f("允许多开"),
+      variant: c("外观", "bordered", [["bordered", "连框"], ["borderless", "仅分组线"], ["ghost", "透明"], ["filled", "填充"], ["separated", "独立卡片"]]),
+      size: c("尺寸", "md", sizes),
+      indicatorPlacement: c("指示器", "end", [["start", "起始侧"], ["end", "末尾侧"]]),
+      trigger: c("触发区", "header", [["header", "标题"], ["icon", "仅图标"]]),
+      mountStrategy: c("挂载方式", "lazy", [["lazy", "首次展开后保留"], ["always", "始终挂载"], ["unmount", "收起卸载"]]),
+      animated: f("动画", true, true),
+      transitionDuration: n("过渡时间（ms）", 200, 0, 800, true, 50),
+      radius: n("圆角（px）", 4, 0, 20, true),
+      indicatorSize: n("指示器大小（px）", 16, 10, 28, true),
+      indicatorRotation: f("图标旋转", true, true),
+      showIndicator: f("显示图标", true, true),
+      arrowNavigation: f("方向键导航", true, true),
+      loopFocus: f("焦点首尾循环", true, true),
+      disabled: f("禁用切换", false, true),
+    },
+    (props) => <AccordionPreview {...props} />,
+    {
+      code: (props) => demoCode(
+        ["Accordion", "Input"],
+        `const [active, setActive] = useState<string[]>(["general"]);
+return <Accordion${jsxAttrs({ ...props, animated: undefined, showIndicator: undefined, arrowNavigation: undefined, indicatorRotation: undefined, loopFocus: undefined })}${props.animated ? "" : " animated={false}"}${props.showIndicator ? "" : " showIndicator={false}"}${props.arrowNavigation ? "" : " arrowNavigation={false}"} ${props.indicatorRotation ? "" : " indicatorRotation={false}"}${props.loopFocus ? "" : " loopFocus={false}"} value={${props.multiple ? "active" : "active.slice(0, 1)"}} onValueChange={setActive} items={[{ value: "general", label: "常规设置", content: <Input aria-label="站点名称" placeholder="输入后收起，再展开查看" /> }, { value: "notifications", label: "消息通知", content: "订阅项目更新与重要提醒。" }, { value: "advanced", label: "高级设置", content: "请联系管理员。", disabled: true }]} />;`,
+        "@bixlab/mtone",
+        'import { useState } from "react";',
       ),
     },
   ),

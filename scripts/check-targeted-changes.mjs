@@ -43,6 +43,7 @@ const aliases = {
   "calendar-model": ["calendar"],
   carousel: ["component-playgrounds-docs"],
   collapse: ["component-playgrounds-docs"],
+  accordion: ["component-playgrounds-docs"],
   "spin-indicator": ["spin"],
   "slide-navigation": ["carousel", "image"],
   drawer: ["modal-layout"],

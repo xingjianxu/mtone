@@ -49,6 +49,14 @@ import SwitchStates from "./secondary-demos/switch-states";
 import SwitchStatesSource from "./secondary-demos/switch-states.tsx?raw";
 import SwitchCustom from "./secondary-demos/switch-custom";
 import SwitchCustomSource from "./secondary-demos/switch-custom.tsx?raw";
+import AccordionControlled from "./secondary-demos/accordion-controlled";
+import AccordionControlledSource from "./secondary-demos/accordion-controlled.tsx?raw";
+import AccordionAppearance from "./secondary-demos/accordion-appearance";
+import AccordionAppearanceSource from "./secondary-demos/accordion-appearance.tsx?raw";
+import AccordionCustom from "./secondary-demos/accordion-custom";
+import AccordionCustomSource from "./secondary-demos/accordion-custom.tsx?raw";
+import AccordionNested from "./secondary-demos/accordion-nested";
+import AccordionNestedSource from "./secondary-demos/accordion-nested.tsx?raw";
 import CollapseSizes from "./secondary-demos/collapse-sizes";
 import CollapseSizesSource from "./secondary-demos/collapse-sizes.tsx?raw";
 import CollapseAccordion from "./secondary-demos/collapse-accordion";
@@ -288,6 +296,12 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     { id: "progress", title: "已知与未知进度", note: "传百分比显示实际进度；auto 表示无法估算。", Demo: SpinProgress, source: standaloneSource(SpinProgressSource), compact: true },
     { id: "styles", title: "部位样式", note: "可根据加载模式和尺寸配置部位样式。", Demo: SpinStyles, source: standaloneSource(SpinStylesSource), compact: true },
     { id: "fullscreen", title: "全屏遮罩", note: "显示两秒后自动关闭，不需要手动退出。", Demo: SpinFullscreen, source: standaloneSource(SpinFullscreenSource), compact: true },
+  ],
+  Accordion: [
+    { id: "controlled", title: "单开、多开与受控状态", note: "首个互动示例默认单开；这里示范由外部按钮统一控制多个面板。", Demo: AccordionControlled, source: standaloneSource(AccordionControlledSource), compact: true },
+    { id: "appearance", title: "尺寸、圆角与外观", note: "从小到大对比透明、填充以及独立卡片外观。", Demo: AccordionAppearance, source: standaloneSource(AccordionAppearanceSource), compact: true },
+    { id: "custom", title: "自定义标题、图标和独立操作", note: "支持自定义展开图标、隐藏箭头、仅点击图标触发，或禁用一项。", Demo: AccordionCustom, source: standaloneSource(AccordionCustomSource), compact: true },
+    { id: "nested", title: "嵌套、面板挂载与语义样式", note: "内外面板独立；收起再展开，比较保留草稿和卸载重置。", Demo: AccordionNested, source: standaloneSource(AccordionNestedSource), compact: true },
   ],
   Collapse: [
     { id: "sizes", title: "三种尺寸", note: "标题最小高度随 mtone 控件尺寸变化。", Demo: CollapseSizes, source: standaloneSource(CollapseSizesSource), compact: true },

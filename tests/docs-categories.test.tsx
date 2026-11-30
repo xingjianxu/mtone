@@ -13,7 +13,7 @@ const expected: Record<string, string[]> = {
   "布局容器": [
     "AppLayout", "AdminLayout", "PageLayout", "Container",
     "Topbar", "Toolbar", "SectionGroup", "Panel", "Splitter",
-    "Divider", "Affix", "Collapse",
+    "Divider", "Affix", "Collapse", "Accordion",
   ],
   "导航切换": [
     "Sidebar", "NavGroup", "NavItem", "NavSubmenu",

@@ -140,6 +140,33 @@ try {
     }
   }
   await page.setViewportSize({ width: 980, height: 800 });
+  await go("Accordion?section=interactive");
+  const accordionDemo = page.locator('main [data-playground="Accordion"]');
+  const general = accordionDemo.getByRole("button", { name: "常规设置", exact: true });
+  const notifications = accordionDemo.getByRole("button", { name: "消息通知", exact: true });
+  const siteName = accordionDemo.getByRole("textbox", { name: "站点名称", exact: true });
+  await expect(general).toHaveAttribute("aria-expanded", "true");
+  await siteName.fill("示例项目");
+  await general.press("ArrowDown");
+  await expect(notifications).toBeFocused();
+  await notifications.press("Enter");
+  await expect(general).toHaveAttribute("aria-expanded", "false");
+  await expect(siteName).toBeHidden();
+  await general.click();
+  await expect(siteName).toHaveValue("示例项目");
+  await accordionDemo.getByRole("button", { name: "允许多开", exact: true }).click();
+  await notifications.press("Space");
+  await expect(notifications).toHaveAttribute("aria-expanded", "true");
+  await expect(general).toHaveAttribute("aria-expanded", "true");
+  await go("Accordion?section=custom");
+  const accordionCustom = page.locator("section").filter({
+    has: page.getByRole("heading", { name: "自定义标题、图标和独立操作", exact: true }),
+  }).last();
+  const documents = accordionCustom.getByRole("button", { name: "项目文档 最近更新", exact: true });
+  await accordionCustom.getByRole("button", { name: "更新 0", exact: true }).click();
+  await expect(documents).toHaveAttribute("aria-expanded", "false");
+  await documents.click();
+  await expect(documents).toHaveAttribute("aria-expanded", "true");
   await go("Collapse?section=interactive");
   const collapseDemo = page.locator('main [data-playground="Collapse"]');
   const access = collapseDemo.getByRole("button", { name: "访问权限", exact: true });

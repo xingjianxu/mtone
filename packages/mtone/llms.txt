@@ -2775,20 +2775,24 @@ export default function Demo() {
 
 ### Collapse
 
-- [Collapse](https://xingjianxu.github.io/mtone/#/components/Collapse): 折叠或展开分组内容，支持多项展开、单项手风琴、嵌套和独立操作。用于 FAQ、说明与分组设置。
+- [Collapse](https://xingjianxu.github.io/mtone/#/components/Collapse): 折叠或展开分组内容，默认允许多节同时展开。
 - Import: Collapse from @bixlab/mtone
-- items: readonly CollapseItem[]. 面板列表。每项有唯一字符串 value、label 和 content，可选标题 icon、独立 extra 操作与 disabled。
-- value / defaultValue / onValueChange: readonly string[] / readonly string[] / (value: string[]) => void. 受控或初始展开项；未提供时默认全部收起。两种模式统一使用数组。
-- accordion: boolean (default: false). 最多展开一项；再次点当前项可全部收起。
-- variant / size: bordered | borderless | ghost / sm | md | lg (default: bordered / md). 有边框、仅分组线或透明；标题最小高度 28 / 32 / 36px，长标题可换行。
-- indicatorPlacement / showIndicator: start | end / boolean (default: start / true). 指示图标位置与可见性，可用单项 showIndicator 覆盖。
-- renderIndicator: ({ open, disabled, item }) => ReactNode. 按展开状态替换装饰图标；返回空值时仍使用默认图标。
-- item.trigger / item.triggerLabel: header | icon / string (default: header). 整标题或仅图标触发。仅图标模式始终保留指示器；标题无可读文字时提供 triggerLabel。
-- keepMounted / item.keepMounted: boolean / boolean (default: false). 保留收起内容的内部状态，单项可覆盖；收起内容不可聚焦。
-- disabled / animated / headingLevel: boolean / boolean / 2 | 3 | 4 | 5 | 6 (default: false / true / 3). 禁用切换、控制展开动画、指定当前页文档结构对应的标题层级。
+- items: readonly CollapseItem[]. 面板列表。每项提供唯一字符串 value、label 和 content，可附带标题 icon、独立 extra 操作与 disabled。
+- value / defaultValue / onValueChange: readonly string[] / readonly string[] / (value: string[]) => void. 统一用数组管理受控或非受控展开项；省略默认全部收起。
+- accordion: boolean (default: false). 最多展开一项。 再次激活已展开项可收起。
+- variant / size: bordered | borderless | ghost | filled | separated / sm | md | lg (default: bordered / md). 外观有连框、仅分组线、透明、展开项填充和独立卡片；三档尺寸共用 mtone 控件高度。
+- radius: number | string (default: 主题圆角). 数字按像素解析；也可提供 CSS 长度或主题变量。
+- indicatorPlacement / showIndicator / indicatorSize / indicatorRotation: start | end / boolean / number / boolean (default: start / true / 16 / true). 控制指示器位置、可见性、默认图标尺寸和旋转；单项可覆盖 showIndicator。
+- renderIndicator: ({ open, disabled, item }) => ReactNode. 根据展开状态提供自定义指示器；空值回退到默认图标。
+- trigger / item.trigger / item.triggerLabel: header | icon / header | icon / string (default: header). 全组和单项均可选择标题或仅图标触发。仅图标触发时必须保留图标；标题无可读文字时请提供 triggerLabel。
+- mountStrategy / item.mountStrategy: lazy | always | unmount (default: unmount). 首次展开才挂载并保留、首次渲染预挂载并保留、或每次收起卸载；单项可覆盖。
+- keepMounted / item.keepMounted: boolean / boolean. 等价于选择 always 或 unmount；同一级 mountStrategy 优先。收起后的内容不可聚焦。
+- disabled / animated / headingLevel: boolean / boolean / 2 | 3 | 4 | 5 | 6 (default: false / true / 3). 禁用触发器，开关动画，指定标题层级。单项可禁用。
+- transitionDuration: number (default: 200（高度过渡）). 以毫秒自定义内容过渡时长，设为 0 则关闭切换动画。
+- arrowNavigation / loopFocus: boolean / boolean (default: false / true). 启用上下方向键及 Home / End 在同组可用标题之间移动；loopFocus 决定是否首尾循环。Tab、Enter 和 Space 始终可用。
 - classNames / styles: Partial<Record<CollapseSlot, string / CSSProperties>>. 支持 root、item、header、trigger、title、indicator、extra、panel、content；单项覆盖除 root 外各部位。
-- 标题只放非交互内容；按钮和链接请放进 extra，操作时不会折叠。任意面板正文可以嵌套另一个 Collapse。
-- 收起只影响显示；如果正文要保留表单状态，启用 keepMounted。系统减少动态效果偏好会关闭展开动画。
+- 标题只放非交互内容；按钮和链接请放进 extra，操作时不会折叠。正文可嵌套另一个 Accordion 或 Collapse。
+- Accordion 与 Collapse 使用同一套底层，区别主要在展开、挂载与指示器默认行为。受控或非受控只决定如何管理展开状态。
 
 ```tsx
 import { Collapse } from "@bixlab/mtone";
@@ -2796,6 +2800,36 @@ import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   return <Collapse defaultValue={["access"]} items={[{ value: "access", label: "访问权限", content: "仅团队成员可见。" }, { value: "archive", label: "归档规则", content: "停用项目可归档。" }]} />;
+}
+```
+
+### Accordion
+
+- [Accordion](https://xingjianxu.github.io/mtone/#/components/Accordion): 默认一次展开一节的手风琴，适合常见问题、设置与分组详情。
+- Import: Accordion from @bixlab/mtone
+- items: readonly AccordionItem[]. 面板列表。每项提供唯一字符串 value、label 和 content，可附带标题 icon、独立 extra 操作与 disabled。
+- value / defaultValue / onValueChange: readonly string[] / readonly string[] / (value: string[]) => void. 统一用数组管理受控或非受控展开项；省略默认全部收起。
+- multiple: boolean (default: false). 允许同时展开多项；默认最多一项。 再次激活已展开项可收起。
+- variant / size: bordered | borderless | ghost | filled | separated / sm | md | lg (default: bordered / md). 外观有连框、仅分组线、透明、展开项填充和独立卡片；三档尺寸共用 mtone 控件高度。
+- radius: number | string (default: 主题圆角). 数字按像素解析；也可提供 CSS 长度或主题变量。
+- indicatorPlacement / showIndicator / indicatorSize / indicatorRotation: start | end / boolean / number / boolean (default: end / true / 16 / true). 控制指示器位置、可见性、默认图标尺寸和旋转；单项可覆盖 showIndicator。
+- renderIndicator: ({ open, disabled, item }) => ReactNode. 根据展开状态提供自定义指示器；空值回退到默认图标。
+- trigger / item.trigger / item.triggerLabel: header | icon / header | icon / string (default: header). 全组和单项均可选择标题或仅图标触发。仅图标触发时必须保留图标；标题无可读文字时请提供 triggerLabel。
+- mountStrategy / item.mountStrategy: lazy | always | unmount (default: lazy). 首次展开才挂载并保留、首次渲染预挂载并保留、或每次收起卸载；单项可覆盖。
+- keepMounted / item.keepMounted: boolean / boolean. 等价于选择 always 或 unmount；同一级 mountStrategy 优先。收起后的内容不可聚焦。
+- disabled / animated / headingLevel: boolean / boolean / 2 | 3 | 4 | 5 | 6 (default: false / true / 3). 禁用触发器，开关动画，指定标题层级。单项可禁用。
+- transitionDuration: number (default: 200（高度过渡）). 以毫秒自定义内容过渡时长，设为 0 则关闭切换动画。
+- arrowNavigation / loopFocus: boolean / boolean (default: true / true). 启用上下方向键及 Home / End 在同组可用标题之间移动；loopFocus 决定是否首尾循环。Tab、Enter 和 Space 始终可用。
+- classNames / styles: Partial<Record<CollapseSlot, string / CSSProperties>>. 支持 root、item、header、trigger、title、indicator、extra、panel、content；单项覆盖除 root 外各部位。
+- 标题只放非交互内容；按钮和链接请放进 extra，操作时不会折叠。正文可嵌套另一个 Accordion 或 Collapse。
+- Accordion 与 Collapse 使用同一套底层，区别主要在展开、挂载与指示器默认行为。受控或非受控只决定如何管理展开状态。
+
+```tsx
+import { Accordion } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return <Accordion defaultValue={["access"]} items={[{ value: "access", label: "访问权限", content: "仅团队成员可见。" }, { value: "archive", label: "归档规则", content: "停用项目可归档。" }]} />;
 }
 ```
 

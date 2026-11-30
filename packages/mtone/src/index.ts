@@ -8,6 +8,7 @@ export { Watermark } from "./watermark";
 export type { WatermarkContent, WatermarkFont, WatermarkProps, WatermarkText } from "./watermark";
 export * from "./carousel";
 export * from "./collapse";
+export * from "./accordion";
 export type { MtoneAccent } from "./accent-colors";
 export * from "./navigation";
 export * from "./interactive";
