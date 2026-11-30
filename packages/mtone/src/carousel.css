@@ -1,0 +1,296 @@
+.mt-carousel {
+  --mt-carousel-inset: var(--mt-space-8, 8px);
+  position: relative;
+  min-inline-size: 0;
+  border-radius: var(--mt-radius);
+  background: var(--mt-subtle, Canvas);
+  color: var(--mt-fg, CanvasText);
+}
+
+.mt-carousel-viewport {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mt-carousel-viewport[data-swipe] {
+  touch-action: pan-y pinch-zoom;
+}
+.mt-carousel[data-orientation="vertical"] > .mt-carousel-viewport[data-swipe] {
+  touch-action: pan-x pinch-zoom;
+}
+.mt-carousel-viewport[data-dragging] {
+  user-select: none;
+}
+
+.mt-carousel-slide {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mt-carousel[data-adaptive]
+  > .mt-carousel-viewport
+  > .mt-carousel-slide:not([data-active]) {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.mt-carousel-slide[data-active],
+.mt-carousel-slide[data-carousel-motion] {
+  visibility: visible;
+}
+.mt-carousel-slide[data-active] {
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.mt-carousel-slide[data-carousel-motion] {
+  animation-duration: var(--mt-carousel-duration);
+  animation-timing-function: var(--mt-carousel-easing);
+  animation-fill-mode: both;
+}
+.mt-carousel[data-effect="slide"]
+  > .mt-carousel-viewport
+  > .mt-carousel-slide[data-carousel-motion="in"] {
+  animation-name: mt-carousel-enter;
+}
+.mt-carousel[data-effect="slide"]
+  > .mt-carousel-viewport
+  > .mt-carousel-slide[data-carousel-motion="out"] {
+  animation-name: mt-carousel-exit;
+}
+.mt-carousel[data-effect="fade"]
+  > .mt-carousel-viewport
+  > .mt-carousel-slide[data-carousel-motion="in"] {
+  animation-name: mt-carousel-fade-in;
+}
+.mt-carousel[data-effect="fade"]
+  > .mt-carousel-viewport
+  > .mt-carousel-slide[data-carousel-motion="out"] {
+  animation-name: mt-carousel-fade-out;
+}
+
+.mt-carousel > .mt-carousel-viewport > .mt-carousel-slide {
+  --mt-carousel-x-direction: 1;
+}
+.mt-carousel:dir(rtl) > .mt-carousel-viewport > .mt-carousel-slide {
+  --mt-carousel-x-direction: -1;
+}
+
+@keyframes mt-carousel-enter {
+  from {
+    transform: translate(
+      var(--mt-carousel-shift-x),
+      var(--mt-carousel-shift-y)
+    );
+  }
+}
+@keyframes mt-carousel-exit {
+  to {
+    transform: translate(
+      calc(-1 * var(--mt-carousel-x-direction) * var(--mt-carousel-shift-x)),
+      calc(-1 * var(--mt-carousel-shift-y))
+    );
+  }
+}
+@keyframes mt-carousel-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mt-carousel-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.mt-carousel-arrow,
+.mt-carousel-toggle,
+.mt-carousel-dots {
+  position: absolute;
+  z-index: 2;
+}
+.mt-carousel-arrow,
+.mt-carousel-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--mt-border);
+  border-radius: var(--mt-radius);
+  inline-size: var(--mt-height, 32px);
+  block-size: var(--mt-height, 32px);
+  background: var(--mt-bg, Canvas);
+  color: var(--mt-fg, CanvasText);
+  cursor: pointer;
+}
+.mt-carousel-arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.mt-carousel-arrow:hover:not(:disabled),
+.mt-carousel-toggle:hover {
+  background: var(--mt-hover, var(--mt-bg, Canvas));
+}
+.mt-carousel-arrow[data-side="prev"] {
+  inset-inline-start: var(--mt-carousel-inset);
+}
+.mt-carousel-arrow[data-side="next"] {
+  inset-inline-end: var(--mt-carousel-inset);
+}
+.mt-carousel[data-orientation="horizontal"] > .mt-carousel-arrow {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+.mt-carousel[data-orientation="horizontal"]:dir(rtl)
+  > .mt-carousel-arrow
+  > svg {
+  scale: -1 1;
+}
+.mt-carousel[data-orientation="vertical"] > .mt-carousel-arrow {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+.mt-carousel[data-orientation="vertical"]
+  > .mt-carousel-arrow[data-side="prev"] {
+  inset-block-start: var(--mt-carousel-inset);
+}
+.mt-carousel[data-orientation="vertical"]
+  > .mt-carousel-arrow[data-side="next"] {
+  inset-block-end: var(--mt-carousel-inset);
+}
+.mt-carousel-toggle {
+  inset-block-end: var(--mt-carousel-inset);
+  inset-inline-end: var(--mt-carousel-inset);
+}
+
+.mt-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  inline-size: max-content;
+  max-inline-size: calc(100% - 2 * var(--mt-carousel-inset));
+  overflow: auto;
+  scrollbar-width: thin;
+  background: var(--mt-bg, Canvas);
+  border: 1px solid var(--mt-border);
+  border-radius: 999px;
+}
+.mt-carousel[data-placement="top"] > .mt-carousel-dots,
+.mt-carousel[data-placement="bottom"] > .mt-carousel-dots {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+.mt-carousel[data-placement="top"] > .mt-carousel-dots {
+  inset-block-start: var(--mt-carousel-inset);
+}
+.mt-carousel[data-placement="bottom"] > .mt-carousel-dots {
+  inset-block-end: var(--mt-carousel-inset);
+}
+.mt-carousel[data-placement="start"] > .mt-carousel-dots,
+.mt-carousel[data-placement="end"] > .mt-carousel-dots {
+  flex-direction: column;
+  inset-block: 0;
+  block-size: max-content;
+  max-block-size: calc(100% - 2 * var(--mt-carousel-inset));
+  margin-block: auto;
+}
+.mt-carousel[data-placement="start"] > .mt-carousel-dots {
+  inset-inline-start: var(--mt-carousel-inset);
+}
+.mt-carousel[data-placement="end"] > .mt-carousel-dots {
+  inset-inline-end: var(--mt-carousel-inset);
+}
+.mt-carousel[data-orientation="horizontal"][data-placement="start"]:has(
+    > .mt-carousel-arrow
+  )
+  > .mt-carousel-dots {
+  inset-inline-start: calc(
+    2 * var(--mt-carousel-inset) + var(--mt-height, 32px)
+  );
+}
+.mt-carousel[data-orientation="horizontal"][data-placement="end"]:has(
+    > .mt-carousel-arrow
+  )
+  > .mt-carousel-dots {
+  inset-inline-end: calc(2 * var(--mt-carousel-inset) + var(--mt-height, 32px));
+}
+.mt-carousel[data-orientation="vertical"]:is(
+    [data-placement="top"],
+    [data-placement="bottom"]
+  ):has(> .mt-carousel-arrow)
+  > .mt-carousel-dots {
+  margin-inline-start: var(--mt-carousel-inset);
+}
+
+.mt-carousel-dots > button {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  border: 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+.mt-carousel-dots > button > span {
+  position: relative;
+  display: block;
+  inline-size: 12px;
+  block-size: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--mt-muted, GrayText);
+}
+.mt-carousel-dots > button[aria-current] > span {
+  background: var(--mt-selected-text, var(--mt-fg, CanvasText));
+}
+.mt-carousel-dots > button[aria-current]:has(.mt-carousel-progress) > span {
+  background: var(--mt-border, GrayText);
+}
+.mt-carousel-progress {
+  position: absolute;
+  inset: 0;
+  background: var(--mt-selected-text, var(--mt-fg, CanvasText));
+  animation: mt-carousel-progress linear both;
+}
+@keyframes mt-carousel-progress {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.mt-carousel-progress:dir(rtl) {
+  animation-name: mt-carousel-progress-rtl;
+}
+@keyframes mt-carousel-progress-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.mt-carousel
+  :is(
+    .mt-carousel-arrow,
+    .mt-carousel-toggle,
+    .mt-carousel-viewport,
+    .mt-carousel-dots > button
+  ):focus-visible {
+  outline: 2px solid var(--mt-focus);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-carousel-slide[data-carousel-motion],
+  .mt-carousel-progress {
+    animation: none;
+  }
+}

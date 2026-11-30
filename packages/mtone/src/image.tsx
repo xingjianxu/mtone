@@ -15,6 +15,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import { cn, MtoneScope, useMtone } from "./basic";
+import { useSlideNavigation } from "./slide-navigation";
 
 export interface ImageItem {
   src: string;
@@ -120,12 +121,6 @@ function ImageContent({
         </span>
       )}
     </span>
-  );
-}
-function clampIndex(n: number, length: number) {
-  return Math.max(
-    0,
-    Math.min(length - 1, Number.isFinite(n) ? Math.trunc(n) : 0),
   );
 }
 const initialTransform = {
@@ -363,15 +358,10 @@ export function ImagePreview({
   closeOnBackdrop = true,
   className,
 }: ImagePreviewProps) {
-  const [internal, setInternal] = React.useState(defaultCurrent);
-  const index = clampIndex(current ?? internal, items.length);
+  const { index, goTo: navigate } = useSlideNavigation({
+    count: items.length, current, defaultCurrent, onCurrentChange,
+  });
   const item = items[index];
-  const navigate = (next: number) => {
-    const value = clampIndex(next, items.length);
-    if (value === index) return;
-    if (current === undefined) setInternal(value);
-    onCurrentChange?.(value);
-  };
   return (
     <BDialog.Root
       open={open && !!item}

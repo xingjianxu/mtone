@@ -116,6 +116,24 @@ try {
       await expect(preview.locator('[contenteditable="true"]')).toHaveCount(0);
     }
   }
+  await page.setViewportSize({ width: 980, height: 800 });
+  await go("Carousel?section=playground");
+  const carouselDemo = page.locator('main [data-playground="Carousel"]');
+  const carousel = carouselDemo.getByRole("region", { name: "互动轮播预览" });
+  await expect(carousel).toHaveAttribute("data-index", "0");
+  await carousel.getByRole("button", { name: "上一张" }).click();
+  await expect(carousel).toHaveAttribute("data-index", "2");
+  await carousel.getByRole("button", { name: "跳转到第 2 张" }).click();
+  await expect(carousel).toHaveAttribute("data-index", "1");
+  await expect(carousel.getByRole("heading", { name: "本周推荐" })).toBeVisible();
+  await expect(carousel.locator(".mt-carousel-slide[inert]")).toHaveCount(2);
+  await carousel.locator(".mt-carousel-viewport").press("Home");
+  await expect(carousel).toHaveAttribute("data-index", "0");
+  await go("Carousel?section=position");
+  const posCarousel = page.getByRole("region", { name: "位置示例" });
+  await page.getByRole("radio", { name: "起始侧", exact: true }).click();
+  await expect(posCarousel).toHaveAttribute("data-placement", "start");
+  await expect(posCarousel.locator(".mt-carousel-dots")).toHaveCSS("flex-direction", "column");
   await go("Badge?section=dynamic");
   const badgeDynamic = page.locator(".component-doc-section").filter({ has: page.locator("#dynamic") });
   const badgeCount = badgeDynamic.locator('[data-kind="count"]');

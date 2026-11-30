@@ -2,6 +2,18 @@ import SwitchStates from "./secondary-demos/switch-states";
 import SwitchStatesSource from "./secondary-demos/switch-states.tsx?raw";
 import SwitchCustom from "./secondary-demos/switch-custom";
 import SwitchCustomSource from "./secondary-demos/switch-custom.tsx?raw";
+import CarouselBasic from "./secondary-demos/carousel-basic";
+import CarouselBasicSource from "./secondary-demos/carousel-basic.tsx?raw";
+import CarouselPosition from "./secondary-demos/carousel-position";
+import CarouselPositionSource from "./secondary-demos/carousel-position.tsx?raw";
+import CarouselAutoplay from "./secondary-demos/carousel-autoplay";
+import CarouselAutoplaySource from "./secondary-demos/carousel-autoplay.tsx?raw";
+import CarouselFade from "./secondary-demos/carousel-fade";
+import CarouselFadeSource from "./secondary-demos/carousel-fade.tsx?raw";
+import CarouselArrows from "./secondary-demos/carousel-arrows";
+import CarouselArrowsSource from "./secondary-demos/carousel-arrows.tsx?raw";
+import CarouselProgress from "./secondary-demos/carousel-progress";
+import CarouselProgressSource from "./secondary-demos/carousel-progress.tsx?raw";
 import BadgeCounts from "./secondary-demos/badge-counts";
 import BadgeCountsSource from "./secondary-demos/badge-counts.tsx?raw";
 import BadgeDynamic from "./secondary-demos/badge-dynamic";
@@ -160,6 +172,14 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
   Switch: [
     { id: "states", title: "文字、图标与状态", note: "保持外部标签不变，轨道可按状态展示内容。", Demo: SwitchStates, source: standaloneSource(SwitchStatesSource), compact: true },
     { id: "sizes-and-slots", title: "尺寸、聚焦与自定义样式", note: "对比三个尺寸，并为滑块提供按状态计算的样式。", Demo: SwitchCustom, source: standaloneSource(SwitchCustomSource), compact: true },
+  ],
+  Carousel: [
+    { id: "basic", title: "基础轮播", note: "渲染任意内容，使用分页指示器切换。", Demo: CarouselBasic, source: standaloneSource(CarouselBasicSource), compact: true },
+    { id: "position", title: "分页指示器位置", note: "切换上下和逻辑两侧的位置，方向单独配置。", Demo: CarouselPosition, source: standaloneSource(CarouselPositionSource), compact: true },
+    { id: "autoplay", title: "自动播放", note: "默认关闭；开启后可在轮播中暂停。", Demo: CarouselAutoplay, source: standaloneSource(CarouselAutoplaySource), compact: true },
+    { id: "fade", title: "淡入淡出", note: "只调整透明度，不移动内容。", Demo: CarouselFade, source: standaloneSource(CarouselFadeSource), compact: true },
+    { id: "arrows", title: "箭头切换", note: "按钮和自定义图标；关闭循环后在两端禁用箭头。", Demo: CarouselArrows, source: standaloneSource(CarouselArrowsSource), compact: true },
+    { id: "progress", title: "指示器进度", note: "活动页显示自动播放的剩余进度。", Demo: CarouselProgress, source: standaloneSource(CarouselProgressSource), compact: true },
   ],
   Badge: [
     { id: "counts", title: "数字、圆点与图标", note: "对比独立与附着角标、溢出和零值。", Demo: BadgeCounts, source: standaloneSource(BadgeCountsSource), compact: true },

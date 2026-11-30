@@ -35,7 +35,7 @@ const taxonomy = {
     "List", "ListItem", "DataList", "DocumentList", "DocumentCard",
     "Table", "DataTable", "Tree",
     "Timeline", "Calendar",
-    "Image", "ImageGroup", "ImagePreview", "Avatar", "AvatarGroup", "Badge", "Tag",
+    "Carousel", "Image", "ImageGroup", "ImagePreview", "Avatar", "AvatarGroup", "Badge", "Tag",
   ],
   "弹层与菜单": [
     "Tooltip", "HoverCard", "Popover", "Popconfirm",
@@ -5266,6 +5266,29 @@ export default function Demo() {
       "多列排序时 sorter.multiple 数值越大的列优先级越高；单元格合并通过列 onCell 返回 rowSpan / colSpan（0 表示隐藏被合并格）。",
       "行内编辑与拖拽排序可通过 render、onRow 与 onHeaderCell 自由组合；虚拟滚动需提供明确的数值 scroll.x 与 scroll.y。",
       "每行 rowKey 必须稳定唯一；对接服务端分页与排序时请开启 manual，由应用维护请求与总条数。",
+    ],
+  },
+  {
+    name: "Carousel",
+    description: "在同一区域轮播图片、卡片或任意内容。支持触摸滑动、方向键、自动播放与进度指示。",
+    importNames: ["Carousel"],
+    code: 'import { Carousel } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Carousel aria-label="精选内容" arrows><article>最新动态</article><article>本周推荐</article></Carousel>;\n}',
+    props: [
+      { name: "children", type: "ReactNode", description: "每个直接子节点是一张幻灯片。非当前页不会获得焦点。" },
+      { name: "current / defaultCurrent / onCurrentChange", type: "number / number / (index: number) => void", default: "defaultCurrent: 0", description: "从 0 开始，支持受控和非受控模式。导航请求触发 onCurrentChange。" },
+      { name: "onSettledChange", type: "(index: number) => void", description: "切换结束后调用；被下一次切换打断的过渡不通知。" },
+      { name: "arrows / dots / dotPlacement", type: "boolean / boolean / top | bottom | start | end", default: "false / true / bottom", description: "箭头和分页指示器独立配置；start/end 跟随文字方向，不决定滑动轴。" },
+      { name: "orientation / effect", type: "horizontal | vertical / slide | fade", default: "horizontal / slide", description: "滑动轴与动画独立；键盘使用对应方向键，Home/End 跳转两端。" },
+      { name: "autoplay", type: "boolean | { interval?: number; progress?: boolean }", default: "false（开启后间隔默认 3000ms）", description: "仅显式开启时自动播放。悬停、聚焦、拖拽或页面隐藏时暂停，恢复后重新计时；系统减少动态效果时不自动播放。" },
+      { name: "loop / swipe / draggable", type: "boolean / boolean / boolean", default: "true / true / false", description: "首尾循环、触摸滑动、鼠标拖动可独立设置。" },
+      { name: "adaptiveHeight", type: "boolean", default: "false", description: "跟随当前页高度；关闭时以最高页为准，切换不会挤动下方内容。" },
+      { name: "duration / easing / waitForAnimation", type: "number / string / boolean", default: "320 / ease-in-out / false", description: "切换时长（毫秒）、缓动及动画期间是否忽略下一次带动画的导航。" },
+      { name: "arrowIcons", type: "{ previous?: ReactNode; next?: ReactNode }", description: "替换箭头内容，组件保留外层按钮和可访问名称。" },
+      { name: "ref", type: "Ref<CarouselHandle>", description: "提供 prev()、next() 和 goTo(index, { animate?: boolean })。" },
+    ],
+    notes: [
+      "用 aria-label 或 aria-labelledby 为每组轮播命名。图片放入幻灯片时可用 Image；全屏浏览仍用 ImagePreview。",
+      "视觉沿用主题的表面、边框、焦点和选中文字颜色，可通过 style 或 className 调整根容器。",
     ],
   },
   {

@@ -40,6 +40,8 @@ const aliases = {
     "typography",
   ],
   "calendar-model": ["calendar"],
+  carousel: ["component-playgrounds-docs"],
+  "slide-navigation": ["carousel", "image"],
   "confirm-transaction": ["interactive", "popconfirm", "avatar-popconfirm", "modal-layout"],
   data: ["list", "data-list", "table-advanced"],
   "data-table": ["table"],

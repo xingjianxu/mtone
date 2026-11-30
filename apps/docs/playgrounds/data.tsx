@@ -747,6 +747,40 @@ export const dataPlaygrounds = {
         ),
     },
   ),
+  Carousel: p(
+    "Carousel",
+    {
+      effect: c("动画", "slide", [["slide", "滑动"], ["fade", "淡入淡出"]]),
+      orientation: c("方向", "horizontal", [["horizontal", "横向"], ["vertical", "纵向"]]),
+      dotPlacement: c("指示器位置", "bottom", [["top", "上"], ["bottom", "下"], ["start", "起始侧"], ["end", "末尾侧"]]),
+      arrows: f("箭头", true),
+      dots: f("指示器", true),
+      autoplay: f("自动播放"),
+      progress: f("播放进度", false, true),
+      loop: f("循环", true),
+      swipe: f("触摸滑动", true, true),
+      draggable: f("鼠标拖动", false, true),
+      adaptiveHeight: f("自适应高度", false, true),
+      waitForAnimation: f("等待动画结束", false, true),
+      duration: n("动画时长（ms）", 320, 0, 1000, true),
+      interval: n("播放间隔（ms）", 3000, 1000, 10000, true),
+    },
+    ({ autoplay, progress, interval, ...props }) => (
+      <M.Carousel {...props} aria-label="互动轮播预览" autoplay={autoplay && { progress, interval }}>
+        {["最近浏览", "本周推荐", "团队动态"].map((item, i) => (
+          <section key={item} style={{ display: "grid", placeItems: "center", minHeight: 160 + i * 24, padding: 24, background: i % 2 ? "var(--mt-hover)" : "var(--mt-subtle)" }}>
+            <M.Typography.Title level={3}>{item}</M.Typography.Title>
+          </section>
+        ))}
+      </M.Carousel>
+    ),
+    {
+      code: ({ autoplay, progress, interval, ...props }) => demoCode(
+        ["Carousel"],
+        `return <Carousel aria-label="互动轮播预览"${jsxAttrs({ ...props, arrows: props.arrows || undefined, dots: undefined, loop: undefined, swipe: undefined })}${props.dots ? "" : " dots={false}"}${props.loop ? "" : " loop={false}"}${props.swipe ? "" : " swipe={false}"}${autoplay ? ` autoplay={{ interval: ${interval}, progress: ${progress} }}` : ""}>\n  <article style={{ padding: 56, textAlign: "center" }}>最近浏览</article>\n  <article style={{ padding: 56, textAlign: "center" }}>本周推荐</article>\n  <article style={{ padding: 56, textAlign: "center" }}>团队动态</article>\n</Carousel>;`,
+      ),
+    },
+  ),
   Badge: p(
     "Badge",
     {
