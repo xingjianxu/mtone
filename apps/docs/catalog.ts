@@ -1622,7 +1622,7 @@ export default function Demo() {
 },
 {
   "name": "Rate",
-  "description": "紧凑的星级评分控件，支持半星、键盘调节、悬浮评价文案与自定义符号。",
+  "description": "紧凑的星级评分控件，支持半星、键盘调节、只读展示、评价文案与自定义标记。",
   "importNames": [
     "Rate"
   ],
@@ -1661,7 +1661,13 @@ export default function Demo() {
       "name": "disabled",
       "type": "boolean",
       "default": "false",
-      "description": "只读展示，禁用点击、悬停预览、键盘与自动聚焦，并移出 Tab 序列。"
+      "description": "禁用点击、悬停预览、键盘与自动聚焦，移出 Tab 序列并弱化外观。"
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": "false",
+      "description": "仅展示当前评分，禁止所有评分交互、移出 Tab 序列，但保留正常星色。"
     },
     {
       "name": "keyboard",
@@ -1678,12 +1684,12 @@ export default function Demo() {
     {
       "name": "character",
       "type": "React.ReactNode | ((info: RateCharacterInfo) => React.ReactNode)",
-      "description": "替换默认实心星形；info 包括从 0 开始的 index、已提交 value、包含悬停的 displayValue、count、disabled。仅放纯展示内容。"
+      "description": "替换默认实心星形；info 包括从 0 开始的 index、已提交 value、包含悬停的 displayValue、count、disabled、readOnly。仅放纯展示内容。"
     },
     {
       "name": "tooltips",
-      "type": "readonly string[]",
-      "description": "按字符顺序对应提示文案，悬停或聚焦时显示，Escape 可关闭；浮层复用本库定位，传送到 portal 并避让视口边缘。当前已选项文案加入 aria-valuetext。半星使用对应整颗字符的文案。"
+      "type": "readonly (string | RateTooltip | null | undefined)[]",
+      "description": "按字符顺序设置提示。字符串直接作为文案；RateTooltip 支持 content、accessibleText、side、align、offset 与 trigger（hover / focus / both，默认 both），空项不显示。提示定位到当前字符，Escape 关闭；纯文案或 accessibleText 加入已提交分数的 aria-valuetext。半星与整颗共用文案。"
     },
     {
       "name": "onHoverChange",
@@ -1694,7 +1700,7 @@ export default function Demo() {
       "name": "autoFocus",
       "type": "boolean",
       "default": "false",
-      "description": "启用时聚焦根元素（disabled 时不聚焦）。"
+      "description": "启用时聚焦根元素（disabled 或 readOnly 时不聚焦）。"
     },
     {
       "name": "ref",

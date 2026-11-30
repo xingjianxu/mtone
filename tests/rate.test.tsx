@@ -278,3 +278,73 @@ test("tooltip is portalled outside a clipping container and linked to the slider
   expect(container.contains(tooltip)).toBe(false);
   expect(slider).toHaveAttribute("aria-describedby", tooltip.id);
 });
+
+test("read-only ratings preserve the score without acting disabled", () => {
+  const onChange = vi.fn();
+  const onHoverChange = vi.fn();
+  render(
+    <Rate
+      readOnly
+      value={3.5}
+      allowHalf
+      onChange={onChange}
+      onHoverChange={onHoverChange}
+    />,
+  );
+  const slider = screen.getByRole("slider");
+  expect(slider).toHaveAttribute("aria-readonly", "true");
+  expect(slider).not.toHaveAttribute("aria-disabled");
+  expect(slider).not.toHaveAttribute("data-disabled");
+  expect(slider).toHaveAttribute("tabindex", "-1");
+  expect(character(3)).toHaveAttribute("data-fill", "0.5");
+  fireEvent.pointerMove(character(4));
+  fireEvent.click(character(4));
+  fireEvent.keyDown(slider, { key: "End" });
+  expect(onChange).not.toHaveBeenCalled();
+  expect(onHoverChange).not.toHaveBeenCalled();
+  expect(slider).toHaveAttribute("aria-valuenow", "3.5");
+});
+
+test("rich per-character hints render content and expose plain accessible score text", () => {
+  render(
+    <Rate
+      allowHalf
+      defaultValue={1.5}
+      tooltips={[
+        "Poor",
+        { content: <strong>Needs polish</strong>, accessibleText: "Fair" },
+      ]}
+    />,
+  );
+  const slider = screen.getByRole("slider");
+  expect(slider).toHaveAttribute("aria-valuetext", "1.5 / 5，Fair");
+  fireEvent.focus(slider);
+  expect(screen.getByRole("tooltip").querySelector("strong")).toHaveTextContent(
+    "Needs polish",
+  );
+  fireEvent.pointerMove(character(0));
+  expect(screen.getByRole("tooltip")).toHaveTextContent("Poor");
+  expect(slider).toHaveAttribute("aria-valuetext", "1.5 / 5，Fair");
+});
+
+test("per-character trigger can restrict hints to focus or pointer preview", () => {
+  render(
+    <Rate
+      defaultValue={1}
+      tooltips={[
+        { content: "Focus hint", trigger: "focus" },
+        { content: "Hover hint", trigger: "hover" },
+      ]}
+    />,
+  );
+  const slider = screen.getByRole("slider");
+  fireEvent.pointerMove(character(0));
+  expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  fireEvent.focus(slider);
+  expect(screen.getByRole("tooltip")).toHaveTextContent("Focus hint");
+  fireEvent.pointerMove(character(1));
+  expect(screen.getByRole("tooltip")).toHaveTextContent("Hover hint");
+  fireEvent.click(character(1));
+  expect(slider).toHaveAttribute("aria-valuenow", "2");
+  expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+});

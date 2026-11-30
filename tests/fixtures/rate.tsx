@@ -70,6 +70,29 @@ function Fixture() {
         <section style={{ width: 80 }}>
           <Rate data-testid="narrow" aria-label="Narrow" count={10} allowHalf />
         </section>
+        <section>
+          <Rate
+            data-testid="readonly"
+            aria-label="Average"
+            readOnly
+            allowHalf
+            value={4.5}
+          />
+          <Rate
+            data-testid="rich-hint"
+            aria-label="Rich hint"
+            tooltips={[
+              null,
+              "Fair",
+              "Good",
+              {
+                content: <strong>Excellent detail</strong>,
+                accessibleText: "Excellent",
+                side: "bottom",
+              },
+            ]}
+          />
+        </section>
         <button>After ratings</button>
       </main>
     </MtoneProvider>

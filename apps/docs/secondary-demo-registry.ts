@@ -1,3 +1,21 @@
+import RateUsage from "./secondary-demos/rate-usage";
+import RateUsageSource from "./secondary-demos/rate-usage.tsx?raw";
+import RateSizes from "./secondary-demos/rate-sizes";
+import RateSizesSource from "./secondary-demos/rate-sizes.tsx?raw";
+import RateHalf from "./secondary-demos/rate-half";
+import RateHalfSource from "./secondary-demos/rate-half.tsx?raw";
+import RateCopywriting from "./secondary-demos/rate-copywriting";
+import RateCopywritingSource from "./secondary-demos/rate-copywriting.tsx?raw";
+import RateReadonly from "./secondary-demos/rate-readonly";
+import RateReadonlySource from "./secondary-demos/rate-readonly.tsx?raw";
+import RateClear from "./secondary-demos/rate-clear";
+import RateClearSource from "./secondary-demos/rate-clear.tsx?raw";
+import RateCharacter from "./secondary-demos/rate-character";
+import RateCharacterSource from "./secondary-demos/rate-character.tsx?raw";
+import RateCustom from "./secondary-demos/rate-custom";
+import RateCustomSource from "./secondary-demos/rate-custom.tsx?raw";
+import RateRtl from "./secondary-demos/rate-rtl";
+import RateRtlSource from "./secondary-demos/rate-rtl.tsx?raw";
 import Timeline4 from "./secondary-demos/timeline-horizontal";
 import Timeline4Source from "./secondary-demos/timeline-horizontal.tsx?raw";
 import Timeline3 from "./secondary-demos/timeline-end";
@@ -125,6 +143,17 @@ const pageLayoutSidebarSource = standaloneSource(
 );
 
 export const secondaryDocSections: Record<string, readonly DocSection[]> = {
+  Rate: [
+    { id: "usage", title: "基础用法", note: "点击星星评分，方向键也可以调节。", Demo: RateUsage, source: standaloneSource(RateUsageSource), compact: true },
+    { id: "sizes", title: "尺寸", note: "使用 sm、md、lg 三档字符尺寸。", Demo: RateSizes, source: standaloneSource(RateSizesSource), compact: true },
+    { id: "half", title: "半星", note: "点击字符的前半部分可选半星。", Demo: RateHalf, source: standaloneSource(RateHalfSource), compact: true },
+    { id: "copywriting", title: "评价文案", note: "按分数显示文案，单项提示也可以使用富内容。", Demo: RateCopywriting, source: standaloneSource(RateCopywritingSource), compact: true },
+    { id: "readonly", title: "只读", note: "显示已有评分，不改变星色，不参与操作。", Demo: RateReadonly, source: standaloneSource(RateReadonlySource), compact: true },
+    { id: "clear", title: "清除评分", note: "再次点击当前评分可清零；也可以禁止清除。", Demo: RateClear, source: standaloneSource(RateClearSource), compact: true },
+    { id: "character", title: "更换标记", note: "用爱心或文字替换星星。", Demo: RateCharacter, source: standaloneSource(RateCharacterSource), compact: true },
+    { id: "custom", title: "逐项自定义标记", note: "通过回调为每一项提供独立内容。", Demo: RateCustom, source: standaloneSource(RateCustomSource), compact: true },
+    { id: "rtl", title: "从右向左", note: "评分方向、半星命中区域与键盘同步翻转。", Demo: RateRtl, source: standaloneSource(RateRtlSource), compact: true },
+  ],
   CheckCard: [
     {
       id: "layout",

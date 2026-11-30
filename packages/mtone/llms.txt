@@ -698,20 +698,21 @@ export default function Demo() {
 
 ### Rate
 
-- [Rate](https://xingjianxu.github.io/mtone/#/components/Rate): 紧凑的星级评分控件，支持半星、键盘调节、悬浮评价文案与自定义符号。
+- [Rate](https://xingjianxu.github.io/mtone/#/components/Rate): 紧凑的星级评分控件，支持半星、键盘调节、只读展示、评价文案与自定义标记。
 - Import: Rate from @bixlab/mtone
 - value / defaultValue: number (default: defaultValue=0). 受控或非受控评分。有限数值会限制到 [0, count]，按 1 或 0.5 四舍五入；非有限值抛出 RangeError。
 - onChange: (value: number) => void. 用户提交不同分数时回调；悬停、程序改值和边界处重复按键不触发。受控时父组件需更新 value。
 - count: number (default: 5). 字符数量，必须为正整数，否则抛出 RangeError。
 - allowHalf: boolean (default: false). 允许 0.5 步长。指针命中字符前半区域选半星；从右向左时前半区域在右侧。
 - allowClear: boolean (default: true). 再次点击相同分数或用 Home/Delete/Backspace 清零；false 时交互最低分为一个步长，但允许初始或受控值为 0。
-- disabled: boolean (default: false). 只读展示，禁用点击、悬停预览、键盘与自动聚焦，并移出 Tab 序列。
+- disabled: boolean (default: false). 禁用点击、悬停预览、键盘与自动聚焦，移出 Tab 序列并弱化外观。
+- readOnly: boolean (default: false). 仅展示当前评分，禁止所有评分交互、移出 Tab 序列，但保留正常星色。
 - keyboard: boolean (default: true). 方向键增减，Home/End 跳到边界，Delete/Backspace 在允许时清除。false 仅关闭内置快捷键，不影响指针操作或 Tab 聚焦。
 - size: 'sm' | 'md' | 'lg' (default: 'md'). 字符尺寸分别为 16 / 20 / 24px，仍接受 small / medium / large 别名。窄容器中按完整字符换行，不压缩命中区域。
-- character: React.ReactNode | ((info: RateCharacterInfo) => React.ReactNode). 替换默认实心星形；info 包括从 0 开始的 index、已提交 value、包含悬停的 displayValue、count、disabled。仅放纯展示内容。
-- tooltips: readonly string[]. 按字符顺序对应提示文案，悬停或聚焦时显示，Escape 可关闭；浮层复用本库定位，传送到 portal 并避让视口边缘。当前已选项文案加入 aria-valuetext。半星使用对应整颗字符的文案。
+- character: React.ReactNode | ((info: RateCharacterInfo) => React.ReactNode). 替换默认实心星形；info 包括从 0 开始的 index、已提交 value、包含悬停的 displayValue、count、disabled、readOnly。仅放纯展示内容。
+- tooltips: readonly (string | RateTooltip | null | undefined)[]. 按字符顺序设置提示。字符串直接作为文案；RateTooltip 支持 content、accessibleText、side、align、offset 与 trigger（hover / focus / both，默认 both），空项不显示。提示定位到当前字符，Escape 关闭；纯文案或 accessibleText 加入已提交分数的 aria-valuetext。半星与整颗共用文案。
 - onHoverChange: (value: number | undefined) => void. 预览分数改变时触发；离开、取消、失焦或提交后回调 undefined。触屏不产生悬停预览。
-- autoFocus: boolean (default: false). 启用时聚焦根元素（disabled 时不聚焦）。
+- autoFocus: boolean (default: false). 启用时聚焦根元素（disabled 或 readOnly 时不聚焦）。
 - ref: React.Ref<HTMLSpanElement>. 根元素引用，支持 focus()、blur() 和 DOM 测量。
 - dir / tabIndex / onFocus / onBlur / onKeyDown: 原生 span 属性与事件. 支持继承 RTL；消费者 onKeyDown.preventDefault() 可阻止内置快捷键。aria-label、aria-labelledby、aria-valuetext 可自定义。
 - className / style: string / React.CSSProperties. 根元素样式。可设置 --mt-rate-color、--mt-rate-empty-color、--mt-rate-stroke-color、--mt-rate-size、--mt-rate-gap；默认已选及悬停预览为亮黄色，未选星星为中性描边，支持半星。

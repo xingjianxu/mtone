@@ -44,3 +44,14 @@ test("DatePicker has independently linkable precision and datetime selection dem
     expect(demo.source).toContain(`mode="${mode}"`);
   }
 });
+
+
+test("Rate exposes dedicated demos for each major rating capability", () => {
+  const sections = secondaryDocSections.Rate;
+  expect(sections.map(({ id }) => id)).toEqual([
+    "usage", "sizes", "half", "copywriting", "readonly", "clear", "character", "custom", "rtl",
+  ]);
+  expect(sections.find(({ id }) => id === "readonly")?.source).toContain("readOnly");
+  expect(sections.find(({ id }) => id === "copywriting")?.source).toContain("RateTooltip");
+  expect(sections.find(({ id }) => id === "clear")?.source).toContain("allowClear={false}");
+});

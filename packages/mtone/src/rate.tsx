@@ -4,6 +4,7 @@ import * as React from "react";
 import { Star } from "lucide-react";
 import { Tooltip as BTooltip } from "@base-ui/react/tooltip";
 import { cn, MtoneScope, useMtone } from "./basic";
+import type { TooltipProps } from "./tooltip";
 
 export interface RateCharacterInfo {
   /** Zero-based character index. */
@@ -14,6 +15,20 @@ export interface RateCharacterInfo {
   displayValue: number;
   count: number;
   disabled: boolean;
+  readOnly: boolean;
+}
+
+/** Rating hint for one character, shown for both its half and full value. */
+export interface RateTooltip extends Pick<
+  TooltipProps,
+  "side" | "align" | "offset"
+> {
+  /** Display-only content, without interactive elements. */
+  content: React.ReactNode;
+  /** Plain score description for rich content; strings do not need this. */
+  accessibleText?: string;
+  /** Defaults to both pointer preview and keyboard focus. */
+  trigger?: "hover" | "focus" | "both";
 }
 export interface RateProps extends Omit<
   React.HTMLAttributes<HTMLSpanElement>,
@@ -26,12 +41,14 @@ export interface RateProps extends Omit<
   allowHalf?: boolean;
   allowClear?: boolean;
   disabled?: boolean;
+  /** Display the full-strength score without accepting user changes. */
+  readOnly?: boolean;
   keyboard?: boolean;
   autoFocus?: boolean;
   size?: ControlSize | "small" | "medium" | "large";
   /** Display-only content; do not supply links, inputs or other interactive nodes. */
   character?: React.ReactNode | ((info: RateCharacterInfo) => React.ReactNode);
-  tooltips?: readonly string[];
+  tooltips?: readonly (string | RateTooltip | null | undefined)[];
   /** undefined means pointer preview ended. */
   onHoverChange?: (value: number | undefined) => void;
 }
@@ -40,6 +57,28 @@ function normalize(value: number, count: number, step: number) {
   if (!Number.isFinite(value))
     throw new RangeError("Rate value must be finite");
   return Math.round(Math.max(0, Math.min(count, value)) / step) * step;
+}
+
+function normalizeTooltip(
+  hint: NonNullable<RateProps["tooltips"]>[number],
+): RateTooltip | undefined {
+  return typeof hint === "string" ? { content: hint } : (hint ?? undefined);
+}
+
+function hasTooltipContent(hint: RateTooltip | undefined) {
+  const content = hint?.content;
+  return (
+    content != null &&
+    typeof content !== "boolean" &&
+    (typeof content !== "string" || content.trim() !== "")
+  );
+}
+
+function tooltipText(hint: RateTooltip | undefined): string | undefined {
+  const text =
+    hint?.accessibleText ??
+    (typeof hint?.content === "string" ? hint.content : undefined);
+  return text?.trim() || undefined;
 }
 
 type Preview = { value: number; count: number; step: number; selected: number };
@@ -54,6 +93,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
     allowHalf = false,
     allowClear = true,
     disabled = false,
+    readOnly = false,
     keyboard = true,
     autoFocus = false,
     size = "md",
@@ -74,6 +114,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
   forwardedRef,
 ) {
   disabled = useFieldsetDisabled(disabled);
+  const inactive = disabled || readOnly;
   if (!Number.isInteger(count) || count < 1)
     throw new RangeError("Rate count must be a positive integer");
   const { locale } = useMtone();
@@ -94,18 +135,35 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
   const hoverCallback = React.useRef(onHoverChange);
   hoverCallback.current = onHoverChange;
   const hover =
-    !disabled &&
+    !inactive &&
     preview?.count === count &&
     preview.step === step &&
     preview.selected === selected
       ? preview.value
       : undefined;
   const displayValue = hover ?? selected;
-  const tooltipIndex = Math.ceil(hover ?? (focused ? selected : 0)) - 1;
-  const hint = tooltips?.[tooltipIndex];
-  const tooltipOpen = !disabled && !tooltipDismissed && Boolean(hint);
-  const selectedHint =
-    selected > 0 ? tooltips?.[Math.ceil(selected) - 1] : undefined;
+  const hoverIndex = Math.ceil(hover ?? 0) - 1;
+  const selectedIndex = Math.ceil(selected) - 1;
+  const hoverHint = normalizeTooltip(tooltips?.[hoverIndex]);
+  const selectedHint = normalizeTooltip(tooltips?.[selectedIndex]);
+  const showHoverHint =
+    hasTooltipContent(hoverHint) && hoverHint?.trigger !== "focus";
+  const showFocusHint =
+    focused &&
+    hasTooltipContent(selectedHint) &&
+    selectedHint?.trigger !== "hover";
+  const tooltip = showHoverHint
+    ? hoverHint
+    : showFocusHint
+      ? selectedHint
+      : undefined;
+  const tooltipIndex = showHoverHint ? hoverIndex : selectedIndex;
+  const tooltipOpen = !inactive && !tooltipDismissed && tooltip !== undefined;
+  const selectedHintText = tooltipText(selectedHint);
+  const hintAnchor = React.useCallback(
+    () => root.current?.children.item(tooltipIndex) ?? root.current,
+    [tooltipIndex],
+  );
   const setRoot = React.useCallback(
     (node: HTMLSpanElement | null) => {
       root.current = node;
@@ -122,10 +180,10 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
   }, []);
   React.useEffect(() => {
     clearPreview();
-  }, [disabled, count, step, selected, clearPreview]);
+  }, [inactive, count, step, selected, clearPreview]);
   React.useEffect(() => {
-    if (autoFocus && !disabled) root.current?.focus();
-  }, [autoFocus, disabled]);
+    if (autoFocus && !inactive) root.current?.focus();
+  }, [autoFocus, inactive]);
 
   function isRtl() {
     // Computed style includes ancestors and stylesheet direction, not just this prop.
@@ -149,7 +207,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
     return index + (half ? 0.5 : 1);
   }
   function commit(next: number) {
-    if (disabled) return;
+    if (inactive) return;
     next = normalize(next, count, step);
     clearPreview();
     setTooltipDismissed(false);
@@ -159,22 +217,14 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
   }
   function handleKeyDown(event: React.KeyboardEvent<HTMLSpanElement>) {
     onKeyDown?.(event);
-    if (event.defaultPrevented || disabled) return;
+    if (event.defaultPrevented || inactive) return;
     if (event.key === "Escape" && tooltipOpen) {
       event.preventDefault();
       clearPreview();
       setTooltipDismissed(true);
       return;
     }
-    if (
-      event.defaultPrevented ||
-      disabled ||
-      !keyboard ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey
-    )
-      return;
+    if (!keyboard || event.altKey || event.ctrlKey || event.metaKey) return;
     let next: number;
     const min = allowClear ? 0 : step;
     switch (event.key) {
@@ -219,10 +269,14 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
           {...rest}
           ref={setRoot}
           role="slider"
-          className={cn("mt-rate", `mt-rate-${normalizeControlSize(size)}`, className)}
+          className={cn(
+            "mt-rate",
+            `mt-rate-${normalizeControlSize(size)}`,
+            className,
+          )}
           style={style}
           dir={dir}
-          tabIndex={disabled ? -1 : tabIndex}
+          tabIndex={inactive ? -1 : tabIndex}
           aria-label={
             rest["aria-label"] ??
             (rest["aria-labelledby"]
@@ -236,7 +290,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
           aria-valuenow={selected}
           aria-valuetext={
             rest["aria-valuetext"] ??
-            `${selected} / ${count}${selectedHint ? `${locale === "zh" ? "，" : ", "}${selectedHint}` : ""}`
+            `${selected} / ${count}${selectedHintText ? `${locale === "zh" ? "，" : ", "}${selectedHintText}` : ""}`
           }
           aria-describedby={
             [rest["aria-describedby"], tooltipOpen ? tooltipId : undefined]
@@ -245,6 +299,8 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
           }
           aria-orientation="horizontal"
           aria-disabled={disabled || undefined}
+          aria-readonly={(readOnly && !disabled) || undefined}
+          data-readonly={readOnly || undefined}
           data-disabled={disabled || undefined}
           data-preview={hover}
           onKeyDown={handleKeyDown}
@@ -281,6 +337,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
                     displayValue,
                     count,
                     disabled,
+                    readOnly,
                   })
                 : character;
             return (
@@ -289,8 +346,9 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
                 className="mt-rate-character"
                 aria-hidden="true"
                 data-fill={fill}
+                data-previewed={hoverIndex === index || undefined}
                 onPointerMove={(event) => {
-                  if (disabled || event.pointerType === "touch") return;
+                  if (inactive || event.pointerType === "touch") return;
                   setTooltipDismissed(false);
                   const next = pointValue(
                     index,
@@ -304,7 +362,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
                   onHoverChange?.(next);
                 }}
                 onClick={(event) => {
-                  if (disabled) return;
+                  if (inactive) return;
                   root.current?.focus({ preventScroll: true });
                   const next = pointValue(
                     index,
@@ -315,19 +373,31 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
                   commit(allowClear && next === selected ? 0 : next);
                 }}
               >
-                <span className="mt-rate-empty">
-                  {content ?? (typeof character !== "function" && character == null
-                    ? <Star className="mt-rate-default-star" strokeWidth={1.5} />
-                    : null)}
-                </span>
-                <span
-                  className="mt-rate-fill"
-                  style={{ width: `${fill * 100}%` }}
-                >
-                  <span className="mt-rate-filled-character">
-                    {content ?? (typeof character !== "function" && character == null
-                      ? <Star className="mt-rate-default-star" fill="currentColor" strokeWidth={1.5} />
-                      : null)}
+                <span className="mt-rate-glyph">
+                  <span className="mt-rate-empty">
+                    {content ??
+                      (typeof character !== "function" && character == null ? (
+                        <Star
+                          className="mt-rate-default-star"
+                          strokeWidth={1.5}
+                        />
+                      ) : null)}
+                  </span>
+                  <span
+                    className="mt-rate-fill"
+                    style={{ width: `${fill * 100}%` }}
+                  >
+                    <span className="mt-rate-filled-character">
+                      {content ??
+                        (typeof character !== "function" &&
+                        character == null ? (
+                          <Star
+                            className="mt-rate-default-star"
+                            fill="currentColor"
+                            strokeWidth={1.5}
+                          />
+                        ) : null)}
+                    </span>
                   </span>
                 </span>
               </span>
@@ -337,9 +407,10 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
         <BTooltip.Portal>
           <MtoneScope>
             <BTooltip.Positioner
-              anchor={root}
-              side="top"
-              sideOffset={0}
+              anchor={hintAnchor}
+              side={tooltip?.side ?? "top"}
+              align={tooltip?.align ?? "center"}
+              sideOffset={tooltip?.offset ?? 0}
               collisionPadding={8}
               className="mt-positioner"
             >
@@ -356,7 +427,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
                     clearPreview();
                 }}
               >
-                {hint}
+                {tooltip?.content}
               </BTooltip.Popup>
             </BTooltip.Positioner>
           </MtoneScope>

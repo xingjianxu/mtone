@@ -39,12 +39,21 @@ try {
       await expect(basic).toHaveAttribute("aria-valuenow", "2.5");
       const half = character(basic, 2);
       await expect(half).toHaveAttribute("data-fill", "0.5");
-      await expect(half.locator(".mt-rate-fill svg")).toHaveCSS("fill", "rgb(255, 189, 0)");
-      await expect(half.locator(".mt-rate-empty svg")).toHaveCSS("fill", "none");
+      await expect(half.locator(".mt-rate-fill svg")).toHaveCSS(
+        "fill",
+        "rgb(255, 189, 0)",
+      );
+      await expect(half.locator(".mt-rate-empty svg")).toHaveCSS(
+        "fill",
+        "none",
+      );
       await character(basic, 3).hover({ position: { x: 3, y: 10 } });
       await expect(basic).toHaveAttribute("data-preview", "3.5");
       await expect(character(basic, 3)).toHaveAttribute("data-fill", "0.5");
-      await expect(character(basic, 3).locator(".mt-rate-fill svg")).toHaveCSS("fill", "rgb(255, 189, 0)");
+      await expect(character(basic, 3).locator(".mt-rate-fill svg")).toHaveCSS(
+        "fill",
+        "rgb(255, 189, 0)",
+      );
       await expect(page.getByRole("tooltip")).toHaveText("Great");
       const topHint = await page.getByRole("tooltip").boundingBox();
       assert(topHint && topHint.y >= 0, "top tooltip must flip into viewport");
@@ -162,6 +171,35 @@ try {
       );
       await character(narrow, 4).click({ position: { x: 3, y: 10 } });
       await expect(narrow).toHaveAttribute("aria-valuenow", "4.5");
+      await page.setViewportSize({ width: 1024, height: 900 });
+      const readOnly = page.getByTestId("readonly");
+      await expect(readOnly).toHaveCSS("opacity", "1");
+      await character(readOnly, 1).click();
+      await expect(readOnly).toHaveAttribute("aria-valuenow", "4.5");
+      await expect(readOnly).not.toHaveAttribute("data-preview");
+
+      const rich = page.getByTestId("rich-hint");
+      const richStar = character(rich, 3);
+      await rich.scrollIntoViewIfNeeded();
+      const glyph = richStar.locator(".mt-rate-glyph");
+      await richStar.hover();
+      await expect(richStar).toHaveAttribute("data-previewed", "true");
+      await expect(glyph).not.toHaveCSS("transform", "none");
+      const richPopup = page
+        .getByRole("tooltip")
+        .filter({ hasText: "Excellent detail" });
+      await expect(richPopup.locator("strong")).toHaveText("Excellent detail");
+      await expect
+        .poll(async () => {
+          const anchor = await richStar.boundingBox();
+          const tip = await richPopup.boundingBox();
+          return Math.abs(anchor.x + anchor.width / 2 - tip.x - tip.width / 2);
+        })
+        .toBeLessThan(3);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(glyph).toHaveCSS("transform", "none");
+      await character(rich, 0).hover();
+      await expect(page.getByRole("tooltip")).toHaveCount(0);
       assert.deepEqual(errors, []);
       // Touch generates selection but must not leave desktop hover preview behind.
       const context = await browser.newContext({
