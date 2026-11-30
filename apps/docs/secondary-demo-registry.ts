@@ -2,6 +2,16 @@ import SwitchStates from "./secondary-demos/switch-states";
 import SwitchStatesSource from "./secondary-demos/switch-states.tsx?raw";
 import SwitchCustom from "./secondary-demos/switch-custom";
 import SwitchCustomSource from "./secondary-demos/switch-custom.tsx?raw";
+import BadgeCounts from "./secondary-demos/badge-counts";
+import BadgeCountsSource from "./secondary-demos/badge-counts.tsx?raw";
+import BadgeDynamic from "./secondary-demos/badge-dynamic";
+import BadgeDynamicSource from "./secondary-demos/badge-dynamic.tsx?raw";
+import BadgeColors from "./secondary-demos/badge-colors";
+import BadgeColorsSource from "./secondary-demos/badge-colors.tsx?raw";
+import BadgeRibbon from "./secondary-demos/badge-ribbon";
+import BadgeRibbonSource from "./secondary-demos/badge-ribbon.tsx?raw";
+import BadgeSlots from "./secondary-demos/badge-slots";
+import BadgeSlotsSource from "./secondary-demos/badge-slots.tsx?raw";
 import RateUsage from "./secondary-demos/rate-usage";
 import RateUsageSource from "./secondary-demos/rate-usage.tsx?raw";
 import RateSizes from "./secondary-demos/rate-sizes";
@@ -150,6 +160,13 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
   Switch: [
     { id: "states", title: "文字、图标与状态", note: "保持外部标签不变，轨道可按状态展示内容。", Demo: SwitchStates, source: standaloneSource(SwitchStatesSource), compact: true },
     { id: "sizes-and-slots", title: "尺寸、聚焦与自定义样式", note: "对比三个尺寸，并为滑块提供按状态计算的样式。", Demo: SwitchCustom, source: standaloneSource(SwitchCustomSource), compact: true },
+  ],
+  Badge: [
+    { id: "counts", title: "数字、圆点与图标", note: "对比独立与附着角标、溢出和零值。", Demo: BadgeCounts, source: standaloneSource(BadgeCountsSource), compact: true },
+    { id: "dynamic", title: "动态更新与链接", note: "更新未读数并观察上限与清空。", Demo: BadgeDynamic, source: standaloneSource(BadgeDynamicSource), compact: true },
+    { id: "colors", title: "状态与颜色", note: "状态点始终配合可读文字。", Demo: BadgeColors, source: standaloneSource(BadgeColorsSource), compact: true },
+    { id: "ribbon", title: "卡片飘带", note: "对比逻辑两端和偏移。", Demo: BadgeRibbon, source: standaloneSource(BadgeRibbonSource), compact: true },
+    { id: "slots", title: "自定义样式", note: "按部位覆盖背景、形状与文字。", Demo: BadgeSlots, source: standaloneSource(BadgeSlotsSource), compact: true },
   ],
   Rate: [
     { id: "usage", title: "基础用法", note: "点击星星评分，方向键也可以调节。", Demo: RateUsage, source: standaloneSource(RateUsageSource), compact: true },

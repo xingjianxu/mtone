@@ -2748,6 +2748,30 @@ export default function Demo() {
 }
 ```
 
+### Badge
+
+- [Badge](https://xingjianxu.github.io/mtone/#/components/Badge): 显示未读数、通知圆点、自定义角标与卡片飘带；可独立展示或叠在图标、头像、按钮上。
+- Import: Badge from @bixlab/mtone
+- count / max / showZero: number / number / boolean (default: max: 99; showZero: false). 显示数字；超过上限显示 99+ 等格式，默认隐藏 0。
+- dot / indicator: boolean / ReactNode. dot 显示圆点，显式传入 0 时仍遵守 showZero；indicator 可替换整个角标内容，其优先级最高。
+- children / placement / offset: ReactNode / BadgePlacement / { inline?: number; block?: number } (default: top-end). 有子节点时在其角落定位；否则独立显示。支持四个逻辑角落与沿逻辑边向内偏移（px）。
+- size / tone / color / textColor: sm | md | lg / MtoneAccent / string / string (default: md). 三档尺寸；可使用主题色，或用 CSS 颜色覆盖背景和文字。
+- label / title / animated: string / string | false / boolean (default: animated: true). 提供完整的读屏名称；数字角标默认暴露实际数量。title 为原生提示，false 关闭。数值变化可关闭动画。
+- classNames / styles: Partial<Record<BadgeSlot, string / CSSProperties>>. root、indicator 与 content 的独立样式。
+- Badge.Status: BadgeStatusProps. 圆点与文字。status 取 success、processing、neutral、error、warning；processing 默认脉动，可禁用。
+- Badge.Ribbon: BadgeRibbonProps. 给卡片叠加 label 飘带；placement 为 start 或 end（默认 end），offset 调整距顶部的像素。
+- 角标不是独立按钮。需要交互时使用 Button 或链接作为锚点；只显示圆点时给有含义的通知提供 label。
+- 文字分类和可关闭标签请用 Tag；既有 Status 的用法不变。当前 Badge 是新的通知组件，不兼容旧版 Badge（现 Tag）。
+
+```tsx
+import { Badge, Button } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return <Badge count={128} label="128 条未读通知"><Button>收件箱</Button></Badge>;
+}
+```
+
 ### Tag
 
 - [Tag](https://xingjianxu.github.io/mtone/#/components/Tag): 内容标签与筛选条件，支持多种外观、状态色、自定义颜色、图标、链接、关闭及可切换标签。

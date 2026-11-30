@@ -35,7 +35,7 @@ const taxonomy = {
     "List", "ListItem", "DataList", "DocumentList", "DocumentCard",
     "Table", "DataTable", "Tree",
     "Timeline", "Calendar",
-    "Image", "ImageGroup", "ImagePreview", "Avatar", "AvatarGroup", "Tag",
+    "Image", "ImageGroup", "ImagePreview", "Avatar", "AvatarGroup", "Badge", "Tag",
   ],
   "弹层与菜单": [
     "Tooltip", "HoverCard", "Popover", "Popconfirm",
@@ -5266,6 +5266,26 @@ export default function Demo() {
       "多列排序时 sorter.multiple 数值越大的列优先级越高；单元格合并通过列 onCell 返回 rowSpan / colSpan（0 表示隐藏被合并格）。",
       "行内编辑与拖拽排序可通过 render、onRow 与 onHeaderCell 自由组合；虚拟滚动需提供明确的数值 scroll.x 与 scroll.y。",
       "每行 rowKey 必须稳定唯一；对接服务端分页与排序时请开启 manual，由应用维护请求与总条数。",
+    ],
+  },
+  {
+    name: "Badge",
+    description: "显示未读数、通知圆点、自定义角标与卡片飘带；可独立展示或叠在图标、头像、按钮上。",
+    importNames: ["Badge"],
+    code: 'import { Badge, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Badge count={128} label="128 条未读通知"><Button>收件箱</Button></Badge>;\n}',
+    props: [
+      { name: "count / max / showZero", type: "number / number / boolean", default: "max: 99; showZero: false", description: "显示数字；超过上限显示 99+ 等格式，默认隐藏 0。"},
+      { name: "dot / indicator", type: "boolean / ReactNode", description: "dot 显示圆点，显式传入 0 时仍遵守 showZero；indicator 可替换整个角标内容，其优先级最高。"},
+      { name: "children / placement / offset", type: "ReactNode / BadgePlacement / { inline?: number; block?: number }", default: "top-end", description: "有子节点时在其角落定位；否则独立显示。支持四个逻辑角落与沿逻辑边向内偏移（px）。"},
+      { name: "size / tone / color / textColor", type: "sm | md | lg / MtoneAccent / string / string", default: "md", description: "三档尺寸；可使用主题色，或用 CSS 颜色覆盖背景和文字。"},
+      { name: "label / title / animated", type: "string / string | false / boolean", default: "animated: true", description: "提供完整的读屏名称；数字角标默认暴露实际数量。title 为原生提示，false 关闭。数值变化可关闭动画。"},
+      { name: "classNames / styles", type: "Partial<Record<BadgeSlot, string / CSSProperties>>", description: "root、indicator 与 content 的独立样式。"},
+      { name: "Badge.Status", type: "BadgeStatusProps", description: "圆点与文字。status 取 success、processing、neutral、error、warning；processing 默认脉动，可禁用。"},
+      { name: "Badge.Ribbon", type: "BadgeRibbonProps", description: "给卡片叠加 label 飘带；placement 为 start 或 end（默认 end），offset 调整距顶部的像素。"},
+    ],
+    notes: [
+      "角标不是独立按钮。需要交互时使用 Button 或链接作为锚点；只显示圆点时给有含义的通知提供 label。",
+      "文字分类和可关闭标签请用 Tag；既有 Status 的用法不变。当前 Badge 是新的通知组件，不兼容旧版 Badge（现 Tag）。",
     ],
   },
   {

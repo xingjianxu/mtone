@@ -747,6 +747,31 @@ export const dataPlaygrounds = {
         ),
     },
   ),
+  Badge: p(
+    "Badge",
+    {
+      count: n("数量", 5, 0, 999),
+      max: n("上限", 99, 0, 999),
+      showZero: f("显示零"),
+      dot: f("圆点"),
+      animated: f("动画", true),
+      standalone: f("独立显示"),
+      size: c("尺寸", "md", sizes),
+      placement: c("位置", "top-end", ["top-end", "top-start", "bottom-end", "bottom-start"]),
+      tone: c("配色", "red", ["red", "blue", "green", "orange", "teal", "purple"]),
+    },
+    ({ standalone, count, ...props }) => (
+      <M.Badge {...props} count={count} label={`${count} 条未读通知`}>
+        {standalone ? undefined : <M.Button>收件箱</M.Button>}
+      </M.Badge>
+    ),
+    {
+      code: ({ standalone, count, ...props }) => demoCode(
+        standalone ? ["Badge"] : ["Badge", "Button"],
+        `return <Badge${jsxAttrs({ ...props, count, label: String(count) + " 条未读通知" })}>${standalone ? "" : "<Button>收件箱</Button>"}</Badge>;`,
+      ),
+    },
+  ),
   Tag: p(
     "Tag",
     {
