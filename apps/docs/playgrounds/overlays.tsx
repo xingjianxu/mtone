@@ -372,18 +372,24 @@ export const overlayPlaygrounds = {
   Drawer: p(
     "Drawer",
     {
-      placement: c("打开方向", "right", [
-        ["right", "右侧"],
-        ["left", "左侧"],
-      ]),
-      title: t("标题", "文档属性"),
+      placement: c("方向", "right", [["right", "右侧"], ["left", "左侧"], ["top", "顶部"], ["bottom", "底部"]]),
+      size: c("尺寸", "md", [["sm", "紧凑"], ["md", "标准"], ["lg", "宽幅"]]),
+      maskMode: c("遮罩", "dim", [["dim", "常规"], ["blur", "模糊"], ["none", "无"]]),
+      resizable: f("可调整尺寸", false),
+      loading: f("加载正文", false),
+      title: t("标题", "文档属性", true),
       description: f("说明", true, true),
       footer: f("底部操作", false, true),
+      keyboard: f("Escape 关闭", true, true),
+      dismissible: f("点击遮罩关闭", true, true),
+      closePosition: c("关闭按钮", "end", [["start", "起始侧"], ["end", "末尾侧"], ["none", "隐藏"]], true),
     },
-    ({ description, footer, ...props }) => (
+    ({ description, footer, maskMode, dismissible, closePosition, ...props }) => (
       <M.Drawer
         {...props}
         trigger={trigger}
+        mask={maskMode === "none" ? false : { blur: maskMode === "blur", dismissible }}
+        closeButton={closePosition === "none" ? false : { position: closePosition }}
         description={description ? "在不离开当前页面的情况下查看详情。" : undefined}
         footer={footer ? <M.Button>保存</M.Button> : undefined}
       >
@@ -391,12 +397,18 @@ export const overlayPlaygrounds = {
       </M.Drawer>
     ),
     {
-      code: ({ placement, title, description, footer }) =>
+      code: ({ placement, size, title, description, footer, maskMode, dismissible, closePosition, resizable, loading, keyboard }) =>
         demoCode(
           ["Button", "Drawer"],
           `return (\n  <Drawer${jsxAttrs({
             title,
             placement: placement === "right" ? undefined : placement,
+            size: size === "md" ? undefined : size,
+            mask: maskMode === "none" ? "{false}" : `{{ blur: ${maskMode === "blur"}, dismissible: ${dismissible} }}`,
+            closeButton: closePosition === "none" ? "{false}" : closePosition === "start" ? '{{ position: "start" }}' : undefined,
+            resizable,
+            loading,
+            keyboard: keyboard ? undefined : "{false}",
             description: description ? "在不离开当前页面的情况下查看详情。" : undefined,
             trigger: "{<Button>打开示例</Button>}",
             footer: footer ? "{<Button>保存</Button>}" : undefined,

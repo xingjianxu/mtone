@@ -36,6 +36,24 @@ import BadgeRibbon from "./secondary-demos/badge-ribbon";
 import BadgeRibbonSource from "./secondary-demos/badge-ribbon.tsx?raw";
 import BadgeSlots from "./secondary-demos/badge-slots";
 import BadgeSlotsSource from "./secondary-demos/badge-slots.tsx?raw";
+import DrawerPlacements from "./secondary-demos/drawer-placements";
+import DrawerPlacementsSource from "./secondary-demos/drawer-placements.tsx?raw";
+import DrawerResize from "./secondary-demos/drawer-resize";
+import DrawerResizeSource from "./secondary-demos/drawer-resize.tsx?raw";
+import DrawerLoading from "./secondary-demos/drawer-loading";
+import DrawerLoadingSource from "./secondary-demos/drawer-loading.tsx?raw";
+import DrawerInline from "./secondary-demos/drawer-inline";
+import DrawerInlineSource from "./secondary-demos/drawer-inline.tsx?raw";
+import DrawerForm from "./secondary-demos/drawer-form";
+import DrawerFormSource from "./secondary-demos/drawer-form.tsx?raw";
+import DrawerPreview from "./secondary-demos/drawer-preview";
+import DrawerPreviewSource from "./secondary-demos/drawer-preview.tsx?raw";
+import DrawerNested from "./secondary-demos/drawer-nested";
+import DrawerNestedSource from "./secondary-demos/drawer-nested.tsx?raw";
+import DrawerSizeMask from "./secondary-demos/drawer-size-mask";
+import DrawerSizeMaskSource from "./secondary-demos/drawer-size-mask.tsx?raw";
+import DrawerStyles from "./secondary-demos/drawer-styles";
+import DrawerStylesSource from "./secondary-demos/drawer-styles.tsx?raw";
 import RateUsage from "./secondary-demos/rate-usage";
 import RateUsageSource from "./secondary-demos/rate-usage.tsx?raw";
 import RateSizes from "./secondary-demos/rate-sizes";
@@ -192,6 +210,17 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     { id: "variants", title: "无边框与透明外观", note: "有边框、仅分组线、透明三种外观对照。", Demo: CollapseVariants, source: standaloneSource(CollapseVariantsSource), compact: true },
     { id: "actions", title: "图标、触发范围与操作区", note: "标题图标和切换图标独立，右侧操作不会切换面板。", Demo: CollapseActions, source: standaloneSource(CollapseActionsSource), compact: true },
     { id: "styles", title: "部位样式和保留状态", note: "定制标题与内容样式，收起后仍保留表单输入。", Demo: CollapseStyles, source: standaloneSource(CollapseStylesSource), compact: true },
+  ],
+  Drawer: [
+    { id: "placements", title: "四向打开", note: "分别从上、右、下、左侧打开。", Demo: DrawerPlacements, source: standaloneSource(DrawerPlacementsSource), compact: true },
+    { id: "resize", title: "调整抽屉尺寸", note: "拖动内侧边缘或按方向键，尺寸受容器和设定上下限约束。", Demo: DrawerResize, source: standaloneSource(DrawerResizeSource), compact: true },
+    { id: "loading", title: "加载与标题栏操作", note: "骨架只占用正文，不隐藏标题栏操作。", Demo: DrawerLoading, source: standaloneSource(DrawerLoadingSource), compact: true },
+    { id: "inline", title: "在当前容器打开", note: "抽屉局限在指定区域，不锁定页面。", Demo: DrawerInline, source: standaloneSource(DrawerInlineSource), compact: true },
+    { id: "form", title: "提交表单", note: "底部提交按钮通过原生 form 属性提交正文表单。", Demo: DrawerForm, source: standaloneSource(DrawerFormSource), compact: true },
+    { id: "preview", title: "列表详情预览", note: "点击列表项，在抽屉内预览详情。", Demo: DrawerPreview, source: standaloneSource(DrawerPreviewSource), compact: true },
+    { id: "nested", title: "多层抽屉", note: "打开子层时推移父抽屉，Escape 优先关闭当前层。", Demo: DrawerNested, source: standaloneSource(DrawerNestedSource), compact: true },
+    { id: "size-mask", title: "尺寸与遮罩", note: "比较预设、百分比、自定义遮罩和背景模糊。", Demo: DrawerSizeMask, source: standaloneSource(DrawerSizeMaskSource), compact: true },
+    { id: "styles", title: "关闭按钮与语义样式", note: "调整关闭按钮位置、图标，以及标题栏和正文样式。", Demo: DrawerStyles, source: standaloneSource(DrawerStylesSource), compact: true },
   ],
   Carousel: [
     { id: "basic", title: "基础轮播", note: "使用无底框的圆角短条切换；深色背景搭配 inverse 指示器。", Demo: CarouselBasic, source: standaloneSource(CarouselBasicSource), compact: true },

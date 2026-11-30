@@ -43,6 +43,7 @@ const aliases = {
   carousel: ["component-playgrounds-docs"],
   collapse: ["component-playgrounds-docs"],
   "slide-navigation": ["carousel", "image"],
+  drawer: ["modal-layout"],
   "confirm-transaction": ["interactive", "popconfirm", "avatar-popconfirm", "modal-layout"],
   data: ["list", "data-list", "table-advanced"],
   "data-table": ["table"],

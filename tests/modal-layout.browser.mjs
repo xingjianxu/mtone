@@ -75,15 +75,59 @@ try {
     assert.equal(await page.locator(".mt-dialog-footer").evaluate(el => getComputedStyle(el).marginTop), "24px");
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const width of [900, 360]) for (const placement of ["default", "left", "right"]) {
+  for (const width of [900, 360]) for (const placement of ["default", "left", "right", "top", "bottom"]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(`http://127.0.0.1:5188/tests/fixtures/modal-layout.html?mode=drawer&placement=${placement}`);
     const drawer = page.getByRole("dialog", { name: "抽屉" });
     await drawer.waitFor();
     await page.waitForFunction(() => document.querySelector(".mt-drawer[data-open]:not([data-starting-style])"));
-    const { left, right } = await drawer.boundingBox().then(({ x, width }) => ({ left: x, right: x + width }));
-    assert(Math.abs(placement === "left" ? left : right - width) < 0.5, `Drawer ${placement} at ${width}px aligns to its edge`);
+    const { x, y, width: w, height: h } = await drawer.boundingBox();
+    const edge = placement === "top" ? y : placement === "bottom" ? y + h - 800 : placement === "left" ? x : x + w - width;
+    assert(Math.abs(edge) < 0.5, `Drawer ${placement} at ${width}px aligns to its edge`);
     await page.keyboard.press("Escape");
     await drawer.waitFor({ state: "hidden" });
   }
+  await page.setViewportSize({ width: 900, height: 800 });
+  await page.goto("http://127.0.0.1:5188/tests/fixtures/modal-layout.html?mode=drawer&placement=bottom&resize");
+  const resizable = page.getByRole("dialog", { name: "抽屉", exact: true });
+  const handle = resizable.getByRole("separator");
+  await handle.waitFor();
+  await handle.press("ArrowUp");
+  await page.waitForFunction(() => document.querySelector(".mt-drawer").getBoundingClientRect().height === 386);
+  const box = await handle.boundingBox();
+  await page.mouse.move(box.x + 20, box.y + 4);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 20, box.y - 90, { steps: 4 });
+  await page.mouse.up();
+  await page.waitForFunction(() => document.querySelector(".mt-drawer").getBoundingClientRect().height === 430);
+
+  await page.goto("http://127.0.0.1:5188/tests/fixtures/modal-layout.html?mode=drawer&mask=static&noKeyboard");
+  const persistent = page.getByRole("dialog", { name: "抽屉", exact: true });
+  await persistent.waitFor();
+  await page.mouse.click(10, 10);
+  await page.keyboard.press("Escape");
+  assert(await persistent.isVisible(), "Disabled outside press and Escape do not close");
+  await persistent.getByRole("button", { name: "关闭", exact: true }).click();
+  await persistent.waitFor({ state: "hidden" });
+
+  await page.goto("http://127.0.0.1:5188/tests/fixtures/modal-layout.html?mode=drawer&retain");
+  const retained = page.locator(".mt-drawer");
+  await retained.waitFor();
+  await retained.getByRole("button", { name: "关闭", exact: true }).click();
+  await retained.waitFor({ state: "hidden" });
+  assert.equal(await retained.count(), 1, "Opt-in retention keeps the hidden Drawer in the DOM");
+  assert.equal(await retained.evaluate(el => getComputedStyle(el).display), "none");
+
+  await page.goto("http://127.0.0.1:5188/tests/fixtures/modal-layout.html?mode=drawer&nested");
+  const parent = page.getByRole("dialog", { name: "抽屉", exact: true });
+  await parent.getByRole("button", { name: "打开子抽屉" }).click();
+  const child = page.getByRole("dialog", { name: "子抽屉", exact: true });
+  await child.waitFor();
+  await page.waitForFunction(() => {
+    const parent = document.querySelector(".mt-drawer[data-nested-drawer-open]");
+    return parent && parent.getBoundingClientRect().right < window.innerWidth - 20;
+  });
+  await page.keyboard.press("Escape");
+  await child.waitFor({ state: "hidden" });
+  assert(await parent.isVisible(), "Escape closes only the frontmost Drawer");
 } finally { await browser?.close(); await server.close(); }

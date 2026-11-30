@@ -14,7 +14,6 @@ import { ContextMenu as BContextMenu } from "@base-ui/react/context-menu";
 import { Popover as BPopover } from "@base-ui/react/popover";
 import { Dialog as BDialog } from "@base-ui/react/dialog";
 import { AlertDialog } from "@base-ui/react/alert-dialog";
-import { Drawer as BDrawer } from "@base-ui/react/drawer";
 import { Button, MtoneScope, useMtone, cn } from "./basic";
 import { runConfirmTransaction } from "./confirm-transaction";
 import {
@@ -1268,55 +1267,11 @@ export function ConfirmDialog({
     </AlertDialog.Root>
   );
 }
-export interface DrawerProps extends DialogFrameProps {
-  /** The viewport edge the drawer opens from. @default "right" */
-  placement?: "left" | "right";
-}
-
-export function Drawer({
-  placement = "right",
-  title,
-  description,
-  children,
-  footer,
-  trigger,
-  className,
-  ...props
-}: DrawerProps) {
-  const { locale } = useMtone();
-  return (
-    <BDrawer.Root {...props} swipeDirection={placement}>
-      {trigger && <BDrawer.Trigger render={trigger} />}
-      <BDrawer.Portal>
-        <MtoneScope>
-          <BDrawer.Backdrop className="mt-backdrop mt-drawer-backdrop" />
-          <BDrawer.Viewport className="mt-drawer-viewport" data-placement={placement}>
-            <BDrawer.Popup className={cn("mt-drawer", className)}>
-              <BDrawer.Content>
-                <BDrawer.Title className="mt-dialog-title">
-                  {title}
-                </BDrawer.Title>
-                {description && (
-                  <BDrawer.Description className="mt-dialog-description">
-                    {description}
-                  </BDrawer.Description>
-                )}
-                <BDrawer.Close
-                  className="mt-dialog-close"
-                  aria-label={locale === "zh" ? "关闭" : "Close"}
-                >
-                  ×
-                </BDrawer.Close>
-                <div className="mt-dialog-body">{children}</div>
-                {footer && <div className="mt-dialog-footer">{footer}</div>}
-              </BDrawer.Content>
-            </BDrawer.Popup>
-          </BDrawer.Viewport>
-        </MtoneScope>
-      </BDrawer.Portal>
-    </BDrawer.Root>
-  );
-}
+export { Drawer } from "./drawer";
+export type {
+  DrawerProps, DrawerPlacement, DrawerSize, DrawerSlot, DrawerResizeOptions,
+  DrawerMaskOptions, DrawerCloseButtonOptions, DrawerChangeDetails,
+} from "./drawer";
 export { ToastProvider, useToast } from "./toast";
 export type {
   ToastOptions,
