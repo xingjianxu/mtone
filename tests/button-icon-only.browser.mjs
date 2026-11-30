@@ -42,6 +42,7 @@ try {
     ["Large icon", 36],
     ["Themed icon", 40],
     ["Close", 32],
+    ["Custom close", 32],
   ]) {
     assert.deepEqual(
       await geometry(name),
@@ -49,6 +50,9 @@ try {
       name,
     );
   }
+  const textClose = await geometry("Dismiss");
+  assert.equal(textClose.height, 20, "Alert text close stays line-height sized");
+  assert(textClose.width > textClose.height, "Alert text close is not forced square");
   const tagClose = await geometry("移除标签");
   assert.equal(tagClose.width, tagClose.height, "Tag close remains square");
   assert(tagClose.width > 0 && tagClose.width < 28, "Tag close stays compact");

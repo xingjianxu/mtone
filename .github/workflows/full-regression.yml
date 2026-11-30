@@ -85,6 +85,7 @@ jobs:
       - run: node tests/menubar.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/loading-overlay.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/component-motion.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: Docs search browser regressions
@@ -226,6 +227,7 @@ jobs:
       - run: node tests/azure-theme.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/spin.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/alert.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/component-playgrounds-docs.browser.mjs
@@ -251,6 +253,7 @@ jobs:
       - run: node tests/select-popup-docs.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/toolbar.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/action-bar.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/floating-window.browser.mjs

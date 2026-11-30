@@ -720,6 +720,9 @@ a.mt-tag-content:focus-visible,
 .mt-alert .mt-alert-close {
   flex: none;
   align-self: flex-start;
+}
+/* Text dismissal follows the line box; icon dismissal keeps Button's square target. */
+.mt-alert .mt-alert-close:not(.mt-icon-btn) {
   min-block-size: 0;
   block-size: var(--mt-alert-line-height, 20px);
 }

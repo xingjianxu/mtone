@@ -254,7 +254,7 @@ function AlertRoot({
                   : "Close"))
           }
           type="button"
-          size="small"
+          size={closeText ? "small" : "normal"}
           iconOnly={!closeText}
           variant="ghost"
           disabled={disabled || phase !== "open"}
