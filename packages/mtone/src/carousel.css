@@ -126,19 +126,39 @@
   color: var(--mt-fg, CanvasText);
   cursor: pointer;
 }
+.mt-carousel-arrow {
+  --_mt-carousel-arrow-inset: var(--mt-space-12, 12px);
+  inline-size: var(--mt-carousel-arrow-size, 36px);
+  block-size: var(--mt-carousel-arrow-size, 36px);
+  border-radius: 8px;
+  border-color: rgb(248 251 255 / 52%);
+  background: var(--mt-carousel-arrow-bg, rgb(24 35 48 / 48%));
+  color: #f8fbff;
+  transition:
+    opacity 160ms ease,
+    background-color 160ms ease;
+}
 .mt-carousel-arrow:disabled {
   opacity: 0.45;
   cursor: default;
 }
-.mt-carousel-arrow:hover:not(:disabled),
+.mt-carousel-arrow:hover:not(:disabled) {
+  background: var(--mt-carousel-arrow-hover-bg, rgb(24 35 48 / 67%));
+}
 .mt-carousel-toggle:hover {
   background: var(--mt-hover, var(--mt-bg, Canvas));
 }
+@media (hover: hover) and (pointer: fine) {
+  .mt-carousel:not(:hover, :has(:focus-visible)) > .mt-carousel-arrow {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
 .mt-carousel-arrow[data-side="prev"] {
-  inset-inline-start: var(--mt-carousel-inset);
+  inset-inline-start: var(--_mt-carousel-arrow-inset);
 }
 .mt-carousel-arrow[data-side="next"] {
-  inset-inline-end: var(--mt-carousel-inset);
+  inset-inline-end: var(--_mt-carousel-arrow-inset);
 }
 .mt-carousel[data-orientation="horizontal"] > .mt-carousel-arrow {
   inset-block-start: 50%;
@@ -155,11 +175,11 @@
 }
 .mt-carousel[data-orientation="vertical"]
   > .mt-carousel-arrow[data-side="prev"] {
-  inset-block-start: var(--mt-carousel-inset);
+  inset-block-start: var(--_mt-carousel-arrow-inset);
 }
 .mt-carousel[data-orientation="vertical"]
   > .mt-carousel-arrow[data-side="next"] {
-  inset-block-end: var(--mt-carousel-inset);
+  inset-block-end: var(--_mt-carousel-arrow-inset);
 }
 .mt-carousel-toggle {
   inset-block-end: var(--mt-carousel-inset);
@@ -167,10 +187,10 @@
 }
 
 .mt-carousel-dots {
-  --_mt-carousel-bar-idle: var(--mt-carousel-bar-idle, 32px);
-  --_mt-carousel-bar-active: var(--mt-carousel-bar-active, 48px);
-  --_mt-carousel-bar-gap: var(--mt-carousel-bar-gap, 16px);
-  --_mt-carousel-bar-thickness: var(--mt-carousel-bar-thickness, 6px);
+  --_mt-carousel-bar-idle: var(--mt-carousel-bar-idle, 12px);
+  --_mt-carousel-bar-active: var(--mt-carousel-bar-active, 22px);
+  --_mt-carousel-bar-gap: var(--mt-carousel-bar-gap, 6px);
+  --_mt-carousel-bar-thickness: var(--mt-carousel-bar-thickness, 4px);
   --_mt-carousel-bar-color: var(
     --mt-carousel-bar-color,
     var(--mt-selected-text, var(--mt-fg, CanvasText))
@@ -191,7 +211,7 @@
   --_mt-carousel-bar-color: var(--mt-carousel-bar-color, #f8fbff);
   --_mt-carousel-bar-track: var(
     --mt-carousel-bar-track,
-    rgb(248 251 255 / 24%)
+    rgb(248 251 255 / 35%)
   );
 }
 .mt-carousel[data-placement="bottom"]:has(> .mt-carousel-toggle)
@@ -231,14 +251,18 @@
   )
   > .mt-carousel-dots {
   inset-inline-start: calc(
-    2 * var(--mt-carousel-inset) + var(--mt-height, 32px)
+    var(--mt-space-12, 12px) + var(--mt-carousel-inset) +
+      var(--mt-carousel-arrow-size, 36px)
   );
 }
 .mt-carousel[data-orientation="horizontal"][data-placement="end"]:has(
     > .mt-carousel-arrow
   )
   > .mt-carousel-dots {
-  inset-inline-end: calc(2 * var(--mt-carousel-inset) + var(--mt-height, 32px));
+  inset-inline-end: calc(
+    var(--mt-space-12, 12px) + var(--mt-carousel-inset) +
+      var(--mt-carousel-arrow-size, 36px)
+  );
 }
 .mt-carousel[data-orientation="vertical"]:is(
     [data-placement="top"],
@@ -253,7 +277,6 @@
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  min-inline-size: 24px;
   min-block-size: 24px;
   border: 0;
   padding: 0 calc(var(--_mt-carousel-bar-gap) / 2);
@@ -286,6 +309,8 @@
 .mt-carousel:is([data-placement="start"], [data-placement="end"])
   > .mt-carousel-dots
   > button {
+  min-inline-size: 24px;
+  min-block-size: 0;
   padding: calc(var(--_mt-carousel-bar-gap) / 2) 0;
 }
 .mt-carousel:is([data-placement="start"], [data-placement="end"])
@@ -334,11 +359,15 @@
     clip-path: inset(0);
   }
 }
-@media (max-width: 480px) {
-  .mt-carousel-dots {
-    --_mt-carousel-bar-idle: var(--mt-carousel-bar-idle, 22px);
-    --_mt-carousel-bar-active: var(--mt-carousel-bar-active, 34px);
-    --_mt-carousel-bar-gap: var(--mt-carousel-bar-gap, 10px);
+@media (any-pointer: coarse) {
+  .mt-carousel-dots > button {
+    min-inline-size: 24px;
+    min-block-size: 24px;
+  }
+  .mt-carousel:is([data-placement="start"], [data-placement="end"])
+    > .mt-carousel-dots
+    > button {
+    min-block-size: 24px;
   }
 }
 
@@ -353,6 +382,7 @@
   outline-offset: -1px;
 }
 @media (prefers-reduced-motion: reduce) {
+  .mt-carousel-arrow,
   .mt-carousel-dots > button > span {
     transition: none;
   }

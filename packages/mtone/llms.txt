@@ -2781,8 +2781,8 @@ export default function Demo() {
 - children: ReactNode. 每个直接子节点是一张幻灯片。非当前页不会获得焦点。
 - current / defaultCurrent / onCurrentChange: number / number / (index: number) => void (default: defaultCurrent: 0). 从 0 开始，支持受控和非受控模式。导航请求触发 onCurrentChange。
 - onSettledChange: (index: number) => void. 切换结束后调用；被下一次切换打断的过渡不通知。
-- arrows / dots / dotPlacement: boolean / boolean / top | bottom | start | end (default: false / true / bottom). 箭头和分页指示器独立配置；start/end 跟随文字方向，不决定滑动轴。
-- indicatorTone: auto | inverse (default: auto). 无底框的圆角短条，当前页更长、更亮；auto 跟随主题，inverse 用于深色图片或深色自定义背景。
+- arrows / dots / dotPlacement: boolean / boolean / top | bottom | start | end (default: false / true / bottom). 箭头和分页指示器独立配置；启用箭头后，桌面悬停或键盘聚焦时半透明淡入，触屏可直接操作。start/end 跟随文字方向，不决定滑动轴。
+- indicatorTone: auto | inverse (default: auto). 无底框圆角短条：当前页 22×4px，其余 12×4px，默认视觉间距 6px；auto 跟随主题，inverse 用于深色图片或自定义背景。
 - orientation / effect: horizontal | vertical / slide | fade (default: horizontal / slide). 滑动轴与动画独立；键盘使用对应方向键，Home/End 跳转两端。
 - autoplay: boolean | { interval?: number; progress?: boolean } (default: false（开启后间隔默认 3000ms）). 仅显式开启时自动播放。悬停、聚焦、拖拽或页面隐藏时暂停，恢复后重新计时；系统减少动态效果时不自动播放。
 - loop / swipe / draggable: boolean / boolean / boolean (default: true / true / false). 首尾循环、触摸滑动、鼠标拖动可独立设置。

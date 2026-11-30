@@ -223,11 +223,11 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     { id: "styles", title: "关闭按钮与语义样式", note: "调整关闭按钮位置、图标，以及标题栏和正文样式。", Demo: DrawerStyles, source: standaloneSource(DrawerStylesSource), compact: true },
   ],
   Carousel: [
-    { id: "basic", title: "基础轮播", note: "使用无底框的圆角短条切换；深色背景搭配 inverse 指示器。", Demo: CarouselBasic, source: standaloneSource(CarouselBasicSource), compact: true },
+    { id: "basic", title: "基础轮播", note: "悬停图片时显示半透明箭头；底部是短条，深色图片上用 inverse。", Demo: CarouselBasic, source: standaloneSource(CarouselBasicSource), compact: true },
     { id: "position", title: "分页指示器位置", note: "切换上下和逻辑两侧的位置，方向单独配置。", Demo: CarouselPosition, source: standaloneSource(CarouselPositionSource), compact: true },
     { id: "autoplay", title: "自动播放", note: "默认关闭；开启后可在轮播中暂停。", Demo: CarouselAutoplay, source: standaloneSource(CarouselAutoplaySource), compact: true },
     { id: "fade", title: "淡入淡出", note: "只调整透明度，不移动内容。", Demo: CarouselFade, source: standaloneSource(CarouselFadeSource), compact: true },
-    { id: "arrows", title: "箭头切换", note: "按钮和自定义图标；关闭循环后在两端禁用箭头。", Demo: CarouselArrows, source: standaloneSource(CarouselArrowsSource), compact: true },
+    { id: "arrows", title: "箭头切换", note: "悬停或用键盘聚焦显示按钮，可替换图标；关闭循环后在两端禁用。", Demo: CarouselArrows, source: standaloneSource(CarouselArrowsSource), compact: true },
     { id: "progress", title: "指示器进度", note: "活动页显示自动播放的剩余进度。", Demo: CarouselProgress, source: standaloneSource(CarouselProgressSource), compact: true },
   ],
   Badge: [
