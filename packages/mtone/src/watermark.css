@@ -1,0 +1,22 @@
+.mt-watermark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.mt-watermark-overlay {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+[data-mt-watermark-align="start"]:dir(rtl) {
+  x: var(--_mt-watermark-right);
+}
+[data-mt-watermark-align="end"]:dir(rtl) {
+  x: 2px;
+}

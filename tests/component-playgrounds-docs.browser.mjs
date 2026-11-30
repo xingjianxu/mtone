@@ -286,6 +286,43 @@ try {
   await expect(
     affixDemo.locator(".mt-affix-content[data-affixed]"),
   ).toBeVisible();
+  await go("Watermark?section=interactive");
+  const watermarkDemo = page.locator('[data-playground="Watermark"]');
+  const overlay = "[data-mt-watermark-overlay]";
+  await expect(watermarkDemo.locator(`${overlay} text`)).toHaveText("团队内部资料");
+  await expect(watermarkDemo.locator(overlay)).toHaveCSS("pointer-events", "none");
+  const watermarkedContent = watermarkDemo.locator(".mt-watermark article");
+  const painted = await watermarkedContent.screenshot();
+  await watermarkDemo.getByRole("button", { name: "启用水印" }).click();
+  await expect(watermarkDemo.locator(overlay)).toHaveCount(0);
+  assert(!painted.equals(await watermarkedContent.screenshot()), "watermark visibly paints the preview");
+  const fallback = page.getByRole("button", { name: "模拟图片加载失败" });
+  await fallback.click();
+  await expect(page.getByRole("status").filter({ hasText: "已改用文字水印" })).toBeVisible();
+  const inheritanceCases = [
+    ["打开带水印的对话框", "评审详情", 1],
+    ["打开带水印的抽屉", "附件详情", 1],
+    ["打开不继承水印的对话框", "无水印预览", 0],
+  ];
+  for (const [label, title, count] of inheritanceCases) {
+    await page.getByRole("button", { name: label, exact: true }).click();
+    const popup = page.getByRole("dialog", { name: title });
+    await expect(popup).toBeVisible();
+    await expect(popup.locator(overlay)).toHaveCount(count);
+    if (title === "评审详情") {
+      await popup.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+      await expect.poll(() => popup.evaluate(
+        (element, selector) => {
+          const layer = element.querySelector(selector);
+          const popupTop = element.getBoundingClientRect().top;
+          return element.scrollTop > 0 && Math.abs(layer.getBoundingClientRect().top - popupTop) < 3;
+        }, overlay,
+      )).toBe(true);
+    }
+    await popup.press("Escape");
+    await expect(popup).toBeHidden();
+  }
+  console.log("Watermark: SVG paints the preview, images fall back, and portaled overlays follow scrolling or opt out.");
   console.log(
     "Playgrounds: real Tree settings, keyboard dismissal and reset; mobile component routes fit; both layout previews are contained.",
   );

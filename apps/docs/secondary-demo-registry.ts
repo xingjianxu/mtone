@@ -14,6 +14,14 @@ import CollapseActions from "./secondary-demos/collapse-actions";
 import CollapseActionsSource from "./secondary-demos/collapse-actions.tsx?raw";
 import CollapseStyles from "./secondary-demos/collapse-styles";
 import CollapseStylesSource from "./secondary-demos/collapse-styles.tsx?raw";
+import WatermarkBasic from "./secondary-demos/watermark-basic";
+import WatermarkBasicSource from "./secondary-demos/watermark-basic.tsx?raw";
+import WatermarkMultiline from "./secondary-demos/watermark-multiline";
+import WatermarkMultilineSource from "./secondary-demos/watermark-multiline.tsx?raw";
+import WatermarkImage from "./secondary-demos/watermark-image";
+import WatermarkImageSource from "./secondary-demos/watermark-image.tsx?raw";
+import WatermarkInheritance from "./secondary-demos/watermark-inheritance";
+import WatermarkInheritanceSource from "./secondary-demos/watermark-inheritance.tsx?raw";
 import CarouselBasic from "./secondary-demos/carousel-basic";
 import CarouselBasicSource from "./secondary-demos/carousel-basic.tsx?raw";
 import CarouselPosition from "./secondary-demos/carousel-position";
@@ -221,6 +229,12 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     { id: "nested", title: "多层抽屉", note: "打开子层时推移父抽屉，Escape 优先关闭当前层。", Demo: DrawerNested, source: standaloneSource(DrawerNestedSource), compact: true },
     { id: "size-mask", title: "尺寸与遮罩", note: "比较预设、百分比、自定义遮罩和背景模糊。", Demo: DrawerSizeMask, source: standaloneSource(DrawerSizeMaskSource), compact: true },
     { id: "styles", title: "关闭按钮与语义样式", note: "调整关闭按钮位置、图标，以及标题栏和正文样式。", Demo: DrawerStyles, source: standaloneSource(DrawerStylesSource), compact: true },
+  ],
+  Watermark: [
+    { id: "basic", title: "基础水印", note: "在任意内容上平铺文字。", Demo: WatermarkBasic, source: standaloneSource(WatermarkBasicSource), compact: true },
+    { id: "multiline", title: "多行文字水印", note: "全局字体可被单行配置覆盖。", Demo: WatermarkMultiline, source: standaloneSource(WatermarkMultilineSource), compact: true },
+    { id: "image", title: "图片水印与回退", note: "优先展示图片，加载失败后回退到文字。", Demo: WatermarkImage, source: standaloneSource(WatermarkImageSource), compact: true },
+    { id: "inheritance", title: "对话框与抽屉继承", note: "Portal 不影响水印继承；也可显式关闭。", Demo: WatermarkInheritance, source: standaloneSource(WatermarkInheritanceSource), compact: true },
   ],
   Carousel: [
     { id: "basic", title: "基础轮播", note: "悬停图片时显示半透明箭头；底部是短条，深色图片上用 inverse。", Demo: CarouselBasic, source: standaloneSource(CarouselBasicSource), compact: true },

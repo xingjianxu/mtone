@@ -778,6 +778,51 @@ export const dataPlaygrounds = {
         ),
     },
   ),
+  Watermark: p(
+    "Watermark",
+    {
+      content: t("水印文字", "团队内部资料"),
+      secondLine: t("第二行", ""),
+      rotate: n("旋转角度", -22, -180, 180),
+      fontSize: n("字号（px）", 16, 8, 40),
+      horizontalGap: n("水平间距（px）", 65, 0, 200),
+      verticalGap: n("垂直间距（px）", 40, 0, 200),
+      enabled: f("启用水印", true),
+      width: n("单个水印宽度（0 自动）", 0, 0, 360, true),
+      height: n("单个水印高度（0 自动）", 0, 0, 200, true),
+      offsetX: n("水平偏移（-1 自动）", -1, -1, 200, true),
+      offsetY: n("垂直偏移（-1 自动）", -1, -1, 200, true),
+      opacity: n("不透明度（%）", 100, 0, 100, true),
+      color: t("CSS 文字颜色", "", true),
+      textAlign: c("文字对齐", "center", ["start", "center", "end"], true),
+      inherit: f("弹层继承", true, true),
+    },
+    ({ content, secondLine, rotate, fontSize, horizontalGap, verticalGap, enabled, width, height, offsetX, offsetY, opacity, color, textAlign, inherit }) => (
+      <M.Watermark
+        content={secondLine ? [content, secondLine] : content}
+        font={{ fontSize, color: color || undefined, textAlign }}
+        gap={[horizontalGap, verticalGap]}
+        offset={offsetX < 0 && offsetY < 0 ? undefined : [offsetX < 0 ? horizontalGap / 2 : offsetX, offsetY < 0 ? verticalGap / 2 : offsetY]}
+        rotate={rotate}
+        width={width || undefined}
+        height={height || undefined}
+        enabled={enabled}
+        opacity={opacity / 100}
+        inherit={inherit}
+      >
+        <article style={{ minHeight: 220, padding: 24, background: "var(--mt-subtle)" }}>
+          <M.Typography.Title level={3}>内部文档预览</M.Typography.Title>
+          <p>调整上方选项，查看水印覆盖效果。</p>
+        </article>
+      </M.Watermark>
+    ),
+    {
+      code: ({ content, secondLine, rotate, fontSize, horizontalGap, verticalGap, enabled, width, height, offsetX, offsetY, opacity, color, textAlign, inherit }) => demoCode(
+        ["Watermark"],
+        `return <Watermark content={${JSON.stringify(secondLine ? [content, secondLine] : content)}} font={${JSON.stringify({ fontSize, color: color || undefined, textAlign })}} gap={[${horizontalGap}, ${verticalGap}]}${offsetX < 0 && offsetY < 0 ? "" : ` offset={[${offsetX < 0 ? horizontalGap / 2 : offsetX}, ${offsetY < 0 ? verticalGap / 2 : offsetY}]}`}${jsxAttrs({ rotate, width: width || undefined, height: height || undefined, opacity: opacity / 100 })}${enabled ? "" : " enabled={false}"}${inherit ? "" : " inherit={false}"}>\n  <article style={{ minHeight: 220, padding: 24 }}>内部文档预览</article>\n</Watermark>;`,
+      ),
+    },
+  ),
   Carousel: p(
     "Carousel",
     {

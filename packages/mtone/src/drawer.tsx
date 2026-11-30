@@ -1,3 +1,4 @@
+import { WatermarkPortalLayer } from "./watermark";
 import * as React from "react";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { X } from "lucide-react";
@@ -490,6 +491,7 @@ export function Drawer({
                       </>,
                     )}
                   </BaseDrawer.Content>
+                  <WatermarkPortalLayer />
                 </BaseDrawer.Popup>
               </BaseDrawer.Viewport>
             </MtoneScope>

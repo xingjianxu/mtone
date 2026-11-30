@@ -35,7 +35,7 @@ const taxonomy = {
     "List", "ListItem", "DataList", "DocumentList", "DocumentCard",
     "Table", "DataTable", "Tree",
     "Timeline", "Calendar",
-    "Carousel", "Image", "ImageGroup", "ImagePreview", "Avatar", "AvatarGroup", "Badge", "Tag",
+    "Carousel", "Image", "ImageGroup", "ImagePreview", "Watermark", "Avatar", "AvatarGroup", "Badge", "Tag",
   ],
   "弹层与菜单": [
     "Tooltip", "HoverCard", "Popover", "Popconfirm",
@@ -5313,6 +5313,26 @@ export default function Demo() {
       "用 aria-label 或 aria-labelledby 为每组轮播命名。图片放入幻灯片时可用 Image；全屏浏览仍用 ImagePreview。",
       "视觉沿用主题的表面、边框、焦点和选中文字颜色，可通过 style 或 className 调整根容器。",
       "分页条可用 --mt-carousel-bar-idle、--mt-carousel-bar-active、--mt-carousel-bar-gap、--mt-carousel-bar-thickness、--mt-carousel-bar-color 和 --mt-carousel-bar-track 调整尺寸和配色。",
+    ],
+  },
+  {
+    name: "Watermark",
+    description: "在文档或页面上平铺文字或图片水印，支持自定义密度、旋转及弹层继承，不阻挡内容操作。",
+    importNames: ["Watermark"],
+    code: 'import { Watermark } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Watermark content="内部资料"><article style={{ minHeight: 200 }}>文档正文</article></Watermark>;\n}',
+    props: [
+      { name: "content / image", type: "WatermarkContent / string", description: "content 可为字符串、{ text, font }，或由二者组成的只读数组；单项字体覆盖全局字体。image 接受 URL 或 data URL，成功加载后优先显示，加载失败则回退到文字。" },
+      { name: "width / height", type: "number / number", default: "文字自动测量；图片 120 × 64", description: "旋转前单个水印的画布尺寸（px）。" },
+      { name: "rotate / gap / offset", type: "number / readonly [number, number] / readonly [number, number]", default: "-22 / [100, 100] / 各轴间距的一半", description: "顺时针角度、水平/垂直间距、从左上角开始的水平/垂直偏移。" },
+      { name: "font", type: "WatermarkFont", default: "16px、400、sans-serif、normal、center、行高 1.4 倍字号", description: "支持 color、fontSize（数值或数字字符串）、fontWeight、fontFamily、fontStyle（none 等同 normal）、textAlign、lineHeight。颜色支持 CSS 颜色（包括变量），默认随主题。" },
+      { name: "opacity / zIndex", type: "number / number", default: "1 / 9", description: "整层不透明度（0–1）和局部层级；不应由水印遮挡应用的其他弹层。" },
+      { name: "inherit / enabled", type: "boolean / boolean", default: "true / true", description: "后代 Dialog（包括 ConfirmDialog）与 Drawer 可继承最近的 Watermark；inherit=false 仅关闭弹层继承。enabled=false 则禁用水印。" },
+      { name: "onRemove / onImageError", type: "() => void / (source: string) => void", description: "分别通知水印层被外部删除或关键属性被修改时的修复，以及图片加载失败。" },
+    ],
+    notes: [
+      "默认裁剪内容溢出，可用 style={{ overflow: 'visible' }} 覆盖；水印本身随容器边界裁剪、不拦截指针，且不参与无障碍阅读。",
+      "可覆盖 --mt-watermark-ink 定制默认文字颜色。标准 CSS 色值适用于 SVG 与主题变量；CanvasGradient / CanvasPattern 无法直接用于 SVG，需要这类复杂填充时传入自定义水印图片。",
+      "水印是展示提示，不可替代权限控制或防截图。移除整个容器或使用外部 CSS 仍可隐藏它。",
     ],
   },
   {

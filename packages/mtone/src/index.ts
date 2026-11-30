@@ -2,6 +2,8 @@
 export * from "./basic";
 export * from "./icon";
 export * from "./badge";
+export { Watermark } from "./watermark";
+export type { WatermarkContent, WatermarkFont, WatermarkProps, WatermarkText } from "./watermark";
 export * from "./carousel";
 export * from "./collapse";
 export type { MtoneAccent } from "./accent-colors";

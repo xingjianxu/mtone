@@ -1,3 +1,4 @@
+import { WatermarkPortalLayer } from "./watermark";
 import type { ControlSize } from "./size";
 import { useFieldsetDisabled } from "./fieldset-context";
 import React, { useId, useState } from "react";
@@ -1174,6 +1175,7 @@ export function Dialog({
             )}
             <div className="mt-dialog-body">{children}</div>
             {footer && <div className="mt-dialog-footer">{footer}</div>}
+            <WatermarkPortalLayer />
           </BDialog.Popup>
         </MtoneScope>
       </BDialog.Portal>
@@ -1261,6 +1263,7 @@ export function ConfirmDialog({
                   : (confirmText ?? (locale === "zh" ? "确认" : "Confirm"))}
               </button>
             </div>
+            <WatermarkPortalLayer />
           </AlertDialog.Popup>
         </MtoneScope>
       </AlertDialog.Portal>
