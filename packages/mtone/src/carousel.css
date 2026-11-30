@@ -285,8 +285,8 @@
     .mt-carousel-viewport,
     .mt-carousel-dots > button
   ):focus-visible {
-  outline: 2px solid var(--mt-focus);
-  outline-offset: -2px;
+  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline-offset: -1px;
 }
 @media (prefers-reduced-motion: reduce) {
   .mt-carousel-slide[data-carousel-motion],
