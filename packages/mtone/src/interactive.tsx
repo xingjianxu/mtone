@@ -1,7 +1,7 @@
 import type { ControlSize } from "./size";
 import { useFieldsetDisabled } from "./fieldset-context";
 import React, { useId, useState } from "react";
-import { Check, ChevronDown, ChevronRight, Minus, X } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, LoaderCircle, Minus, X } from "lucide-react";
 import { Checkbox as BCheckbox } from "@base-ui/react/checkbox";
 import { Switch as BSwitch } from "@base-ui/react/switch";
 import { Radio as BRadio } from "@base-ui/react/radio";
@@ -73,22 +73,106 @@ export function Checkbox({
     </label>
   );
 }
-export function Switch({
+export type SwitchSlot = "root" | "content" | "thumb";
+export interface SwitchStyleState {
+  checked: boolean;
+  disabled: boolean;
+  readOnly: boolean;
+  loading: boolean;
+  size: ControlSize;
+}
+type SwitchSlots<T> = Partial<Record<SwitchSlot, T>>;
+type SwitchSlotOption<T> = SwitchSlots<T> | ((state: SwitchStyleState) => SwitchSlots<T>);
+
+export interface SwitchProps extends Omit<
+  BSwitch.Root.Props,
+  "children" | "className" | "style" | "render" | "nativeButton"
+> {
+  /** Visible label outside the switch, kept unchanged as the switch toggles. */
+  label?: React.ReactNode;
+  children?: React.ReactNode;
+  /** Class for the label wrapper. Use slotClassNames.root for the switch track. */
+  className?: string;
+  style?: React.CSSProperties;
+  size?: ControlSize;
+  onContent?: React.ReactNode;
+  offContent?: React.ReactNode;
+  loading?: boolean;
+  slotClassNames?: SwitchSlotOption<string>;
+  slotStyles?: SwitchSlotOption<React.CSSProperties>;
+}
+
+export const Switch = React.forwardRef<HTMLElement, SwitchProps>(function Switch({
   label,
   children,
   className,
+  style,
+  size = "md",
+  onContent,
+  offContent,
+  loading = false,
+  disabled: disabledProp,
+  readOnly = false,
+  autoFocus = false,
+  slotClassNames,
+  slotStyles,
+  onClick,
+  "aria-labelledby": labelledBy,
   ...props
-}: Omit<CheckboxProps, "indeterminate">) {
-  props = { ...props, disabled: useFieldsetDisabled(props.disabled) };
+}, ref) {
+  const disabled = useFieldsetDisabled(disabledProp);
+  const labelId = useId();
+  const outsideLabel = label ?? children;
+  const root = React.useRef<HTMLElement>(null);
+  React.useImperativeHandle(ref, () => root.current!, []);
+  React.useEffect(() => {
+    if (autoFocus && !disabled) root.current?.focus();
+  }, [autoFocus, disabled]);
+
   return (
-    <label className={cn("mt-check-label", className)}>
-      <BSwitch.Root className="mt-switch" {...props}>
-        <BSwitch.Thumb className="mt-switch-thumb" />
-      </BSwitch.Root>
-      {label ?? children}
+    <label
+      className={cn("mt-check-label", className)}
+      style={style}
+      onClick={(event) => {
+        if (loading || readOnly) event.preventDefault();
+      }}
+    >
+      <BSwitch.Root
+        {...props}
+        ref={root}
+        disabled={disabled}
+        readOnly={readOnly || loading}
+        aria-busy={loading || undefined}
+        aria-disabled={loading || disabled || undefined}
+        aria-labelledby={labelledBy ?? (outsideLabel != null && !props["aria-label"] ? labelId : undefined)}
+        data-size={size}
+        data-loading={loading ? "" : undefined}
+        onClick={(event) => {
+          if (!disabled && !loading) onClick?.(event);
+        }}
+        render={(rootProps, state) => {
+          const styleState = { checked: state.checked, disabled: state.disabled, readOnly, loading, size };
+          const classes = typeof slotClassNames === "function" ? slotClassNames(styleState) : slotClassNames;
+          const styles = typeof slotStyles === "function" ? slotStyles(styleState) : slotStyles;
+          return (
+            <span {...rootProps} className={cn("mt-switch", classes?.root)} style={styles?.root}>
+              {(onContent != null || offContent != null) && (
+                <span className={cn("mt-switch-content", classes?.content)} style={styles?.content} aria-hidden="true">
+                  <span data-state="on" style={{ visibility: state.checked ? undefined : "hidden" }}>{onContent}</span>
+                  <span data-state="off" style={{ visibility: state.checked ? "hidden" : undefined }}>{offContent}</span>
+                </span>
+              )}
+              <BSwitch.Thumb className={cn("mt-switch-thumb", classes?.thumb)} style={styles?.thumb} aria-hidden="true">
+                {loading && <LoaderCircle className="mt-switch-spinner" />}
+              </BSwitch.Thumb>
+            </span>
+          );
+        }}
+      />
+      {outsideLabel != null && <span id={labelId}>{outsideLabel}</span>}
     </label>
   );
-}
+});
 /**
  * Measure the checked Base UI radio instead of maintaining a second value.
  * The checked radio paints its own background until this layer is positioned.

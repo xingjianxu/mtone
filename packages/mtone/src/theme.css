@@ -102,6 +102,7 @@
   --_mt-original-nav-bg: #e5e5e5;
   --_mt-original-nav-text: #262626;
   --mt-switch-off: #c7c7c3;
+  --mt-switch-off-content: #292823;
   --mt-field-error-border: #c66660;
   --mt-field-warning-border: #b68b46;
   --mt-error-strong: #b42318;
@@ -184,6 +185,7 @@
   --_mt-original-nav-bg: #3d3c39;
   --_mt-original-nav-text: #eeece8;
   --mt-switch-off: #615f59;
+  --mt-switch-off-content: #fff;
   --mt-field-error-border: #e28982;
   --mt-field-warning-border: #d4a963;
   --mt-error-strong: #f69e96;
@@ -267,6 +269,7 @@
     --_mt-original-nav-bg: #3d3c39;
     --_mt-original-nav-text: #eeece8;
     --mt-switch-off: #615f59;
+    --mt-switch-off-content: #fff;
     --mt-field-error-border: #e28982;
     --mt-field-warning-border: #d4a963;
     --mt-error-strong: #f69e96;

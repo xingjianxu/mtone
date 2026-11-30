@@ -481,15 +481,20 @@ export const formPlaygrounds = {
     {
       initial: f("初始开启", true),
       disabled: f("禁用"),
+      loading: f("加载"),
+      readOnly: f("只读"),
+      size: formSize,
       label: t("标签", "自动保存", true),
+      onContent: t("开启文字", "开", true),
+      offContent: t("关闭文字", "关", true),
     },
     ({ initial, ...props }) => <M.Switch {...props} defaultChecked={initial} />,
     {
       remountOn: ["initial"],
-      code: ({ initial, disabled, label }) =>
+      code: ({ initial, ...props }) =>
         demoCode(
           ["Switch"],
-          `return <Switch${jsxAttrs({ label, defaultChecked: initial, disabled })} />;`,
+          `return <Switch${jsxAttrs({ ...props, defaultChecked: initial })} />;`,
         ),
     },
   ),

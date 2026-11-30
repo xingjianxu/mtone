@@ -59,3 +59,6 @@ try {
 } finally {
   await server.close();
 }
+
+// Keep the Switch docs checks in the existing control-size browser entry point.
+await import("./switch-browser-check.mjs");

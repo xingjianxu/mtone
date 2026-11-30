@@ -1,3 +1,7 @@
+import SwitchStates from "./secondary-demos/switch-states";
+import SwitchStatesSource from "./secondary-demos/switch-states.tsx?raw";
+import SwitchCustom from "./secondary-demos/switch-custom";
+import SwitchCustomSource from "./secondary-demos/switch-custom.tsx?raw";
 import RateUsage from "./secondary-demos/rate-usage";
 import RateUsageSource from "./secondary-demos/rate-usage.tsx?raw";
 import RateSizes from "./secondary-demos/rate-sizes";
@@ -143,6 +147,10 @@ const pageLayoutSidebarSource = standaloneSource(
 );
 
 export const secondaryDocSections: Record<string, readonly DocSection[]> = {
+  Switch: [
+    { id: "states", title: "文字、图标与状态", note: "保持外部标签不变，轨道可按状态展示内容。", Demo: SwitchStates, source: standaloneSource(SwitchStatesSource), compact: true },
+    { id: "sizes-and-slots", title: "尺寸、聚焦与自定义样式", note: "对比三个尺寸，并为滑块提供按状态计算的样式。", Demo: SwitchCustom, source: standaloneSource(SwitchCustomSource), compact: true },
+  ],
   Rate: [
     { id: "usage", title: "基础用法", note: "点击星星评分，方向键也可以调节。", Demo: RateUsage, source: standaloneSource(RateUsageSource), compact: true },
     { id: "sizes", title: "尺寸", note: "使用 sm、md、lg 三档字符尺寸。", Demo: RateSizes, source: standaloneSource(RateSizesSource), compact: true },

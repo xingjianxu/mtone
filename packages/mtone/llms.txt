@@ -1401,26 +1401,30 @@ export default function Demo() {
 
 ### Switch
 
-- [Switch](https://xingjianxu.github.io/mtone/#/components/Switch): 用于开启或关闭单一设置的即时开关控件。
+- [Switch](https://xingjianxu.github.io/mtone/#/components/Switch): 用于开启或关闭单一设置的即时开关，支持文字或图标、加载态与表单提交。
 - Import: Switch from @bixlab/mtone
-- label: string. 提供可访问名称。
-- disabled: boolean. 禁用交互。
-- name: string. 表单字段名称。
-- className: string. 附加样式类。
-- checked: boolean. 受控勾选值。
-- defaultChecked: boolean. 非受控初始值。
-- onCheckedChange: (checked: boolean) => void. 勾选变化回调。
-- children: ReactNode. 组件内容。
-- 请提供 label 或可读子节点，确保开关拥有明确的可访问名称。
+- label: ReactNode. 开关外部的固定标签，也是默认的可访问名称；children 可作后备标签。
+- size: "sm" | "md" | "lg" (default: "md"). 轨道高度分别为 16、18、22px；内嵌内容较宽时自动扩宽。
+- checked / defaultChecked: boolean. 分别用于受控状态与非受控初始状态。
+- onContent / offContent: ReactNode. 开启或关闭时的内嵌文字或图标，不影响可访问名称。
+- disabled / readOnly: boolean. 禁用会退出交互及原生表单提交；只读保留当前值和聚焦能力。
+- loading: boolean (default: false). 滑块显示加载图标，阻止重复切换，保留已选状态和表单值。
+- onCheckedChange: (checked: boolean, details) => void. 实际请求切换时触发，第二个参数包含原生事件。
+- onClick: MouseEventHandler<HTMLSpanElement>. 点击开关本体的事件；加载或禁用时不触发。
+- autoFocus / ref: boolean / Ref<HTMLElement>. 自动聚焦，或通过 ref 调用 focus() / blur()。
+- name / form / required: string / string / boolean. 原生表单字段名、关联表单与必选约束。
+- value / uncheckedValue: string. 原生表单提交值；开启默认 "on"，关闭默认不提交。
+- slotClassNames / slotStyles: slots | (state: SwitchStyleState) => slots. 分别为 root（轨道）、content（内容）、thumb（滑块）提供类名或样式，支持按状态计算。
+- className / style: string / CSSProperties. 外层标签的样式；轨道请用 root 插槽。
+- 请提供 label、children、aria-label 或 aria-labelledby；内嵌状态内容仅作装饰。可用空格或 Enter 切换。
+- 可用 root 的 slotStyles 或作用域 CSS 覆盖 --mt-switch-track-height、--mt-switch-track-min-width、--mt-switch-thumb-size、--mt-switch-track-padding 等尺寸变量；主题沿用 --mt-toggle-on-bg 与 --mt-toggle-on-ink。
 
 ```tsx
 import { Switch } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
-  return (
-    <Switch label="自动保存" defaultChecked />
-  );
+  return <Switch label="自动保存" defaultChecked onContent="开" offContent="关" />;
 }
 ```
 
