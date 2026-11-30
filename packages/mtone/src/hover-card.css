@@ -12,39 +12,15 @@
   overflow: auto;
   overflow-wrap: anywhere;
 }
+/* The path baseline is 7px: -6 + 7 = 1px, covering the popup's inner border. */
 .mt-hover-card-arrow {
+  --_mt-floating-arrow-inset: -6px;
   width: 12px;
   height: 12px;
-  pointer-events: none;
 }
-.mt-hover-card-arrow svg {
-  display: block;
+.mt-hover-card-arrow > svg {
   overflow: visible;
   fill: var(--mt-bg, #fff);
   stroke: var(--mt-border, #e9e9e7);
   stroke-width: 1;
-}
-/* Base UI positions arrows against the borderless Positioner, not the
-   popup padding box. The path baseline is 7px: -6 + 7 = 1px, covering
-   the popup border's inner edge without drawing a second baseline. */
-.mt-hover-card-arrow[data-side="bottom"] {
-  top: -6px;
-}
-.mt-hover-card-arrow[data-side="top"] {
-  bottom: -6px;
-}
-.mt-hover-card-arrow[data-side="top"] svg {
-  transform: rotate(180deg);
-}
-.mt-hover-card-arrow[data-side="left"] {
-  right: -6px;
-}
-.mt-hover-card-arrow[data-side="left"] svg {
-  transform: rotate(90deg);
-}
-.mt-hover-card-arrow[data-side="right"] {
-  left: -6px;
-}
-.mt-hover-card-arrow[data-side="right"] svg {
-  transform: rotate(-90deg);
 }

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
-import { Rate, Tooltip, TooltipProvider } from "../packages/mtone/src";
+import { HoverCard, Rate, Tooltip, TooltipProvider } from "../packages/mtone/src";
 
 test("default hover and keyboard focus retain the trigger and its descriptions", async () => {
   const user = userEvent.setup();
@@ -33,6 +33,22 @@ test.each([
   render(<Tooltip open content="Hint" {...options}><button>Target</button></Tooltip>);
   const popup = await screen.findByRole("tooltip");
   expect(Boolean(popup.querySelector(".mt-tooltip-arrow"))).toBe(expected);
+});
+
+test("Tooltip and HoverCard share arrow placement while preserving distinct surfaces", async () => {
+  const { container } = render(<>
+    <Tooltip open content="Short hint"><button>Help</button></Tooltip>
+    <HoverCard open withArrow trigger={<button>Preview</button>} content="Rich preview" />
+    <HoverCard open trigger={<button>Plain card</button>} content="Plain preview" />
+  </>);
+  const tooltip = await screen.findByRole("tooltip");
+  expect(tooltip.querySelector(".mt-tooltip-arrow")).toHaveClass("mt-floating-arrow");
+  const card = (await screen.findByText("Rich preview")).closest(".mt-hover-card");
+  expect(card).not.toHaveAttribute("role", "tooltip");
+  expect(card?.querySelector(".mt-hover-card-arrow")).toHaveClass("mt-floating-arrow");
+  const plain = (await screen.findByText("Plain preview")).closest(".mt-hover-card");
+  expect(plain?.querySelector(".mt-floating-arrow")).toBeNull();
+  expect(container.querySelector("button")).toHaveAccessibleName("Help");
 });
 
 test("click and context-menu open explicitly and ignore pointer hover", async () => {

@@ -4,6 +4,12 @@ import { Tooltip as Base } from "@base-ui/react/tooltip";
 import type { MtoneAccent } from "./accent-colors";
 import { MtoneScope, cn } from "./basic";
 import type { OpenProps } from "./interactive";
+import {
+  FloatingHintArrowGraphic,
+  floatingHintPositioner,
+  type FloatingHintAlign,
+  type FloatingHintSide,
+} from "./tooltip-floating";
 
 export interface TooltipProviderProps {
   children?: React.ReactNode;
@@ -16,8 +22,8 @@ export type TooltipPart = "trigger" | "positioner" | "popup" | "arrow";
 export interface TooltipProps extends OpenProps {
   children: React.ReactElement;
   content: React.ReactNode;
-  side?: "top" | "bottom" | "left" | "right";
-  align?: "start" | "center" | "end";
+  side?: FloatingHintSide;
+  align?: FloatingHintAlign;
   trigger?: TooltipTrigger;
   delay?: number;
   closeDelay?: number;
@@ -200,11 +206,10 @@ function TooltipInstance({
         <Base.Portal keepMounted={keepMounted} container={portalContainer}>
           <MtoneScope>
             <Base.Positioner
-              className={cn("mt-positioner", classNames?.positioner)}
-              style={{ ...(zIndex === undefined ? {} : { zIndex }), ...styles?.positioner }}
-              side={side}
-              align={align}
-              sideOffset={offset}
+              {...floatingHintPositioner({
+                side, align, offset, className: classNames?.positioner,
+                zIndex, style: styles?.positioner,
+              })}
               alignOffset={alignOffset}
               arrowPadding={arrowPadding}
               collisionAvoidance={collisionAvoidance}
@@ -219,10 +224,8 @@ function TooltipInstance({
               >
                 {content}
                 {arrow && (
-                  <Base.Arrow className={cn("mt-tooltip-arrow", classNames?.arrow)} style={styles?.arrow}>
-                    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                      <path d="M0 9L5 1L10 9Z" fill="currentColor" />
-                    </svg>
+                  <Base.Arrow className={cn("mt-floating-arrow", "mt-tooltip-arrow", classNames?.arrow)} style={styles?.arrow}>
+                    <FloatingHintArrowGraphic kind="tooltip" />
                   </Base.Arrow>
                 )}
               </Base.Popup>

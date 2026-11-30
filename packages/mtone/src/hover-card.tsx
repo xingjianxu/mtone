@@ -2,6 +2,12 @@ import React from "react";
 import { PreviewCard } from "@base-ui/react/preview-card";
 import { MtoneScope } from "./basic";
 import { FloatingOwnerContext, isWithinFloatingOwner } from "./floating-owner";
+import {
+  FloatingHintArrowGraphic,
+  floatingHintPositioner,
+  type FloatingHintAlign,
+  type FloatingHintSide,
+} from "./tooltip-floating";
 
 export interface HoverCardProps {
   /** Use a focusable element; custom components must forward refs and props. */
@@ -13,8 +19,8 @@ export interface HoverCardProps {
   onOpenChange?: (open: boolean) => void;
   openDelay?: number;
   closeDelay?: number;
-  side?: "top" | "bottom" | "left" | "right";
-  align?: "start" | "center" | "end";
+  side?: FloatingHintSide;
+  align?: FloatingHintAlign;
   sideOffset?: number;
   width?: React.CSSProperties["width"];
   withArrow?: boolean;
@@ -100,25 +106,15 @@ export function HoverCard({
             }}
           >
             <PreviewCard.Positioner
-              className="mt-positioner"
-              side={side}
-              align={align}
-              sideOffset={sideOffset}
+              {...floatingHintPositioner({ side, align, offset: sideOffset })}
             >
               <PreviewCard.Popup
                 className="mt-popup mt-popover mt-hover-card"
                 style={{ width }}
               >
                 {withArrow && (
-                  <PreviewCard.Arrow className="mt-hover-card-arrow">
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 12 12"
-                      aria-hidden="true"
-                    >
-                      <path d="M0 7 6 1 12 7" />
-                    </svg>
+                  <PreviewCard.Arrow className="mt-floating-arrow mt-hover-card-arrow">
+                    <FloatingHintArrowGraphic kind="hover-card" />
                   </PreviewCard.Arrow>
                 )}
                 <div className="mt-hover-card-content">
