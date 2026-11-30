@@ -29,6 +29,8 @@ export interface CarouselProps extends React.ComponentPropsWithoutRef<"div"> {
   arrows?: boolean;
   dots?: boolean;
   dotPlacement?: "top" | "bottom" | "start" | "end";
+  /** Use inverse indicators over a dark image or custom background. */
+  indicatorTone?: "auto" | "inverse";
   autoplay?: boolean | CarouselAutoplay;
   loop?: boolean;
   swipe?: boolean;
@@ -52,6 +54,7 @@ export function Carousel({
   arrows = false,
   dots = true,
   dotPlacement = "bottom",
+  indicatorTone = "auto",
   autoplay = false,
   loop = true,
   swipe = true,
@@ -429,6 +432,7 @@ export function Carousel({
       {dots && slides.length > 1 && (
         <div
           className="mt-carousel-dots"
+          data-tone={indicatorTone}
           role="group"
           aria-label={text("选择幻灯片", "Choose slide")}
         >

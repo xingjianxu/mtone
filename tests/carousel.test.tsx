@@ -103,3 +103,19 @@ test("can wait for motion to settle, and allows an immediate imperative change",
     vi.useRealTimers();
   }
 });
+
+test("can place the indicator bars over dark media without changing selection", () => {
+  const { rerender } = render(<M.Carousel>{slides}</M.Carousel>);
+  const indicators = screen.getByRole("group", { name: "选择幻灯片" });
+  expect(indicators).toHaveAttribute("data-tone", "auto");
+  rerender(
+    <M.Carousel indicatorTone="inverse" current={1}>
+      {slides}
+    </M.Carousel>,
+  );
+  expect(indicators).toHaveAttribute("data-tone", "inverse");
+  expect(screen.getByRole("button", { name: "跳转到第 2 张" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+});

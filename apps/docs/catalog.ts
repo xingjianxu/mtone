@@ -5278,6 +5278,7 @@ export default function Demo() {
       { name: "current / defaultCurrent / onCurrentChange", type: "number / number / (index: number) => void", default: "defaultCurrent: 0", description: "从 0 开始，支持受控和非受控模式。导航请求触发 onCurrentChange。" },
       { name: "onSettledChange", type: "(index: number) => void", description: "切换结束后调用；被下一次切换打断的过渡不通知。" },
       { name: "arrows / dots / dotPlacement", type: "boolean / boolean / top | bottom | start | end", default: "false / true / bottom", description: "箭头和分页指示器独立配置；start/end 跟随文字方向，不决定滑动轴。" },
+      { name: "indicatorTone", type: "auto | inverse", default: "auto", description: "无底框的圆角短条，当前页更长、更亮；auto 跟随主题，inverse 用于深色图片或深色自定义背景。" },
       { name: "orientation / effect", type: "horizontal | vertical / slide | fade", default: "horizontal / slide", description: "滑动轴与动画独立；键盘使用对应方向键，Home/End 跳转两端。" },
       { name: "autoplay", type: "boolean | { interval?: number; progress?: boolean }", default: "false（开启后间隔默认 3000ms）", description: "仅显式开启时自动播放。悬停、聚焦、拖拽或页面隐藏时暂停，恢复后重新计时；系统减少动态效果时不自动播放。" },
       { name: "loop / swipe / draggable", type: "boolean / boolean / boolean", default: "true / true / false", description: "首尾循环、触摸滑动、鼠标拖动可独立设置。" },
@@ -5289,6 +5290,7 @@ export default function Demo() {
     notes: [
       "用 aria-label 或 aria-labelledby 为每组轮播命名。图片放入幻灯片时可用 Image；全屏浏览仍用 ImagePreview。",
       "视觉沿用主题的表面、边框、焦点和选中文字颜色，可通过 style 或 className 调整根容器。",
+      "分页条可用 --mt-carousel-bar-idle、--mt-carousel-bar-active、--mt-carousel-bar-gap、--mt-carousel-bar-thickness、--mt-carousel-bar-color 和 --mt-carousel-bar-track 调整尺寸和配色。",
     ],
   },
   {

@@ -167,6 +167,18 @@
 }
 
 .mt-carousel-dots {
+  --_mt-carousel-bar-idle: var(--mt-carousel-bar-idle, 32px);
+  --_mt-carousel-bar-active: var(--mt-carousel-bar-active, 48px);
+  --_mt-carousel-bar-gap: var(--mt-carousel-bar-gap, 16px);
+  --_mt-carousel-bar-thickness: var(--mt-carousel-bar-thickness, 6px);
+  --_mt-carousel-bar-color: var(
+    --mt-carousel-bar-color,
+    var(--mt-selected-text, var(--mt-fg, CanvasText))
+  );
+  --_mt-carousel-bar-track: var(
+    --mt-carousel-bar-track,
+    color-mix(in srgb, var(--mt-muted, GrayText) 56%, transparent)
+  );
   display: flex;
   align-items: center;
   justify-content: safe center;
@@ -174,9 +186,20 @@
   max-inline-size: calc(100% - 2 * var(--mt-carousel-inset));
   overflow: auto;
   scrollbar-width: thin;
-  background: var(--mt-bg, Canvas);
-  border: 1px solid var(--mt-border);
-  border-radius: 999px;
+}
+.mt-carousel-dots[data-tone="inverse"] {
+  --_mt-carousel-bar-color: var(--mt-carousel-bar-color, #f8fbff);
+  --_mt-carousel-bar-track: var(
+    --mt-carousel-bar-track,
+    rgb(248 251 255 / 24%)
+  );
+}
+.mt-carousel[data-placement="bottom"]:has(> .mt-carousel-toggle)
+  > .mt-carousel-dots {
+  inset-inline-end: calc(var(--mt-height, 32px) + var(--mt-carousel-inset));
+  max-inline-size: calc(
+    100% - 2 * var(--mt-carousel-inset) - var(--mt-height, 32px)
+  );
 }
 .mt-carousel[data-placement="top"] > .mt-carousel-dots,
 .mt-carousel[data-placement="bottom"] > .mt-carousel-dots {
@@ -226,36 +249,57 @@
 }
 
 .mt-carousel-dots > button {
+  --_mt-carousel-bar-length: var(--_mt-carousel-bar-idle);
   display: grid;
   flex: 0 0 auto;
   place-items: center;
   min-inline-size: 24px;
   min-block-size: 24px;
   border: 0;
-  padding: 3px;
+  padding: 0 calc(var(--_mt-carousel-bar-gap) / 2);
   border-radius: 999px;
   background: transparent;
   cursor: pointer;
 }
+.mt-carousel-dots > button[aria-current] {
+  --_mt-carousel-bar-length: var(--_mt-carousel-bar-active);
+}
 .mt-carousel-dots > button > span {
   position: relative;
   display: block;
-  inline-size: 12px;
-  block-size: 4px;
+  inline-size: var(--_mt-carousel-bar-length);
+  block-size: var(--_mt-carousel-bar-thickness);
   overflow: hidden;
   border-radius: 999px;
-  background: var(--mt-muted, GrayText);
+  background: var(--_mt-carousel-bar-track);
+  transition:
+    inline-size 180ms ease,
+    block-size 180ms ease,
+    background-color 180ms ease;
 }
 .mt-carousel-dots > button[aria-current] > span {
-  background: var(--mt-selected-text, var(--mt-fg, CanvasText));
+  background: var(--_mt-carousel-bar-color);
 }
 .mt-carousel-dots > button[aria-current]:has(.mt-carousel-progress) > span {
-  background: var(--mt-border, GrayText);
+  background: var(--_mt-carousel-bar-track);
 }
+.mt-carousel:is([data-placement="start"], [data-placement="end"])
+  > .mt-carousel-dots
+  > button {
+  padding: calc(var(--_mt-carousel-bar-gap) / 2) 0;
+}
+.mt-carousel:is([data-placement="start"], [data-placement="end"])
+  > .mt-carousel-dots
+  > button
+  > span {
+  inline-size: var(--_mt-carousel-bar-thickness);
+  block-size: var(--_mt-carousel-bar-length);
+}
+
 .mt-carousel-progress {
   position: absolute;
   inset: 0;
-  background: var(--mt-selected-text, var(--mt-fg, CanvasText));
+  background: var(--_mt-carousel-bar-color);
   animation: mt-carousel-progress linear both;
 }
 @keyframes mt-carousel-progress {
@@ -277,6 +321,26 @@
     clip-path: inset(0);
   }
 }
+.mt-carousel:is([data-placement="start"], [data-placement="end"])
+  > .mt-carousel-dots
+  .mt-carousel-progress {
+  animation-name: mt-carousel-progress-down;
+}
+@keyframes mt-carousel-progress-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (max-width: 480px) {
+  .mt-carousel-dots {
+    --_mt-carousel-bar-idle: var(--mt-carousel-bar-idle, 22px);
+    --_mt-carousel-bar-active: var(--mt-carousel-bar-active, 34px);
+    --_mt-carousel-bar-gap: var(--mt-carousel-bar-gap, 10px);
+  }
+}
 
 .mt-carousel
   :is(
@@ -289,6 +353,9 @@
   outline-offset: -1px;
 }
 @media (prefers-reduced-motion: reduce) {
+  .mt-carousel-dots > button > span {
+    transition: none;
+  }
   .mt-carousel-slide[data-carousel-motion],
   .mt-carousel-progress {
     animation: none;

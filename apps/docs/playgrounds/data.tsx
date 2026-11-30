@@ -753,6 +753,7 @@ export const dataPlaygrounds = {
       effect: c("动画", "slide", [["slide", "滑动"], ["fade", "淡入淡出"]]),
       orientation: c("方向", "horizontal", [["horizontal", "横向"], ["vertical", "纵向"]]),
       dotPlacement: c("指示器位置", "bottom", [["top", "上"], ["bottom", "下"], ["start", "起始侧"], ["end", "末尾侧"]]),
+      indicatorTone: c("指示器配色", "auto", [["auto", "跟随主题"], ["inverse", "浅色反白"]], true),
       arrows: f("箭头", true),
       dots: f("指示器", true),
       autoplay: f("自动播放"),
@@ -768,8 +769,8 @@ export const dataPlaygrounds = {
     ({ autoplay, progress, interval, ...props }) => (
       <M.Carousel {...props} aria-label="互动轮播预览" autoplay={autoplay && { progress, interval }}>
         {["最近浏览", "本周推荐", "团队动态"].map((item, i) => (
-          <section key={item} style={{ display: "grid", placeItems: "center", minHeight: 160 + i * 24, padding: 24, background: i % 2 ? "var(--mt-hover)" : "var(--mt-subtle)" }}>
-            <M.Typography.Title level={3}>{item}</M.Typography.Title>
+          <section key={item} style={{ display: "grid", placeItems: "center", minHeight: 160 + i * 24, padding: 24, background: props.indicatorTone === "inverse" ? "#33496f" : i % 2 ? "var(--mt-hover)" : "var(--mt-subtle)" }}>
+            <M.Typography.Title level={3} style={{ color: props.indicatorTone === "inverse" ? "#f8fbff" : undefined }}>{item}</M.Typography.Title>
           </section>
         ))}
       </M.Carousel>
@@ -777,7 +778,7 @@ export const dataPlaygrounds = {
     {
       code: ({ autoplay, progress, interval, ...props }) => demoCode(
         ["Carousel"],
-        `return <Carousel aria-label="互动轮播预览"${jsxAttrs({ ...props, arrows: props.arrows || undefined, dots: undefined, loop: undefined, swipe: undefined })}${props.dots ? "" : " dots={false}"}${props.loop ? "" : " loop={false}"}${props.swipe ? "" : " swipe={false}"}${autoplay ? ` autoplay={{ interval: ${interval}, progress: ${progress} }}` : ""}>\n  <article style={{ padding: 56, textAlign: "center" }}>最近浏览</article>\n  <article style={{ padding: 56, textAlign: "center" }}>本周推荐</article>\n  <article style={{ padding: 56, textAlign: "center" }}>团队动态</article>\n</Carousel>;`,
+        `return <Carousel aria-label="互动轮播预览"${jsxAttrs({ ...props, arrows: props.arrows || undefined, dots: undefined, loop: undefined, swipe: undefined })}${props.dots ? "" : " dots={false}"}${props.loop ? "" : " loop={false}"}${props.swipe ? "" : " swipe={false}"}${autoplay ? ` autoplay={{ interval: ${interval}, progress: ${progress} }}` : ""}>\n  <article style={{ padding: 56, textAlign: "center"${props.indicatorTone === "inverse" ? ', background: "#33496f", color: "#f8fbff"' : ""} }}>最近浏览</article>\n  <article style={{ padding: 56, textAlign: "center"${props.indicatorTone === "inverse" ? ', background: "#33496f", color: "#f8fbff"' : ""} }}>本周推荐</article>\n  <article style={{ padding: 56, textAlign: "center"${props.indicatorTone === "inverse" ? ', background: "#33496f", color: "#f8fbff"' : ""} }}>团队动态</article>\n</Carousel>;`,
       ),
     },
   ),

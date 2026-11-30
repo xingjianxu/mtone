@@ -174,7 +174,7 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     { id: "sizes-and-slots", title: "尺寸、聚焦与自定义样式", note: "对比三个尺寸，并为滑块提供按状态计算的样式。", Demo: SwitchCustom, source: standaloneSource(SwitchCustomSource), compact: true },
   ],
   Carousel: [
-    { id: "basic", title: "基础轮播", note: "渲染任意内容，使用分页指示器切换。", Demo: CarouselBasic, source: standaloneSource(CarouselBasicSource), compact: true },
+    { id: "basic", title: "基础轮播", note: "使用无底框的圆角短条切换；深色背景搭配 inverse 指示器。", Demo: CarouselBasic, source: standaloneSource(CarouselBasicSource), compact: true },
     { id: "position", title: "分页指示器位置", note: "切换上下和逻辑两侧的位置，方向单独配置。", Demo: CarouselPosition, source: standaloneSource(CarouselPositionSource), compact: true },
     { id: "autoplay", title: "自动播放", note: "默认关闭；开启后可在轮播中暂停。", Demo: CarouselAutoplay, source: standaloneSource(CarouselAutoplaySource), compact: true },
     { id: "fade", title: "淡入淡出", note: "只调整透明度，不移动内容。", Demo: CarouselFade, source: standaloneSource(CarouselFadeSource), compact: true },
