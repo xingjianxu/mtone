@@ -148,7 +148,7 @@ This release consolidates overlapping components and removes the old names witho
 | Removed export | Use instead |
 | --- | --- |
 | `Badge` | `Tag` |
-| `FilterChip` | `Tag variant="filter"` |
+| `FilterChip` | `Tag closable` |
 | `FilterBar` | Compose filter tags and controls; see the Tag documentation example |
 | `Dropzone` | `Upload` |
 | `Segmented` | `RadioGroup variant="segmented"` |
@@ -295,6 +295,6 @@ targeting those releases; the current source uses `Tag` again.
 
 ## Unreleased: filter controls are composed with Tag
 
-- Replace `<FilterChip onRemove={remove}>…</FilterChip>` with `<Tag variant="filter" onRemove={remove}>…</Tag>`. A filter tag does not remove itself.
+- Replace `<FilterChip onRemove={remove}>…</FilterChip>` or `<Tag variant="filter" …>` with `<Tag closable onClose={remove}>…</Tag>`. Keep applied conditions in application state. Closing a Tag hides it unless the callback calls `event.preventDefault()`.
 - Replace `FilterBar` with a regular flex container (`display: flex`, `align-items: center`, `flex-wrap: wrap`, `gap: 8px`). Neither old component name remains exported. See the [Tag filter example](https://xingjianxu.github.io/mtone/#/components/Tag?section=filter).
-- If you customized the old filter-chip CSS selector, use `.mt-tag-filter`.
+- For local styling, use `className` or the Tag slots. Use `TagToggleGroup` when users select from visible options.

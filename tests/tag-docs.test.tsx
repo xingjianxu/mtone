@@ -15,12 +15,14 @@ test("replaces standalone filter docs with an interactive Tag section", () => {
   });
   const section = docSections.Tag.find(({ id }) => id === "filter")!;
   expect(section.title).toBe("筛选标签");
-  expect(section.source).toContain('variant="filter"');
+  expect(section.source).not.toContain('variant="filter"');
+  expect(section.source).toContain('closable');
   expect(section.source).toContain('gap: 8');
   const Demo = section.Demo!;
   render(<Demo />);
   const results = within(screen.getByRole("list", { name: "筛选结果" }));
   expect(results.getByText("图标规范")).toBeInTheDocument();
+  expect(screen.getByText("分类：设计").closest(".mt-tag")).toHaveAttribute("data-variant", "filled");
   expect(results.queryByText("接口清单")).not.toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: "添加筛选" }));
@@ -32,20 +34,22 @@ test("replaces standalone filter docs with an interactive Tag section", () => {
   expect(results.getByText("接口清单")).toBeInTheDocument();
 });
 
-test("Tag demo keeps a realistic filter label and exposes sizes", async () => {
+test("Tag playground offers only supported appearances and keeps size settings", async () => {
   const user = userEvent.setup();
   const Demo = dataPlaygrounds.Tag;
   const { container } = render(<Demo />);
   const sample = container.querySelector(".docs-playground-sample") as HTMLElement;
   expect(within(sample).getByText("设计评审")).toBeVisible();
   await user.click(screen.getByRole("combobox", { name: "外观" }));
-  await user.click(await screen.findByRole("option", { name: "外观：筛选" }));
-  const label = within(sample).getByText("分类：设计评审");
-  expect(label).toHaveClass("mt-tag-filter-label");
-  expect(label.closest(".mt-tag-filter")).toHaveAttribute("data-size", "md");
+  await screen.findByRole("option", { name: "外观：描边" });
+  expect(screen.queryByRole("option", { name: "外观：筛选" })).not.toBeInTheDocument();
+  await user.click(screen.getByRole("option", { name: "外观：描边" }));
+  const label = within(sample).getByText("设计评审");
+  expect(label.closest(".mt-tag")).toHaveAttribute("data-variant", "outlined");
+  expect(label.closest(".mt-tag")).toHaveAttribute("data-size", "md");
   await user.click(screen.getByRole("combobox", { name: "尺寸" }));
   await user.click(await screen.findByRole("option", { name: "尺寸：lg" }));
-  expect(label.closest(".mt-tag-filter")).toHaveAttribute("data-size", "lg");
+  expect(label.closest(".mt-tag")).toHaveAttribute("data-size", "lg");
 });
 
 

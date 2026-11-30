@@ -404,30 +404,6 @@
   line-height: 22px;
   padding-inline: var(--mt-space-8, 8px);
 }
-.mt-tag-filter {
-  box-sizing: border-box;
-  height: var(--mt-height, 32px);
-  max-width: 100%;
-  min-width: 0;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding-inline: var(--mt-space-8, 8px);
-  background: var(--mt-subtle, #f7f7f5);
-  border-radius: 4px;
-  font-size: 12px;
-}
-.mt-tag-filter[data-size="sm"] {
-  height: var(--mt-control-height-sm, 28px);
-  padding-inline: var(--mt-space-6, 6px);
-}
-.mt-tag-filter[data-size="lg"] {
-  height: var(--mt-control-height-lg, 36px);
-  padding-inline: var(--mt-space-10, 10px);
-}
-.mt-tag-filter:has(> button) { padding-inline-end: var(--mt-space-4, 4px); }
-.mt-tag-filter-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mt-tag-content {
   display: inline-flex;
   align-items: center;
@@ -441,7 +417,7 @@ a.mt-tag-content:focus-visible,
 .mt-tag-checkable:focus-visible { outline: 1px solid var(--mt-focus, #93b4dc); }
 .mt-tag-icon { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; line-height: 1; }
 .mt-tag-icon > svg { display: block; }
-:is(.mt-tag, .mt-tag-filter)[data-colored] {
+.mt-tag[data-colored] {
   background: color-mix(in srgb, var(--mt-tag-color) 12%, var(--mt-bg, #fff));
   color: var(--mt-tag-color);
 }
@@ -453,7 +429,7 @@ a.mt-tag-content:focus-visible,
   background: var(--mt-tag-color, var(--mt-primary, #37352f));
   color: var(--mt-on-primary, white);
 }
-:is(.mt-tag, .mt-tag-filter)[aria-disabled="true"],
+.mt-tag[aria-disabled="true"],
 .mt-tag-checkable:disabled { opacity: .5; }
 .mt-tag > .mt-tag-close {
   --_mt-button-height: 1em;
@@ -464,7 +440,6 @@ a.mt-tag-content:focus-visible,
   padding: 0;
   color: inherit;
 }
-.mt-tag-filter > .mt-tag-close { flex: 0 0 auto; color: inherit; }
 .mt-tag-checkable { border: 0; font-family: inherit; cursor: pointer; color: var(--mt-fg, #37352f); }
 .mt-tag-checkable:hover:not(:disabled, [aria-pressed="true"]) { background: var(--mt-hover, #f1f1ef); }
 .mt-tag-checkable[aria-pressed="true"] {
@@ -1018,7 +993,7 @@ button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open]
 /* Non-field controls retain a distinct keyboard focus indicator. */
 :is(.mt-slider-thumb, .mt-chip, .mt-chip-remove, .mt-combobox-trigger, .mt-dialog-close,
   .mt-tab-panel, .mt-table-sort):not(:disabled):not([data-disabled]):not([aria-disabled="true"]):focus-visible,
-:is(.mt-tag, .mt-tag-filter) > button:focus-visible,
+.mt-tag > button:focus-visible,
 .mt-breadcrumb a:focus-visible,
 .mt-table input:focus-visible,
 .mt-dropzone input:focus-visible {

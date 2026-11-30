@@ -256,7 +256,7 @@ provider per application. Nested providers share the same listener.
 
 - Card, Text(muted), Divider and ListItem(icon,description,actions): styled semantic wrappers. `List` retains children-based use and also supports grouped/virtual data rendering; see [List](#list).
 - DocumentList: items `{id,title,description?,updatedAt?,icon?,onClick?}`. DocumentCard accepts one item.
-- `Tag` (`TagProps`): six neutral/blue/green/orange/red/purple tones and optional `onRemove`. Use `variant="filter"` for applied conditions: 32px by default via `--mt-height`, single-line ellipsis, and a localized remove action. Keep filter state in the app and lay out several tags in a wrapping flex container.
+- `Tag` (`TagProps`): `filled`, `solid`, or `outlined` appearance, with `sm`, `md`, and `lg` sizes. Use `Tag closable onClose={remove}` for applied conditions; keep filter state in the application. Use `TagToggleGroup` to select from visible options.
 - Status: tone, children. Avatar: name, src, size; falls back to initials on image error. AvatarGroup: items, max.
 - `Progress`: line, circle or dashboard progress, status, success segments, steps and custom information; see [Progress](#progress). PropertyList and PropertyItem(label): definition-list display.
 - Alert: tone info/success/warning/error, title, children, onClose.

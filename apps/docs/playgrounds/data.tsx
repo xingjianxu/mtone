@@ -105,7 +105,7 @@ function RemovableTag(props: {
       icon={props.showIcon ? <Folder size={12} /> : undefined}
       onClose={() => setRemoved(true)}
     >
-      {props.variant === "filter" ? `分类：${props.label}` : props.label}
+      {props.label}
     </M.Tag>
   );
 }
@@ -750,7 +750,7 @@ export const dataPlaygrounds = {
     {
       tone: c("色调", "neutral", ["neutral", "blue", "green", "orange", "red", "purple", "teal", "coral", "magenta", "success", "processing", "warning", "error", "info"]),
       variant: c("外观", "filled", [
-        ["filled", "浅底"], ["solid", "实心"], ["outlined", "描边"], ["filter", "筛选"],
+        ["filled", "浅底"], ["solid", "实心"], ["outlined", "描边"],
       ]),
       size: c("尺寸", "md", sizes),
       removable: f("可移除"),
@@ -770,7 +770,7 @@ export const dataPlaygrounds = {
             closable: removable,
             disabled,
             icon: showIcon ? "{<Folder size={12} />}" : undefined,
-          })}>{${JSON.stringify(v === "filter" ? `分类：${label}` : label)}}</Tag>;`,
+          })}>{${JSON.stringify(label)}}</Tag>;`,
           "@bixlab/mtone",
           showIcon ? 'import { Folder } from "lucide-react";' : "",
         ),

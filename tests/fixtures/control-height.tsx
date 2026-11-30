@@ -8,11 +8,10 @@ createRoot(document.getElementById('root')!).render(<><MtoneProvider locale="en"
 <Input aria-label="Input" placeholder="Input"/><Input.Search aria-label="SearchInput"/>
 <Select label="Select" options={options}/><Select mode="multiple" label="Multiple Select" options={options} defaultValue={['0']}/>
 <Input.Number label="NumberInput" defaultValue={2} min={0} max={5000}/><Input.Number label="Wide digits" defaultValue={2} minDigits={5}/><DatePicker label="DatePicker"/>
-<Tag variant="filter" closable onClose={()=>{}}>Filter</Tag>
 <DataTable columns={[{key:'title',title:'Title',filterable:true}]} data={[{id:'1',title:'One'}]} rowKey="id"/>
 <section data-case="error"><Input aria-label="Error" aria-invalid/><Select label="Error select" aria-invalid options={options}/><Select mode="multiple" label="Error multi" aria-invalid options={options}/></section>
 <section data-case="disabled"><Input disabled/><Select disabled options={options}/><Select mode="multiple" disabled options={options}/><Input.Number disabled/></section>
-<section data-case="wrap" style={{width:180}}><Select mode="multiple" label="Many labels" options={options} defaultValue={options.map(o=>o.value)}/><Tag variant="filter" closable onClose={()=>{}}>A very long filter label that should not grow outside its row</Tag></section>
+<section data-case="wrap" style={{width:180}}><Select mode="multiple" label="Many labels" options={options} defaultValue={options.map(o=>o.value)}/></section>
 <AutoComplete options={options}/><TreeSelect items={[]}/><Cascader options={[]}/><TagToggleGroup options={options}/>
 <Input aria-label="Small input" controlSize="sm"/><Input aria-label="Large input" controlSize="lg"/>
 <Input.TextArea aria-label="Textarea"/>

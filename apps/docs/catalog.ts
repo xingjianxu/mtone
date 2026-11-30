@@ -5293,8 +5293,8 @@ export default function Demo() {
     importNames: ["Tag"],
     code: 'import { Tag } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Tag tone="success" variant="outlined" closable>已完成</Tag>;\n}',
     props: [
-      { name: "variant", type: '"filled" | "solid" | "outlined" | "filter"', default: "filled", description: "浅色填充、实心、描边和筛选条件。"},
-      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "普通最小高度 18 / 20 / 24px；筛选高度 28 / 32 / 36px。"},
+      { name: "variant", type: '"filled" | "solid" | "outlined"', default: "filled", description: "浅色填充、实心和描边。"},
+      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "最小高度 18 / 20 / 24px。"},
       { name: "tone / color", type: "TagTone / string", default: "neutral", description: "共享色盘或 success / processing / error / warning / info。任何 CSS color 都可覆盖 tone。"},
       { name: "icon / children", type: "ReactNode", description: "装饰图标及标签内容。"},
       { name: "href / target / rel", type: "string", description: "可导航标签；关闭按钮与链接是兄弟节点。"},
@@ -5305,7 +5305,7 @@ export default function Demo() {
       { name: "Tag.Checkable", type: "TagCheckableProps", description: "单个受控选择标签；checked / onCheckedChange，支持 icon、size 和 disabled。多个选项使用 TagToggleGroup。"},
     ],
     notes: [
-      "标签分类与筛选标记不是未读数字角标。多个可切换标签优先用 TagToggleGroup，可单选或多选。",
+      "标签分类与筛选标记不是未读数字角标。已应用的筛选条件用普通 Tag closable 展示和移除；从多个可见选项中筛选用 TagToggleGroup。",
       "关闭默认隐藏该 Tag；动态列表可在 onClose 从应用状态删除该项。图标仅作装饰。自定义实心颜色时应验证文字对比度。",
     ],
   },

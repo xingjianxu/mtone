@@ -42,7 +42,6 @@ try {
     ["Large icon", 36],
     ["Themed icon", 40],
     ["Close", 32],
-    ["移除筛选", 28],
   ]) {
     assert.deepEqual(
       await geometry(name),
@@ -50,6 +49,9 @@ try {
       name,
     );
   }
+  const tagClose = await geometry("移除标签");
+  assert.equal(tagClose.width, tagClose.height, "Tag close remains square");
+  assert(tagClose.width > 0 && tagClose.width < 28, "Tag close stays compact");
   for (const [name, height, start, end, block] of [
     ["Text with start", 28, "4px", "6px", "3px"],
     ["Normal text", 32, "9px", "9px", "5px"],
@@ -64,7 +66,7 @@ try {
     );
   }
   console.log(
-    `${engine}: named icon-only squares, Alert close and filter Tag remove; ordinary RTL section geometry preserved`,
+    `${engine}: named icon-only squares, Alert close and compact Tag close; ordinary RTL section geometry preserved`,
   );
 } finally {
   await browser?.close();

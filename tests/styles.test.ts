@@ -104,8 +104,7 @@ it('uses border-box standard single-line surfaces without fixing multiline chips
  expect(multi).toContain('min-height: var(--_mt-select-height, var(--mt-height, 32px));');
  expect(multi).not.toMatch(/^\s*height:/m);
  const base=readFileSync('packages/mtone/src/styles.css','utf8');
- const filter=base.slice(base.indexOf('.mt-tag-filter {')).split('}')[0];
- expect(filter).toContain('height: var(--mt-height, 32px)');expect(filter).toContain('box-sizing: border-box');
+ expect(base).not.toContain(".mt-tag-filter");
 });
 
 it('reserves menu icon columns for all grouped rows of popup and inline menus with rendered icons', () => {

@@ -70,8 +70,8 @@ test("docs expose one 32px control baseline without density API or switches", as
     expect(docs.find((entry) => entry.name === name)?.notes?.join(" ")).toContain("32px");
   }
   const tagProps = docs.find((entry) => entry.name === "Tag")?.props;
-  expect(tagProps?.find((prop) => prop.name === "variant")?.type).toContain('"filter"');
+  expect(tagProps?.find((prop) => prop.name === "variant")?.type).toBe('"filled" | "solid" | "outlined"');
   const tagSize = tagProps?.find((prop) => prop.name === "size");
   expect(tagSize?.default).toBe("md");
-  expect(tagSize?.description).toContain("筛选高度 28 / 32 / 36px");
+  expect(tagSize?.description).toContain("最小高度 18 / 20 / 24px");
 });

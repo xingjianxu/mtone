@@ -5,7 +5,7 @@ import { resolveAccentColor, type MtoneAccent } from "./accent-colors";
 import { useFieldsetDisabled } from "./fieldset-context";
 
 export type TagSize = "sm" | "md" | "lg";
-export type TagVariant = "filled" | "solid" | "outlined" | "filter";
+export type TagVariant = "filled" | "solid" | "outlined";
 export type TagTone =
   MtoneAccent | "success" | "processing" | "error" | "warning" | "info";
 export type TagSlot = "root" | "content" | "icon" | "close";
@@ -92,7 +92,6 @@ function TagBase({
   const isDisabled = useFieldsetDisabled(disabled);
   const [closed, setClosed] = React.useState(false);
   if (closed) return null;
-  const filter = variant === "filter";
   const hasColor = color != null || tone !== "neutral";
   const bodyProps = {
     className: cn("mt-tag-content", classNames?.content),
@@ -101,9 +100,7 @@ function TagBase({
   const body = (
     <>
       <TagIcon icon={icon} className={classNames?.icon} style={styles?.icon} />
-      <span className={filter ? "mt-tag-filter-label" : "mt-tag-label"}>
-        {children}
-      </span>
+      <span className="mt-tag-label">{children}</span>
     </>
   );
   return (
@@ -115,7 +112,7 @@ function TagBase({
       data-colored={hasColor || undefined}
       aria-disabled={isDisabled || undefined}
       className={cn(
-        filter ? "mt-tag-filter" : "mt-tag",
+        "mt-tag",
         classNames?.root,
         className,
       )}
@@ -146,14 +143,7 @@ function TagBase({
           variant="ghost"
           disabled={isDisabled}
           aria-label={
-            closeLabel ??
-            (locale === "zh"
-              ? filter
-                ? "移除筛选"
-                : "移除标签"
-              : filter
-                ? "Remove filter"
-                : "Remove tag")
+            closeLabel ?? (locale === "zh" ? "移除标签" : "Remove tag")
           }
           className={cn("mt-tag-close", classNames?.close)}
           style={styles?.close}

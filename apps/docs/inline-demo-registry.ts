@@ -225,7 +225,7 @@ export const inlineDocSections: Readonly<
     {
       id: "filter",
       title: "筛选标签",
-      note: "组合筛选变体与移除回调，展示当前生效的筛选条件。",
+      note: "使用可关闭的普通 Tag 展示当前生效的筛选条件；筛选状态由应用管理。",
       Demo: TagFilter,
       source: source(TagFilterRaw),
     },

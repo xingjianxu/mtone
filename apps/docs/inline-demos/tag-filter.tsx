@@ -32,8 +32,8 @@ export default function Demo() {
         {applied.map((key) => (
           <M.Tag
             key={key}
-            variant="filter"
             closable
+            closeLabel="移除筛选"
             onClose={() =>
               setApplied((current) => current.filter((item) => item !== key))
             }
