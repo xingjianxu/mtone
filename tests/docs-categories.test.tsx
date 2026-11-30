@@ -41,7 +41,7 @@ const expected: Record<string, string[]> = {
   ],
   "状态反馈": [
     "Alert", "GlobalNotice", "ToastProvider",
-    "Status", "Progress", "Spinner", "LoadingOverlay", "Skeleton",
+    "Status", "Progress", "Spin", "Spinner", "LoadingOverlay", "Skeleton",
     "Empty", "Result",
   ],
   "AI 界面": [

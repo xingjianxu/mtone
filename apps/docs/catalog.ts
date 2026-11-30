@@ -45,7 +45,7 @@ const taxonomy = {
   ],
   "状态反馈": [
     "Alert", "GlobalNotice", "ToastProvider",
-    "Status", "Progress", "Spinner", "LoadingOverlay", "Skeleton",
+    "Status", "Progress", "Spin", "Spinner", "LoadingOverlay", "Skeleton",
     "Empty", "Result",
   ],
   "AI 界面": [
@@ -5927,6 +5927,30 @@ export default function Demo() {
     ],
     notes: [
       "默认标记 aria-hidden；真实加载状态请通过可读文案或 Spinner 向辅助技术说明。",
+    ],
+  },
+  {
+    name: "Spin",
+    description: "加载反馈：独立指示、局部遮罩和全屏遮罩，支持延迟、自定义指示器与进度环。",
+    importNames: ["Spin"],
+    code: "import { Spin } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return <Spin description=\"正在加载…\" />;\n}",
+    props: [
+      {"name": "spinning", "type": "boolean", "description": "控制加载状态；关闭后立即隐藏反馈。", "default": "true"},
+      {"name": "size", "type": "\"sm\" | \"md\" | \"lg\"", "description": "加载图标尺寸（14 / 20 / 32 px）。", "default": "md"},
+      {"name": "delay", "type": "number", "description": "显示反馈前的延迟（毫秒）；延迟内完成则不显示。", "default": "0"},
+      {"name": "description", "type": "ReactNode", "description": "显示在图标下方的说明，独立、局部和全屏模式均可使用。"},
+      {"name": "children", "type": "ReactNode", "description": "传入内容即进入局部加载模式，覆盖层不改变内容尺寸。"},
+      {"name": "fullscreen", "type": "boolean", "description": "通过 Portal 显示全屏遮罩和状态。", "default": "false"},
+      {"name": "percent", "type": "number | \"auto\"", "description": "显示进度环；数字限制在 0–100，auto 循环显示且不虚报完成百分比。"},
+      {"name": "indicator", "type": "ReactNode", "description": "覆盖当前指示图形；传 null 隐藏图形，保留文字和无障碍语义。"},
+      {"name": "Spin.Provider indicator", "type": "ReactNode", "description": "为子树配置默认图形；可以在应用根部包裹，也可以嵌套覆写。"},
+      {"name": "blockInteraction", "type": "boolean", "description": "局部模式阻止鼠标和键盘操作；全屏遮罩拦截指针。关闭后仍显示加载反馈。", "default": "true"},
+      {"name": "label", "type": "string", "description": "读屏名称。优先使用 aria-label，其次使用 label 或纯文本 description。"},
+      {"name": "classNames / styles", "type": "Partial<Record<SpinSlot, …>> | (state: SpinState) => …", "description": "自定义 root、container、backdrop、feedback、indicator、description 部位；回调接收 mode、size、spinning、percent。"},
+    ],
+    notes: [
+      "局部内容在加载开始时标记 aria-busy；延迟结束后，默认通过 inert 阻止 children 的鼠标与键盘操作。全屏遮罩拦截页面指针，但仅传入 children 的区域会被设为 inert；不会自动锁定其余页面焦点或全局快捷键。",
+      "已有 Spinner 保持轻量、行内、无阻塞；已有 LoadingOverlay 保持独立遮罩接口。",
     ],
   },
   {

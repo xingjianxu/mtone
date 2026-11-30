@@ -1,3 +1,17 @@
+import SpinSizes from "./secondary-demos/spin-sizes";
+import SpinSizesSource from "./secondary-demos/spin-sizes.tsx?raw";
+import SpinEmbedded from "./secondary-demos/spin-embedded";
+import SpinEmbeddedSource from "./secondary-demos/spin-embedded.tsx?raw";
+import SpinDelay from "./secondary-demos/spin-delay";
+import SpinDelaySource from "./secondary-demos/spin-delay.tsx?raw";
+import SpinIndicator from "./secondary-demos/spin-indicator";
+import SpinIndicatorSource from "./secondary-demos/spin-indicator.tsx?raw";
+import SpinProgress from "./secondary-demos/spin-progress";
+import SpinProgressSource from "./secondary-demos/spin-progress.tsx?raw";
+import SpinStyles from "./secondary-demos/spin-styles";
+import SpinStylesSource from "./secondary-demos/spin-styles.tsx?raw";
+import SpinFullscreen from "./secondary-demos/spin-fullscreen";
+import SpinFullscreenSource from "./secondary-demos/spin-fullscreen.tsx?raw";
 import SwitchStates from "./secondary-demos/switch-states";
 import SwitchStatesSource from "./secondary-demos/switch-states.tsx?raw";
 import SwitchCustom from "./secondary-demos/switch-custom";
@@ -210,6 +224,15 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
   Switch: [
     { id: "states", title: "文字、图标与状态", note: "保持外部标签不变，轨道可按状态展示内容。", Demo: SwitchStates, source: standaloneSource(SwitchStatesSource), compact: true },
     { id: "sizes-and-slots", title: "尺寸、聚焦与自定义样式", note: "对比三个尺寸，并为滑块提供按状态计算的样式。", Demo: SwitchCustom, source: standaloneSource(SwitchCustomSource), compact: true },
+  ],
+  Spin: [
+    { id: "sizes", title: "三种尺寸", note: "独立加载指示可与周边控件匹配。", Demo: SpinSizes, source: standaloneSource(SpinSizesSource), compact: true },
+    { id: "embedded", title: "内容区加载与描述", note: "局部遮罩不改变内容尺寸。", Demo: SpinEmbedded, source: standaloneSource(SpinEmbeddedSource), compact: true },
+    { id: "delay", title: "延迟出现", note: "快速请求不显示指示器，慢请求达到 300 ms 后显示。", Demo: SpinDelay, source: standaloneSource(SpinDelaySource), compact: true },
+    { id: "indicator", title: "默认和自定义指示器", note: "Provider 影响子树；实例可覆写。", Demo: SpinIndicator, source: standaloneSource(SpinIndicatorSource), compact: true },
+    { id: "progress", title: "已知与未知进度", note: "传百分比显示实际进度；auto 表示无法估算。", Demo: SpinProgress, source: standaloneSource(SpinProgressSource), compact: true },
+    { id: "styles", title: "部位样式", note: "可根据加载模式和尺寸配置部位样式。", Demo: SpinStyles, source: standaloneSource(SpinStylesSource), compact: true },
+    { id: "fullscreen", title: "全屏遮罩", note: "显示两秒后自动关闭，不需要手动退出。", Demo: SpinFullscreen, source: standaloneSource(SpinFullscreenSource), compact: true },
   ],
   Collapse: [
     { id: "sizes", title: "三种尺寸", note: "标题最小高度随 mtone 控件尺寸变化。", Demo: CollapseSizes, source: standaloneSource(CollapseSizesSource), compact: true },

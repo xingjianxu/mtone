@@ -851,6 +851,38 @@ export const overlayPlaygrounds = {
       </div>
     ),
   ),
+  Spin: p(
+    "Spin",
+    {
+      spinning: f("加载中", true),
+      size: c("尺寸", "md", ["sm", "md", "lg"]),
+      mode: c("展示方式", "embedded", ["standalone", "embedded"]),
+      progress: c("进度类型", "spinner", ["spinner", "determinate", "auto"]),
+      percent: n("完成度（%）", 45, 0, 100),
+      delay: n("延迟（毫秒）", 0, 0, 1500, true, 100),
+      description: t("加载说明", "正在加载…", true),
+      blocking: f("屏蔽内容操作", true, true),
+    },
+    ({ spinning, size, mode, progress, percent, delay, description, blocking }) => (
+      <M.Spin spinning={spinning} size={size} delay={delay}
+        description={description || undefined} blockInteraction={blocking}
+        percent={progress === "determinate" ? percent : progress === "auto" ? "auto" : undefined}>
+        {mode === "embedded" && <M.Card><p>项目内容预览</p><M.Button>保存项目</M.Button></M.Card>}
+      </M.Spin>
+    ),
+    {
+      code: ({ spinning, size, mode, progress, percent, delay, description, blocking }) => {
+        const attrs = jsxAttrs({
+          spinning: spinning ? undefined : "{false}", size, delay: delay || undefined,
+          description: description || undefined, blockInteraction: blocking ? undefined : "{false}",
+          percent: progress === "determinate" ? percent : progress === "auto" ? "auto" : undefined,
+        });
+        return mode === "embedded"
+          ? demoCode(["Spin", "Card", "Button"], `return <Spin${attrs}><Card><p>项目内容预览</p><Button>保存项目</Button></Card></Spin>;`)
+          : demoCode(["Spin"], `return <Spin${attrs} />;`);
+      },
+    },
+  ),
   Spinner: p(
     "Spinner",
     { visible: f("显示", true), label: t("读屏标签", "加载项目中") },

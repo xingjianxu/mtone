@@ -56,6 +56,7 @@ export * from "./typography";
 
 
 export * from "./loading-overlay";
+export * from "./spin";
 export * from "./hover-card";
 
 export * from "./fieldset";

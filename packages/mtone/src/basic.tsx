@@ -1,3 +1,4 @@
+import { SpinIndicator } from "./spin-indicator";
 import { List, ListItem } from "./list";
 import { useFieldsetDisabled } from "./fieldset-context";
 import { FloatingOwnerContext } from "./floating-owner";
@@ -471,7 +472,7 @@ export const Skeleton = ({
 export function Spinner({ label = "Loading" }: { label?: string }) {
   return (
     <span className="mt-spinner" role="status" aria-label={label}>
-      <LoaderCircle size={16} className="mt-spin" />
+      <SpinIndicator size={16} />
     </span>
   );
 }

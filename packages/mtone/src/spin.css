@@ -1,0 +1,67 @@
+.mt-spin-root {
+  --_mt-spin-size: var(--mt-spin-size-md, 20px);
+  color: var(--mt-primary, #37352f);
+}
+.mt-spin-root[data-size="sm"] { --_mt-spin-size: var(--mt-spin-size-sm, 14px); }
+.mt-spin-root[data-size="lg"] { --_mt-spin-size: var(--mt-spin-size-lg, 32px); }
+
+.mt-spin-root[data-mode="standalone"] { display: inline-flex; vertical-align: middle; }
+.mt-spin-root[data-mode="embedded"] { position: relative; isolation: isolate; }
+.mt-spin-root[data-mode="fullscreen"] {
+  position: fixed;
+  z-index: 1600;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.mt-spin-root[data-mode="fullscreen"] .mt-spin-backdrop {
+  background: var(--mt-dialog-backdrop, #0005);
+}
+.mt-spin-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--mt-bg, #fff) 70%, transparent);
+  pointer-events: none;
+}
+.mt-spin-root[data-blocking] .mt-spin-backdrop { pointer-events: auto; }
+.mt-spin-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mt-space-8, 8px);
+  max-inline-size: 100%;
+  text-align: center;
+}
+.mt-spin-root:not([data-mode="standalone"]) .mt-spin-feedback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mt-spin-root[data-mode="fullscreen"] .mt-spin-feedback {
+  color: var(--mt-spin-fullscreen-ink, white);
+}
+.mt-spin-indicator {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--_mt-spin-size);
+  block-size: var(--_mt-spin-size);
+  flex: none;
+}
+.mt-spin-track,
+.mt-spin-arc { stroke: currentColor; stroke-width: 2.5; }
+.mt-spin-track { opacity: 0.22; }
+.mt-spin-arc { stroke-linecap: round; }
+.mt-spin-arc[data-empty] { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mt-spin-arc { transition: stroke-dasharray var(--mt-motion-fade-duration, 150ms) ease, opacity var(--mt-motion-fade-duration, 150ms) ease; }
+}
+.mt-spin-description {
+  max-inline-size: 100%;
+  padding-inline: var(--mt-space-8, 8px);
+  overflow-wrap: anywhere;
+  font-size: var(--mt-font-size-sm, 13px);
+  line-height: 1.45;
+}

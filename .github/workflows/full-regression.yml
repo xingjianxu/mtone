@@ -225,6 +225,8 @@ jobs:
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/azure-theme.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+      - run: node tests/spin.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/component-playgrounds-docs.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/menu-doc-trigger-width.browser.mjs
