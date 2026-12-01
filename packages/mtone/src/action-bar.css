@@ -1,5 +1,6 @@
 .mt-action-bar {
   --_mt-action-bar-default-offset: var(--mt-space-16, 16px);
+  --_mt-action-bar-default-bottom: var(--mt-space-24, 24px);
   --_mt-action-bar-side-offset: max(
     0px,
     var(--_mt-action-bar-x, var(--_mt-action-bar-default-offset))
@@ -14,7 +15,7 @@
   left: 50%;
   bottom: max(
     env(safe-area-inset-bottom, 0px),
-    var(--_mt-action-bar-y, var(--_mt-action-bar-default-offset))
+    var(--_mt-action-bar-y, var(--_mt-action-bar-default-bottom))
   );
   inline-size: max-content;
   max-inline-size: calc(100% - 2 * var(--_mt-action-bar-default-offset));

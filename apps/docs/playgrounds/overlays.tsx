@@ -365,7 +365,7 @@ export const overlayPlaygrounds = {
       transition: c("动画", "pop", [
         ["pop", "缩放"], ["slide", "滑入"], ["fade", "淡入"], ["none", "无"],
       ]),
-      offset: n("底部间距", 16, 0, 120, true, 4),
+      offset: n("底部间距", 24, 0, 120, true, 4),
       icons: f("图标操作"),
       closeOnEscape: f("Esc 关闭"),
       withBorder: f("外框", true, true),

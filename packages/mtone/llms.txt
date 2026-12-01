@@ -3148,7 +3148,7 @@ export default function Demo() {
 - Import: ActionBar from @bixlab/mtone
 - open / onClose: boolean / () => void. 受控可见性；关闭按钮和可选的 Escape 仅请求关闭，应用自己更新 open 或清空选中项。
 - children / aria-label: ReactNode / string (default: aria-label 随 locale). 任意内容；根节点默认为 group，可用 aria-label 或 aria-labelledby 描述操作对象。
-- placement / offset: left | center | right / number | string | ActionBarOffset (default: center / 16px). 默认停靠底部。简写设置底部间距；对象可指定上、下、左、右偏移（数字单位 px），top、left 优先于相对边。
+- placement / offset: left | center | right / number | string | ActionBarOffset (default: center / 24px). 默认停靠底部，间距为 24px。简写设置底部间距；对象可指定上、下、左、右偏移（数字单位 px），top、left 优先于相对边。
 - closeOnEscape: boolean (default: false). 启用未被其它控件处理的 Escape 关闭，在多个开启此项的操作栏中优先关闭层级最高的一个。
 - withBorder / radius / shadow: boolean / CSSProperties['borderRadius'] / CSSProperties['boxShadow'] (default: true / 主题 / 主题). 独立定制浮栏边框、圆角、投影，支持 CSS 值。
 - transition: ActionBarMotion | ActionBarTransition (default: pop / 200ms). 支持 pop、slide、fade、none，可分别设置入退场时长、缓动、变换中心及隐藏态透明度与变换。

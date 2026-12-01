@@ -5814,7 +5814,7 @@ export default function Demo() {
     props: [
       { name: "open / onClose", type: "boolean / () => void", description: "受控可见性；关闭按钮和可选的 Escape 仅请求关闭，应用自己更新 open 或清空选中项。" },
       { name: "children / aria-label", type: "ReactNode / string", default: "aria-label 随 locale", description: "任意内容；根节点默认为 group，可用 aria-label 或 aria-labelledby 描述操作对象。" },
-      { name: "placement / offset", type: "left | center | right / number | string | ActionBarOffset", default: "center / 16px", description: "默认停靠底部。简写设置底部间距；对象可指定上、下、左、右偏移（数字单位 px），top、left 优先于相对边。" },
+      { name: "placement / offset", type: "left | center | right / number | string | ActionBarOffset", default: "center / 24px", description: "默认停靠底部，间距为 24px。简写设置底部间距；对象可指定上、下、左、右偏移（数字单位 px），top、left 优先于相对边。" },
       { name: "closeOnEscape", type: "boolean", default: "false", description: "启用未被其它控件处理的 Escape 关闭，在多个开启此项的操作栏中优先关闭层级最高的一个。" },
       { name: "withBorder / radius / shadow", type: "boolean / CSSProperties['borderRadius'] / CSSProperties['boxShadow']", default: "true / 主题 / 主题", description: "独立定制浮栏边框、圆角、投影，支持 CSS 值。" },
       { name: "transition", type: "ActionBarMotion | ActionBarTransition", default: "pop / 200ms", description: "支持 pop、slide、fade、none，可分别设置入退场时长、缓动、变换中心及隐藏态透明度与变换。" },

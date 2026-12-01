@@ -22,11 +22,10 @@ export default function Demo() {
       <ActionBar
         open={placement !== undefined}
         placement={placement}
-        offset={24}
         onClose={() => setPlacement(undefined)}
         aria-label="位置预览"
       >
-        <span>距离底边 24px</span>
+        <span>默认距底边 24px</span>
         <ActionBar.CloseButton />
       </ActionBar>
     </>

@@ -10,6 +10,7 @@ import "../../packages/mtone/src/styles.css";
 
 function Fixture() {
   const [placement, setPlacement] = useState<ActionBarPlacement>("center");
+  const [offset, setOffset] = useState<number>();
   const [open, setOpen] = useState(false);
   return (
     <MtoneProvider theme="dark" locale="en">
@@ -25,11 +26,12 @@ function Fixture() {
         </Button>
       ))}
       <Button onClick={() => setOpen(false)}>Hide</Button>
+      <Button onClick={() => setOffset(40)}>Custom offset</Button>
       <ActionBar
         open={open}
         onClose={() => setOpen(false)}
         placement={placement}
-        offset={24}
+        offset={offset}
         closeOnEscape
         keepMounted
         transition={{ type: "slide", duration: 350, exitDuration: 500 }}

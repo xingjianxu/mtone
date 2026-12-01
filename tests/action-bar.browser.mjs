@@ -45,6 +45,9 @@ try {
   await page.getByRole("button", { name: "right" }).click();
   assert(approximately((await box()).right, 984));
 
+  await page.getByRole("button", { name: "Custom offset" }).click();
+  await expect.poll(async () => (await box()).bottom).toBe(640);
+
   const input = bar.getByRole("textbox", { name: "Draft" });
   await input.fill("resume here");
   await page.keyboard.press("Escape");
