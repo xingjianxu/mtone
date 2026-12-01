@@ -1,6 +1,6 @@
 .mt-action-bar {
   --_mt-action-bar-default-offset: var(--mt-space-16, 16px);
-  --_mt-action-bar-default-bottom: var(--mt-space-24, 24px);
+  --_mt-action-bar-default-bottom: var(--mt-space-32, 32px);
   --_mt-action-bar-side-offset: max(
     0px,
     var(--_mt-action-bar-x, var(--_mt-action-bar-default-offset))
@@ -36,6 +36,10 @@
   transition-duration: var(--_mt-action-bar-enter, 200ms);
   transition-timing-function: var(--_mt-action-bar-easing, ease);
 }
+.mt-action-bar[data-position-within="container"] {
+  position: absolute;
+  bottom: var(--_mt-action-bar-y, var(--_mt-action-bar-default-bottom));
+}
 .mt-action-bar > * {
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -59,6 +63,15 @@
       var(--_mt-action-bar-default-offset)
   );
   transform-origin: bottom right;
+}
+.mt-action-bar[data-width="fill"] {
+  inline-size: 100%;
+}
+.mt-action-bar[data-width="fill"]:is([data-placement="left"], [data-placement="right"]) {
+  max-inline-size: max(0px, calc(
+    100% - var(--_mt-action-bar-side-offset) -
+      var(--_mt-action-bar-fill-opposite, var(--_mt-action-bar-default-offset))
+  ));
 }
 .mt-action-bar[data-edge="top"] {
   --_mt-action-bar-shift: -8px;

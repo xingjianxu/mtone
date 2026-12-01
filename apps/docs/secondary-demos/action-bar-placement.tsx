@@ -25,7 +25,7 @@ export default function Demo() {
         onClose={() => setPlacement(undefined)}
         aria-label="位置预览"
       >
-        <span>默认距底边 24px</span>
+        <span>默认距底边 32px</span>
         <ActionBar.CloseButton />
       </ActionBar>
     </>

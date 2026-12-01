@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ActionBar,
@@ -12,6 +12,8 @@ function Fixture() {
   const [placement, setPlacement] = useState<ActionBarPlacement>("center");
   const [offset, setOffset] = useState<number>();
   const [open, setOpen] = useState(false);
+  const host = useRef<HTMLDivElement>(null);
+  const [showScoped, setShowScoped] = useState(false);
   return (
     <MtoneProvider theme="dark" locale="en">
       {(["left", "center", "right"] as const).map((side) => (
@@ -43,6 +45,18 @@ function Fixture() {
         <Button>Archive selected documents</Button>
         <Button>Move selected documents</Button>
         <ActionBar.CloseButton />
+      </ActionBar>
+      <Button onClick={() => { setOpen(false); setShowScoped(true); }}>Show positioned examples</Button>
+      <div data-testid="local-host" ref={host} style={{ position: "relative", marginLeft: 70, width: 480, maxWidth: "calc(100% - 70px)", height: 220 }}>
+        <ActionBar open={showScoped} positionWithin="container" transition="none" aria-label="Local fit">
+          <Button>Local</Button>
+        </ActionBar>
+        <ActionBar open={showScoped} positionWithin="container" container={host} width="fill" offset={{ top: 12, left: 20, right: 28 }} transition="none" aria-label="Local fill">
+          <Button>Local</Button>
+        </ActionBar>
+      </div>
+      <ActionBar open={showScoped} width="fill" placement="right" offset={{ top: 14, right: 22 }} transition="none" aria-label="Viewport fill">
+        <Button>Viewport</Button>
       </ActionBar>
     </MtoneProvider>
   );

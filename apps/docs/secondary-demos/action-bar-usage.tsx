@@ -31,7 +31,7 @@ export default function Demo({
     { label: "删除", icon: Trash2, tone: "danger" },
   ] as const;
   return (
-    <>
+    <div style={barProps.positionWithin === "container" ? { position: "relative", paddingBottom: 128 } : undefined}>
       <DataTable
         data={documents}
         rowKey="id"
@@ -82,6 +82,6 @@ export default function Demo({
         <ActionBar.CloseButton aria-label="清空文档选择" />
       </ActionBar>
       {activity && <output>{activity}</output>}
-    </>
+    </div>
   );
 }

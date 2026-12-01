@@ -8,6 +8,8 @@ import { Divider, type DividerProps } from "./divider";
 import { useMotionPresence } from "./motion-presence";
 
 export type ActionBarPlacement = "left" | "center" | "right";
+export type ActionBarPositionWithin = "viewport" | "container";
+export type ActionBarWidth = "fit" | "fill";
 export type ActionBarPart = "root" | "divider" | "closeButton";
 type Offset = number | string;
 export interface ActionBarOffset {
@@ -30,6 +32,10 @@ export interface ActionBarProps extends React.ComponentPropsWithoutRef<"div"> {
   open: boolean;
   onClose?: () => void;
   placement?: ActionBarPlacement;
+  /** Container positioning uses the nearest positioned ancestor or an explicit positioned portal host. */
+  positionWithin?: ActionBarPositionWithin;
+  /** Fit the content or fill the available width between horizontal insets. */
+  width?: ActionBarWidth;
   /** Physical offsets in pixels or CSS lengths. A top offset overrides the default bottom offset. */
   offset?: Offset | ActionBarOffset;
   closeOnEscape?: boolean;
@@ -125,6 +131,8 @@ const ActionBarRoot = React.forwardRef<HTMLDivElement, ActionBarProps>(
       open,
       onClose,
       placement = "center",
+      positionWithin = "viewport",
+      width = "fit",
       offset,
       closeOnEscape = false,
       keepMounted = false,
@@ -147,6 +155,8 @@ const ActionBarRoot = React.forwardRef<HTMLDivElement, ActionBarProps>(
     forwardedRef,
   ) {
     const { locale } = useMtone();
+    const usePortal =
+      withinPortal && (positionWithin === "viewport" || container != null);
     const settings =
       typeof transition === "string" ? { type: transition } : transition;
     const motion = settings.type ?? "pop";
@@ -165,7 +175,7 @@ const ActionBarRoot = React.forwardRef<HTMLDivElement, ActionBarProps>(
 
     // Resolve a ref target after its owner has committed; never flash into body while unresolved.
     React.useEffect(() => {
-      const next = !withinPortal
+      const next = !usePortal
         ? null
         : container
           ? "current" in container
@@ -209,7 +219,7 @@ const ActionBarRoot = React.forwardRef<HTMLDivElement, ActionBarProps>(
         stack.splice(stack.indexOf(entry), 1);
         doc.removeEventListener("keydown", onKeyDown);
       };
-    }, [open, closeOnEscape, Boolean(onClose), withinPortal, host, zIndex]);
+    }, [open, closeOnEscape, Boolean(onClose), usePortal, host, zIndex]);
 
     const insets = typeof offset === "object" ? offset : { bottom: offset };
     const centered =
@@ -227,12 +237,13 @@ const ActionBarRoot = React.forwardRef<HTMLDivElement, ActionBarProps>(
       "--_mt-action-bar-exit": `${exit}ms`,
       "--_mt-action-bar-easing": settings.easing,
       "--_mt-action-bar-x": px(edge === "right" ? insets.right : insets.left),
+      "--_mt-action-bar-fill-opposite": px(edge === "left" ? insets.right : insets.left),
       "--_mt-action-bar-y": px(insets.top ?? insets.bottom),
       "--_mt-action-bar-hidden-opacity": settings.hiddenStyles?.opacity,
       "--_mt-action-bar-hidden-transform": settings.hiddenStyles?.transform,
       transformOrigin: settings.origin,
       right:
-        insets.left !== undefined && insets.right !== undefined
+        width === "fit" && insets.left !== undefined && insets.right !== undefined
           ? px(insets.right)
           : undefined,
       borderRadius: radius,
@@ -268,6 +279,8 @@ const ActionBarRoot = React.forwardRef<HTMLDivElement, ActionBarProps>(
         }
         aria-hidden={open ? props["aria-hidden"] : true}
         inert={open ? props.inert : true}
+        data-position-within={positionWithin}
+        data-width={width}
         data-placement={centered ? "center" : edge}
         data-edge={insets.top === undefined ? "bottom" : "top"}
         data-motion={motion}
@@ -289,7 +302,7 @@ const ActionBarRoot = React.forwardRef<HTMLDivElement, ActionBarProps>(
       );
     }
 
-    return withinPortal ? (
+    return usePortal ? (
       <>
         <span hidden ref={anchor} />
         {host &&
