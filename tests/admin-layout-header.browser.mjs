@@ -98,12 +98,14 @@ try {
           .querySelector(".mt-breadcrumb-separator > svg");
         const caret = el.querySelector(":scope > svg");
         return {
+          rowDisplay: getComputedStyle(labelHost).display,
           icon: center(icon.getBoundingClientRect()),
           text: center(label ? label.getBoundingClientRect() : text.getBoundingClientRect()),
           separator: center(separator.getBoundingClientRect()),
           caret: caret ? center(caret.getBoundingClientRect()) : null,
         };
       });
+      assert.match(centers.rowDisplay, /flex$/, `#262 ${kind}: align the icon and label in a flex row`);
       for (const key of ["text", "separator", ...(kind === "menu" ? ["caret"] : [])]) {
         assert(Math.abs(centers.icon - centers[key]) < 1,
           `#262 ${kind} ${width}px: ${key} should align with the icon; ${JSON.stringify(centers)}`);
@@ -126,6 +128,30 @@ try {
   await page.goto(fixture + "?demo");
   const demo = page.getByRole("button", { name: "更多操作" });
   await demo.waitFor();
+  const demoHeader = page.getByRole("banner");
+  const demoBreadcrumb = demoHeader.getByRole("navigation", { name: /^(Breadcrumb|面包屑导航)$/ });
+  const demoNavigation = page.getByRole("complementary", { name: "示例导航" });
+  const expectMatchingIcon = async (name) => {
+    const navIcon = demoNavigation.getByRole("button", { name, exact: true }).locator("svg.lucide");
+    const crumbIcon = demoBreadcrumb.getByRole("listitem").filter({ hasText: name })
+      .locator(".mt-breadcrumb-icon > svg");
+    await expect(crumbIcon).toBeVisible();
+    const glyph = (classes) => classes.split(/\s+/).find((token) => token.startsWith("lucide-"));
+    const expected = glyph(await navIcon.getAttribute("class"));
+    assert(expected, `expected ${name} to have a navigation icon`);
+    assert.equal(glyph(await crumbIcon.getAttribute("class")), expected);
+  };
+  await expect(demoBreadcrumb.locator('[aria-current="page"]')).toHaveText("设计规范");
+  await expectMatchingIcon("知识库");
+  await demoNavigation.getByRole("button", { name: "收藏", exact: true }).click();
+  await expect(demoBreadcrumb.locator('[aria-current="page"]')).toHaveText("收藏");
+  await expect(demoBreadcrumb.getByText("知识库", { exact: true })).toHaveCount(0);
+  await expectMatchingIcon("收藏");
+  await demo.press("Enter");
+  await page.getByRole("menuitem", { name: "打开设置" }).click();
+  await expect(demoBreadcrumb.locator('[aria-current="page"]')).toHaveText("设置");
+  await expectMatchingIcon("设置");
+  await page.getByRole("menu").waitFor({ state: "hidden" });
   await demo.press("Enter");
   await page.getByRole("menuitem", { name: "查看通知" }).click();
   await page.getByText("暂时没有新通知。").waitFor();

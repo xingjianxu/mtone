@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import {
   Avatar,
-  Breadcrumb,
+  BreadcrumbProvider,
   Card,
   AdminLayout,
   NavItem,
@@ -24,13 +24,16 @@ import {
   Button,
 } from "../../packages/mtone/src";
 
+const libraryPage = { name: "知识库", icon: BookOpen };
+const settingsPage = { name: "设置", icon: Settings };
 const pages = [
   { name: "首页", icon: Home },
   { name: "最近访问", icon: Clock },
   { name: "收藏", icon: Star },
-  { name: "知识库", icon: BookOpen },
-  { name: "设置", icon: Settings },
-];
+  libraryPage,
+  settingsPage,
+] as const;
+type Page = (typeof pages)[number];
 const cards = [
   { title: "设计原则", text: "简洁、克制、一致的设计理念", icon: Layers },
   {
@@ -43,10 +46,15 @@ const cards = [
 
 export function AdminLayoutExample({ compact = false }: { compact?: boolean }) {
   const [collapsed, setCollapsed] = useState(compact);
-  const [page, setPage] = useState("知识库");
+  const [page, setPage] = useState<Page>(libraryPage);
   const [notice, setNotice] = useState("");
   const [showFooter, setShowFooter] = useState(false);
-  const title = page === "知识库" ? "设计规范" : page;
+  const title = page === libraryPage ? "设计规范" : page.name;
+  const ActiveIcon = page.icon;
+  const breadcrumbs = [
+    { label: page.name, icon: <ActiveIcon size={17} aria-hidden="true" /> },
+    ...(title === page.name ? [] : [{ label: title }]),
+  ];
   const logo = (
     <span
       style={{
@@ -82,7 +90,7 @@ export function AdminLayoutExample({ compact = false }: { compact?: boolean }) {
       label: "打开设置",
       Icon: Settings,
       onSelect: () => {
-        setPage("设置");
+        setPage(settingsPage);
         setNotice("");
       },
     },
@@ -112,53 +120,55 @@ export function AdminLayoutExample({ compact = false }: { compact?: boolean }) {
         logo={logo}
         collapsedLogo={<Box size={22} aria-label="mtone" />}
       >
-        {pages.map(({ name, icon: Icon }) => (
-          <NavItem
-            key={name}
-            active={page === name}
-            icon={<Icon size={17} aria-hidden="true" />}
-            onClick={() => {
-              setPage(name);
-              setNotice("");
-            }}
-          >
-            {name}
-          </NavItem>
-        ))}
+        {pages.map((item) => {
+          const { name, icon: Icon } = item;
+          return (
+            <NavItem
+              key={name}
+              active={page === item}
+              icon={<Icon size={17} aria-hidden="true" />}
+              onClick={() => {
+                setPage(item);
+                setNotice("");
+              }}
+            >
+              {name}
+            </NavItem>
+          );
+        })}
       </AdminLayout.Sider>
       <AdminLayout>
-        <AdminLayout.Header
-          className="admin-layout-demo-topbar"
-          style={compact ? { paddingInline: 10 } : undefined}
-          breadcrumb={
-            <Breadcrumb items={[{ label: "知识库" }, { label: title }]} />
-          }
-          extra={
-            compact ? null : (
-              <>
-                <div className="admin-layout-demo-actions">
-                  {actions.map(({ key, label, Icon, onSelect }) => (
-                    <Button key={key} iconOnly variant="ghost" aria-label={label} onClick={onSelect}>
-                      <Icon size={17} />
-                    </Button>
-                  ))}
-                  <Avatar name="用户" />
-                </div>
-                <div className="admin-layout-demo-more">
-                  <Popover.Menu
-                    align="end"
-                    items={actions}
-                    trigger={
-                      <Button iconOnly variant="ghost" aria-label="更多操作">
-                        <Ellipsis size={17} />
+        <BreadcrumbProvider items={breadcrumbs}>
+          <AdminLayout.Header
+            className="admin-layout-demo-topbar"
+            style={compact ? { paddingInline: 10 } : undefined}
+            extra={
+              compact ? null : (
+                <>
+                  <div className="admin-layout-demo-actions">
+                    {actions.map(({ key, label, Icon, onSelect }) => (
+                      <Button key={key} iconOnly variant="ghost" aria-label={label} onClick={onSelect}>
+                        <Icon size={17} />
                       </Button>
-                    }
-                  />
-                </div>
-              </>
-            )
-          }
-        />
+                    ))}
+                    <Avatar name="用户" />
+                  </div>
+                  <div className="admin-layout-demo-more">
+                    <Popover.Menu
+                      align="end"
+                      items={actions}
+                      trigger={
+                        <Button iconOnly variant="ghost" aria-label="更多操作">
+                          <Ellipsis size={17} />
+                        </Button>
+                      }
+                    />
+                  </div>
+                </>
+              )
+            }
+          />
+        </BreadcrumbProvider>
         <AdminLayout.Content
           as="section"
           aria-label="示例内容"

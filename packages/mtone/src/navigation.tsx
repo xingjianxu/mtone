@@ -477,7 +477,7 @@ export function Breadcrumb({
                   {item.icon}
                 </span>
               )}
-              {item.label}
+              <span className="mt-breadcrumb-label">{item.label}</span>
             </>
           );
           const common = {

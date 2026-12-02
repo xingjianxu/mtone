@@ -31,7 +31,7 @@ try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['web
  await page.keyboard.press('Tab');
  await expect(link).toBeFocused();
  await expect(link).toHaveCSS('outline-style','solid');
- await expect(page.getByText('Current',{exact:true})).toHaveAttribute('aria-current','page');
+ await expect(page.locator('[aria-current="page"]').filter({hasText:/^Current$/})).toHaveCount(1);
  await link.click(); assert.equal(new URL(page.url()).hash,'#projects'); await expect(openMenu).toHaveCount(0);
  const icon=page.getByRole('link',{name:'Home'}).locator('svg'); const ib=await icon.boundingBox(), lb=await page.getByRole('link',{name:'Home'}).boundingBox(); assert(Math.abs((ib.y+ib.height/2)-(lb.y+lb.height/2))<1);
  await page.setViewportSize({width:320,height:600}); assert(await page.evaluate(()=>document.documentElement.scrollWidth<=320));

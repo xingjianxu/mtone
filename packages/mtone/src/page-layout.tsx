@@ -9,6 +9,8 @@ export interface PageLayoutProps
   title: React.ReactNode;
   /** Frame the page and stretch the sidebar with its column. Defaults to true. */
   bordered?: boolean;
+  /** Keep the default horizontal inset for the body. Set false for full-width content. */
+  bodyPadding?: boolean;
   /** Optional page-local bar above the title; follows headerSpan. */
   topbar?: React.ReactNode;
   subtitle?: React.ReactNode;
@@ -40,7 +42,7 @@ function hasContent(node: React.ReactNode): boolean {
 }
 
 export function PageLayout({
-  title, bordered = true, topbar, subtitle, icon, actions, description, extra, tabs, children,
+  title, bordered = true, bodyPadding = true, topbar, subtitle, icon, actions, description, extra, tabs, children,
   sidebar, sidebarPosition = "left", sidebarResize, headerSpan = "full",
   headingLevel = 1, maxWidth, className, style, ...rootProps
 }: PageLayoutProps) {
@@ -86,7 +88,11 @@ export function PageLayout({
     </div>
   );
   const tabsSlot = hasContent(tabs) && <div className={slot("tabs")}>{tabs}</div>;
-  const body = hasContent(children) && <div className={slot("body")}>{children}</div>;
+  const body = hasContent(children) && (
+    <div className={slot("body")} data-padding={bodyPadding ? undefined : "none"}>
+      {children}
+    </div>
+  );
   const sidebarSlot = (content: React.ReactNode) => <div className={slot("sidebar")}>{content}</div>;
   const main = (
     <div className={slot("main")}>

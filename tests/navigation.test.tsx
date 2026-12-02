@@ -12,7 +12,7 @@ it("marks current breadcrumb", () => {
   render(
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Notes" }]} />,
   );
-  expect(screen.getByText("Notes")).toHaveAttribute("aria-current", "page");
+  expect(screen.getByText("Notes").closest("[aria-current]")).toHaveAttribute("aria-current", "page");
 });
 it("marks selected navigation", () => {
   render(<NavItem active>Inbox</NavItem>);

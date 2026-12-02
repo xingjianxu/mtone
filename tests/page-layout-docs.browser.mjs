@@ -105,6 +105,49 @@ try {
     const frameToggle = sidebarStage.getByRole("switch", { name: "边框布局" });
     await expect(frameToggle).toBeChecked();
     await expect(sidebarLayout).toHaveClass(/mt-page-layout-bordered/);
+    await sidebarStage.getByRole("button", { name: "仅主栏", exact: true }).click();
+    for (const position of ["左侧", "右侧"]) {
+      const measured = await sidebarLayout.evaluate((layout) => {
+        const node = (s) => layout.querySelector(s);
+        const box = (s) => node(s).getBoundingClientRect();
+        const panel = node(".mt-tab-panel:not([hidden])");
+        const text = document.createRange();
+        text.selectNodeContents(panel);
+        const title = box(".mt-page-layout-title");
+        const tabs = box(".mt-page-layout-tabs");
+        const label = box(".mt-tab-item .mt-tab-label");
+        const list = box(".mt-tab-list");
+        const body = box(".mt-page-layout-body");
+        const card = box(".mt-page-layout-body > div");
+        return {
+          title: title.left - tabs.left, tab: label.left - tabs.left,
+          panel: text.getBoundingClientRect().left - tabs.left,
+          cardLeft: card.left - body.left, cardRight: body.right - card.right,
+          barWidth: list.width, tabWidth: tabs.width,
+          paddingBlock: getComputedStyle(panel).paddingBlockStart,
+        };
+      });
+      const context = JSON.stringify({ viewport, position, measured });
+      for (const edge of ["title", "tab", "panel", "cardLeft", "cardRight"]) {
+        assert(Math.abs(measured[edge] - 16) < 0.5, context);
+      }
+      assert(Math.abs(measured.barWidth - measured.tabWidth) < 0.5, context);
+      assert.equal(measured.paddingBlock, "16px", context);
+      await sidebarStage.getByRole("button", { name: `侧栏：${position}` }).click();
+    }
+    await sidebarStage.getByRole("button", { name: "更多设置" }).click();
+    const sidebarSettings = page.getByRole("dialog", { name: "PageLayout 更多设置" });
+    const bodyPadding = sidebarSettings.getByRole("switch", { name: "正文左右留白" });
+    await expect(bodyPadding).toBeChecked();
+    await bodyPadding.click();
+    const bodySlot = sidebarLayout.locator(".mt-page-layout-body");
+    await expect(bodySlot).toHaveCSS("padding-left", "0px");
+    await expect(bodySlot).toHaveCSS("padding-right", "0px");
+    await expect(bodySlot).toHaveCSS("padding-top", "12px");
+    await expect(sidebarLayout.locator(".mt-tab-panel:not([hidden])")).toHaveCSS("padding-left", "16px");
+    await bodyPadding.click();
+    await expect(bodySlot).toHaveCSS("padding-left", "16px");
+    await sidebarSettings.press("Escape");
     await frameToggle.click();
     await sidebarStage.getByRole("button", { name: "跨整页", exact: true }).click();
     const before = await layoutBoxes();

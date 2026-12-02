@@ -29,6 +29,7 @@ const switches = [
   ["actions", "页头操作"],
   ["details", "页头详情"],
   ["resize", "拖拽调宽"],
+  ["bodyPadding", "正文左右留白"],
 ] as const;
 
 const defaults = {
@@ -39,6 +40,7 @@ const defaults = {
   actions: true,
   details: true,
   resize: false,
+  bodyPadding: true,
 };
 const wrap = {
   display: "flex",
@@ -82,7 +84,7 @@ export default function Demo() {
         key={key}
         label={label}
         checked={visible[key]}
-        disabled={key === "resize" && !visible.sidebar}
+        disabled={(key === "resize" && !visible.sidebar) || (key === "bodyPadding" && !visible.bordered)}
         onCheckedChange={(checked) =>
           setVisible((current) => ({ ...current, [key]: checked }))
         }
@@ -138,6 +140,7 @@ export default function Demo() {
       <PageLayout
         headingLevel={3}
         bordered={visible.bordered}
+        bodyPadding={visible.bodyPadding}
         style={visible.bordered ? { minBlockSize: 400 } : undefined}
         maxWidth={width === "full" ? undefined : width}
         title="项目资料库"

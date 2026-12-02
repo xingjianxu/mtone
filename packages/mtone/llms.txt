@@ -980,8 +980,10 @@ export default function App() {
 - sidebarResize: boolean | SidebarResizeOptions (default: false). 可选。复用 Splitter 的指针和方向键调宽；defaultWidth / minWidth / maxWidth 是像素，默认 240 / 160 / 480。窄容器继续上下排列；直接传入的 Sidebar 折叠后隐藏手柄，展开恢复宽度。设置 storageKey 可记住拖拽宽度。PageLayout 使用默认 Splitter 样式，拖动分隔条两侧各保留 1px 边框，独立于页面外框。
 - headerSpan: "full" | "header" | "main" (default: "full"). full：页头和标签页均跨整页；header：页头跨整页，标签页与正文留在主栏；main：页头和标签页均留在主栏。页头包含顶栏、标题、图标、副标题、操作、描述和附加信息。无侧栏时忽略。
 - maxWidth: "sm" | "md" | "lg" | "xl" | number. 可选。sm 为 720px、md 为 960px、lg 为 1200px、xl 为 1440px，也可传入正数像素值。设置后整个布局在父容器内居中，容器窄时随父容器收缩；省略时保持原有铺满行为。
+- bodyPadding: boolean (default: true). 边框布局的正文左右默认留白 16px。设为 false 仅让正文水平贴边，适合全宽表格与画布；不改变页头、标签页、分隔线及纵向间距。无框布局维持原有留白。
 - children: ReactNode. 正文。
 - HTML div 属性: Omit<ComponentPropsWithRef<"div">, "title">. className、style、ref 等传给根元素。
+- 默认边框布局中，页头、主区正文及顶部线形 Tabs 使用相同的 16px 水平对齐线。上下间距按各区域原设定保留，分隔线维持通栏。
 - maxWidth 会统一约束页头、标签页、侧栏与正文宽度，不影响外层 AdminLayout 的侧栏和顶栏。
 - 作为 AdminLayout.Content 的唯一直接子元素时，默认自动撑满主内容区高度，宽屏侧栏同步延伸到底部。
 - 容器可用宽度达到 640px 时左右分栏（侧栏默认 240px，可通过 --mt-page-layout-sidebar-width 调整），更窄时自动转为上下堆叠。
@@ -1100,11 +1102,13 @@ export default function Demo() {
 ```tsx
 import { useState } from "react";
 import { Box, BookOpen, Home, Settings } from "lucide-react";
-import { AdminLayout, Breadcrumb, NavItem, Button, Card } from "@bixlab/mtone";
+import { AdminLayout, BreadcrumbProvider, NavItem, Button, Card } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   const [collapsed, setCollapsed] = useState(false);
+  const library = { label: "知识库", icon: <BookOpen size={16} /> };
+  const path = [library, { label: "设计规范" }];
   return (
     <AdminLayout hasSider style={{ height: 480 }}>
       <AdminLayout.Sider
@@ -1120,13 +1124,14 @@ export default function Demo() {
         aria-label="主导航"
       >
         <NavItem icon={<Home size={16} />}>首页</NavItem>
-        <NavItem icon={<BookOpen size={16} />} active>知识库</NavItem>
+        <NavItem icon={library.icon} active>{library.label}</NavItem>
       </AdminLayout.Sider>
       <AdminLayout>
-        <AdminLayout.Header
-          breadcrumb={<Breadcrumb items={[{ label: "知识库" }, { label: "设计规范" }]} />}
-          extra={<Button iconOnly aria-label="设置"><Settings size={16} /></Button>}
-        />
+        <BreadcrumbProvider items={path}>
+          <AdminLayout.Header
+            extra={<Button iconOnly aria-label="设置"><Settings size={16} /></Button>}
+          />
+        </BreadcrumbProvider>
         <AdminLayout.Content>
           <h1>设计规范</h1>
           <Card>这里是独立滚动的主体内容。</Card>

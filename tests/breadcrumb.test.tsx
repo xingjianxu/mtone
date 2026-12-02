@@ -61,8 +61,8 @@ it("does not render dead links for noninteractive or disabled items", () => {
     />,
   );
   expect(screen.queryByRole("link")).not.toBeInTheDocument();
-  expect(screen.getByText("Disabled")).toHaveAttribute("aria-disabled", "true");
-  expect(screen.getByText("Page")).toHaveAttribute("aria-current", "page");
+  expect(screen.getByText("Disabled").closest("[aria-disabled]")).toHaveAttribute("aria-disabled", "true");
+  expect(screen.getByText("Page").closest('[aria-current="page"]')).not.toBeNull();
 });
 it("keeps navigation separate from its menu and supports selection and Escape", async () => {
   const onSelect = vi.fn();

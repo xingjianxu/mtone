@@ -178,6 +178,7 @@
 /* The framed design owns the edges between its slots. Unframed PageLayout,
  * and PageLayout instances nested inside a slot, keep their own layout. */
 .mt-page-layout-bordered {
+  --_mt-page-layout-inset: var(--mt-space-16, 16px);
   box-sizing: border-box;
   display: flex;
   flex: 1 0 auto;
@@ -206,7 +207,17 @@
 /* Topbar already has a bottom edge; in this layout its slot draws that edge. */
 .mt-page-layout-topbar-bordered > .mt-topbar {
   border-block-end: 0;
-  padding-inline: var(--mt-space-16, 16px);
+  padding-inline: var(--_mt-page-layout-inset);
+}
+/* The default line tab label already has 2px button padding and 6px label
+ * margin. Offset the scrollport contents, not the full-width baseline. */
+.mt-page-layout-tabs-bordered > .mt-tabs[data-placement="top"][data-variant="line"]:not([data-centered])
+  > .mt-tab-bar > .mt-tab-list {
+  padding-inline-start: max(0px, calc(var(--_mt-page-layout-inset) - var(--mt-space-2, 2px) - var(--mt-space-6, 6px)));
+}
+.mt-page-layout-tabs-bordered > .mt-tabs[data-placement="top"][data-variant="line"] > .mt-tab-panel:not(:empty),
+.mt-page-layout-tabs-bordered:not(:has(> .mt-tabs)) {
+  padding-inline: var(--_mt-page-layout-inset);
 }
 /* The Tabs baseline already separates a tab bar that has no panel content. */
 .mt-page-layout-tabs-bordered > .mt-tabs[data-placement="top"][data-variant="line"] > .mt-tab-panel:empty {
@@ -220,7 +231,10 @@
 .mt-page-layout-row-bordered,
 .mt-page-layout-details-bordered,
 .mt-page-layout-body-bordered {
-  padding-inline: var(--mt-space-16, 16px);
+  padding-inline: var(--_mt-page-layout-inset);
+}
+.mt-page-layout-body-bordered[data-padding="none"] {
+  padding-inline: 0;
 }
 .mt-page-layout-row-bordered,
 .mt-page-layout-body-bordered {
