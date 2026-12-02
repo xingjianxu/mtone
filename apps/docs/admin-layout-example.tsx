@@ -52,7 +52,7 @@ export function AdminLayoutExample({ compact = false }: { compact?: boolean }) {
   const title = page === libraryPage ? "设计规范" : page.name;
   const ActiveIcon = page.icon;
   const breadcrumbs = [
-    { label: page.name, icon: <ActiveIcon size={17} aria-hidden="true" /> },
+    { label: page.name, icon: <ActiveIcon /> },
     ...(title === page.name ? [] : [{ label: title }]),
   ];
   const logo = (

@@ -2,7 +2,7 @@
 
 > Ready-styled React UI library built on Base UI, Tailwind CSS and Lucide icons. Install one package, not individual copied components.
 
-This file describes this package checkout, not necessarily the latest published npm release. Package version: 3.0.0. Prefer the llms.txt and dist/index.d.ts bundled with your installed version over the live website, which follows master.
+This file describes this package checkout, not necessarily the latest published npm release. Package version: 3.0.1. Prefer the llms.txt and dist/index.d.ts bundled with your installed version over the live website, which follows master.
 
 ## Setup
 
@@ -1107,8 +1107,8 @@ import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   const [collapsed, setCollapsed] = useState(false);
-  const library = { label: "知识库", icon: <BookOpen size={16} /> };
-  const path = [library, { label: "设计规范" }];
+  const libraryLabel = "知识库";
+  const path = [{ label: libraryLabel, icon: <BookOpen /> }, { label: "设计规范" }];
   return (
     <AdminLayout hasSider style={{ height: 480 }}>
       <AdminLayout.Sider
@@ -1124,7 +1124,7 @@ export default function Demo() {
         aria-label="主导航"
       >
         <NavItem icon={<Home size={16} />}>首页</NavItem>
-        <NavItem icon={library.icon} active>{library.label}</NavItem>
+        <NavItem icon={<BookOpen size={16} />} active>{libraryLabel}</NavItem>
       </AdminLayout.Sider>
       <AdminLayout>
         <BreadcrumbProvider items={path}>
@@ -1989,7 +1989,7 @@ export default function Demo() {
 - useBreadcrumbs(): () => readonly BreadcrumbItem[]. 读取当前作用域路径；无 Provider 返回空数组。可配合 Breadcrumb 自行渲染。
 - items: readonly BreadcrumbItem[]. 必填。保留 label/href 用法；可指定 key、icon、aria-label、disabled、onClick、target、rel、separator 和 menu。
 - separator: ReactNode (default: ChevronRight 图标). 全局分隔符；每项 separator 覆盖其后的分隔符，null/false/空字符串隐藏。最后一项不显示后置分隔符。
-- items[].icon / aria-label: ReactNode / string. icon 显示在文字前并对辅助技术隐藏。纯图标请传 label={null} 和可访问 aria-label；复杂图文菜单也建议提供 aria-label。
+- items[].icon / aria-label: ReactNode / string. icon 显示在文字前并对辅助技术隐藏。直接传入的 SVG 图标统一显示为 14px，无需设置图标自身的 size。纯图标请传 label={null} 和可访问 aria-label；复杂图文菜单也建议提供 aria-label。
 - items[].menu: Omit<PopoverMenuProps, 'trigger'>. 复用本库 Popover.Menu：items、onSelect、open/defaultOpen/onOpenChange、width、align。支持分组、禁用及二级菜单；默认内容自适应宽度。空菜单不渲染按钮。
 - items[].onClick: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>. 非末项有 href 时绑定链接；否则渲染操作按钮，可由应用路由处理。末项保持当前位置的非交互文本。
 - items[].disabled: boolean (default: false). 禁用该项的链接、操作和菜单。

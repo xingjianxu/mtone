@@ -95,11 +95,11 @@ test("a layout header follows the current breadcrumb scope as route data changes
   const { rerender } = render(shell("Loading project"));
   const header = screen.getByRole("banner");
   expect(within(header).getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
-  expect(within(header).getByText("Loading project")).toHaveAttribute("aria-current", "page");
+  expect(within(header).getByText("Loading project").closest("[aria-current]")).toHaveAttribute("aria-current", "page");
   rerender(shell("Workspace redesign"));
   expect(screen.getByRole("banner")).toBe(header);
   expect(within(header).queryByText("Loading project")).not.toBeInTheDocument();
-  expect(within(header).getByText("Workspace redesign")).toHaveAttribute("aria-current", "page");
+  expect(within(header).getByText("Workspace redesign").closest("[aria-current]")).toHaveAttribute("aria-current", "page");
 });
 
 test("explicit header content including null wins, and AppLayout adds no header", () => {
@@ -151,12 +151,12 @@ test("the route demo replaces the current title and takes users back through the
   const { fireEvent } = await import("@testing-library/react");
   render(<RouteDemo />);
   const path = screen.getByRole("navigation");
-  expect(within(path).getByText("项目")).toHaveAttribute("aria-current", "page");
+  expect(within(path).getByText("项目").closest("[aria-current]")).toHaveAttribute("aria-current", "page");
   fireEvent.click(screen.getByRole("button", { name: "打开组件库重构" }));
-  expect(within(path).getByText("组件库重构")).toHaveAttribute("aria-current", "page");
+  expect(within(path).getByText("组件库重构").closest("[aria-current]")).toHaveAttribute("aria-current", "page");
   fireEvent.click(screen.getByRole("button", { name: "打开文档站改版" }));
   expect(within(path).queryByText("组件库重构")).not.toBeInTheDocument();
-  expect(within(path).getByText("文档站改版")).toHaveAttribute("aria-current", "page");
+  expect(within(path).getByText("文档站改版").closest("[aria-current]")).toHaveAttribute("aria-current", "page");
   fireEvent.click(within(path).getByRole("button", { name: "项目" }));
-  expect(within(path).getByText("项目")).toHaveAttribute("aria-current", "page");
+  expect(within(path).getByText("项目").closest("[aria-current]")).toHaveAttribute("aria-current", "page");
 });

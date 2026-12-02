@@ -136,6 +136,10 @@ try {
     const crumbIcon = demoBreadcrumb.getByRole("listitem").filter({ hasText: name })
       .locator(".mt-breadcrumb-icon > svg");
     await expect(crumbIcon).toBeVisible();
+    await expect(crumbIcon).toHaveAttribute("width", "24");
+    await expect(crumbIcon).toHaveCSS("width", "14px");
+    await expect(crumbIcon).toHaveCSS("height", "14px");
+    await expect(navIcon).toHaveAttribute("width", "17");
     const glyph = (classes) => classes.split(/\s+/).find((token) => token.startsWith("lucide-"));
     const expected = glyph(await navIcon.getAttribute("class"));
     assert(expected, `expected ${name} to have a navigation icon`);

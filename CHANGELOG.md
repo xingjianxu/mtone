@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1
+
+- Use Breadcrumb’s default 14px SVG icon size in the AdminLayout examples. Sidebar icon sizing is unchanged.
+
 ## 3.0.0
 
 - **Breaking:** Replace `Splitter` with `SplitterLayout` and `Splitter.Panel` with `SplitterLayout.Panel`. Use `SplitterLayoutProps`, `SplitterLayoutPanelProps`, and `SplitterLayoutSize`, and update docs bookmarks to the new component page. The old exports and routes are no longer available.
