@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- Configure ActionBar docking, offset, width, and positioning container. Its default bottom offset is now 32px.
+- Opt into the inset AppLayout content frame with a subtle sidebar-side shadow and no vertical gap.
+- Provide route-derived breadcrumbs through `BreadcrumbProvider` and `useBreadcrumbs`. Topbar and AdminLayout.Header read from context when no breadcrumb is passed.
+
 ## 2.0.0
 
 - Add Badge, Carousel, Collapse, Accordion, Watermark, Spin, ActionBar, Kbd, Icon, and ThemeModeSwitch.
