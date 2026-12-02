@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import React from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
@@ -167,3 +168,12 @@ test.each([false, true])(
     expect(root).toHaveAttribute("data-content-frame", "flush");
   },
 );
+
+test("the inset surface has a scoped sideways shadow without a vertical inset", () => {
+  const css = readFileSync("packages/mtone/src/app-layout.css", "utf8");
+  const marker = '> .mt-app-layout-content {';
+  const inset = css.slice(css.indexOf(marker) + marker.length).split("}")[0];
+  expect(inset).not.toMatch(/margin-block|border-block/);
+  expect(inset).toMatch(/box-shadow:\s*var\(--_mt-app-layout-shadow-x\) 0 8px -3px/);
+  expect(inset).toContain("var(--mt-shadow-light");
+});

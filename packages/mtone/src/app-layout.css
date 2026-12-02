@@ -116,13 +116,25 @@
   > .mt-splitter-panel
   > .mt-splitter-content
   > .mt-app-layout-content {
-  margin-block: var(--mt-space-6, 6px);
+  --_mt-app-layout-shadow-x: -3px;
   margin-inline-start: var(--mt-space-4, 4px);
   background: var(--mt-bg, #fff);
-  border: 1px solid var(--mt-border, #e9e9e7);
-  border-inline-end: 0;
+  border-inline-start: 1px solid var(--mt-border, #e9e9e7);
+  box-shadow: var(--_mt-app-layout-shadow-x) 0 8px -3px
+    color-mix(in srgb, var(--mt-shadow-light, #0002) 40%, transparent);
   border-start-start-radius: calc(3 * var(--mt-radius, 4px));
   border-end-start-radius: calc(3 * var(--mt-radius, 4px));
+}
+
+.mt-app-layout[data-content-frame="inset"] > .mt-app-layout-content:dir(rtl),
+.mt-app-layout[data-content-frame="inset"]
+  > .mt-sidebar-resize-app
+  > .mt-splitter
+  > [data-sidebar-resize-pane="main"]
+  > .mt-splitter-panel
+  > .mt-splitter-content
+  > .mt-app-layout-content:dir(rtl) {
+  --_mt-app-layout-shadow-x: 3px;
 }
 
 .mt-app-layout:has(> .mt-app-layout-sidebar[data-collapsed="true"]) {
@@ -183,6 +195,15 @@
   > .mt-splitter-content {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+/* The main element still owns scroll; let only its painted shadow cross the pane edge. */
+.mt-app-layout[data-content-frame="inset"]
+  > .mt-sidebar-resize-app
+  > .mt-splitter
+  > [data-sidebar-resize-pane="main"]
+  > .mt-splitter-panel {
+  background: transparent;
+  overflow: visible !important;
 }
 .mt-sidebar-resize-app[data-compact]:not([data-sidebar-collapsed])
   > .mt-splitter

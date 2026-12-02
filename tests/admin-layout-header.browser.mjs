@@ -265,12 +265,16 @@ try {
     await expect(main).toHaveCSS("border-bottom-left-radius", "12px");
     await expect(main).toHaveCSS("border-top-right-radius", "0px");
     await expect(main).toHaveCSS("border-right-width", "0px");
+    await expect(main).toHaveCSS("border-top-width", "0px");
+    await expect(main).toHaveCSS("border-bottom-width", "0px");
+    await expect(main).toHaveCSS("border-left-width", "1px");
+    assert.match(await main.evaluate((el) => getComputedStyle(el).boxShadow), /-3px 0px 8px -3px$/);
     const [shell, side, body] = await Promise.all(
       [insetRoot, sidebar, main].map((locator) => locator.boundingBox()),
     );
     assert(closeTo(body.x + body.width, shell.x + shell.width));
-    assert(closeTo(body.y - shell.y, 6));
-    assert(closeTo(shell.y + shell.height - body.y - body.height, 6));
+    assert(closeTo(body.y - shell.y, 0));
+    assert(closeTo(shell.y + shell.height - body.y - body.height, 0));
     assert(body.x >= side.x + side.width + 3);
     assert(await appPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   };
@@ -306,6 +310,7 @@ try {
   await checkInset();
   await expect(divider).toHaveCSS("border-left-width", "1px");
   await expect(divider).toHaveCSS("border-right-width", "1px");
+  await expect(insetRoot.locator('[data-sidebar-resize-pane="main"] > .mt-splitter-panel')).toHaveCSS("overflow", "visible");
   const insetGrip = await divider.boundingBox();
   await appPage.mouse.move(insetGrip.x + insetGrip.width / 2, insetGrip.y + insetGrip.height / 2);
   await appPage.mouse.down();

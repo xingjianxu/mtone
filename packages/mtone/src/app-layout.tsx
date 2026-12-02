@@ -28,7 +28,7 @@ export interface AppLayoutProps extends React.ComponentPropsWithRef<"div"> {
   account?: AppLayoutAccount;
   /** Fill the viewport; alternatively set a height on the layout. */
   fullHeight?: boolean;
-  /** Inset the main content along its block edges and the edge facing the sidebar. */
+  /** Round and lightly elevate the main edge facing the sidebar; the other edges stay flush. */
   contentFrame?: "flush" | "inset";
   contentAs?: "main" | "section" | "div";
   contentLabel?: string;

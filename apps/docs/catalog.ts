@@ -2240,7 +2240,7 @@ export default function Demo() {
       { name: "account", type: "AppLayoutAccount", description: "侧栏底部账户：name、可选 description、装饰性 avatar、MenuEntry[] items 及 menuLabel。菜单优先从底部账户入口向上打开；不传菜单项时只显示资料。真实操作由应用处理。" },
       { name: "sidebarFooter", type: "ReactNode", description: "可选自定义侧栏底部内容，和 account 同传时位于账户入口之上，收起时隐藏。" },
       { name: "fullHeight", type: "boolean", default: "false", description: "使用 100dvh，导航及主内容独立滚动，品牌和账户区留在侧栏两端。嵌套时也可直接通过 style.height 指定有界高度。" },
-      { name: "contentFrame", type: '"flush" | "inset"', default: '"flush"', description: "flush 保持原有贴边外观。inset 让主区上下留出窄缝，在靠侧栏的一边留缝并加圆角及浅边线，另一边仍贴边。不改变主区正文内边距或侧栏拖拽设置。" },
+      { name: "contentFrame", type: '"flush" | "inset"', default: '"flush"', description: "flush 保持原有贴边外观。inset 保持主区上下及远离侧栏的一边贴边，靠侧栏的一边保留圆角、浅边线和极轻的侧向阴影。不改变主区正文内边距或侧栏拖拽设置。" },
       { name: "contentAs / contentLabel", type: '"main" | "section" | "div" / string', default: '"main" / —', description: "主内容语义元素及可选无障碍名称。放入已有 main 时可改为 section 或 div。" },
       { name: "children", type: "ReactNode", description: "右侧主内容，可组合不带 tabs 的 PageLayout。根元素还接受标准 div 属性、className、style 和 ref。" },
     ],
