@@ -1,5 +1,6 @@
 import * as React from "react";
 import { createRoot } from "react-dom/client";
+import { Users } from "lucide-react";
 import {
   AdminLayout,
   Breadcrumb,
@@ -14,6 +15,7 @@ import TopbarDemo from "../../apps/docs/inline-demos/topbar-usage";
 
 const parent = "A very long parent section name";
 const current = "An even longer current page name that must not wrap";
+const breadcrumbMode = new URLSearchParams(location.search).get("breadcrumb");
 createRoot(document.getElementById("root")!).render(
   <MtoneProvider>
     {location.search === "?topbar-center" ? (
@@ -40,7 +42,16 @@ createRoot(document.getElementById("root")!).render(
           ) : (
             <AdminLayout.Header
               breadcrumb={
-                <Breadcrumb items={[{ label: parent }, { label: current }]} />
+                <Breadcrumb items={breadcrumbMode ? [
+                  {
+                    label: "成员名册",
+                    icon: <Users />,
+                    ...(breadcrumbMode === "menu"
+                      ? { menu: { items: [{ key: "members", label: "全部成员" }] } }
+                      : { href: "#members" }),
+                  },
+                  { label: "需要在窄屏顶栏中截断而不是折行的很长的当前页面名称" },
+                ] : [{ label: parent }, { label: current }]} />
               }
               extra={<Button>Action</Button>}
             />

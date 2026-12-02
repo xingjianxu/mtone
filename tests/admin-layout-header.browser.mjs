@@ -77,6 +77,51 @@ try {
       );
     }
   }
+  for (const kind of ["link", "menu"]) {
+    for (const width of [1280, 320]) {
+      await page.setViewportSize({ width, height: 720 });
+      await page.goto(fixture + `?breadcrumb=${kind}`);
+      const header = page.getByRole("banner");
+      const entry = header.getByRole(kind === "link" ? "link" : "button", {
+        name: "成员名册",
+      });
+      await expect(entry).toBeVisible();
+      const centers = await entry.evaluate((el) => {
+        const center = (r) => r.top + r.height / 2;
+        const icon = el.querySelector(".mt-breadcrumb-icon > svg");
+        const labelHost = icon.parentElement.parentElement;
+        const label = labelHost.querySelector(".mt-breadcrumb-label");
+        // On old markup, use the inline text itself to observe the regression.
+        const text = document.createRange();
+        text.selectNodeContents(label ?? labelHost.lastChild);
+        const separator = el.closest("li").nextElementSibling
+          .querySelector(".mt-breadcrumb-separator > svg");
+        const caret = el.querySelector(":scope > svg");
+        return {
+          icon: center(icon.getBoundingClientRect()),
+          text: center(label ? label.getBoundingClientRect() : text.getBoundingClientRect()),
+          separator: center(separator.getBoundingClientRect()),
+          caret: caret ? center(caret.getBoundingClientRect()) : null,
+        };
+      });
+      for (const key of ["text", "separator", ...(kind === "menu" ? ["caret"] : [])]) {
+        assert(Math.abs(centers.icon - centers[key]) < 1,
+          `#262 ${kind} ${width}px: ${key} should align with the icon; ${JSON.stringify(centers)}`);
+      }
+      const current = header.locator('[aria-current="page"]');
+      await expect(current).toBeVisible();
+      if (width === 320) {
+        assert(await current.evaluate(el => {
+          const label = el.querySelector(".mt-breadcrumb-label") ?? el;
+          return getComputedStyle(label).textOverflow === "ellipsis" &&
+            label.scrollWidth > label.clientWidth && label.clientWidth > 0;
+        }), `#262 ${kind}: long label remains truncated on narrow screens`);
+        await expect(header.getByRole("button", { name: "Action" })).toBeInViewport();
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
+    }
+  }
+
   await page.setViewportSize({ width: 290, height: 720 });
   await page.goto(fixture + "?demo");
   const demo = page.getByRole("button", { name: "更多操作" });
