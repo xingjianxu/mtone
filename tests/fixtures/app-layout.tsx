@@ -3,20 +3,25 @@ import { Folder } from "lucide-react";
 import { createRoot } from "react-dom/client";
 import {
   AppLayout,
+  Button,
   MtoneProvider,
   NavGroup,
   NavItem,
   PageLayout,
+  Popover,
 } from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
 
 function Fixture() {
-  const resize = new URLSearchParams(location.search).get("resize");
+  const params = new URLSearchParams(location.search);
+  const resize = params.get("resize");
+  const inset = params.has("inset");
   const [feedback, setFeedback] = React.useState("");
   return (
-    <MtoneProvider locale="en">
+    <MtoneProvider locale="en" theme={params.has("dark") ? "dark" : "light"}>
       <AppLayout
         fullHeight={resize !== "natural"}
+        contentFrame={inset ? "inset" : undefined}
         sidebarResize={
           resize
             ? {
@@ -56,6 +61,14 @@ function Fixture() {
         }}
       >
         <PageLayout title="Projects">
+          {inset && (
+            <Popover.Menu
+              side="left"
+              label="Page actions"
+              items={[{ key: "open", label: "Open project" }]}
+              trigger={<Button>Open actions</Button>}
+            />
+          )}
           <output>{feedback}</output>
           <p style={{ minBlockSize: resize === "natural" ? 0 : 1100 }}>
             Projects workspace

@@ -142,3 +142,28 @@ test("opts into Splitter separator borders without adding an outer frame", () =>
     "mt-splitter-bordered",
   );
 });
+
+test.each([false, true])(
+  "opts into the inset frame on the existing scroll container (resizable: %s)",
+  (sidebarResize) => {
+    const { AppLayout } = Mtone;
+    const subject = (contentFrame?: "inset" | "flush") => (
+      <AppLayout navigation="Pages" sidebarResize={sidebarResize} contentFrame={contentFrame}>
+        <button>Preserve focus</button>
+      </AppLayout>
+    );
+    const { rerender, container } = render(subject());
+    const root = container.querySelector(".mt-app-layout");
+    const main = screen.getByRole("main");
+    expect(root).toHaveAttribute("data-content-frame", "flush");
+    screen.getByRole("button", { name: "Preserve focus" }).focus();
+    rerender(subject("inset"));
+    expect(root).toHaveAttribute("data-content-frame", "inset");
+    expect(screen.getByRole("main")).toBe(main);
+    expect(screen.getByRole("button", { name: "Preserve focus" })).toHaveFocus();
+    expect(root).not.toHaveAttribute("contentframe");
+    expect(screen.queryByRole("separator") !== null).toBe(sidebarResize);
+    rerender(subject("flush"));
+    expect(root).toHaveAttribute("data-content-frame", "flush");
+  },
+);

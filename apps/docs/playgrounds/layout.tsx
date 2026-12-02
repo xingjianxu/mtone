@@ -723,6 +723,7 @@ export const layoutPlaygrounds = {
     "AppLayout",
     {
       sidebarCollapsible: f("可收起", true),
+      contentFrame: c("主区边框", "flush", ["flush", "inset"]),
       sidebarResize: f("拖拽调宽"),
       sidebarWidth: n("侧栏宽度", 190, 120, 300, false, 10),
       showAccount: f("账户区", true, true),

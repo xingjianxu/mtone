@@ -24,6 +24,7 @@ import {
 
 const defaults = {
   resize: true,
+  insetFrame: false,
   separatorBordered: true,
   collapsible: true,
   brand: true,
@@ -43,6 +44,7 @@ export default function Demo() {
   ) => setConfig((current) => ({ ...current, [key]: value }));
   const toggles = [
     ["resize", "拖动调宽"],
+    ["insetFrame", "内嵌圆角"],
     ["separatorBordered", "分隔条边框"],
     ["collapsible", "允许折叠"],
     ["brand", "显示品牌"],
@@ -105,6 +107,7 @@ export default function Demo() {
       <AppLayout
         key={`${config.width}:${resetCount}`}
         fullHeight={config.fullHeight}
+        contentFrame={config.insetFrame ? "inset" : "flush"}
         style={{
           height: config.fullHeight ? undefined : 420,
           border: "1px solid var(--mt-border)",

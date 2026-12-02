@@ -33,6 +33,9 @@ test("AppLayout demo applies interactive controls to the preview without losing 
     preview().style.getPropertyValue("--mt-app-layout-sidebar-width"),
   ).toBe("280px");
   fireEvent.click(screen.getByRole("button", { name: "成员" }));
+  await toggle("内嵌圆角");
+  expect(preview()).toHaveAttribute("data-content-frame", "inset");
+  expect(screen.getByRole("heading", { name: "成员" })).toBeInTheDocument();
   await toggle("拖动调宽");
   expect(screen.queryByRole("separator")).not.toBeInTheDocument();
   expect(screen.getByRole("switch", { name: "分隔条边框" })).toHaveAttribute(
@@ -63,6 +66,7 @@ test("AppLayout demo applies interactive controls to the preview without losing 
 
   fireEvent.click(screen.getByRole("button", { name: "恢复示例配置" }));
   expect(preview()).not.toHaveClass("mt-app-layout-full-height");
+  expect(preview()).toHaveAttribute("data-content-frame", "flush");
   expect(
     preview().style.getPropertyValue("--mt-app-layout-sidebar-width"),
   ).toBe("240px");

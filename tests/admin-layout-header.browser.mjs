@@ -256,6 +256,67 @@ try {
   assert((await main.boundingBox()).height > 40);
   assert(Math.abs((await main.boundingBox()).height - (await sidebar.boundingBox()).height) < 1);
 
+  const insetRoot = appPage.locator('.mt-app-layout[data-content-frame="inset"]');
+  const closeTo = (a, b) => Math.abs(a - b) < 1;
+  const checkInset = async () => {
+    await expect(insetRoot).toBeVisible();
+    await expect(sidebar).toHaveCSS("border-right-width", "0px");
+    await expect(main).toHaveCSS("border-top-left-radius", "12px");
+    await expect(main).toHaveCSS("border-bottom-left-radius", "12px");
+    await expect(main).toHaveCSS("border-top-right-radius", "0px");
+    await expect(main).toHaveCSS("border-right-width", "0px");
+    const [shell, side, body] = await Promise.all(
+      [insetRoot, sidebar, main].map((locator) => locator.boundingBox()),
+    );
+    assert(closeTo(body.x + body.width, shell.x + shell.width));
+    assert(closeTo(body.y - shell.y, 6));
+    assert(closeTo(shell.y + shell.height - body.y - body.height, 6));
+    assert(body.x >= side.x + side.width + 3);
+    assert(await appPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  };
+  let lightSurface;
+  for (const [width, args] of [[1100, "?inset"], [320, "?inset&resize=true&dark"]]) {
+    await appPage.setViewportSize({ width, height: 640 });
+    await appPage.goto(resizeFixture.href + args);
+    await checkInset();
+    const surface = await main.evaluate((el) => getComputedStyle(el).backgroundColor);
+    assert.notEqual(surface, "rgba(0, 0, 0, 0)");
+    if (width === 1100) {
+      lightSurface = surface;
+      await main.getByRole("button", { name: "Open actions" }).click();
+      const popup = appPage.getByRole("menu", { name: "Page actions" });
+      await expect(popup.getByRole("menuitem", { name: "Open project" })).toBeInViewport();
+      assert(await popup.evaluate((el) => !el.closest(".mt-app-layout-content")));
+      await appPage.keyboard.press("Escape");
+      await expect(popup).toBeHidden();
+    } else {
+      assert.notEqual(surface, lightSurface);
+      await expect(divider).toBeHidden();
+      await collapse.click();
+      await expect.poll(sidebarWidth).toBe(52);
+      await checkInset();
+    }
+    await nav.getByRole("button").last().scrollIntoViewIfNeeded();
+    assert.equal(await main.evaluate((el) => el.scrollTop), 0);
+    await main.getByText("End of projects").scrollIntoViewIfNeeded();
+    assert((await main.evaluate((el) => el.scrollTop)) > 0);
+  }
+  await appPage.setViewportSize({ width: 1100, height: 640 });
+  await appPage.goto(resizeFixture.href + "?inset&resize=true");
+  await checkInset();
+  await expect(divider).toHaveCSS("border-left-width", "1px");
+  await expect(divider).toHaveCSS("border-right-width", "1px");
+  const insetGrip = await divider.boundingBox();
+  await appPage.mouse.move(insetGrip.x + insetGrip.width / 2, insetGrip.y + insetGrip.height / 2);
+  await appPage.mouse.down();
+  await appPage.mouse.move(insetGrip.x + insetGrip.width / 2 + 30, insetGrip.y + insetGrip.height / 2, { steps: 8 });
+  await appPage.mouse.up();
+  await expect.poll(sidebarWidth).toBe(270);
+  await checkInset();
+  await appPage.goto(resizeFixture.href + "?inset&resize=natural");
+  await expect(main.getByText("End of projects")).toBeInViewport();
+  await checkInset();
+
   async function updateMenu() {
     await account.click();
     const menu = appPage.getByRole("menu", { name: "Account actions" });

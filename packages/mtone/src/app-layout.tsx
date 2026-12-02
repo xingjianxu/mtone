@@ -28,6 +28,8 @@ export interface AppLayoutProps extends React.ComponentPropsWithRef<"div"> {
   account?: AppLayoutAccount;
   /** Fill the viewport; alternatively set a height on the layout. */
   fullHeight?: boolean;
+  /** Inset the main content along its block edges and the edge facing the sidebar. */
+  contentFrame?: "flush" | "inset";
   contentAs?: "main" | "section" | "div";
   contentLabel?: string;
 }
@@ -43,6 +45,7 @@ export function AppLayout({
   sidebarFooter,
   account,
   fullHeight = false,
+  contentFrame = "flush",
   contentAs: Content = "main",
   contentLabel,
   children,
@@ -129,6 +132,7 @@ export function AppLayout({
   return (
     <div
       {...props}
+      data-content-frame={contentFrame}
       className={cn(
         "mt-app-layout",
         sidebarResize && "mt-app-layout-resizable",
