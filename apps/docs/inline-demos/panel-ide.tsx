@@ -1,6 +1,6 @@
 import React from "react";
 import { CircleAlert, List, Terminal, Trash2 } from "lucide-react";
-import { Button, ButtonGroup, Input, Panel, Splitter, type TabsSize } from "../../../packages/mtone/src";
+import { Button, ButtonGroup, Input, Panel, SplitterLayout, type TabsSize } from "../../../packages/mtone/src";
 
 const placements = [
   { value: "top", label: "顶部" },
@@ -53,7 +53,7 @@ export default function Demo() {
   const frame = React.useRef<HTMLDivElement>(null);
   const vertical = dock === "top" || dock === "bottom";
   const first = dock === "top" || dock === "left";
-  // The Splitter owns the outer extent. Reserve only what its pinned rail needs.
+  // The SplitterLayout owns the outer extent. Reserve only what its pinned rail needs.
   const sideRail = tabPlacement === "left" || tabPlacement === "right";
   const headerSize = vertical
     ? (sideRail ? 132 : tabHeights[size] + 2)
@@ -86,7 +86,7 @@ export default function Demo() {
   const sizes = available > headerSize ? [paneSize, available - paneSize] : undefined;
   if (sizes && !first) sizes.reverse();
 
-  const workbench = <Splitter.Panel key="workbench" id="panel-demo-workbench"
+  const workbench = <SplitterLayout.Panel key="workbench" id="panel-demo-workbench"
     label="工作面板" min={paneMinSize} defaultSize={defaultSize}>
     <Panel label="工作区标签" collapsed={collapsed} onCollapsedChange={changeCollapsed}
       value={tab} onValueChange={setTab} tabPlacement={tabPlacement} size={size}
@@ -100,13 +100,13 @@ export default function Demo() {
         </> },
       ]}
     />
-  </Splitter.Panel>;
-  const editor = <Splitter.Panel key="editor" id="panel-demo-editor" label="代码编辑器" defaultSize="60%">
+  </SplitterLayout.Panel>;
+  const editor = <SplitterLayout.Panel key="editor" id="panel-demo-editor" label="代码编辑器" defaultSize="60%">
     <div style={{ padding: 10, whiteSpace: "nowrap", overflow: "hidden", borderBottom: "1px solid var(--mt-border)" }}>index.ts</div>
     <pre style={{ margin: 0, padding: 10, overflow: "auto" }}>
       <span style={{ color: "var(--mt-accent-blue)" }}>const</span>{" name = 'mtone';\nconsole.log(name);"}
     </pre>
-  </Splitter.Panel>;
+  </SplitterLayout.Panel>;
   return <div style={{ display: "grid", gap: 10, width: "100%", minWidth: 0 }}>
     <style>{separatorSeams}</style>
     <div style={{ display: "flex", alignItems: "center", gap: "8px 14px", flexWrap: "wrap" }}>
@@ -133,7 +133,7 @@ export default function Demo() {
       </div>
     </div>
     <div ref={frame} style={{ height: 320, minWidth: 0, border: "1px solid var(--mt-border)", borderRadius: 6, overflow: "hidden" }}>
-      <Splitter
+      <SplitterLayout
         key={dock}
         className="panel-ide-splitter"
         data-dock={dock}
@@ -161,7 +161,7 @@ export default function Demo() {
         }}
       >
         {first ? [workbench, editor] : [editor, workbench]}
-      </Splitter>
+      </SplitterLayout>
     </div>
   </div>;
 }

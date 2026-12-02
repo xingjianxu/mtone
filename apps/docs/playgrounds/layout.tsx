@@ -339,8 +339,8 @@ export const layoutPlaygrounds = {
     ),
     { remountOn: ["initial"] },
   ),
-  Splitter: p(
-    "Splitter",
+  SplitterLayout: p(
+    "SplitterLayout",
     {
       orientation: c("分割方向", "horizontal", ["horizontal", "vertical"]),
       bordered: f("外框", true),
@@ -352,19 +352,19 @@ export const layoutPlaygrounds = {
     },
     ({ collapsible, ...props }) => (
       <div style={{ height: 210 }}>
-        <M.Splitter {...props}>
-          <M.Splitter.Panel
+        <M.SplitterLayout {...props}>
+          <M.SplitterLayout.Panel
             defaultSize="34%"
             min={54}
             label="侧栏"
             collapsible={collapsible}
           >
             侧栏
-          </M.Splitter.Panel>
-          <M.Splitter.Panel min={70} label="主内容">
+          </M.SplitterLayout.Panel>
+          <M.SplitterLayout.Panel min={70} label="主内容">
             主内容
-          </M.Splitter.Panel>
-        </M.Splitter>
+          </M.SplitterLayout.Panel>
+        </M.SplitterLayout>
       </div>
     ),
     {
@@ -388,8 +388,8 @@ export const layoutPlaygrounds = {
           lazy,
         });
         return demoCode(
-          ["Splitter"],
-          `return (\n  <div style={{ height: 210 }}>\n    <Splitter${attrs}>\n      <Splitter.Panel defaultSize="34%" min={54} label="侧栏"${jsxAttrs({ collapsible })}>侧栏</Splitter.Panel>\n      <Splitter.Panel min={70} label="主内容">主内容</Splitter.Panel>\n    </Splitter>\n  </div>\n);`,
+          ["SplitterLayout"],
+          `return (\n  <div style={{ height: 210 }}>\n    <SplitterLayout${attrs}>\n      <SplitterLayout.Panel defaultSize="34%" min={54} label="侧栏"${jsxAttrs({ collapsible })}>侧栏</SplitterLayout.Panel>\n      <SplitterLayout.Panel min={70} label="主内容">主内容</SplitterLayout.Panel>\n    </SplitterLayout>\n  </div>\n);`,
         );
       },
     },

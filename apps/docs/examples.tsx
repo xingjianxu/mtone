@@ -159,7 +159,7 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
   if (AiExample) return <AiExample />;
 
   switch (name) {
-    case "Splitter":
+    case "SplitterLayout":
       return <SplitterExample />;
     case "Spotlight":
       return <SpotlightExample />;

@@ -135,7 +135,7 @@
   overflow-wrap: anywhere;
 }
 
-/* PageLayout positions the panes physically even under RTL. Splitter receives
+/* PageLayout positions the panes physically even under RTL. SplitterLayout receives
  * the same physical axis for pointer/keyboard resizing; content keeps its own direction. */
 .mt-sidebar-resize-page > .mt-splitter {
   direction: ltr;

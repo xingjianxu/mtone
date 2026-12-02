@@ -55,8 +55,9 @@ export function parseRoute(hash: string): Route {
   if (hash === colorPresetsHref) return { kind: "color-presets" };
   if (hash === "#/theme") return { kind: "theme" };
   const m = hash.match(/^#\/components\/([A-Za-z]+)(?:\?section=([A-Za-z][A-Za-z0-9-]*))?$/);
-  return m && componentDocs.some((d) => d.name === m[1] && !d.sidebarSection)
-    ? { kind: "component", name: m[1], ...(m[2] ? { section: m[2] } : {}) }
+  const name = m?.[1] === "Splitter" ? "SplitterLayout" : m?.[1];
+  return m && name && componentDocs.some((d) => d.name === name && !d.sidebarSection)
+    ? { kind: "component", name, ...(m[2] ? { section: m[2] } : {}) }
     : { kind: "not-found" };
 }
 export function searchDocs(query: string) {

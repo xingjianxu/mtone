@@ -149,14 +149,14 @@ Pass `defaultAnswers` for initial drafts or `answers` and `onAnswersChange` for 
 - `AdminLayout` and `PageLayout` support opt-in `sidebarResize={true}` or
   `sidebarResize={{ defaultWidth, minWidth, maxWidth }}` (sizes in pixels,
   defaults 240/160/480; AdminLayout uses its Sider's `width` if no default is
-  specified). A Splitter separator supports pointer and keyboard resizing.
+  specified). A SplitterLayout separator supports pointer and keyboard resizing.
   The AdminLayout option requires one direct Sider, optionally in a Fragment.
   For PageLayout, use a direct Sidebar to sync with its collapse toggle; a
   custom sidebar slot can still resize. A collapsed sidebar hides the divider
   and restores its last expanded width on reopen. Below 640px of available
   layout width the divider hides and PageLayout keeps its existing stack order.
   Standalone Sidebar does not add resize props; compose it inside a
-  [Splitter.Panel](https://xingjianxu.github.io/mtone/#/components/Sidebar?section=resize).
+  [SplitterLayout.Panel](https://xingjianxu.github.io/mtone/#/components/Sidebar?section=resize).
 - NavSubmenu: a navigation branch with required `label` and NavItem children, optional `icon` and `disabled`, and `defaultExpanded` / `expanded` / `onExpandedChange` for inline disclosure. A collapsed Sidebar or AdminLayout.Sider opens a side popup; set active leaf state on NavItem.
 - Breadcrumb: items `{label,href?}`; final item is current page.
 - Tree (set `directory` for file and folder behavior): legacy items `{id,label,children?,disabled?,icon?}`, value/defaultValue/onValueChange and expanded/defaultExpanded/onExpandedChange remain supported. New `treeData`, `selectedKeys` / `onSelect`, checkboxes with associated/strict checking, `loadData`, `draggable` / `onDrop`, virtual scrolling and ref navigation are available. Dragging reports intent; the application must update its data. Use stable unique string or finite-number keys. See [Tree reference](https://xingjianxu.github.io/mtone/#/components/Tree), installed declarations and [0.4.0 migration notes](MIGRATION.md).
@@ -262,11 +262,11 @@ provider per application. Nested providers share the same listener.
 - Alert: tone info/success/warning/error, title, children, onClose.
 - Empty(title,description,action), Skeleton(native div props), Spinner(label).
 
-## Splitter
+## SplitterLayout
 
 `bordered` (default `false`) draws a 1px theme-colored border around the
-outer edge of the Splitter. It does not add borders to individual panels or
-change the drag separator. Enable it for a standalone Splitter, and leave
+outer edge of the SplitterLayout. It does not add borders to individual panels or
+change the drag separator. Enable it for a standalone SplitterLayout, and leave
 it off when the surrounding layout already supplies an outer border.
 
 ## Panel
@@ -284,7 +284,7 @@ Set `collapseOnTabClick={false}` for selection-only tab activation. The disclosu
 button still works. In controlled mode handle `onCollapsedChange` to accept the
 requested disclosure state.
 
-Use Splitter to dock on any edge: vertical orientation for top/bottom and horizontal
+Use SplitterLayout to dock on any edge: vertical orientation for top/bottom and horizontal
 for left/right. Docking does not set the internal tab position. The [IDE example](https://xingjianxu.github.io/mtone/#/components/Panel?section=ide)
 retains enough space for the side header when collapsed and restores the previous pane size on expansion.
 
@@ -294,7 +294,7 @@ With a plain text label and icon, the rail shows the icon and retains the
 accessible name and native title. Tabs without icons keep a visible text label.
 The collapse and action controls move with the tab bar regardless of placement.
 The shared `size` presets set tab height to 28px (`sm`), 32px (`md`, default),
-or 36px (`lg`), without resizing an external Splitter pane.
+or 36px (`lg`), without resizing an external SplitterLayout pane.
 
 ## HoverMarquee
 
