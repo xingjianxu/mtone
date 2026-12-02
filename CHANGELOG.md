@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Rename the resizable split layout to `SplitterLayout` (including `.Panel` and its types). Update old imports and links to the new name.
+
 ## 2.1.0
 
 - Configure ActionBar docking, offset, width, and positioning container. Its default bottom offset is now 32px.

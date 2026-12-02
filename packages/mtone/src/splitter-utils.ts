@@ -1,6 +1,6 @@
-export type SplitterSize = number | `${number}%` | `${number}px`;
+export type SplitterLayoutSize = number | `${number}%` | `${number}px`;
 export function validateSplitterSize(
-  value: SplitterSize | undefined,
+  value: SplitterLayoutSize | undefined,
   name: string,
 ): void {
   if (value === undefined) return;
@@ -11,11 +11,11 @@ export function validateSplitterSize(
         Number.isFinite(parseFloat(value));
   if (!valid)
     throw new Error(
-      `Splitter: ${name} must be a non-negative finite pixel number or an explicit %/px string.`,
+      `SplitterLayout: ${name} must be a non-negative finite pixel number or an explicit %/px string.`,
     );
 }
 export function splitterSizeToPixels(
-  value: SplitterSize,
+  value: SplitterLayoutSize,
   available: number,
 ): number {
   validateSplitterSize(value, "size");
@@ -26,17 +26,17 @@ export function splitterSizeToPixels(
       : parseFloat(value);
 }
 export function splitterControlledLayout(
-  sizes: readonly SplitterSize[],
+  sizes: readonly SplitterLayoutSize[],
   ids: readonly string[],
   available: number,
 ): Record<string, number> {
   if (sizes.length !== ids.length)
-    throw new Error("Splitter: sizes must contain one size for every Panel.");
+    throw new Error("SplitterLayout: sizes must contain one size for every Panel.");
   sizes.forEach((size, i) => validateSplitterSize(size, `sizes[${i}]`));
   const values = sizes.map((size) => splitterSizeToPixels(size, available)),
     total = values.reduce((a, b) => a + b, 0);
   if (!Number.isFinite(total) || total <= 0)
-    throw new Error("Splitter: controlled sizes must have a positive total.");
+    throw new Error("SplitterLayout: controlled sizes must have a positive total.");
   return Object.fromEntries(
     ids.map((id, i) => [id, (values[i] / total) * 100]),
   );

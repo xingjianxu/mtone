@@ -76,7 +76,7 @@ export const inlineDocSections: Readonly<
     {
       id: "ide",
       title: "IDE 多面板工作区",
-      note: "与 Splitter 组合，实现可拖拽调宽与折叠停靠的工作区面板。",
+      note: "与 SplitterLayout 组合，实现可拖拽调宽与折叠停靠的工作区面板。",
       Demo: PanelIde,
       source: source(PanelIdeSource),
     },
@@ -154,8 +154,8 @@ export const inlineDocSections: Readonly<
     },
     {
       id: "resize",
-      title: "与 Splitter 组合调宽",
-      note: "将 Sidebar 放入 Splitter.Panel，即可通过拖拽或方向键调整宽度。",
+      title: "与 SplitterLayout 组合调宽",
+      note: "将 Sidebar 放入 SplitterLayout.Panel，即可通过拖拽或方向键调整宽度。",
       Demo: SidebarResizeDemo,
       source: source(SidebarResizeDemoRaw),
     },

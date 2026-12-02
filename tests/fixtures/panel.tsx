@@ -1,7 +1,7 @@
 import React from "react";
 import { Terminal } from "lucide-react";
 import { createRoot } from "react-dom/client";
-import { MtoneProvider, Panel, Splitter } from "../../packages/mtone/src";
+import { MtoneProvider, Panel, SplitterLayout } from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
 import PanelIde from "../../apps/docs/inline-demos/panel-ide";
 
@@ -27,10 +27,10 @@ function Fixture() {
     <MtoneProvider theme="system">
       <div data-testid="ide"><PanelIde /></div>
       <div data-testid="plain-splitter" style={{ width: 180, height: 60 }}>
-        <Splitter>
-          <Splitter.Panel label="First pane">First</Splitter.Panel>
-          <Splitter.Panel label="Second pane">Second</Splitter.Panel>
-        </Splitter>
+        <SplitterLayout>
+          <SplitterLayout.Panel label="First pane">First</SplitterLayout.Panel>
+          <SplitterLayout.Panel label="Second pane">Second</SplitterLayout.Panel>
+        </SplitterLayout>
       </div>
     </MtoneProvider>
     <MtoneProvider theme="dark" locale="en">

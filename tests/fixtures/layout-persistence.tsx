@@ -1,6 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { PageLayout, Sidebar, Splitter } from "../../packages/mtone/src";
+import { PageLayout, Sidebar, SplitterLayout } from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
 
 const query = new URLSearchParams(location.search);
@@ -18,11 +18,11 @@ createRoot(document.getElementById("root")!).render(
       </PageLayout>
     </div>
   ) : (
-    <Splitter storageKey="test-split" sizes={controlled ? ["25%", "75%"] : undefined}
+    <SplitterLayout storageKey="test-split" sizes={controlled ? ["25%", "75%"] : undefined}
       style={{ width: narrow ? 480 : 720, height: 200 }}>
-      <Splitter.Panel id={changed ? "new-left" : "left"} min={80} max={350} defaultSize={160}
-        collapsible groupResizeBehavior="preserve-pixel-size" data-testid="left">Left</Splitter.Panel>
-      <Splitter.Panel id="right" min={80}>Right</Splitter.Panel>
-    </Splitter>
+      <SplitterLayout.Panel id={changed ? "new-left" : "left"} min={80} max={350} defaultSize={160}
+        collapsible groupResizeBehavior="preserve-pixel-size" data-testid="left">Left</SplitterLayout.Panel>
+      <SplitterLayout.Panel id="right" min={80}>Right</SplitterLayout.Panel>
+    </SplitterLayout>
   ),
 );

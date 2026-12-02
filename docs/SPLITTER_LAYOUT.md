@@ -1,19 +1,19 @@
-# Splitter
+# SplitterLayout
 
-Splitter divides a workspace into resizable panels. It ships with the rest of
+SplitterLayout divides a workspace into resizable panels. It ships with the rest of
 `@bixlab/mtone` and its precompiled stylesheet. Consumers do not install individual
 components or a separate resize package.
 
 ## Layout and content
 
 Horizontal orientation places panels side by side. Vertical orientation stacks
-panels. Give the Splitter a definite usable width and height; for example, a
+panels. Give the SplitterLayout a definite usable width and height; for example, a
 vertical splitter inside a parent with no height cannot infer how much space to
 share. In flex or grid layouts, ensure the relevant ancestors can shrink with
 `min-width: 0` and/or `min-height: 0`.
 
 A panel is a layout container, not a route or a persistence mechanism. Place
-existing mtone components inside it. Nest another Splitter inside a panel for a
+existing mtone components inside it. Nest another SplitterLayout inside a panel for a
 workspace with both axes. Keep content scrollable inside each panel rather than
 letting long text or tables force the divider beyond the viewport.
 
@@ -36,7 +36,7 @@ IDs; a saved layout for a different panel topology or orientation is ignored.
 Controlled `sizes` take precedence and do not read or write browser storage.
 Use distinct keys for distinct views or workspaces. For account-level or
 cross-device preferences, keep the layout controlled and save it in the host
-application. When Splitter owns a sidebar's width, don't save it a second
+application. When SplitterLayout owns a sidebar's width, don't save it a second
 time in the sidebar.
 
 ## Scope
@@ -47,7 +47,7 @@ lifecycle behavior.
 
 ## Sizes and limits
 
-`SplitterSize` accepts a number, a percentage string, or a pixel string:
+`SplitterLayoutSize` accepts a number, a percentage string, or a pixel string:
 
 - A number is a pixel length, so `240` and `"240px"` mean the same thing.
 - Percentages are relative to the group's available panel space.
@@ -71,12 +71,12 @@ must retain relative sizing. Explicitly setting every panel to
 
 ## Controlled layouts
 
-Use one `sizes` array on the Splitter, in rendered panel order. Its length must
-match the number of panels. There is no `Splitter.Panel.size` prop.
+Use one `sizes` array on the SplitterLayout, in rendered panel order. Its length must
+match the number of panels. There is no `SplitterLayout.Panel.size` prop.
 
 ```tsx
 import { useState } from 'react';
-import { Splitter } from '@bixlab/mtone';
+import { SplitterLayout } from '@bixlab/mtone';
 import '@bixlab/mtone/styles.css';
 
 function Workspace() {
@@ -84,14 +84,14 @@ function Workspace() {
     '30%', '70%',
   ]);
   return (
-    <Splitter style={{ height: 280 }} sizes={sizes} onResize={setSizes}>
-      <Splitter.Panel id="navigation" label="Navigation" min="15%" collapsible>
+    <SplitterLayout style={{ height: 280 }} sizes={sizes} onResize={setSizes}>
+      <SplitterLayout.Panel id="navigation" label="Navigation" min="15%" collapsible>
         <nav style={{ padding: 12 }}>Navigation</nav>
-      </Splitter.Panel>
-      <Splitter.Panel id="content" label="Content" min="30%" collapsible>
+      </SplitterLayout.Panel>
+      <SplitterLayout.Panel id="content" label="Content" min="30%" collapsible>
         <article style={{ padding: 12 }}>Content</article>
-      </Splitter.Panel>
-    </Splitter>
+      </SplitterLayout.Panel>
+    </SplitterLayout>
   );
 }
 ```
@@ -114,14 +114,14 @@ layout can reset by setting a new valid `sizes` array.
 
 ## Dynamic and nested panels
 
-Only direct `Splitter.Panel` elements are accepted as children; Fragments and
+Only direct `SplitterLayout.Panel` elements are accepted as children; Fragments and
 conditional rendering are supported. Do not wrap a Panel in another DOM element
 or a custom component. Give dynamic panels explicit unique IDs that stay with
 their content. When reordering a controlled layout, reorder its sizes together
 with its panels. When adding/removing a panel, update the sizes array in the same
 render so its length remains valid.
 
-To combine axes, render another Splitter **inside** a Panel. The nested instance
+To combine axes, render another SplitterLayout **inside** a Panel. The nested instance
 has its own container, panel IDs, sizing constraints and callbacks. It does not
 share layout state with its parent automatically.
 
@@ -230,24 +230,24 @@ visible region instead; design that region so its remaining content is usable.
 ## Multiple panels and nested axes
 
 ```tsx
-<Splitter style={{ height: 360 }}>
-  <Splitter.Panel id="files" label="Files" defaultSize="25%" min="15%" collapsible>
+<SplitterLayout style={{ height: 360 }}>
+  <SplitterLayout.Panel id="files" label="Files" defaultSize="25%" min="15%" collapsible>
     Files
-  </Splitter.Panel>
-  <Splitter.Panel id="editor" label="Editor" defaultSize="50%" min="30%">
-    <Splitter orientation="vertical" style={{ height: '100%' }}>
-      <Splitter.Panel id="source" label="Source" defaultSize="65%" min="25%">
+  </SplitterLayout.Panel>
+  <SplitterLayout.Panel id="editor" label="Editor" defaultSize="50%" min="30%">
+    <SplitterLayout orientation="vertical" style={{ height: '100%' }}>
+      <SplitterLayout.Panel id="source" label="Source" defaultSize="65%" min="25%">
         Source
-      </Splitter.Panel>
-      <Splitter.Panel id="output" label="Output" min="15%" collapsible>
+      </SplitterLayout.Panel>
+      <SplitterLayout.Panel id="output" label="Output" min="15%" collapsible>
         Output
-      </Splitter.Panel>
-    </Splitter>
-  </Splitter.Panel>
-  <Splitter.Panel id="inspector" label="Inspector" min="15%">
+      </SplitterLayout.Panel>
+    </SplitterLayout>
+  </SplitterLayout.Panel>
+  <SplitterLayout.Panel id="inspector" label="Inspector" min="15%">
     Inspector
-  </Splitter.Panel>
-</Splitter>
+  </SplitterLayout.Panel>
+</SplitterLayout>
 ```
 
 Panel content can be replaced by existing mtone components. The layout does not

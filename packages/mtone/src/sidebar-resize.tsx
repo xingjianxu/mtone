@@ -1,14 +1,14 @@
 import * as React from "react";
 import { SidebarResizeCollapseContext, SplitterStorageScopeContext } from "./layout-persistence";
 import type { SidebarProps } from "./navigation";
-import { Splitter } from "./splitter";
+import { SplitterLayout } from "./splitter";
 
 export interface SidebarResizeOptions {
   /** Initial width in pixels (read when the split mounts). */
   defaultWidth?: number;
   minWidth?: number;
   maxWidth?: number;
-  /** Show both Splitter edges. PageLayout always shows both while resizing is enabled. */
+  /** Show both SplitterLayout edges. PageLayout always shows both while resizing is enabled. */
   separatorBordered?: boolean;
   /** Remember the dragged sidebar width in this browser. */
   storageKey?: string;
@@ -60,16 +60,16 @@ export function SidebarResize({
   }, []);
 
   const sidebarPanel = (
-    <Splitter.Panel key="sidebar" data-sidebar-resize-pane="sidebar"
+    <SplitterLayout.Panel key="sidebar" data-sidebar-resize-pane="sidebar"
       defaultSize={startingWidth} min={min} max={max}
       groupResizeBehavior="preserve-pixel-size">
       {wrapSidebar ? wrapSidebar(side) : side}
-    </Splitter.Panel>
+    </SplitterLayout.Panel>
   );
   const mainPanel = (
-    <Splitter.Panel key="main" data-sidebar-resize-pane="main">
+    <SplitterLayout.Panel key="main" data-sidebar-resize-pane="main">
       {children}
-    </Splitter.Panel>
+    </SplitterLayout.Panel>
   );
 
   return (
@@ -80,9 +80,9 @@ export function SidebarResize({
         "--_mt-sidebar-resize-collapsed": `${collapsedWidth}px`,
       } as React.CSSProperties}>
       <SplitterStorageScopeContext.Provider value={`sidebar-resize:${layout}`}>
-      <Splitter storageKey={config.storageKey} separatorBordered={layout === "page" || config.separatorBordered} disabled={compact || collapsed} style={{ overflow: "visible", height: layout === "page" ? "auto" : "100%" }}>
+      <SplitterLayout storageKey={config.storageKey} separatorBordered={layout === "page" || config.separatorBordered} disabled={compact || collapsed} style={{ overflow: "visible", height: layout === "page" ? "auto" : "100%" }}>
         {position === "before" ? [sidebarPanel, mainPanel] : [mainPanel, sidebarPanel]}
-      </Splitter>
+      </SplitterLayout>
       </SplitterStorageScopeContext.Provider>
     </div>
   );

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { AdminLayout, Button, PageLayout, Sidebar, Splitter, Tabs, Topbar } from "../../packages/mtone/src";
+import { AdminLayout, Button, PageLayout, Sidebar, SplitterLayout, Tabs, Topbar } from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
 
 function Fixture() {
@@ -139,10 +139,10 @@ function ResizableFixture() {
         </PageLayout>
       ))}
       <div data-testid="standalone-sidebar" style={{ height: 140 }}>
-        <Splitter>
-          <Splitter.Panel defaultSize={220} min={170} max={340}><Sidebar aria-label="Standalone navigation">Menu</Sidebar></Splitter.Panel>
-          <Splitter.Panel><p>Standalone content</p></Splitter.Panel>
-        </Splitter>
+        <SplitterLayout>
+          <SplitterLayout.Panel defaultSize={220} min={170} max={340}><Sidebar aria-label="Standalone navigation">Menu</Sidebar></SplitterLayout.Panel>
+          <SplitterLayout.Panel><p>Standalone content</p></SplitterLayout.Panel>
+        </SplitterLayout>
       </div>
     </div>
   );

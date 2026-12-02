@@ -1,5 +1,5 @@
 import React from "react";
-import { Splitter } from "../../../packages/mtone/src";
+import { SplitterLayout } from "../../../packages/mtone/src";
 
 export default function Demo() {
   return (
@@ -15,17 +15,17 @@ export default function Demo() {
           <p>
             <code>{variant}</code>
           </p>
-          <Splitter
+          <SplitterLayout
             separatorVariant={variant}
             bordered
             style={{ height: 110 }}
             aria-label={variant}
           >
-            <Splitter.Panel defaultSize="40%" min="20%">
+            <SplitterLayout.Panel defaultSize="40%" min="20%">
               侧栏
-            </Splitter.Panel>
-            <Splitter.Panel min="20%">内容</Splitter.Panel>
-          </Splitter>
+            </SplitterLayout.Panel>
+            <SplitterLayout.Panel min="20%">内容</SplitterLayout.Panel>
+          </SplitterLayout>
         </div>
       ))}
     </div>

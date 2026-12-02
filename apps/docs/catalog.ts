@@ -16,7 +16,7 @@ const taxonomy = {
   ],
   "布局容器": [
     "AppLayout", "AdminLayout", "PageLayout", "Container",
-    "Topbar", "Toolbar", "SectionGroup", "Panel", "Splitter",
+    "Topbar", "Toolbar", "SectionGroup", "Panel", "SplitterLayout",
     "Divider", "Affix", "Collapse", "Accordion",
   ],
   "导航切换": [
@@ -521,7 +521,7 @@ export default function Demo() {
 },
   {
     name: "Panel",
-    description: "IDE 风格的可折叠标签面板，可独立使用，也可与 Splitter 组合实现多区域停靠与调宽。",
+    description: "IDE 风格的可折叠标签面板，可独立使用，也可与 SplitterLayout 组合实现多区域停靠与调宽。",
     importNames: ["Panel"],
     code: 'import { Panel } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Panel label="工作区" items={[{ value: "output", label: "输出", content: <code>编译完成</code> }]} />;\n}',
     props: [
@@ -538,7 +538,7 @@ export default function Demo() {
     ],
     notes: [
       "上、下标签栏复用 Tabs 的滑动下划线，左右侧栏保留选中背景，仅做颜色过渡。",
-      "Panel 聚焦面板标签切换与收起；与 Splitter 组合时可实现拖拽调宽，双击分隔条或聚焦后按 Enter 可快速收起与恢复。",
+      "Panel 聚焦面板标签切换与收起；与 SplitterLayout 组合时可实现拖拽调宽，双击分隔条或聚焦后按 Enter 可快速收起与恢复。",
       "侧边标签位支持图标与文字提示；收起面板时会保留当前选中标签及已访问面板的内部状态。",
       "支持键盘方向键浏览标签、Enter 或空格激活，窄宽度下可通过溢出菜单切换。",
     ],
@@ -1980,18 +1980,18 @@ export default function Demo() {
   ]
 },
 {
-  "name": "Splitter",
+  "name": "SplitterLayout",
   "description": "可拖拽调整尺寸的分栏容器，支持横向/纵向分割、折叠面板与布局持久化。",
   "importNames": [
-    "Splitter"
+    "SplitterLayout"
   ],
-  "code": "import { useState } from \"react\";\nimport { Splitter } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const [sizes, setSizes] = useState<Array<number | `${number}%` | `${number}px`>>([\"30%\", \"70%\"]);\n  return (\n    <Splitter bordered style={{ height: 280 }} sizes={sizes} onResize={setSizes}>\n      <Splitter.Panel id=\"navigation\" label=\"导航\" min=\"15%\" collapsible>\n        <div style={{ padding: 12 }}>导航内容</div>\n      </Splitter.Panel>\n      <Splitter.Panel id=\"content\" label=\"正文\" min=\"30%\" collapsible>\n        <div style={{ padding: 12 }}>正文内容</div>\n      </Splitter.Panel>\n    </Splitter>\n  );\n}",
+  "code": "import { useState } from \"react\";\nimport { SplitterLayout } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const [sizes, setSizes] = useState<Array<number | `${number}%` | `${number}px`>>([\"30%\", \"70%\"]);\n  return (\n    <SplitterLayout bordered style={{ height: 280 }} sizes={sizes} onResize={setSizes}>\n      <SplitterLayout.Panel id=\"navigation\" label=\"导航\" min=\"15%\" collapsible>\n        <div style={{ padding: 12 }}>导航内容</div>\n      </SplitterLayout.Panel>\n      <SplitterLayout.Panel id=\"content\" label=\"正文\" min=\"30%\" collapsible>\n        <div style={{ padding: 12 }}>正文内容</div>\n      </SplitterLayout.Panel>\n    </SplitterLayout>\n  );\n}",
   "props": [
     { "name": "storageKey", "type": "string", "description": "可选。交互完成后在同一浏览器保存分栏布局；受控 sizes 优先，不读写记忆。请为动态面板提供稳定 id。" },
     {
       "name": "children",
-      "type": "Splitter.Panel elements",
-      "description": "面板直接子元素，可使用 Fragment 和条件渲染；支持多个面板及在面板内嵌套另一个 Splitter。"
+      "type": "SplitterLayout.Panel elements",
+      "description": "面板直接子元素，可使用 Fragment 和条件渲染；支持多个面板及在面板内嵌套另一个 SplitterLayout。"
     },
     {
       "name": "orientation",
@@ -2003,7 +2003,7 @@ export default function Demo() {
       "name": "bordered",
       "type": "boolean",
       "default": "false",
-      "description": "显示一圈主题外框，仅作用于 Splitter 根元素，不改变内部拖动分隔条。"
+      "description": "显示一圈主题外框，仅作用于 SplitterLayout 根元素，不改变内部拖动分隔条。"
     },
     {
       "name": "separatorBordered",
@@ -2019,7 +2019,7 @@ export default function Demo() {
     },
     {
       "name": "sizes",
-      "type": "SplitterSize[]",
+      "type": "SplitterLayoutSize[]",
       "description": "整个布局的受控大小，按面板顺序一一对应；数量必须与面板数一致。数值为 px，字符串仅支持明确的 % 或 px。"
     },
     {
@@ -2055,45 +2055,45 @@ export default function Demo() {
       "description": "鼠标双击/触屏双击分隔条通知，index 为分隔条索引，同时执行内建折叠循环；Enter 执行循环但不触发此指针通知。不是取消默认行为的回调。旧版自行重置 sizes 的处理器需避免与内建循环竞争。"
     },
     {
-      "name": "Splitter.Panel.id",
+      "name": "SplitterLayout.Panel.id",
       "type": "string",
       "description": "稳定且唯一的面板标识。动态增删、重排时应显式提供，不要用会变化的位置作为标识。"
     },
     {
-      "name": "Splitter.Panel.label",
+      "name": "SplitterLayout.Panel.label",
       "type": "string",
       "description": "面板的可访问名称，建议使用内容含义，如导航、编辑区、预览。"
     },
     {
-      "name": "Splitter.Panel.defaultSize",
-      "type": "SplitterSize",
+      "name": "SplitterLayout.Panel.defaultSize",
+      "type": "SplitterLayoutSize",
       "description": "非受控初始大小。后续更改不会替代受控 sizes；重置可更新受控数组或重新挂载。"
     },
     {
-      "name": "Splitter.Panel.min / max",
-      "type": "SplitterSize",
+      "name": "SplitterLayout.Panel.min / max",
+      "type": "SplitterLayoutSize",
       "description": "面板最小/最大大小约束。默认 min 为 0，可折叠面板默认为 10%；max 默认 100%。数字为 px，字符串仅支持明确的 % 或 px。"
     },
     {
-      "name": "Splitter.Panel.resizable",
+      "name": "SplitterLayout.Panel.resizable",
       "type": "boolean",
       "default": "true",
       "description": "是否允许调整此面板。"
     },
     {
-      "name": "Splitter.Panel.collapsible",
+      "name": "SplitterLayout.Panel.collapsible",
       "type": "boolean",
       "default": "false",
       "description": "允许分隔条循环折叠此面板，无额外按钮。相邻两侧均可折叠时依次收起前一个、恢复初始比例、收起后一个、再收起前一个；仅一侧可折叠则在收起/恢复之间切换。配合 min 明确展开后的最小尺寸。"
     },
     {
-      "name": "Splitter.Panel.collapsedSize",
-      "type": "SplitterSize",
+      "name": "SplitterLayout.Panel.collapsedSize",
+      "type": "SplitterLayoutSize",
       "default": "0",
       "description": "折叠后的大小，可以保留窄栏而不是完全隐藏。"
     },
     {
-      "name": "Splitter.Panel.groupResizeBehavior",
+      "name": "SplitterLayout.Panel.groupResizeBehavior",
       "type": "'preserve-relative-size' | 'preserve-pixel-size'",
       "default": "'preserve-relative-size'",
       "description": "容器尺寸改变时优先保留相对比例，或尽量保留像素大小；仍受约束影响。至少一个面板必须保留相对大小，全部设为 preserve-pixel-size 会报错。"
@@ -2101,13 +2101,13 @@ export default function Demo() {
     {
       "name": "原生属性 / className / style",
       "type": "HTMLAttributes<HTMLDivElement>",
-      "description": "根节点和 Panel 支持适用的原生属性及样式；Splitter 的 onResize 是布局回调而非 DOM UIEvent。不要覆盖内部必需的布局样式。"
+      "description": "根节点和 Panel 支持适用的原生属性及样式；SplitterLayout 的 onResize 是布局回调而非 DOM UIEvent。不要覆盖内部必需的布局样式。"
     }
   ],
   "notes": [
     "双击分隔条或聚焦后按 Enter 可循环折叠与恢复相邻可折叠面板；若需一侧完全收起，请确保另一侧未限制过小的 max 尺寸。",
     "数值尺寸单位为 px，百分比请传带 % 的字符串（如 \"30%\"）；受控 sizes 为完整面板数组，需在 onResize 中同步更新。",
-    "直接子节点须为 Splitter.Panel（允许 Fragment）；传入 storageKey 可在同源浏览器本地记住拖拽比例。",
+    "直接子节点须为 SplitterLayout.Panel（允许 Fragment）；传入 storageKey 可在同源浏览器本地记住拖拽比例。",
     "拖动过程中按 Escape 可撤销本次调整；尺寸为 0 的面板仍保持挂载，但会自动设置 inert 防止误交互。",
   ]
 },
@@ -2235,7 +2235,7 @@ export default function Demo() {
       { name: "brand", type: "ReactNode", description: "左侧顶部品牌插槽，省略时不占位。" },
       { name: "navigation / navigationLabel", type: "ReactNode / string", description: "导航内容及无障碍名称，推荐组合 NavGroup 与 NavItem。路由和选中状态由应用控制。" },
       { name: "sidebarWidth", type: "number", default: "240", description: "侧栏目标宽度（px）。启用拖拽时用作初始宽度，sidebarResize.defaultWidth 可覆盖；未启用拖拽或容器宽度小于 640px 时，展开的侧栏最多占布局宽度的 40%。" },
-      { name: "sidebarResize", type: "boolean | SidebarResizeOptions", default: "false", description: "显示 Splitter，可用鼠标拖动或键盘调宽。选项包括 defaultWidth、minWidth（默认 160px）、maxWidth（默认 480px）、记忆宽度的 storageKey 及开启手柄两侧边线的 separatorBordered。窄容器或收起时不显示手柄。" },
+      { name: "sidebarResize", type: "boolean | SidebarResizeOptions", default: "false", description: "显示 SplitterLayout，可用鼠标拖动或键盘调宽。选项包括 defaultWidth、minWidth（默认 160px）、maxWidth（默认 480px）、记忆宽度的 storageKey 及开启手柄两侧边线的 separatorBordered。窄容器或收起时不显示手柄。" },
       { name: "sidebarCollapsible", type: "boolean", default: "false", description: "显示收起按钮。收起后是 52px 的图标栏，保留导航和底部账户入口；再次展开时恢复原宽度。图标和可访问名称由 NavItem 或 NavSubmenu 提供。" },
       { name: "account", type: "AppLayoutAccount", description: "侧栏底部账户：name、可选 description、装饰性 avatar、MenuEntry[] items 及 menuLabel。菜单优先从底部账户入口向上打开；不传菜单项时只显示资料。真实操作由应用处理。" },
       { name: "sidebarFooter", type: "ReactNode", description: "可选自定义侧栏底部内容，和 account 同传时位于账户入口之上，收起时隐藏。" },
@@ -2268,7 +2268,7 @@ export default function Demo() {
       { name: "tabs", type: "ReactNode", description: "可选，可传入完整 Tabs。省略时不占空间。" },
       { name: "sidebar", type: "ReactNode", description: "页面级侧栏插槽，可传入 Sidebar 或自定义内容。省略时保持原有单栏结构。" },
       { name: "sidebarPosition", type: '"left" | "right"', default: '"left"', description: "侧栏位于主栏的物理左侧或右侧。空间不足时，左侧栏改排在主栏前，右侧栏排在主栏后。" },
-      { name: "sidebarResize", type: "boolean | SidebarResizeOptions", default: "false", description: "可选。复用 Splitter 的指针和方向键调宽；defaultWidth / minWidth / maxWidth 是像素，默认 240 / 160 / 480。窄容器继续上下排列；直接传入的 Sidebar 折叠后隐藏手柄，展开恢复宽度。设置 storageKey 可记住拖拽宽度。PageLayout 使用默认 Splitter 样式，拖动分隔条两侧各保留 1px 边框，独立于页面外框。" },
+      { name: "sidebarResize", type: "boolean | SidebarResizeOptions", default: "false", description: "可选。复用 SplitterLayout 的指针和方向键调宽；defaultWidth / minWidth / maxWidth 是像素，默认 240 / 160 / 480。窄容器继续上下排列；直接传入的 Sidebar 折叠后隐藏手柄，展开恢复宽度。设置 storageKey 可记住拖拽宽度。PageLayout 使用默认 SplitterLayout 样式，拖动分隔条两侧各保留 1px 边框，独立于页面外框。" },
       { name: "headerSpan", type: '"full" | "header" | "main"', default: '"full"', description: "full：页头和标签页均跨整页；header：页头跨整页，标签页与正文留在主栏；main：页头和标签页均留在主栏。页头包含顶栏、标题、图标、副标题、操作、描述和附加信息。无侧栏时忽略。" },
       { name: "maxWidth", type: '"sm" | "md" | "lg" | "xl" | number', description: "可选。sm 为 720px、md 为 960px、lg 为 1200px、xl 为 1440px，也可传入正数像素值。设置后整个布局在父容器内居中，容器窄时随父容器收缩；省略时保持原有铺满行为。" },
       { name: "bodyPadding", type: "boolean", default: "true", description: "边框布局的正文左右默认留白 16px。设为 false 仅让正文水平贴边，适合全宽表格与画布；不改变页头、标签页、分隔线及纵向间距。无框布局维持原有留白。" },
@@ -2367,7 +2367,7 @@ export default function Demo() {
         name: "AdminLayout.sidebarResize",
         type: "boolean | SidebarResizeOptions",
         default: "false",
-        description: "对一个直接的 AdminLayout.Sider（可放在 Fragment 中）启用 Splitter 调宽。默认初始宽度继承 Sider.width；可传 defaultWidth / minWidth / maxWidth（像素，下限 160、上限 480）；设置 storageKey 可记住拖拽宽度；separatorBordered 可为手柄两侧加边线。折叠和窄容器隐藏手柄，不影响通知或断点规则。",
+        description: "对一个直接的 AdminLayout.Sider（可放在 Fragment 中）启用 SplitterLayout 调宽。默认初始宽度继承 Sider.width；可传 defaultWidth / minWidth / maxWidth（像素，下限 160、上限 480）；设置 storageKey 可记住拖拽宽度；separatorBordered 可为手柄两侧加边线。折叠和窄容器隐藏手柄，不影响通知或断点规则。",
       },
       {
         name: "AdminLayout.Sider.tabs",
@@ -3423,7 +3423,7 @@ export default function Demo() {
     importNames: ["Sidebar", "NavItem"],
     code: 'import { Sidebar, NavItem } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <Sidebar collapsible><NavItem active>我的知识库</NavItem><NavItem>最近访问</NavItem></Sidebar>\n  );\n}',
     props: [
-      { name: "storageKey", type: "string", description: "可选。记住非受控的折叠状态和当前标签；如需记住宽度，请在管理尺寸的 Splitter 或 sidebarResize 上另设 storageKey。" },
+      { name: "storageKey", type: "string", description: "可选。记住非受控的折叠状态和当前标签；如需记住宽度，请在管理尺寸的 SplitterLayout 或 sidebarResize 上另设 storageKey。" },
       {
         name: "footer",
         type: "ReactNode | ((collapsed: boolean) => ReactNode)",
@@ -3490,7 +3490,7 @@ export default function Demo() {
     notes: [
       "收起后转为 52px 图标窄栏：NavItem 自动在悬停或聚焦时以气泡提示名称，NavGroup 隐藏标题文字并保留分组线；建议为每项提供 icon。",
       "顶部标签页使用紧凑 Tabs；为侧栏设置有限高度后仅中间列表区域滚动，收起时隐藏标签栏并在展开时恢复。",
-      "不内置路由、持久化或响应式断点；需要拖拽调宽时可放入 Splitter.Panel，或使用 AdminLayout / PageLayout 的 sidebarResize。",
+      "不内置路由、持久化或响应式断点；需要拖拽调宽时可放入 SplitterLayout.Panel，或使用 AdminLayout / PageLayout 的 sidebarResize。",
       "非导航信息（如版本、成员）可配合 SectionGroup 分区；层级文档目录可直接嵌入 Tree。",
     ],
   },

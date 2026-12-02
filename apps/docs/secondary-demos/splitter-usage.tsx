@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { BookOpen, FileText, RotateCcw } from "lucide-react";
-import { Tag, Button, Splitter, Text } from "../../../packages/mtone/src";
+import { Tag, Button, SplitterLayout, Text } from "../../../packages/mtone/src";
 
 const pane: React.CSSProperties = {
   padding: 14,
@@ -60,7 +60,7 @@ export default function Demo() {
           </Button>
           <Tag>受控示例</Tag>
         </div>
-        <Splitter
+        <SplitterLayout
           bordered
           key={generation + String(vertical)}
           orientation={vertical ? "vertical" : "horizontal"}
@@ -79,7 +79,7 @@ export default function Demo() {
             overflow: "hidden",
           }}
         >
-          <Splitter.Panel
+          <SplitterLayout.Panel
             id="library"
             label="知识库导航"
             defaultSize="32%"
@@ -102,8 +102,8 @@ export default function Demo() {
                 </Button>
               ))}
             </div>
-          </Splitter.Panel>
-          <Splitter.Panel id="document" label="文档正文" min="30%" collapsible>
+          </SplitterLayout.Panel>
+          <SplitterLayout.Panel id="document" label="文档正文" min="30%" collapsible>
             <div style={pane}>
               <FileText size={24} aria-hidden="true" />
               <strong>{selection}</strong>
@@ -115,8 +115,8 @@ export default function Demo() {
                 先保持内容结构清晰，再逐步增加有价值的信息。面板中的交互与布局调整彼此独立。
               </p>
             </div>
-          </Splitter.Panel>
-        </Splitter>
+          </SplitterLayout.Panel>
+        </SplitterLayout>
         <div
           role="status"
           style={{ fontSize: 12, color: "var(--mt-muted, #787774)" }}

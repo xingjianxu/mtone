@@ -10,6 +10,7 @@ const nonStandaloneExports = [
   "cn", "useMtone", "useToast", "getMentions", "mtoneOriginalTheme", "mtoneAzureTheme",
   "ShortcutScope", "useShortcut", "formatShortcut", "TooltipProvider",
   "moveTreeItem", "getTreeNodeInfo",
+  "BreadcrumbProvider", "useBreadcrumbs",
 ];
 
 describe("documentation", () => {
@@ -88,7 +89,7 @@ describe("documentation", () => {
   });
   it("publishes separate examples for all three sidebar resize compositions", () => {
     for (const [name, id, fragment] of [
-      ["Sidebar", "resize", "<Splitter.Panel"],
+      ["Sidebar", "resize", "<SplitterLayout.Panel"],
       ["AdminLayout", "sidebar-resize", "sidebarResize="],
       ["PageLayout", "sidebar-resize", "sidebarResize="],
     ]) {
@@ -217,4 +218,15 @@ it("opens the app showcase safely in a new tab", async () => {
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   }
+});
+
+it("routes to SplitterLayout and does not resolve removed Splitter links", () => {
+  expect(parseRoute("#/components/SplitterLayout?section=separator-variants")).toEqual({
+    kind: "component", name: "SplitterLayout", section: "separator-variants",
+  });
+  for (const section of ["", "?section=usage", "?section=separator-variants", "?section=persistence"]) {
+    expect(parseRoute(`#/components/Splitter${section}`)).toEqual({ kind: "not-found" });
+  }
+  expect(searchDocs("SplitterLayout").map((doc) => doc.name)).toContain("SplitterLayout");
+  expect(M).not.toHaveProperty("Splitter");
 });

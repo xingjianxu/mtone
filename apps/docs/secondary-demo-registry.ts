@@ -487,7 +487,7 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
       source: source(AdminLayoutSidebarResizeSource),
     },
   ],
-  Splitter: [
+  SplitterLayout: [
     {
       id: "separator-variants",
       title: "分隔条风格",

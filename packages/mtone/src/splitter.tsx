@@ -15,24 +15,24 @@ import {
   splitterSizeToPixels,
   splitterLayoutsEqual,
   validateSplitterSize,
-  type SplitterSize,
+  type SplitterLayoutSize,
 } from "./splitter-utils";
-export type { SplitterSize } from "./splitter-utils";
-export interface SplitterPanelProps extends Omit<
+export type { SplitterLayoutSize } from "./splitter-utils";
+export interface SplitterLayoutPanelProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "defaultValue" | "onResize"
 > {
   id?: string;
   label?: string;
-  defaultSize?: SplitterSize;
-  min?: SplitterSize;
-  max?: SplitterSize;
+  defaultSize?: SplitterLayoutSize;
+  min?: SplitterLayoutSize;
+  max?: SplitterLayoutSize;
   resizable?: boolean;
   collapsible?: boolean;
-  collapsedSize?: SplitterSize;
+  collapsedSize?: SplitterLayoutSize;
   groupResizeBehavior?: "preserve-relative-size" | "preserve-pixel-size";
 }
-export interface SplitterProps extends Omit<
+export interface SplitterLayoutProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onResize"
 > {
@@ -43,7 +43,7 @@ export interface SplitterProps extends Omit<
   separatorBordered?: boolean;
   /** line and quiet use a centered hairline. quiet reveals the grip only on interaction or touch. Both ignore separatorBordered. */
   separatorVariant?: "default" | "line" | "quiet";
-  sizes?: SplitterSize[];
+  sizes?: SplitterLayoutSize[];
   /** Remember an uncontrolled layout after user adjustments. */
   storageKey?: string;
   disabled?: boolean;
@@ -54,26 +54,26 @@ export interface SplitterProps extends Omit<
   onCollapse?: (collapsed: boolean[], sizes: number[]) => void;
   onDraggerDoubleClick?: (index: number) => void;
 }
-function SplitterPanel(_props: SplitterPanelProps) {
+function SplitterLayoutPanel(_props: SplitterLayoutPanelProps) {
   return null;
 }
 function collect(
   children: React.ReactNode,
-): React.ReactElement<SplitterPanelProps>[] {
-  const result: React.ReactElement<SplitterPanelProps>[] = [];
+): React.ReactElement<SplitterLayoutPanelProps>[] {
+  const result: React.ReactElement<SplitterLayoutPanelProps>[] = [];
   React.Children.forEach(children, (child) => {
     if (child == null || typeof child === "boolean") return;
     if (!React.isValidElement(child))
-      throw new Error("Splitter: children must be Splitter.Panel elements.");
+      throw new Error("SplitterLayout: children must be SplitterLayout.Panel elements.");
     if (child.type === React.Fragment) {
       result.push(
         ...collect((child.props as { children?: React.ReactNode }).children),
       );
-    } else if (child.type === SplitterPanel)
-      result.push(child as React.ReactElement<SplitterPanelProps>);
+    } else if (child.type === SplitterLayoutPanel)
+      result.push(child as React.ReactElement<SplitterLayoutPanelProps>);
     else
       throw new Error(
-        "Splitter: children must be Splitter.Panel elements (Fragments are supported).",
+        "SplitterLayout: children must be SplitterLayout.Panel elements (Fragments are supported).",
       );
   });
   return result;
@@ -87,7 +87,7 @@ const resizeKeys = new Set([
   "End",
   "Enter",
 ]);
-function SplitterRoot(props: SplitterProps) {
+function SplitterLayoutRoot(props: SplitterLayoutProps) {
   const {
     children,
     orientation = "horizontal",
@@ -128,14 +128,14 @@ function SplitterRoot(props: SplitterProps) {
     )
   )
     throw new Error(
-      "Splitter: at least one Panel must preserve relative size.",
+      "SplitterLayout: at least one Panel must preserve relative size.",
     );
   if (new Set(ids).size !== ids.length)
-    throw new Error("Splitter: Panel ids must be unique.");
+    throw new Error("SplitterLayout: Panel ids must be unique.");
   panels.forEach(({ props: p }, i) => {
     for (const name of ["defaultSize", "min", "max", "collapsedSize"] as const)
       validateSplitterSize(p[name], `Panel ${i} ${name}`);
-    const unit = (v: SplitterSize) =>
+    const unit = (v: SplitterLayoutSize) =>
       typeof v === "number" || v.endsWith("px") ? "px" : "%";
     if (
       p.min !== undefined &&
@@ -143,7 +143,7 @@ function SplitterRoot(props: SplitterProps) {
       unit(p.min) === unit(p.max) &&
       parseFloat(String(p.min)) > parseFloat(String(p.max))
     )
-      throw new Error("Splitter: Panel min cannot exceed max.");
+      throw new Error("SplitterLayout: Panel min cannot exceed max.");
   });
   if (sizes) splitterControlledLayout(sizes, ids, 100);
   const group = React.useRef<GroupImperativeHandle | null>(null),
@@ -456,7 +456,7 @@ function SplitterRoot(props: SplitterProps) {
       restoredKey.current = null;
       return;
     }
-    const percent = (v: SplitterSize) => splitterSizeToPixels(v, available) * 100 / available;
+    const percent = (v: SplitterLayoutSize) => splitterSizeToPixels(v, available) * 100 / available;
     let fixed = 0, weights = 0;
     const proposed = saved.panels.map((entry, i) => {
       const { props } = panels[i];
@@ -521,9 +521,9 @@ function SplitterRoot(props: SplitterProps) {
             : "second";
     const available = measure();
     if (available <= 0) return;
-    const percent = (value: SplitterSize) =>
+    const percent = (value: SplitterLayoutSize) =>
       (splitterSizeToPixels(value, available) / available) * 100;
-    const constraint = (p: SplitterPanelProps) => ({
+    const constraint = (p: SplitterLayoutPanelProps) => ({
       min: percent(p.min ?? (p.collapsible ? "10%" : 0)),
       max: percent(p.max ?? "100%"),
       collapsed: percent(p.collapsedSize ?? 0),
@@ -847,4 +847,4 @@ function SplitterRoot(props: SplitterProps) {
     </Group>
   );
 }
-export const Splitter = Object.assign(SplitterRoot, { Panel: SplitterPanel });
+export const SplitterLayout = Object.assign(SplitterLayoutRoot, { Panel: SplitterLayoutPanel });
