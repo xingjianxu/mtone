@@ -1019,7 +1019,7 @@ export default function Demo() {
 
 - [Topbar](https://xingjianxu.github.io/mtone/#/components/Topbar): 单行页面顶栏，左侧展示面包屑与状态，可选居中控件，右侧放置常用操作。
 - Import: Topbar, Breadcrumb, Tag, Button from @bixlab/mtone
-- breadcrumb: ReactNode. 左侧的路径或标题区，推荐传入 Breadcrumb。
+- breadcrumb: ReactNode. 左侧路径或标题。省略时读取最近的 BreadcrumbProvider；传入任意 ReactNode（包括 null 或 false）时优先使用显式值。
 - status: ReactNode. 紧跟路径的可选状态。推荐传入简短 Tag 或文本。
 - children: ReactNode. 左侧追加内容；保留 AdminLayout.Header 的组合用法。
 - center: ReactNode. 可选控件插槽，相对整条顶栏居中，不受左右操作宽度差异影响。窄栏时最多占可用宽度的 40%，过宽内容可横向滚动；省略时仍是两栏。
@@ -1085,7 +1085,7 @@ export default function Demo() {
 - AdminLayout.Sider.onBreakpoint: (broken: boolean) => void. 监听断点状态；true 表示视口低于设定断点。
 - AdminLayout.Sider.collapseLabel / expandLabel: string (default: 收起侧边栏 / 展开侧边栏). 继承 Sidebar 的切换按钮可访问名称。
 - notice: ReactNode. 可选全宽通知插槽，位于外层布局的侧栏与主栏上方。可放入 GlobalNotice；不随应用内容区切换或滚动。
-- AdminLayout.Header.breadcrumb: ReactNode. 顶部左侧插槽；建议传入已有 Breadcrumb 组件。
+- AdminLayout.Header.breadcrumb: ReactNode. 顶部左侧插槽；省略时从 BreadcrumbProvider 渲染路径，显式传值优先，传 null 隐藏。
 - AdminLayout.Header.status: ReactNode. 可选，紧跟面包屑的状态插槽（与 Topbar 相同）。
 - AdminLayout.Header.center: ReactNode. 可选，控件相对整个顶栏居中（与 Topbar 相同）。
 - AdminLayout.Header.extra: ReactNode. 顶部右对齐操作插槽，可组合 Button、Popover.Menu、Avatar 等。
@@ -1979,14 +1979,18 @@ export default function Demo() {
 ### Breadcrumb
 
 - [Breadcrumb](https://xingjianxu.github.io/mtone/#/components/Breadcrumb): 紧凑的层级路径导航，支持图标、节点下拉菜单与自定义分隔符。
-- Import: Breadcrumb from @bixlab/mtone
-- items: BreadcrumbItem[]. 必填。保留 label/href 用法；可指定 key、icon、aria-label、disabled、onClick、target、rel、separator 和 menu。
+- Import: Breadcrumb, BreadcrumbProvider, useBreadcrumbs from @bixlab/mtone
+- BreadcrumbProvider.items: readonly BreadcrumbItem[]. 应用拥有的当前路径，从根到当前页。路由更改或动态标题加载后传入新数组。最近的 Provider 覆盖外层，空数组清空该作用域。
+- useBreadcrumbs(): () => readonly BreadcrumbItem[]. 读取当前作用域路径；无 Provider 返回空数组。可配合 Breadcrumb 自行渲染。
+- items: readonly BreadcrumbItem[]. 必填。保留 label/href 用法；可指定 key、icon、aria-label、disabled、onClick、target、rel、separator 和 menu。
 - separator: ReactNode (default: ChevronRight 图标). 全局分隔符；每项 separator 覆盖其后的分隔符，null/false/空字符串隐藏。最后一项不显示后置分隔符。
 - items[].icon / aria-label: ReactNode / string. icon 显示在文字前并对辅助技术隐藏。纯图标请传 label={null} 和可访问 aria-label；复杂图文菜单也建议提供 aria-label。
 - items[].menu: Omit<PopoverMenuProps, 'trigger'>. 复用本库 Popover.Menu：items、onSelect、open/defaultOpen/onOpenChange、width、align。支持分组、禁用及二级菜单；默认内容自适应宽度。空菜单不渲染按钮。
 - items[].onClick: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>. 非末项有 href 时绑定链接；否则渲染操作按钮，可由应用路由处理。末项保持当前位置的非交互文本。
 - items[].disabled: boolean (default: false). 禁用该项的链接、操作和菜单。
 - aria-label / className / style: 原生 nav 属性 (default: aria-label="Breadcrumb"). 导航可访问名称和外层样式；其余原生 nav 属性透传。
+- 省略 Topbar 或 AdminLayout.Header 的 breadcrumb 时自动使用该路径；null/false 禁用。Breadcrumb 明确接收 items，并且 AppLayout 不会自动添加顶栏。
+- 根据路由已有的匹配层级生成 items；动态名称从路由加载数据补齐。库不读取 URL、不解析路由，也不维护额外的路径表。
 - 最后一项自动标记 aria-current="page"；未传 href、onClick 或 menu 的祖先项渲染为纯文本。
 - 节点同时包含链接与 menu 时，文字链接与下拉箭头相互独立；菜单交互复用 Popover.Menu，请勿在 label 内嵌套交互元素。
 

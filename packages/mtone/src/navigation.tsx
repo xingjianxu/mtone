@@ -431,11 +431,30 @@ export interface BreadcrumbItem {
   onClick?: React.MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
   menu?: Omit<PopoverMenuProps, "trigger">;
 }
+export interface BreadcrumbProviderProps {
+  /** Current route path, ordered from the root to the current page. */
+  items: readonly BreadcrumbItem[];
+  children: React.ReactNode;
+}
+
+const emptyBreadcrumbs: readonly BreadcrumbItem[] = [];
+const BreadcrumbContext = React.createContext<readonly BreadcrumbItem[]>(emptyBreadcrumbs);
+
+/** Provide route-owned breadcrumbs to descendants without depending on a router. */
+export function BreadcrumbProvider({ items, children }: BreadcrumbProviderProps) {
+  return <BreadcrumbContext.Provider value={items}>{children}</BreadcrumbContext.Provider>;
+}
+
+/** Read the nearest route breadcrumb path, or an empty path outside a provider. */
+export function useBreadcrumbs(): readonly BreadcrumbItem[] {
+  return React.useContext(BreadcrumbContext);
+}
+
 export interface BreadcrumbProps extends Omit<
   React.HTMLAttributes<HTMLElement>,
   "children"
 > {
-  items: BreadcrumbItem[];
+  items: readonly BreadcrumbItem[];
   separator?: React.ReactNode;
 }
 export function Breadcrumb({

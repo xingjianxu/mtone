@@ -1,11 +1,12 @@
 import * as React from "react";
-import { cn } from "./basic";
+import { cn, useMtone } from "./basic";
+import { Breadcrumb, useBreadcrumbs } from "./navigation";
 
 export interface TopbarProps extends React.HTMLAttributes<HTMLElement> {
   /** Use a neutral wrapper when composing inside an existing application shell. */
   as?: "header" | "div";
   ref?: React.Ref<HTMLElement>;
-  /** Leading navigation, typically Breadcrumb. */
+  /** Leading navigation. Omit to read BreadcrumbProvider, or pass null to hide it. */
   breadcrumb?: React.ReactNode;
   /** Compact contextual status, displayed next to the breadcrumb. */
   status?: React.ReactNode;
@@ -26,6 +27,11 @@ export function Topbar({
   className,
   ...props
 }: TopbarProps) {
+  const scopedItems = useBreadcrumbs();
+  const { locale } = useMtone();
+  const leadingBreadcrumb = breadcrumb === undefined && scopedItems.length > 0
+    ? <Breadcrumb items={scopedItems} aria-label={locale === "zh" ? "面包屑导航" : "Breadcrumb"} />
+    : breadcrumb;
   const hasCenter =
     center != null && typeof center !== "boolean" && center !== "";
   return React.createElement(
@@ -40,7 +46,7 @@ export function Topbar({
       ),
     },
     <div className="mt-layout-header-main">
-      {breadcrumb}
+      {leadingBreadcrumb}
       {status != null && <span className="mt-topbar-status">{status}</span>}
       {children}
     </div>,

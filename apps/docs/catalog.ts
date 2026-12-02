@@ -2302,7 +2302,7 @@ export default function Demo() {
     importNames: ["Topbar", "Breadcrumb", "Tag", "Button"],
     code: 'import { Breadcrumb, Button, Tag, Topbar } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Topbar\n    breadcrumb={<Breadcrumb items={[{ label: "笔记", href: "/notes" }, { label: "产品架构与设计规范" }]} />}\n    status={<Tag tone="green">已保存 · v18</Tag>}\n    extra={<Button variant="solid">记录版本</Button>}\n  />;\n}',
     props: [
-      { name: "breadcrumb", type: "ReactNode", description: "左侧的路径或标题区，推荐传入 Breadcrumb。" },
+      { name: "breadcrumb", type: "ReactNode", description: "左侧路径或标题。省略时读取最近的 BreadcrumbProvider；传入任意 ReactNode（包括 null 或 false）时优先使用显式值。" },
       { name: "status", type: "ReactNode", description: "紧跟路径的可选状态。推荐传入简短 Tag 或文本。" },
       { name: "children", type: "ReactNode", description: "左侧追加内容；保留 AdminLayout.Header 的组合用法。" },
       { name: "center", type: "ReactNode", description: "可选控件插槽，相对整条顶栏居中，不受左右操作宽度差异影响。窄栏时最多占可用宽度的 40%，过宽内容可横向滚动；省略时仍是两栏。" },
@@ -2431,7 +2431,7 @@ export default function Demo() {
       {
         name: "AdminLayout.Header.breadcrumb",
         type: "ReactNode",
-        description: "顶部左侧插槽；建议传入已有 Breadcrumb 组件。",
+        description: "顶部左侧插槽；省略时从 BreadcrumbProvider 渲染路径，显式传值优先，传 null 隐藏。",
       },
       {
         name: "AdminLayout.Header.status",
@@ -3673,13 +3673,23 @@ export default function Demo() {
       "name": "Breadcrumb",
       "description": "紧凑的层级路径导航，支持图标、节点下拉菜单与自定义分隔符。",
       "importNames": [
-        "Breadcrumb"
+        "Breadcrumb", "BreadcrumbProvider", "useBreadcrumbs"
       ],
       "code": "import { Home } from \"lucide-react\";\nimport { Breadcrumb } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return <Breadcrumb separator=\"/\" items={[\n    { label: \"首页\", icon: <Home size={14} />, href: \"#/\" },\n    { label: \"组件\", href: \"#/components\", menu: {\n      items: [{ key: \"menu\", label: \"Menu\", onSelect: () => { window.location.hash = \"/components/Menu\"; } }],\n      align: \"left\"\n    } },\n    { label: \"Breadcrumb\" }\n  ]} />;\n}",
       "props": [
         {
+          "name": "BreadcrumbProvider.items",
+          "type": "readonly BreadcrumbItem[]",
+          "description": "应用拥有的当前路径，从根到当前页。路由更改或动态标题加载后传入新数组。最近的 Provider 覆盖外层，空数组清空该作用域。"
+        },
+        {
+          "name": "useBreadcrumbs()",
+          "type": "() => readonly BreadcrumbItem[]",
+          "description": "读取当前作用域路径；无 Provider 返回空数组。可配合 Breadcrumb 自行渲染。"
+        },
+        {
           "name": "items",
-          "type": "BreadcrumbItem[]",
+          "type": "readonly BreadcrumbItem[]",
           "description": "必填。保留 label/href 用法；可指定 key、icon、aria-label、disabled、onClick、target、rel、separator 和 menu。"
         },
         {
@@ -3717,6 +3727,8 @@ export default function Demo() {
         }
       ],
       "notes": [
+        "省略 Topbar 或 AdminLayout.Header 的 breadcrumb 时自动使用该路径；null/false 禁用。Breadcrumb 明确接收 items，并且 AppLayout 不会自动添加顶栏。",
+        "根据路由已有的匹配层级生成 items；动态名称从路由加载数据补齐。库不读取 URL、不解析路由，也不维护额外的路径表。",
         "最后一项自动标记 aria-current=\"page\"；未传 href、onClick 或 menu 的祖先项渲染为纯文本。",
         "节点同时包含链接与 menu 时，文字链接与下拉箭头相互独立；菜单交互复用 Popover.Menu，请勿在 label 内嵌套交互元素。",
       ]

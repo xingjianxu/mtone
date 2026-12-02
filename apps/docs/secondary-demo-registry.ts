@@ -265,6 +265,9 @@ import TreeNodeActionsSource from "./secondary-demos/tree-node-actions.tsx?raw";
 import TreeDocumentNavigation from "./secondary-demos/tree-document-navigation";
 import TreeDocumentNavigationSource from "./secondary-demos/tree-document-navigation.tsx?raw";
 
+import BreadcrumbFromRoute from "./secondary-demos/breadcrumb-from-route";
+import BreadcrumbFromRouteSource from "./secondary-demos/breadcrumb-from-route.tsx?raw";
+
 const source = (tsx: string) =>
   tsx.replaceAll("../../../packages/mtone/src", "@bixlab/mtone");
 const standaloneSource = (tsx: string) =>
@@ -278,6 +281,15 @@ const pageLayoutSidebarSource = standaloneSource(
 );
 
 export const secondaryDocSections: Record<string, readonly DocSection[]> = {
+  Breadcrumb: [
+    {
+      id: "from-route",
+      title: "从路由自动生成面包屑",
+      note: "应用从匹配的路由和页面数据生成路径，顶栏只接一次。不需要每个页面或每个布局单独渲染 Breadcrumb。",
+      Demo: BreadcrumbFromRoute,
+      source: standaloneSource(BreadcrumbFromRouteSource),
+    },
+  ],
   ActionBar: [
     { id: "icon-actions", title: "图标操作", note: "勾选文档后显示带提示的图标按钮。", Demo: () => createElement<ActionBarUsageProps>(ActionBarUsage, { icons: true }), source: standaloneSource(ActionBarUsageSource.replace("export default function Demo(", "function SelectionExample(") + '\nexport default function Demo() { return <SelectionExample icons />; }\n') },
     { id: "placement", title: "停靠位置", note: "默认底部居中，也可以直接停靠在左下或右下。", Demo: ActionBarPlacement, source: standaloneSource(ActionBarPlacementSource), compact: true },

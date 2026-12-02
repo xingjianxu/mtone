@@ -3,8 +3,11 @@ import { createRoot } from 'react-dom/client';
 import { Home } from 'lucide-react';
 import { Breadcrumb, MtoneProvider } from '../../packages/mtone/src';
 import '../../packages/mtone/src/styles.css';
+import RouteDemo from '../../apps/docs/secondary-demos/breadcrumb-from-route';
 function App() {
+ const routeDemo = new URLSearchParams(location.search).has('from-route');
  const [selected,setSelected]=useState('none');
+ if (routeDemo) return <MtoneProvider><RouteDemo /></MtoneProvider>;
  return <MtoneProvider><main style={{padding:16,maxWidth:500}}>
  <Breadcrumb aria-label="Demo" items={[
   {label:null,icon:<Home/>,href:'#home','aria-label':'Home'},

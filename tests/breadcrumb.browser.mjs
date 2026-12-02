@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 const server=await createServer({root:process.cwd(),server:{host:'127.0.0.1',port:5209,strictPort:true},logLevel:'error'});
 await server.listen();
 try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['webkit',webkit]]) {
- if(process.env.BREADCRUMB_BROWSER && process.env.BREADCRUMB_BROWSER!==name) continue;
+ const selectedBrowser = process.env.BREADCRUMB_BROWSER || process.env.BROWSER;
+ if(selectedBrowser && selectedBrowser!==name) continue;
  const browser=await engine.launch({headless:true});
  try {const page=await browser.newPage();
  await page.goto('http://127.0.0.1:5209/tests/fixtures/breadcrumb.html');
@@ -35,6 +36,15 @@ try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['web
  const icon=page.getByRole('link',{name:'Home'}).locator('svg'); const ib=await icon.boundingBox(), lb=await page.getByRole('link',{name:'Home'}).boundingBox(); assert(Math.abs((ib.y+ib.height/2)-(lb.y+lb.height/2))<1);
  await page.setViewportSize({width:320,height:600}); assert(await page.evaluate(()=>document.documentElement.scrollWidth<=320));
  await page.getByRole('navigation',{name:'Long'}).getByRole('button').click(); const popup=await openMenu.boundingBox(); assert(popup.x>=0 && popup.x+popup.width<=320);
+ await page.goto('http://127.0.0.1:5209/tests/fixtures/breadcrumb.html?from-route');
+ const route = page.getByRole('navigation', { name: '面包屑导航' });
+ await expect(route.locator('[aria-current="page"]')).toHaveText('项目');
+ await page.getByRole('button', { name: '打开组件库重构' }).click();
+ await expect(route.locator('[aria-current="page"]')).toHaveText('组件库重构');
+ await page.getByRole('button', { name: '打开文档站改版' }).click();
+ await expect(route.locator('[aria-current="page"]')).toHaveText('文档站改版');
+ await route.getByRole('button', { name: '项目' }).click();
+ await expect(route.locator('[aria-current="page"]')).toHaveText('项目');
  console.log(`${name}: Breadcrumb keyboard, nested menus, repeated dismissal, links, icons and narrow layout passed`);
  }finally{await browser.close();}
 }}finally{await server.close();}
