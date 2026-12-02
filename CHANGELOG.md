@@ -1,8 +1,14 @@
 # Changelog
 
-## Unreleased
+## 3.0.0
 
-- Rename the resizable split layout to `SplitterLayout` (including `.Panel` and its types). Update old imports and links to the new name.
+- **Breaking:** Replace `Splitter` with `SplitterLayout` and `Splitter.Panel` with `SplitterLayout.Panel`. Use `SplitterLayoutProps`, `SplitterLayoutPanelProps`, and `SplitterLayoutSize`, and update docs bookmarks to the new component page. The old exports and routes are no longer available.
+- Align Topbar breadcrumb text, icons and arrows while preserving truncation on narrow layouts. The AdminLayout demo now keeps its navigation and breadcrumb icons in sync.
+- Align framed PageLayout content to a 16px horizontal inset without shortening separators. Set `bodyPadding={false}` for full-width body content.
+
+### BlockEditor 1.1.2 (separate package)
+
+- Accept mtone 3.x as a peer while retaining all existing supported versions. No editor API or behavior changed.
 
 ## 2.1.0
 
