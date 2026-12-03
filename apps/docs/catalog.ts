@@ -123,6 +123,7 @@ export default function Demo() {
       "需单独安装：npm install @bixlab/mtone @bixlab/mtone-blockeditor。主包不包含、也不依赖编辑器。",
       "使用时需同时导入主包与编辑器两份 CSS；在 Next.js 等 SSR 框架中建议使用客户端动态导入（ssr: false）。",
       "选中文字弹出格式工具栏，键入 / 插入内容块；支持表格行列操作、Shiki 代码高亮、图片说明以及视频、音频与附件块。",
+      "行内代码、独立代码块和高亮预览共用同一套系统等宽字体；行内字号随正文，独立代码块保持 13px。",
       "传入 uploadFile 回调后可启用文件上传、正文粘贴与拖放上传；文件存储、大小校验与权限控制由宿主服务负责。",
       "正文以 BlockNote JSON 格式存取。readOnly 仅控制界面展示，不能替代服务端权限校验；切勿自行销毁 ref.current?.getEditor() 实例。",
       "接入原生扩展（inlineContentSpecs / renderExtensions）时，需确保编辑与只读模式使用同一套节点定义，并在更新定义时切换 documentKey。",

@@ -479,6 +479,18 @@ try {
   const formats = page.getByRole("textbox", { name: "格式示例正文" });
   const formatDemo = page.locator(".mt-block-editor").filter({ has: formats });
   await formats.waitFor();
+  const inlineCode = formats.locator("code").filter({ hasText: /^npm run build$/ });
+  await inlineCode.waitFor({ state: "visible" });
+  const codeFont = (node) => node.evaluate((element) => getComputedStyle(element).fontFamily);
+  const initialSource = formats.locator(".mt-block-editor-code-source pre > code");
+  const monoFont = await codeFont(initialSource);
+  assert.match(monoFont, /ui-monospace.*Consolas/);
+  assert.equal(await codeFont(inlineCode), monoFont, "editable inline code and code block share the font stack");
+  const inlineSize = await inlineCode.evaluate((element) => ({
+    code: getComputedStyle(element).fontSize,
+    text: getComputedStyle(element.closest("p")).fontSize,
+  }));
+  assert.equal(inlineSize.code, inlineSize.text, "inline code keeps the paragraph font size");
   const table = formats.getByRole("table");
   const tableTools = formatDemo.getByRole("group", { name: "表格操作" });
   await tableTools.waitFor({ state: "hidden", timeout: 3000 });
@@ -687,6 +699,7 @@ try {
   await preview.waitFor({ state: "visible", timeout: 8_000 });
   assert.match(await preview.textContent(), /const release/);
   await preview.locator(".mt-code-token").first().waitFor();
+  assert.equal(await codeFont(preview.locator("code")), monoFont, "the editor's highlighted preview uses the same font");
   await formatDemo
     .getByRole("button", { name: "高亮预览", exact: true })
     .click();
@@ -738,6 +751,8 @@ try {
   await formatDemo.getByRole("button", { name: "取消", exact: true }).click();
   await page.getByRole("switch", { name: "仅阅读" }).click();
   await preview.waitFor({ state: "visible" });
+  assert.equal(await codeFont(inlineCode), monoFont, "read-only inline code uses the shared font");
+  assert.equal(await codeFont(preview.locator("code")), monoFont, "read-only highlighted code uses the shared font");
   await formats
     .locator(".mt-block-editor-code-source")
     .waitFor({ state: "hidden" });

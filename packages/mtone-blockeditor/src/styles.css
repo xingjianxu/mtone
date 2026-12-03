@@ -5,6 +5,7 @@
   --_mt-editor-frame-radius: 8px;
   --_mt-editor-frame-border: 1px;
   --_mt-editor-left-inset: 8px;
+  --_mt-editor-code-font: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   border-radius: var(--_mt-editor-frame-radius);
   min-inline-size: 0;
 
@@ -193,6 +194,11 @@
   flex: 1;
   min-inline-size: 0;
 }
+/* Match the code font across inline marks, editable blocks and read-only previews. */
+.mt-block-editor .bn-inline-content code:not(pre code),
+.mt-block-editor-code-preview .mt-typography-code-block {
+  font-family: var(--_mt-editor-code-font);
+}
 .mt-block-editor-code-source pre,
 .mt-block-editor-code-preview .mt-typography-code-block {
   margin: 0;
@@ -208,7 +214,7 @@
   padding: var(--mt-space-8, 8px);
   border-radius: 6px;
   background: var(--mt-subtle, #f7f7f5);
-  font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font: 13px/1.6 var(--_mt-editor-code-font);
   white-space: pre;
   overflow-wrap: normal;
   tab-size: 2;
