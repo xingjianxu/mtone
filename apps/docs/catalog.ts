@@ -35,7 +35,7 @@ const taxonomy = {
     "List", "ListItem", "DataList", "DocumentList", "DocumentCard",
     "Table", "DataTable", "Tree",
     "Timeline", "Calendar",
-    "Carousel", "Image", "ImageGroup", "ImagePreview", "Watermark", "Avatar", "AvatarGroup", "Badge", "Tag",
+    "Carousel", "Image", "ImageGroup", "ImagePreview", "BorderBeam", "Watermark", "Avatar", "AvatarGroup", "Badge", "Tag",
   ],
   "弹层与菜单": [
     "Tooltip", "HoverCard", "Popover", "Popconfirm",
@@ -5407,6 +5407,29 @@ export default function Demo() {
       "用 aria-label 或 aria-labelledby 为每组轮播命名。图片放入幻灯片时可用 Image；全屏浏览仍用 ImagePreview。",
       "视觉沿用主题的表面、边框、焦点和选中文字颜色，可通过 style 或 className 调整根容器。",
       "分页条可用 --mt-carousel-bar-idle、--mt-carousel-bar-active、--mt-carousel-bar-gap、--mt-carousel-bar-thickness、--mt-carousel-bar-color 和 --mt-carousel-bar-track 调整尺寸和配色。",
+    ],
+  },
+  {
+    name: "BorderBeam",
+    description: "装饰性光束沿容器边缘循环移动，贴合圆角，不占空间，也不会拦截鼠标或焦点。",
+    importNames: ["BorderBeam"],
+    code: 'import { BorderBeam } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <BorderBeam><article style={{ padding: 24, borderRadius: 12, border: "1px solid var(--mt-border)" }}>工作区同步</article></BorderBeam>;\n}',
+    props: [
+      { name: "children", type: "ReactNode", description: "装饰单个容器。自定义组件应把 ref 暴露给实际 HTML 容器；无有效容器时正常渲染原内容。" },
+      { name: "duration", type: "number", default: "6", description: "单圈时长（秒）；无效值回退到默认值。" },
+      { name: "count", type: "number", default: "1", description: "沿边框均匀错开的光束数量，最多 64；设置 items 后忽略。" },
+      { name: "items", type: "readonly BorderBeamItem[]", description: "逐束覆写 color、size、lineWidth 或 outset，未设置的字段继承共用值；空数组不显示光束。" },
+      { name: "color", type: "BorderBeamColor", default: "蓝紫渐变", description: "纯 CSS 色值，或由 { color, percent } 构成的渐变色标数组。percent 的范围是 0 到 100，依次从光束头部到尾部；末尾自动淡出。" },
+      { name: "size", type: "number | string", default: "100px", description: "光束长度，数值表示 px，也支持 CSS 长度；较小的容器会限制有效长度。" },
+      { name: "lineWidth", type: "number | string", default: "1px", description: "光束描边宽度。" },
+      { name: "outset", type: "number | string", default: "随容器边框", description: "向外偏移量，数值表示 px。裁剪溢出的容器用 outset={0} 让光束走内沿。" },
+      { name: "hoverOnly", type: "boolean", default: "false", description: "只在支持悬停的设备上悬停时显示，键盘聚焦容器内部时也显示。" },
+      { name: "className / style", type: "string / CSSProperties", description: "应用到装饰层，不改变容器属性。" },
+    ],
+    notes: [
+      "浅色和深色容器均可使用。光束不替代 focus ring、错误边框或状态反馈。",
+      "系统减少动态效果、强制颜色或浏览器不支持所需 CSS 时，不显示装饰，但保留原边框和交互。",
+      "如果容器有特殊定位或滚动内容，请使用独立的外层容器作为光束宿主，不要给宿主显式设置 position: static。",
     ],
   },
   {

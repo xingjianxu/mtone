@@ -31,7 +31,7 @@ const expected: Record<string, string[]> = {
     "List", "ListItem", "DataList", "DocumentList", "DocumentCard",
     "Table", "DataTable", "Tree",
     "Timeline", "Calendar",
-    "Carousel", "Image", "ImageGroup", "ImagePreview", "Watermark", "Avatar", "AvatarGroup", "Badge", "Tag",
+    "Carousel", "Image", "ImageGroup", "ImagePreview", "BorderBeam", "Watermark", "Avatar", "AvatarGroup", "Badge", "Tag",
   ],
   "弹层与菜单": [
     "Tooltip", "HoverCard", "Popover", "Popconfirm",

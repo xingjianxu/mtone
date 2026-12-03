@@ -129,6 +129,7 @@ jobs:
       - run: node tests/tree.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/tree-hover-icon.browser.mjs
+      - run: node tests/border-beam.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/image.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}

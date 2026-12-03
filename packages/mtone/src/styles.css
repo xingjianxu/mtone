@@ -1201,3 +1201,65 @@ button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open]
 .mt-section-group-content:not(:empty) {
   margin-block-start: var(--mt-space-8, 8px);
 }
+
+/* BorderBeam is clipped to a thin ring and does not participate in layout. */
+.mt-border-beam-outlet {
+  display: contents;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.mt-border-beam {
+  display: none;
+  position: absolute;
+  inset: var(--mt-beam-inset, 0);
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: var(--mt-beam-width, 1px);
+  box-sizing: border-box;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+@supports (offset-path: border-box) and (mask-composite: exclude) and (container-type: size) {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(:has(> .mt-border-beam-outlet)) {
+      position: relative;
+    }
+    .mt-border-beam {
+      display: block;
+    }
+    .mt-border-beam[data-hover-only] {
+      visibility: hidden;
+    }
+    :focus-within > .mt-border-beam-outlet > .mt-border-beam[data-hover-only] {
+      visibility: visible;
+    }
+    @media (hover: hover) {
+      :hover > .mt-border-beam-outlet > .mt-border-beam[data-hover-only] {
+        visibility: visible;
+      }
+    }
+    .mt-border-beam-light {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: min(var(--mt-beam-size, 100px), 200cqw, 200cqh);
+      aspect-ratio: 1;
+      background: var(--mt-beam-gradient, linear-gradient(90deg, transparent, #518cff 62%, #ac7cf8 94%, transparent));
+      offset-path: border-box;
+      offset-anchor: 55% 50%;
+      animation: mt-border-beam-travel var(--mt-beam-duration, 6s) linear var(--mt-beam-delay, 0s) infinite;
+    }
+    .mt-border-beam {
+      container-type: size;
+    }
+  }
+}
+@keyframes mt-border-beam-travel {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@media (forced-colors: active) {
+  .mt-border-beam { display: none; }
+}

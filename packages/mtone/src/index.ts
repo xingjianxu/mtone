@@ -4,6 +4,8 @@ export * from "./alert";
 export * from "./icon";
 export * from "./kbd";
 export * from "./badge";
+export { BorderBeam } from "./border-beam";
+export type { BorderBeamColor, BorderBeamGradient, BorderBeamItem, BorderBeamProps } from "./border-beam";
 export { Watermark } from "./watermark";
 export type { WatermarkContent, WatermarkFont, WatermarkProps, WatermarkText } from "./watermark";
 export * from "./carousel";

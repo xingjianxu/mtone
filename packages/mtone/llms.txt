@@ -2881,6 +2881,33 @@ export default function Demo() {
 }
 ```
 
+### BorderBeam
+
+- [BorderBeam](https://xingjianxu.github.io/mtone/#/components/BorderBeam): 装饰性光束沿容器边缘循环移动，贴合圆角，不占空间，也不会拦截鼠标或焦点。
+- Import: BorderBeam from @bixlab/mtone
+- children: ReactNode. 装饰单个容器。自定义组件应把 ref 暴露给实际 HTML 容器；无有效容器时正常渲染原内容。
+- duration: number (default: 6). 单圈时长（秒）；无效值回退到默认值。
+- count: number (default: 1). 沿边框均匀错开的光束数量，最多 64；设置 items 后忽略。
+- items: readonly BorderBeamItem[]. 逐束覆写 color、size、lineWidth 或 outset，未设置的字段继承共用值；空数组不显示光束。
+- color: BorderBeamColor (default: 蓝紫渐变). 纯 CSS 色值，或由 { color, percent } 构成的渐变色标数组。percent 的范围是 0 到 100，依次从光束头部到尾部；末尾自动淡出。
+- size: number | string (default: 100px). 光束长度，数值表示 px，也支持 CSS 长度；较小的容器会限制有效长度。
+- lineWidth: number | string (default: 1px). 光束描边宽度。
+- outset: number | string (default: 随容器边框). 向外偏移量，数值表示 px。裁剪溢出的容器用 outset={0} 让光束走内沿。
+- hoverOnly: boolean (default: false). 只在支持悬停的设备上悬停时显示，键盘聚焦容器内部时也显示。
+- className / style: string / CSSProperties. 应用到装饰层，不改变容器属性。
+- 浅色和深色容器均可使用。光束不替代 focus ring、错误边框或状态反馈。
+- 系统减少动态效果、强制颜色或浏览器不支持所需 CSS 时，不显示装饰，但保留原边框和交互。
+- 如果容器有特殊定位或滚动内容，请使用独立的外层容器作为光束宿主，不要给宿主显式设置 position: static。
+
+```tsx
+import { BorderBeam } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return <BorderBeam><article style={{ padding: 24, borderRadius: 12, border: "1px solid var(--mt-border)" }}>工作区同步</article></BorderBeam>;
+}
+```
+
 ### Watermark
 
 - [Watermark](https://xingjianxu.github.io/mtone/#/components/Watermark): 在文档或页面上平铺文字或图片水印，支持自定义密度、旋转及弹层继承，不阻挡内容操作。
