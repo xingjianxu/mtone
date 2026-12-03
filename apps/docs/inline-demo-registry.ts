@@ -1,5 +1,4 @@
 import BorderBeamPlayground from "./inline-demos/border-beam-playground";
-import BorderBeamPlaygroundRaw from "./inline-demos/border-beam-playground.tsx?raw";
 import TagControlSizes from "./inline-demos/tag-control-sizes";
 import TagControlSizesSource from "./inline-demos/tag-control-sizes.tsx?raw";
 import TagDemo4 from "./inline-demos/tag-status-icons";
@@ -65,7 +64,7 @@ const source = (raw: string) =>
 export const inlineDocSections: Readonly<
   Record<string, readonly DocSection[]>
 > = {
-  BorderBeam: [{ id: "playground", title: "光束预览", note: "比较浅色单束和深色双束，调节速度、长度、线宽和颜色。", Demo: BorderBeamPlayground, source: source(BorderBeamPlaygroundRaw), playground: true }],
+  BorderBeam: [{ id: "playground", title: "光束预览", note: "比较浅色单束和深色双束，在更多设置中调节速度、长度与线宽。", Demo: BorderBeamPlayground, playground: true }],
   ToastProvider: [
     {
       id: "update",
