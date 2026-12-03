@@ -13,12 +13,16 @@ import { AdminLayoutExample } from "../../apps/docs/admin-layout-example";
 import TopbarCenterDemo from "../../apps/docs/inline-demos/topbar-center";
 import TopbarDemo from "../../apps/docs/inline-demos/topbar-usage";
 
+import AdminLayoutActions from "../../apps/docs/secondary-demos/admin-layout-actions";
+
 const parent = "A very long parent section name";
 const current = "An even longer current page name that must not wrap";
 const breadcrumbMode = new URLSearchParams(location.search).get("breadcrumb");
 createRoot(document.getElementById("root")!).render(
   <MtoneProvider>
-    {location.search === "?topbar-center" ? (
+    {location.search === "?actions" ? (
+      <AdminLayoutActions />
+    ) : location.search === "?topbar-center" ? (
       <TopbarCenterDemo />
     ) : location.search === "?topbar" ? (
       <TopbarDemo />

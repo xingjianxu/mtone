@@ -1,3 +1,4 @@
+import { ButtonSizeContext } from "./button-size-context";
 import type { AlertDefaults } from "./alert";
 import { SpinIndicator } from "./spin-indicator";
 import { List, ListItem } from "./list";
@@ -160,7 +161,6 @@ const buttonSizeClass = {
   small: "sm", normal: "md", large: "lg",
   sm: "sm", md: "md", lg: "lg",
 } as const satisfies Record<ButtonSize, string>;
-const ButtonSizeContext = React.createContext<ButtonSize>("normal");
 
 export type ButtonProps = Omit<
   React.ComponentPropsWithoutRef<typeof BaseButton>,

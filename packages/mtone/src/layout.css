@@ -180,11 +180,13 @@
   gap: var(--mt-space-8, 8px);
   margin-inline-start: auto;
 }
-.mt-topbar-with-center {
+.mt-topbar-with-center,
+.mt-topbar-with-route-slots:where(:has(> .mt-topbar-center > .mt-admin-header-actions:not(:empty))) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) fit-content(40%) minmax(0, 1fr);
 }
-.mt-topbar-with-center > .mt-layout-header-main {
+.mt-topbar-with-center > .mt-layout-header-main,
+.mt-topbar-with-route-slots:where(:has(> .mt-topbar-center > .mt-admin-header-actions:not(:empty))) > .mt-layout-header-main {
   grid-column: 1;
   overflow: hidden;
 }
@@ -199,7 +201,8 @@
   scrollbar-width: thin;
 }
 .mt-topbar-center > * { flex: none; }
-.mt-topbar-with-center > .mt-layout-header-extra {
+.mt-topbar-with-center > .mt-layout-header-extra,
+.mt-topbar-with-route-slots:where(:has(> .mt-topbar-center > .mt-admin-header-actions:not(:empty))) > .mt-layout-header-extra {
   grid-column: 3;
   min-inline-size: 0;
   justify-self: end;
@@ -332,4 +335,45 @@
 .mt-sidebar-resize-admin[data-compact]:not([data-sidebar-collapsed])
   > .mt-splitter > [data-sidebar-resize-pane="main"] {
   flex: 1 1 0 !important;
+}
+
+/* Empty portal targets remain mounted but do not take up space or activate the center grid. */
+.mt-topbar-with-route-slots:not(.mt-topbar-with-center)
+  > .mt-topbar-center:has(> .mt-admin-header-actions:empty) {
+  display: none;
+}
+.mt-layout-header-extra:has(> .mt-admin-header-actions:only-child:empty:not([data-with-extra])) {
+  display: none;
+}
+.mt-admin-header-actions:empty {
+  display: none;
+}
+.mt-admin-header-actions:not(:empty) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--mt-space-8, 8px);
+  padding-inline: 3px;
+  white-space: nowrap;
+}
+.mt-admin-header-actions[data-with-extra]:not(:empty)::after {
+  content: "";
+  border-inline-end: 1px solid var(--mt-border, #e9e9e7);
+  block-size: 1rem;
+  margin-inline-start: var(--mt-space-4, 4px);
+}
+.mt-admin-header-actions > .mt-toolbar {
+  container-type: normal;
+  inline-size: auto;
+  padding: 0;
+  background: transparent;
+}
+.mt-admin-header-actions > .mt-toolbar > .mt-toolbar-layout,
+.mt-admin-header-actions > .mt-toolbar > .mt-toolbar-layout > :is(.mt-toolbar-start, .mt-toolbar-end) {
+  flex-wrap: nowrap;
+}
+.mt-admin-header-actions .mt-btn.mt-size-sm > svg.lucide:where([width="24"][height="24"]),
+.mt-admin-header-actions .mt-btn.mt-size-sm > .mt-btn-section > svg.lucide:where([width="24"][height="24"]) {
+  inline-size: 14px;
+  block-size: 14px;
 }

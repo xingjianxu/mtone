@@ -17,7 +17,7 @@ export * from "./data";
 
 export * from "./admin-layout";
 export * from "./app-layout";
-export * from "./topbar";
+export { Topbar, type TopbarProps } from "./topbar";
 export * from "./global-notice";
 export * from "./page-layout";
 export * from "./container";

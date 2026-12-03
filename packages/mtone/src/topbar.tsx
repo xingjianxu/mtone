@@ -17,16 +17,21 @@ export interface TopbarProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 /** Single-row header. Routing, status updates and actions belong to the host. */
-export function Topbar({
+export function Topbar(props: TopbarProps) {
+  return <TopbarFrame {...props} />;
+}
+
+export function TopbarFrame({
   as = "header",
   breadcrumb,
   status,
   center,
   extra,
+  pageActions,
   children,
   className,
   ...props
-}: TopbarProps) {
+}: TopbarProps & { pageActions?: { left: React.ReactNode; center: React.ReactNode; right: React.ReactNode } }) {
   const scopedItems = useBreadcrumbs();
   const { locale } = useMtone();
   const leadingBreadcrumb = breadcrumb === undefined && scopedItems.length > 0
@@ -42,6 +47,7 @@ export function Topbar({
         "mt-topbar",
         "mt-layout-header",
         hasCenter && "mt-topbar-with-center",
+        pageActions && "mt-topbar-with-route-slots",
         className,
       ),
     },
@@ -49,8 +55,13 @@ export function Topbar({
       {leadingBreadcrumb}
       {status != null && <span className="mt-topbar-status">{status}</span>}
       {children}
+      {pageActions?.left}
     </div>,
-    hasCenter && <div className="mt-topbar-center">{center}</div>,
-    extra != null && <div className="mt-layout-header-extra">{extra}</div>,
+    (hasCenter || pageActions != null) && (
+      <div className="mt-topbar-center">{center}{pageActions?.center}</div>
+    ),
+    (extra != null || pageActions != null) && (
+      <div className="mt-layout-header-extra">{pageActions?.right}{extra}</div>
+    ),
   );
 }

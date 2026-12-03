@@ -1,9 +1,11 @@
 import * as React from "react";
+import { createPortal } from "react-dom";
+import { ButtonSizeContext } from "./button-size-context";
 import { readBoolean, useLayoutPreference } from "./layout-persistence";
 import { cn } from "./basic";
 import { Sidebar, type SidebarProps } from "./navigation";
 import { SidebarResize, type SidebarResizeOptions } from "./sidebar-resize";
-import { Topbar, type TopbarProps } from "./topbar";
+import { Topbar, TopbarFrame, type TopbarProps } from "./topbar";
 
 export type { SidebarResizeOptions } from "./sidebar-resize";
 
@@ -114,7 +116,47 @@ function AdminLayoutSider({
     />
   );
 }
+export type AdminLayoutHeaderActionsPlacement = "left" | "center" | "right";
+type HeaderActionTargets = Record<AdminLayoutHeaderActionsPlacement, HTMLDivElement | null>;
+type HeaderActionsScope = {
+  targets: HeaderActionTargets;
+  refs: Record<AdminLayoutHeaderActionsPlacement, React.RefCallback<HTMLDivElement>>;
+};
+
+const HeaderActionsContext = React.createContext<HeaderActionsScope | null>(null);
+const emptyTargets: HeaderActionTargets = { left: null, center: null, right: null };
+
 export type AdminLayoutHeaderProps = TopbarProps;
+export type AdminLayoutHeaderActionsProps = {
+  children?: React.ReactNode;
+  /** Left, center or right region of the same layout's Header. Defaults to right. */
+  placement?: AdminLayoutHeaderActionsPlacement;
+};
+
+function AdminLayoutHeader(props: AdminLayoutHeaderProps) {
+  const refs = React.useContext(HeaderActionsContext)?.refs;
+  if (!refs) return <Topbar {...props} />;
+  const { extra } = props;
+  const hasExtra = extra != null && typeof extra !== "boolean" && extra !== "";
+  return (
+    <TopbarFrame {...props} pageActions={{
+      left: <div className="mt-admin-header-actions" data-placement="left" ref={refs.left} />,
+      center: <div className="mt-admin-header-actions" data-placement="center" ref={refs.center} />,
+      right: <div className="mt-admin-header-actions" data-placement="right"
+        data-with-extra={hasExtra || undefined} ref={refs.right} />,
+    }} />
+  );
+}
+
+/** Portals route-owned actions into the nearest AdminLayout.Header on the client. */
+function AdminLayoutHeaderActions({ children, placement = "right" }: AdminLayoutHeaderActionsProps) {
+  const target = React.useContext(HeaderActionsContext)?.targets[placement];
+  if (!target) return null;
+  return createPortal(
+    <ButtonSizeContext.Provider value="sm">{children}</ButtonSizeContext.Provider>,
+    target,
+  );
+}
 export type AdminLayoutContentProps = React.HTMLAttributes<HTMLElement> & {
   as?: "main" | "section" | "div";
 };
@@ -160,6 +202,14 @@ function AdminLayoutRoot({
   notice,
   ...props
 }: AdminLayoutProps) {
+  const [targets, setTargets] = React.useState(emptyTargets);
+  const refs = React.useMemo(() => {
+    const forPlacement = (placement: AdminLayoutHeaderActionsPlacement): React.RefCallback<HTMLDivElement> =>
+      (target) => setTargets((current) => current[placement] === target
+        ? current : { ...current, [placement]: target });
+    return { left: forPlacement("left"), center: forPlacement("center"), right: forPlacement("right") };
+  }, []);
+  const actionsScope = React.useMemo(() => ({ targets, refs }), [targets, refs]);
   const showNotice = notice != null && typeof notice !== "boolean" && notice !== "";
   const detectedSider = hasSider ?? containsSider(children);
   const parts = sidebarResize && detectedSider ? collectLayoutChildren(children) : [];
@@ -168,34 +218,37 @@ function AdminLayoutRoot({
   const sider = siders.length === 1 ? siders[0] : undefined;
   const resize = sidebarResize && sider;
   return (
-    <div
-      {...props}
-      className={cn(
-        "mt-layout",
-        detectedSider && "mt-layout-has-sider",
-        resize && "mt-layout-sidebar-resizable",
-        fullHeight && "mt-layout-full-height",
-        showNotice && "mt-layout-with-notice",
-        className,
-      )}
-    >
-      {showNotice && <div className="mt-layout-notice">{notice}</div>}
-      {resize ? (
-        <SidebarResize layout="admin" options={sidebarResize}
-          sidebar={sider} collapsibleSidebar={sider}
-          position={parts.indexOf(sider) === 0 ? "before" : "after"}
-          defaultWidth={Number.isFinite(sider.props.width) ? Math.max(40, sider.props.width!) : undefined}
-          collapsedWidth={Number.isFinite(sider.props.collapsedWidth) ? Math.max(40, sider.props.collapsedWidth!) : undefined}>
-          {parts.filter((child) => child !== sider)}
-        </SidebarResize>
-      ) : children}
-    </div>
+    <HeaderActionsContext.Provider value={actionsScope}>
+      <div
+        {...props}
+        className={cn(
+          "mt-layout",
+          detectedSider && "mt-layout-has-sider",
+          resize && "mt-layout-sidebar-resizable",
+          fullHeight && "mt-layout-full-height",
+          showNotice && "mt-layout-with-notice",
+          className,
+        )}
+      >
+        {showNotice && <div className="mt-layout-notice">{notice}</div>}
+        {resize ? (
+          <SidebarResize layout="admin" options={sidebarResize}
+            sidebar={sider} collapsibleSidebar={sider}
+            position={parts.indexOf(sider) === 0 ? "before" : "after"}
+            defaultWidth={Number.isFinite(sider.props.width) ? Math.max(40, sider.props.width!) : undefined}
+            collapsedWidth={Number.isFinite(sider.props.collapsedWidth) ? Math.max(40, sider.props.collapsedWidth!) : undefined}>
+            {parts.filter((child) => child !== sider)}
+          </SidebarResize>
+        ) : children}
+      </div>
+    </HeaderActionsContext.Provider>
   );
 }
 /** Compose nested layouts with the familiar AdminLayout.Sider/Header/Content/Footer API. */
 export const AdminLayout = Object.assign(AdminLayoutRoot, {
   Sider: AdminLayoutSider,
-  Header: Topbar,
+  Header: AdminLayoutHeader,
+  HeaderActions: AdminLayoutHeaderActions,
   Content: AdminLayoutContent,
   Footer: AdminLayoutFooter,
 });

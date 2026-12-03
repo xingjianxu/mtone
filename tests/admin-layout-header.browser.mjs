@@ -207,6 +207,50 @@ try {
     await expect(bar.getByRole("button", { name: "分享" })).toBeInViewport();
   }
 
+  for (const width of [1000, 320]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto(fixture + "?actions");
+    const bar = page.getByRole("banner");
+    const create = bar.getByRole("button", { name: "新建" });
+    const account = bar.getByRole("button", { name: "账号" });
+    await expect(create).toBeInViewport();
+    await expect(account).toBeInViewport();
+    await expect(bar).toHaveCSS("height", "48px");
+    await expect(create).toHaveCSS("height", "28px");
+    await expect(create.locator("svg")).toHaveCSS("width", "14px");
+    await expect(account).toHaveCSS("height", "32px");
+    assert((await create.boundingBox()).x < (await account.boundingBox()).x);
+    await create.focus();
+    await expect(create).toBeFocused();
+    await create.press("Enter");
+    await expect(page.getByRole("status")).toHaveText("新建");
+    if (width === 320) {
+      const more = bar.getByRole("button", { name: "更多页面操作" });
+      await expect(more).toBeInViewport();
+      await expect(bar.getByRole("button", { name: "编辑" })).toBeHidden();
+      await more.press("Enter");
+      await page.getByRole("menuitem", { name: "编辑" }).click();
+      await expect(page.getByRole("status")).toHaveText("编辑");
+    } else {
+      await expect(bar.getByRole("button", { name: "编辑" })).toBeInViewport();
+      await page.getByRole("button", { name: "查看左中操作" }).click();
+      await expect(bar.getByRole("button", { name: "目录" })).toBeInViewport();
+      const preview = bar.getByRole("button", { name: "预览" });
+      await expect(preview).toBeInViewport();
+      const box = await preview.boundingBox();
+      const bounds = await bar.boundingBox();
+      assert(Math.abs(box.x + box.width / 2 - bounds.x - bounds.width / 2) < 1);
+    }
+    await page.getByRole("button", { name: "切换到项目" }).click();
+    await expect(create).toHaveCount(0);
+    await expect(account).toBeVisible();
+    const slot = bar.locator(".mt-admin-header-actions[data-placement=right]");
+    await expect(slot).toHaveCSS("display", "none");
+    await page.getByRole("button", { name: "返回 Wiki" }).click();
+    await expect(create).toBeVisible();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+
   const appPage = await browser.newPage({
     viewport: { width: 1100, height: 640 },
   });

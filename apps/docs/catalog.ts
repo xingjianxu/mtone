@@ -2449,7 +2449,13 @@ export default function Demo() {
         name: "AdminLayout.Header.extra",
         type: "ReactNode",
         description:
-          "顶部右对齐操作插槽，可组合 Button、Popover.Menu、Avatar 等。",
+          "顶部最右侧的全局操作插槽，可组合 Button、Popover.Menu、Avatar 等；不会继承 HeaderActions 的 sm 默认值。",
+      },
+      {
+        name: "AdminLayout.HeaderActions",
+        type: '{ children?: ReactNode; placement?: "left" | "center" | "right" }',
+        default: "right",
+        description: "由子页面声明，在客户端渲染到最近一层 AdminLayout.Header。left 在面包屑、状态和左侧内容之后；center 在现有居中内容之后并共同居中；right 在 extra 之前。卸载自动清除，内部 Button 默认 sm，显式 size 优先，可直接组合 Toolbar。",
       },
       {
         name: "AdminLayout.Header.children",
@@ -2471,6 +2477,8 @@ export default function Demo() {
       },
     ],
     notes: [
+      "HeaderActions 需与同一层 AdminLayout 的一个 Header 配合，无需在子路由重复渲染 Header；嵌套布局不会借用外层 Header。保留挂载的页面需要自行条件渲染，隐藏页面不会自动卸载。",
+      "顶栏 Toolbar 保持单行，建议窄栏保留主要动作，次要动作放入 Popover.Menu；不自动改写用户的操作内容或尺寸。",
       "跨页面常驻通知请传入外层 AdminLayout 的 notice 插槽，避免切换子页面时重复卸载或闪烁。",
       "顶栏默认高 48px（--mt-layout-header-height），底栏默认高 42px（--mt-layout-footer-height）；设置 fullHeight 或固定高度后，侧栏与主内容区各自独立滚动。",
       "侧栏默认宽 240px、收起窄栏 52px，内部复用 Sidebar 与 32px 导航项；breakpoint 按浏览器视口宽度自动收起为图标窄栏。",

@@ -185,6 +185,8 @@ import Mentions4 from "./secondary-demos/mentions-form";
 import Mentions4Source from "./secondary-demos/mentions-form.tsx?raw";
 import Card1 from "./secondary-demos/card-grid";
 import Card1Source from "./secondary-demos/card-grid.tsx?raw";
+import AdminLayoutActions from "./secondary-demos/admin-layout-actions";
+import AdminLayoutActionsSource from "./secondary-demos/admin-layout-actions.tsx?raw";
 import AdminLayoutNotice from "./secondary-demos/admin-layout-notice";
 import AdminLayoutNoticeSource from "./secondary-demos/admin-layout-notice.tsx?raw";
 import AdminLayoutSidebarResize from "./secondary-demos/admin-layout-sidebar-resize";
@@ -473,6 +475,13 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     },
   ],
   AdminLayout: [
+    {
+      id: "header-actions",
+      title: "子页面定制顶栏操作",
+      note: "Wiki 自己声明左、中、右操作，切换到项目后自动移除；账号始终留在最右。窄栏把编辑收进更多菜单。",
+      Demo: AdminLayoutActions,
+      source: source(AdminLayoutActionsSource),
+    },
     {
       id: "global-notice",
       title: "跨页面全局通知与退出重试",
