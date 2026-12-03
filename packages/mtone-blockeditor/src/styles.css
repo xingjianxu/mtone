@@ -4,6 +4,7 @@
   border: var(--_mt-editor-frame-border) solid var(--mt-border, #d8d8d8);
   --_mt-editor-frame-radius: 8px;
   --_mt-editor-frame-border: 1px;
+  --_mt-editor-block-actions-inset: 8px;
   border-radius: var(--_mt-editor-frame-radius);
   min-inline-size: 0;
 
@@ -15,6 +16,7 @@
 }
 .mt-block-editor[data-borderless] {
   --_mt-editor-frame-border: 0px;
+  --_mt-editor-block-actions-inset: 0px;
   --_mt-editor-frame-radius: 0px;
 }
 .mt-block-editor[data-fill-height] {
@@ -45,6 +47,12 @@
   min-block-size: 15rem;
   padding: 1.25rem clamp(1rem, 5vw, 3.25rem) 1.75rem;
   overflow-wrap: anywhere;
+}
+/* The left-positioned BlockNote menu ends at the active block's left edge.
+   Reserve the same width as its small icon Button plus the outer inset;
+   padding begins inside the frame border, so subtract its width. */
+.mt-block-editor:not([data-read-only]) .bn-editor {
+  padding-left: calc(var(--mt-control-height-sm, 28px) + var(--_mt-editor-block-actions-inset) - var(--_mt-editor-frame-border));
 }
 .mt-block-editor .bn-editor:focus-visible {
   outline: 1px solid var(--mt-focus, #93b4dc);

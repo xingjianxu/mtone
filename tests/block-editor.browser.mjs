@@ -96,11 +96,36 @@ try {
     "menus can still extend beyond the frame",
   );
   const borderless = page.getByRole("switch", { name: "无边框", exact: true });
+  const blockHeading = editor.getByRole("heading", { name: "产品发布周记" });
+  const blockActions = usageDemo.getByRole("button", { name: "此块的操作", exact: true });
+  const measureBlockActions = async () => {
+    await blockHeading.hover();
+    await expect(blockActions).toBeVisible();
+    const [frame, button, heading] = await Promise.all(
+      [usageDemo, blockActions, blockHeading].map((node) => node.boundingBox()),
+    );
+    return { inset: button.x - frame.x, width: button.width, gap: heading.x - button.x - button.width };
+  };
+  const assertBlockActionsInset = async (inset) => {
+    const geometry = await measureBlockActions();
+    assert.ok(Math.abs(geometry.inset - inset) < 0.6, JSON.stringify({ expected: inset, ...geometry }));
+    return geometry;
+  };
+  const framedActions = await assertBlockActionsInset(8);
   const frameWidth = () =>
     usageDemo.evaluate((node) => getComputedStyle(node).borderTopWidth);
   assert.equal(await frameWidth(), "1px");
   await borderless.click();
   assert.equal(await frameWidth(), "0px");
+  const framelessActions = await assertBlockActionsInset(0);
+  assert.equal(framelessActions.width, framedActions.width);
+  assert.ok(Math.abs(framelessActions.gap - framedActions.gap) < 0.6);
+  await usageDemo.evaluate((node) => { node.style.width = "300px"; });
+  await assertBlockActionsInset(0);
+  await blockActions.click();
+  await expect(page.getByRole("menuitem", { name: "删除块", exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await usageDemo.evaluate((node) => { node.style.removeProperty("width"); });
   assert.equal(await editor.getAttribute("contenteditable"), "true");
   await editor.press("Control+Home");
   assert.equal(
