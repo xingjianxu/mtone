@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.1
+
+- Fix `Tree.expandIconOnHover` leaving an empty expand/collapse column. Node icons and expand controls share one column, keeping sibling labels aligned without layout shifts. The default layout is unchanged.
+
 ## 3.2.0
 
 - Add opt-in `Tree.expandIconOnHover`. An expandable row with a visible node icon swaps it for the expand/collapse control in place on hover or keyboard focus. Touch keeps the control visible, and reduced-motion settings disable the transition.
