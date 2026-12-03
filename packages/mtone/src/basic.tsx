@@ -193,6 +193,22 @@ export type ButtonProps = Omit<
 function hasButtonSection(section: React.ReactNode) {
   return section != null && typeof section !== "boolean" && section !== "";
 }
+/** Lucide forwards SVG data attributes. Distinguish its implicit default
+ * from an explicit size={24} before both render identical SVG dimensions. */
+function markDefaultButtonIcons(nodes: React.ReactNode) {
+  const mark = (node: React.ReactNode) => {
+    if (!React.isValidElement<{
+      size?: unknown;
+      width?: unknown;
+      height?: unknown;
+      "data-mt-button-icon"?: string;
+    }>(node) || typeof node.type === "string" || node.type === React.Fragment) return node;
+    const { size, width, height } = node.props;
+    if (size != null || width != null || height != null) return node;
+    return React.cloneElement(node, { "data-mt-button-icon": "auto" });
+  };
+  return Array.isArray(nodes) ? React.Children.map(nodes, mark) : mark(nodes);
+}
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(
     {
@@ -285,16 +301,16 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {iconToggle ? (
           <span className="mt-btn-section mt-btn-section-start" aria-hidden="true">
-            {leading}
+            {markDefaultButtonIcons(leading)}
           </span>
         ) : hasButtonSection(leftSection) ? (
-          <span className="mt-btn-section mt-btn-section-start">{leading}</span>
+          <span className="mt-btn-section mt-btn-section-start">{markDefaultButtonIcons(leading)}</span>
         ) : (
-          leading
+          markDefaultButtonIcons(leading)
         )}
-        {children}
+        {iconOnly ? markDefaultButtonIcons(children) : children}
         {hasButtonSection(trailing) && (
-          <span className="mt-btn-section mt-btn-section-end">{trailing}</span>
+          <span className="mt-btn-section mt-btn-section-end">{markDefaultButtonIcons(trailing)}</span>
         )}
       </BaseButton>
     );

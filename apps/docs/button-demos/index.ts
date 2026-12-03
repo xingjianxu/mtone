@@ -7,20 +7,28 @@ import IconOnlyDemo from "./icon-only";
 import iconOnlySource from "./icon-only.tsx?raw";
 import ToggleDemo from "./button-toggle";
 import toggleSource from "./button-toggle.tsx?raw";
+import SizesDemo from "./button-sizes";
+import sizesSource from "./button-sizes.tsx?raw";
+import StateDemo from "./button-state";
+import stateSource from "./button-state.tsx?raw";
+import SectionsDemo from "./button-sections";
+import sectionsSource from "./button-sections.tsx?raw";
 
 export const buttonDocSections = [
   {
     id: "button-variants",
+    compact: true,
     title: "按钮变体",
     Demo: VariantsDemo,
     source: variantsSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
   },
   {
-    id: "button-palette",
-    title: "颜色预设",
-    note: "用 color 选配色；用 tone 表达强调或危险。两者同时传入时，color 优先。",
-    Demo: PaletteDemo,
-    source: paletteSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
+    id: "button-sizes",
+    compact: true,
+    title: "图标与尺寸",
+    note: "未指定尺寸的 Lucide 图标随按钮变化：sm 14px、md 16px、lg 20px。",
+    Demo: SizesDemo,
+    source: sizesSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
   },
   {
     id: "icon-only",
@@ -37,5 +45,26 @@ export const buttonDocSections = [
     note: "保持按钮名称不变，通过按下态背景或图标变化表示状态切换（如收藏、置顶与书签）。",
     Demo: ToggleDemo,
     source: toggleSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
+  },
+  {
+    id: "button-state",
+    compact: true,
+    title: "加载与禁用",
+    Demo: StateDemo,
+    source: stateSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
+  },
+  {
+    id: "button-sections",
+    compact: true,
+    title: "左右图标",
+    Demo: SectionsDemo,
+    source: sectionsSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
+  },
+  {
+    id: "button-palette",
+    title: "颜色预设",
+    note: "用 color 选配色；用 tone 表达强调或危险。两者同时传入时，color 优先。",
+    Demo: PaletteDemo,
+    source: paletteSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
   },
 ] satisfies readonly DocSection[];

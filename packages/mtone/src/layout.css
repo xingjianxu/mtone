@@ -372,8 +372,3 @@
 .mt-admin-header-actions > .mt-toolbar > .mt-toolbar-layout > :is(.mt-toolbar-start, .mt-toolbar-end) {
   flex-wrap: nowrap;
 }
-.mt-admin-header-actions .mt-btn.mt-size-sm > svg.lucide:where([width="24"][height="24"]),
-.mt-admin-header-actions .mt-btn.mt-size-sm > .mt-btn-section > svg.lucide:where([width="24"][height="24"]) {
-  inline-size: 14px;
-  block-size: 14px;
-}

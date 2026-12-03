@@ -59,9 +59,26 @@ try {
   const iconOnly = await demoBounds("icon-only");
   const toggle = await demoBounds("button-toggle");
   const variants = await demoBounds("button-variants");
+  await expect(page.getByRole("heading", { name: "图标与尺寸", exact: true })).toBeVisible();
+  const sizes = await demoBounds("button-sizes");
   const palette = await demoBounds("button-palette");
+  const interactiveButton = await demoBounds("interactive");
   assert(Math.abs(iconOnly.y - toggle.y) < 1 && toggle.x > iconOnly.x + iconOnly.width);
-  assert(Math.abs(variants.width - palette.width) < 1 && variants.width > iconOnly.width * 2);
+  assert(Math.abs(variants.y - sizes.y) < 1 && sizes.x > variants.x + variants.width,
+    "Button variants and sizes share a row after the main playground");
+  assert(interactiveButton.y < variants.y && Math.abs(interactiveButton.width - palette.width) < 1,
+    "the interactive playground and full color palette keep full-width rows");
+  for (const [size, width] of [["sm", 14], ["md", 16], ["lg", 20]]) {
+    const icon = demoSection("button-sizes").getByRole("button", { name: "保存 " + size, exact: true }).locator("svg");
+    await expect(icon).toHaveCSS("width", width + "px");
+  }
+  await page.setViewportSize({ width: 390, height: 800 });
+  const narrowVariants = await demoBounds("button-variants");
+  const narrowSizes = await demoBounds("button-sizes");
+  assert(Math.abs(narrowVariants.x - narrowSizes.x) < 1 && narrowSizes.y > narrowVariants.y + narrowVariants.height,
+    "Button example columns stack on phones");
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.setViewportSize({ width: 1440, height: 800 });
   await expect(demoSection("icon-only").getByRole("button", { name: "收藏文档" })).toHaveAttribute("aria-pressed", "true");
   await demoSection("icon-only").getByRole("button", { name: "收藏文档" }).click();
   await expect(demoSection("icon-only").getByRole("button", { name: "收藏文档" })).toHaveAttribute("aria-pressed", "false");

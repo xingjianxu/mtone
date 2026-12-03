@@ -216,7 +216,9 @@ test("PageLayout puts the combined playground first and reuses the old topbar de
 
 test.each([
   ["DatePicker", "precision-date", "precision-week", "interactive"],
+  ["Button", "button-variants", "button-sizes", "interactive"],
   ["Button", "icon-only", "button-toggle", "button-palette"],
+  ["Button", "button-state", "button-sections", "interactive"],
   ["Select", "intrinsic-width", "popup-search", "interactive"],
   ["Popover", "controlled", "card", "menu"],
   ["Tooltip", "triggers", "disabled", "container"],

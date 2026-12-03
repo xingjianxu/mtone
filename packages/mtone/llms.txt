@@ -1152,7 +1152,7 @@ export default function Demo() {
 - variant: ButtonVariant (default: outline). 外观：solid 实色、outline 实线、dashed 虚线、soft 浅底、ghost 无底无框、link 链接式文字。
 - tone: ButtonTone (default: neutral). neutral（中性）、accent（强调）或 danger（危险）；各主题可覆盖对应语义颜色。适用于任意外观。
 - color: MtoneAccent. 可选共享色盘：neutral、blue、green、orange、red、purple、teal、coral、magenta。传入时配色优先于 tone；表达强调或危险操作时，建议只传 tone，保留主题语义。
-- size: ButtonSize (default: normal). small / normal / large 分别高 28 / 32 / 36px；接受旧别名 sm / md / lg。未设置时继承 ButtonGroup，组外为 normal。
+- size: ButtonSize (default: normal). small / normal / large 分别高 28 / 32 / 36px；接受旧别名 sm / md / lg。未设置时继承 ButtonGroup，组外为 normal；AdminLayout.HeaderActions 内默认为 sm。
 - iconOnly: boolean (default: false). 仅图标的等宽高模式；必须通过 aria-label 或 aria-labelledby 提供操作名称。复用 Button 的尺寸、变体、加载与切换行为。
 - loading: boolean. 显示加载图标并禁用点击。
 - icon: ReactNode. 旧版前置图标；未传 leftSection 时使用。
@@ -1168,6 +1168,7 @@ export default function Demo() {
 - children: ReactNode. 组件内容。
 - link 只改变外观，仍是原生 button。导航请使用带 href 的链接。
 - 默认高度 32px（可通过 --mt-height 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。
+- 直接传入且未指定尺寸的 Lucide 图标随 Button 的 sm / md / lg 使用 14 / 16 / 20px；可用 size、width/height 或样式覆盖。非 Lucide 自定义图标不套用此规则。
 - 开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode="icon" 图标切换表达状态。
 - loading 状态会显示加载图标并禁用点击；强调操作用 tone="accent"，危险操作用 tone="danger"。
 
@@ -1180,22 +1181,22 @@ import "@bixlab/mtone/styles.css";
 export default function Demo() {
   return (
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-      <Button leftSection={<Image size={14} aria-hidden="true" />}>图库</Button>
+      <Button leftSection={<Image aria-hidden="true" />}>图库</Button>
       <Button
         variant="solid"
-        rightSection={<Download size={14} aria-hidden="true" />}
+        rightSection={<Download aria-hidden="true" />}
       >
         下载
       </Button>
       <Button
         variant="soft"
-        leftSection={<Image size={14} aria-hidden="true" />}
-        rightSection={<ArrowRight size={14} aria-hidden="true" />}
+        leftSection={<Image aria-hidden="true" />}
+        rightSection={<ArrowRight aria-hidden="true" />}
       >
         查看图库
       </Button>
       <Button iconOnly aria-label="添加文档">
-        <Plus size={16} aria-hidden="true" />
+        <Plus aria-hidden="true" />
       </Button>
     </div>
   );

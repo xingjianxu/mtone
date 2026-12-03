@@ -69,8 +69,34 @@ try {
       name,
     );
   }
+  async function icons(name) {
+    return page.getByRole("button", { name, exact: true }).locator("svg").evaluateAll((svgs) =>
+      svgs.map((svg) => [getComputedStyle(svg).width, getComputedStyle(svg).height]),
+    );
+  }
+  const square = (size) => [size + "px", size + "px"];
+  for (const [size, pixels] of [["sm", 14], ["md", 16], ["lg", 20]]) {
+    assert.deepEqual(await icons(size + " legacy"), [square(pixels)], size + " legacy icon");
+    assert.deepEqual(await icons(size + " sections"), [square(pixels), square(pixels)], size + " sections");
+    assert.deepEqual(await icons(size + " child"), [square(pixels)], size + " direct child");
+  }
+  for (const [name, sizes] of [
+    ["Explicit sizes", [24, 11]],
+    ["Explicit child", [24]],
+    ["Explicit dimensions", [24]],
+    ["Mtone Icon", [14]],
+    ["Custom SVG", [24]],
+    ["Nested SVG", [24]],
+    ["Grouped", [20]],
+    ["Header default", [14]],
+    ["Header large", [20]],
+    ["Header explicit icon", [24]],
+    ["Global button", [16]],
+  ]) {
+    assert.deepEqual(await icons(name), sizes.map(square), name);
+  }
   console.log(
-    `${engine}: named icon-only squares, Alert close and compact Tag close; ordinary RTL section geometry preserved`,
+    `${engine}: named icon-only squares, Alert close and compact Tag close; RTL section geometry and size-aware direct Lucide icons`,
   );
 } finally {
   await browser?.close();

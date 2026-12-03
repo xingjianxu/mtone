@@ -29,7 +29,7 @@ export default function Demo() {
         aria-labelledby={addLabel}
         onClick={() => setCount(count + 1)}
       >
-        <Plus size={16} aria-hidden="true" />
+        <Plus aria-hidden="true" />
       </Button>
       <span id={addLabel}>添加文档</span>
       <Text muted role="status">

@@ -83,6 +83,7 @@
   @apply mt:inline-flex mt:items-center mt:justify-center;
   gap: var(--mt-space-6, 6px);
   --_mt-button-height: var(--mt-height, 32px);
+  --_mt-button-icon-size: var(--mt-icon-size-md, 16px);
   --_mt-button-inline-padding: var(--mt-button-padding-inline, 9px);
   box-sizing: border-box;
   height: var(--_mt-button-height);
@@ -255,13 +256,19 @@
 .mt-btn.mt-size-sm {
   --_mt-btn-section-padding: var(--mt-space-4, 4px);
   --_mt-button-height: var(--mt-control-height-sm, 28px);
+  --_mt-button-icon-size: var(--mt-icon-size-sm, 14px);
   --_mt-button-inline-padding: var(--mt-space-6, 6px);
   font-size: 12px;
 }
 .mt-btn.mt-size-lg {
   --_mt-btn-section-padding: var(--mt-space-12, 12px);
   --_mt-button-height: var(--mt-control-height-lg, 36px);
+  --_mt-button-icon-size: var(--mt-icon-size-lg, 20px);
   --_mt-button-inline-padding: var(--mt-space-14, 14px);
+}
+:is(.mt-btn, .mt-btn > .mt-btn-section) > :where(svg.lucide[data-mt-button-icon="auto"][width="24"][height="24"]) {
+  inline-size: var(--_mt-button-icon-size);
+  block-size: var(--_mt-button-icon-size);
 }
 .mt-btn-section {
   display: inline-flex;

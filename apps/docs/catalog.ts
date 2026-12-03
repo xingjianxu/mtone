@@ -2489,7 +2489,7 @@ export default function Demo() {
     name: "Button",
     description: "基础操作按钮，提供多种视觉外观、尺寸、加载态、纯图标及开关按下态。开关背景和星标、图钉预设的填充轻微淡变。",
     importNames: ["Button"],
-    code: "import React from \"react\";\nimport { ArrowRight, Download, Image, Plus } from \"lucide-react\";\nimport { Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ display: \"flex\", gap: 8, flexWrap: \"wrap\" }}>\n      <Button leftSection={<Image size={14} aria-hidden=\"true\" />}>图库</Button>\n      <Button\n        variant=\"solid\"\n        rightSection={<Download size={14} aria-hidden=\"true\" />}\n      >\n        下载\n      </Button>\n      <Button\n        variant=\"soft\"\n        leftSection={<Image size={14} aria-hidden=\"true\" />}\n        rightSection={<ArrowRight size={14} aria-hidden=\"true\" />}\n      >\n        查看图库\n      </Button>\n      <Button iconOnly aria-label=\"添加文档\">\n        <Plus size={16} aria-hidden=\"true\" />\n      </Button>\n    </div>\n  );\n}",
+    code: "import React from \"react\";\nimport { ArrowRight, Download, Image, Plus } from \"lucide-react\";\nimport { Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ display: \"flex\", gap: 8, flexWrap: \"wrap\" }}>\n      <Button leftSection={<Image aria-hidden=\"true\" />}>图库</Button>\n      <Button\n        variant=\"solid\"\n        rightSection={<Download aria-hidden=\"true\" />}\n      >\n        下载\n      </Button>\n      <Button\n        variant=\"soft\"\n        leftSection={<Image aria-hidden=\"true\" />}\n        rightSection={<ArrowRight aria-hidden=\"true\" />}\n      >\n        查看图库\n      </Button>\n      <Button iconOnly aria-label=\"添加文档\">\n        <Plus aria-hidden=\"true\" />\n      </Button>\n    </div>\n  );\n}",
     props: [
       {
         name: "variant",
@@ -2511,7 +2511,7 @@ export default function Demo() {
       {
         name: "size",
         type: 'ButtonSize',
-        description: "small / normal / large 分别高 28 / 32 / 36px；接受旧别名 sm / md / lg。未设置时继承 ButtonGroup，组外为 normal。",
+        description: "small / normal / large 分别高 28 / 32 / 36px；接受旧别名 sm / md / lg。未设置时继承 ButtonGroup，组外为 normal；AdminLayout.HeaderActions 内默认为 sm。",
         default: "normal",
       },
       {
@@ -2586,6 +2586,7 @@ export default function Demo() {
     notes: [
       "link 只改变外观，仍是原生 button。导航请使用带 href 的链接。",
       "默认高度 32px（可通过 --mt-height 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。",
+      "直接传入且未指定尺寸的 Lucide 图标随 Button 的 sm / md / lg 使用 14 / 16 / 20px；可用 size、width/height 或样式覆盖。非 Lucide 自定义图标不套用此规则。",
       "开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode=\"icon\" 图标切换表达状态。",
       "loading 状态会显示加载图标并禁用点击；强调操作用 tone=\"accent\"，危险操作用 tone=\"danger\"。",
     ],

@@ -1,7 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { Search } from "lucide-react";
-import { Alert, Button, Tag, MtoneProvider } from "../../packages/mtone/src";
+import { AdminLayout, Alert, Button, ButtonGroup, Icon, Tag, MtoneProvider } from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
 
 const icon = <Search size={14} aria-hidden="true" />;
@@ -20,6 +20,30 @@ createRoot(document.getElementById("root")!).render(
       </Button>
     </div>
     <Button size="normal">Normal text</Button>
+    {(["sm", "md", "lg"] as const).map((size) => (
+      <div key={size}>
+        <Button size={size} icon={<Search />}>{size} legacy</Button>
+        <Button size={size} leftSection={<Search />} rightSection={<Search />}>{size} sections</Button>
+        <Button size={size} iconOnly aria-label={size + " child"}><Search /></Button>
+      </div>
+    ))}
+    <Button size="sm" leftSection={<Search size={24} />} rightSection={<Search size={11} />}>Explicit sizes</Button>
+    <Button size="lg" iconOnly aria-label="Explicit child"><Search size={24} /></Button>
+    <Button size="sm" icon={<Search width={24} height={24} />}>Explicit dimensions</Button>
+    <Button size="lg" leftSection={<Icon icon={Search} size="sm" />}>Mtone Icon</Button>
+    <Button size="sm" icon={<svg width={24} height={24} />}>Custom SVG</Button>
+    <Button size="sm" icon={<span><Search /></span>}>Nested SVG</Button>
+    <ButtonGroup size="lg"><Button icon={<Search />}>Grouped</Button></ButtonGroup>
+    <AdminLayout>
+      <AdminLayout.Header extra={<Button icon={<Search />}>Global button</Button>} />
+      <AdminLayout.Content>
+        <AdminLayout.HeaderActions>
+          <Button icon={<Search />}>Header default</Button>
+          <Button size="lg" icon={<Search />}>Header large</Button>
+          <Button leftSection={<Search size={24} />}>Header explicit icon</Button>
+        </AdminLayout.HeaderActions>
+      </AdminLayout.Content>
+    </AdminLayout>
     <Alert title="Review" onClose={() => {}}>A message</Alert>
     <Alert title="Custom dismissal" closable={{ closeIcon: icon, "aria-label": "Custom close" }} />
     <Alert title="Text dismissal" closable={{ closeIcon: "Dismiss" }} />

@@ -342,15 +342,15 @@ export const basicPlaygrounds = {
         aria-label={props.iconOnly ? label || "保存" : undefined}
         preset={arrow && !props.iconOnly ? "dropdown" : undefined}
         leftSection={
-          leading && !props.iconOnly ? <Save size={14} /> : undefined
+          leading && !props.iconOnly ? <Save /> : undefined
         }
         rightSection={
           trailing && !props.iconOnly && !arrow ? (
-            <ArrowRight size={14} />
+            <ArrowRight />
           ) : undefined
         }
       >
-        {props.iconOnly ? <Save size={14} /> : label}
+        {props.iconOnly ? <Save /> : label}
       </M.Button>
     ),
     {
@@ -383,13 +383,13 @@ export const basicPlaygrounds = {
           iconOnly,
           "aria-label": iconOnly ? label || "保存" : undefined,
           preset: arrow && !iconOnly ? "dropdown" : undefined,
-          leftSection: leading && !iconOnly ? "{<Save size={14} />}" : undefined,
+          leftSection: leading && !iconOnly ? "{<Save />}" : undefined,
           rightSection:
             trailing && !iconOnly && !arrow
-              ? "{<ArrowRight size={14} />}"
+              ? "{<ArrowRight />}"
               : undefined,
         });
-        const content = iconOnly ? "<Save size={14} />" : label;
+        const content = iconOnly ? "<Save />" : label;
         return demoCode(
           ["Button"],
           `return <Button${attrs}>${content}</Button>;`,
