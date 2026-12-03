@@ -134,6 +134,41 @@ try {
   );
   await borderless.click();
   assert.equal(await frameWidth(), "1px");
+  const readOnly = page.getByRole("switch", { name: "只读预览", exact: true });
+  const frameInlineMetrics = () => editor.evaluate((node) => {
+    const frame = node.closest(".mt-block-editor");
+    const start = node.querySelector("h1").getBoundingClientRect().left;
+    const style = getComputedStyle(node);
+    return { start: start - frame.getBoundingClientRect().left, right: style.paddingRight };
+  });
+  const nestedIndent = async () => {
+    const [heading, child] = await Promise.all([
+      blockHeading.boundingBox(), editor.getByText("检查对外链接。", { exact: true }).boundingBox(),
+    ]);
+    return child.x - heading.x;
+  };
+  const editMetrics = await frameInlineMetrics();
+  const editIndent = await nestedIndent();
+  assert(editIndent > 0, "a nested block is naturally indented while editing");
+  await readOnly.click();
+  await expect(editor).toHaveAttribute("contenteditable", "false");
+  assert.deepEqual(await frameInlineMetrics(), { start: 8, right: editMetrics.right },
+    "framed read-only view keeps only the 8px left inset");
+  assert.equal(await nestedIndent(), editIndent, "read-only view preserves nested indentation");
+  await blockHeading.hover();
+  await expect(blockActions).toHaveCount(0);
+  await borderless.click();
+  assert.deepEqual(await frameInlineMetrics(), { start: 0, right: editMetrics.right },
+    "borderless read-only view has no left inset");
+  await usageDemo.evaluate((node) => { node.style.width = "300px"; });
+  assert.equal((await frameInlineMetrics()).start, 0, "narrow borderless view uses all left space");
+  await borderless.click();
+  assert.equal((await frameInlineMetrics()).start, 8, "narrow framed view keeps the same inset");
+  await usageDemo.evaluate((node) => { node.style.removeProperty("width"); });
+  await readOnly.click();
+  await expect(editor).toHaveAttribute("contenteditable", "true");
+  assert.deepEqual(await frameInlineMetrics(), editMetrics, "returning to edit restores the action gutter");
+  await assertBlockActionsInset(8);
   assert.match(
     await page.locator(".component-import code").textContent(),
     /from "@bixlab\/mtone-blockeditor"/,

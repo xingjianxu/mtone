@@ -19,7 +19,11 @@ const initialContent: readonly BlockEditorInput[] = [
   },
   { type: "heading", props: { level: 2 }, content: "发布前检查" },
   { type: "checkListItem", props: { checked: true }, content: "整理本周变更" },
-  { type: "checkListItem", content: "核对文档和演示" },
+  {
+    type: "checkListItem",
+    content: "核对文档和演示",
+    children: [{ type: "paragraph", content: "检查对外链接。" }],
+  },
   { type: "quote", content: "先把关键信息写清楚。" },
 ];
 

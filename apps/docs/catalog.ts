@@ -110,7 +110,7 @@ export default function Demo() {
       { name: "inlineContentSpecs", type: "Record<string, InlineContentSpec>", description: "可选。在创建文档时追加原生行内节点定义，保留内置块、文字、链接和格式；更新定义要切换 documentKey。同一份 JSON 在编辑和只读时须使用同一套定义。" },
       { name: "renderExtensions", type: "(editor: BlockEditorInstance) => ReactNode", description: "可选。在 BlockNote 视图上下文内挂载原生控制器，仅编辑模式挂载。示例使用 SuggestionMenuController 异步查找，独立定制候选列表与文档中的行内渲染。" },
       { name: "getBlockEditorStats（独立导出）", type: "(blocks: readonly BlockEditorInput[]) => BlockEditorStats", description: "不是组件属性。可用初始内容或 onChange 返回的块；返回 wordCount、characterCount、nonWhitespaceCharacterCount、blockCount。不需要挂载编辑器，不修改输入。" },
-      { name: "readOnly", type: "boolean", default: "false", description: "显示不可编辑正文；代码使用 Typography.Code 高亮。不替代应用权限校验。" },
+      { name: "readOnly", type: "boolean", default: "false", description: "显示不可编辑正文。不为左侧块操作列留宽度：有边框时正文距外缘 8px，无边框时为 0px。代码使用 Typography.Code 高亮。不替代应用权限校验。" },
       { name: "borderless", type: "boolean", default: "false", description: "移除编辑器外框，并将编辑态左侧块操作按钮前的留白从 8px 缩为 0px。保留按钮点击区与键盘焦点提示。" },
       { name: "fillHeight", type: "boolean", default: "false", description: "开启后填满具有明确高度的父容器；内容超出则自然撑开。父容器高度未确定时仍使用正文 15rem 最小高度。" },
       { name: "uploadFile", type: "(file: File) => Promise<string>", description: "可选。由宿主上传图片、视频、音频或附件，返回可持久访问的直接 HTTP(S) 地址。提供回调后显示「上传」和「嵌入链接」；在创建文档时提供回调还会启用正文内粘贴文件和拖放上传。" },
