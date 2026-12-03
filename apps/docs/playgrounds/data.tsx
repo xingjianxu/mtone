@@ -243,6 +243,7 @@ function TreePreview({
   M.TreeProps,
   | "showLine"
   | "showIcon"
+  | "expandIconOnHover"
   | "checkable"
   | "directory"
   | "itemHeight"
@@ -293,6 +294,10 @@ export const treePlayground = p(
   {
     showLine: f("连接线", true),
     showIcon: f("节点图标", true),
+    expandIconOnHover: {
+      ...f("悬停切换展开图标", false, true),
+      disabled: (o) => !o.showIcon,
+    },
     checkable: f("复选框"),
     mode: c("选择", "single", [
       ["single", "单选"],
@@ -350,6 +355,7 @@ export const treePlayground = p(
     code: ({
       showLine,
       showIcon,
+      expandIconOnHover,
       checkable,
       mode,
       directory,
@@ -367,6 +373,7 @@ export const treePlayground = p(
         label: "项目目录",
         showLine,
         showIcon,
+        expandIconOnHover,
         checkable,
         checkStrictly: checkable ? checkStrictly : false,
         multiple: mode === "multiple",
@@ -388,7 +395,9 @@ export const treePlayground = p(
       });
       return demoCode(
         ["Tree"],
-        `const items = [\n  { id: "docs", label: "项目文档", children: [{ id: "start", label: "快速开始" }] },\n  { id: "release", label: "发布记录" },\n];\nreturn <Tree${attrs} items={items} defaultExpandedKeys={["docs"]} />;`,
+        `const items = [\n  { id: "docs", label: "项目文档"${showIcon ? ', icon: <Folder size={15} />' : ""}, children: [{ id: "start", label: "快速开始" }] },\n  { id: "release", label: "发布记录" },\n];\nreturn <Tree${attrs} items={items} defaultExpandedKeys={["docs"]} />;`,
+        "@bixlab/mtone",
+        showIcon ? 'import { Folder } from "lucide-react";' : "",
       );
     },
   },

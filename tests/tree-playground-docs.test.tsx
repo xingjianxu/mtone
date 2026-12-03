@@ -44,6 +44,12 @@ test("Tree advanced settings are conditional and take effect immediately", () =>
     "aria-disabled",
     "true",
   );
+  const expandIconSwitch = screen.getByRole("switch", { name: "悬停切换展开图标" });
+  expect(expandIconSwitch).not.toBeChecked();
+  expect(item("项目文档").querySelector(".mt-tree-icon-swap")).toBeNull();
+  fireEvent.click(expandIconSwitch);
+  expect(item("项目文档").querySelector(".mt-tree-icon-swap")).not.toBeNull();
+  expect(item("快速开始").querySelector(".mt-tree-icon-swap")).toBeNull();
   expect(screen.queryByRole("combobox", { name: "标题展开方式" })).toBeNull();
   fireEvent.click(screen.getByRole("switch", { name: "整行铺满" }));
   expect(tree()).toHaveClass("mt-tree-inline");

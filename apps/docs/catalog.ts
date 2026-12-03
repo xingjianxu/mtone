@@ -3874,6 +3874,12 @@ export default function Demo() {
           "控制节点图标。默认保留原有节点 icon；目录模式默认显示文件夹 / 文件图标。根 icon 需配合 showIcon。",
       },
       {
+        name: "expandIconOnHover",
+        type: "boolean",
+        default: "false",
+        description: "已显示节点图标的可展开节点，在悬停或键盘聚焦时同位置淡入展开／收起箭头，不挪动标题。触屏始终显示展开控件；无已显示图标的分支及叶节点保持原样。加载指示保留，并尊重减少动态效果设置。",
+      },
+      {
         name: "icon / switcherIcon",
         type: "ReactNode | (info: TreeNodeInfo) => ReactNode",
         description:

@@ -12,11 +12,14 @@
 .mt-tree > .mt-tree-item + .mt-tree-item {
   margin-block-start: var(--_mt-tree-row-gap);
 }
-.mt-tree-toggle {
+.mt-tree-toggle,
+.mt-tree-toggle-spacer {
   width: 16px;
   height: 20px;
   flex: 0 0 16px;
   justify-content: center;
+}
+.mt-tree-toggle {
   cursor: pointer;
 }
 .mt-tree-icon {
@@ -24,7 +27,36 @@
   align-items: center;
   flex: 0 0 auto;
 }
-.mt-tree-item > :is(.mt-tree-toggle, .mt-tree-check, .mt-tree-icon) {
+.mt-tree-icon-swap {
+  --_mt-tree-switcher-opacity: 1;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 16px;
+  min-block-size: 20px;
+}
+.mt-tree-icon-swap > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 140ms ease-out;
+}
+.mt-tree-icon-swap-node {
+  opacity: calc(1 - var(--_mt-tree-switcher-opacity));
+}
+.mt-tree-icon-swap-toggle {
+  opacity: var(--_mt-tree-switcher-opacity);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mt-tree-item:not(:hover, :focus-visible, :has(:focus-visible))
+    > .mt-tree-icon-swap:not([data-busy]) {
+    --_mt-tree-switcher-opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-tree-icon-swap > span { transition: none; }
+}
+.mt-tree-item > :is(.mt-tree-toggle, .mt-tree-toggle-spacer, .mt-tree-check, .mt-tree-icon) {
   margin-inline-end: 6px;
 }
 .mt-tree-title {

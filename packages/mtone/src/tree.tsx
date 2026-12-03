@@ -131,6 +131,8 @@ export interface TreeProps extends Omit<
   blockNode?: boolean;
   showLine?: boolean;
   showIcon?: boolean;
+  /** Swap a branch’s visible node icon for its expand/collapse control on hover or keyboard focus. */
+  expandIconOnHover?: boolean;
   icon?: React.ReactNode | ((info: TreeNodeInfo) => React.ReactNode);
   switcherIcon?: React.ReactNode | ((info: TreeNodeInfo) => React.ReactNode);
   switcherLoadingIcon?: React.ReactNode;
@@ -215,6 +217,7 @@ export const TreeViewport = React.forwardRef<
     blockNode = true,
     showLine = false,
     showIcon,
+    expandIconOnHover = false,
     icon,
     switcherIcon,
     switcherLoadingIcon,
@@ -771,6 +774,25 @@ export const TreeViewport = React.forwardRef<
               : typeof icon === "function"
                 ? icon(info)
                 : icon;
+          const showNodeIcon = showIcon ?? (directory || !!node.icon);
+          const nodeIcon = actualIcon ?? (directory ? (
+            isBranch ? (isOpen ? <FolderOpen size={15} /> : <Folder size={15} />) : <File size={15} />
+          ) : null);
+          const swapIcon = expandIconOnHover && isBranch && showNodeIcon &&
+            nodeIcon != null && typeof nodeIcon !== "boolean" && nodeIcon !== "";
+          const toggleIcon = busy
+            ? (switcherLoadingIcon ?? <LoaderCircle size={14} />)
+            : isBranch
+              ? ((typeof switcherIcon === "function" ? switcherIcon(info) : switcherIcon) ??
+                (isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />))
+              : null;
+          const handleToggle = (event: React.MouseEvent<HTMLSpanElement>) => {
+            event.stopPropagation();
+            if (!isDisabled) {
+              focus(node.id);
+              expand(node, errors.has(node.id) ? true : !isOpen);
+            }
+          };
           const end = endContent?.(info);
           const renderedActions = isDisabled ? null : actions?.(info);
           const rowActions = !renderedActions
@@ -1042,30 +1064,18 @@ export const TreeViewport = React.forwardRef<
                       />
                     );
                   })}
-              <span
-                aria-hidden="true"
-                className={cn("mt-tree-toggle", busy && "mt-tree-loading")}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (!isDisabled) {
-                    focus(node.id);
-                    expand(node, errors.has(node.id) ? true : !isOpen);
-                  }
-                }}
-              >
-                {busy
-                  ? (switcherLoadingIcon ?? <LoaderCircle size={14} />)
-                  : isBranch
-                    ? ((typeof switcherIcon === "function"
-                        ? switcherIcon(info)
-                        : switcherIcon) ??
-                      (isOpen ? (
-                        <ChevronDown size={14} />
-                      ) : (
-                        <ChevronRight size={14} />
-                      )))
-                    : null}
-              </span>
+              {swapIcon ? (
+                // Retain the guide and alignment column, but not a second hit target.
+                <span aria-hidden className="mt-tree-toggle-spacer" />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className={cn("mt-tree-toggle", busy && "mt-tree-loading")}
+                  onClick={handleToggle}
+                >
+                  {toggleIcon}
+                </span>
+              )}
               {checkable && node.checkable !== false && (
                 <span
                   className="mt-tree-check"
@@ -1096,21 +1106,22 @@ export const TreeViewport = React.forwardRef<
                   </BCheckbox.Root>
                 </span>
               )}
-              {(showIcon ?? (directory || !!node.icon)) && (
-                <span className="mt-tree-icon" aria-hidden>
-                  {actualIcon ??
-                    (directory ? (
-                      isBranch ? (
-                        isOpen ? (
-                          <FolderOpen size={15} />
-                        ) : (
-                          <Folder size={15} />
-                        )
-                      ) : (
-                        <File size={15} />
-                      )
-                    ) : null)}
-                </span>
+              {showNodeIcon && (
+                swapIcon ? (
+                  <span
+                    className="mt-tree-icon mt-tree-icon-swap"
+                    aria-hidden
+                    data-busy={busy || undefined}
+                    onClick={handleToggle}
+                  >
+                    <span className="mt-tree-icon-swap-node">{nodeIcon}</span>
+                    <span className={cn("mt-tree-icon-swap-toggle", busy && "mt-tree-loading")}>
+                      {toggleIcon}
+                    </span>
+                  </span>
+                ) : (
+                  <span className="mt-tree-icon" aria-hidden>{nodeIcon}</span>
+                )
               )}
               {marquee ? (
                 <HoverMarquee
