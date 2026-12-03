@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.2.0
+
+- Add opt-in `Tree.expandIconOnHover`. An expandable row with a visible node icon swaps it for the expand/collapse control in place on hover or keyboard focus. Touch keeps the control visible, and reduced-motion settings disable the transition.
+- Scale default Button Lucide icons with `sm`, `md`, and `lg` (14, 16, and 20px); preserve explicitly sized icons. Expand the Button documentation with responsive side-by-side examples.
+
+### BlockEditor 1.2.0 (separate package)
+
+- Add `renderImage` to customize images in read-only views without changing stored data or edit behavior.
+- Register additive custom types with `blockSpecs`. Built-in types cannot be replaced. Register the same definitions in editing and read-only views.
+- Read-only views no longer leave room for block actions and are borderless by default. Set `borderless={false}` to retain the read-only frame. Editing remains framed by default, and a borderless editor no longer draws a focus outline around the document.
+
 ## 3.0.1
 
 - Use Breadcrumb’s default 14px SVG icon size in the AdminLayout examples. Sidebar icon sizing is unchanged.
