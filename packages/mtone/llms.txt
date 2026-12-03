@@ -2046,7 +2046,7 @@ export default function Demo() {
 - disabled: boolean (default: false). 禁用整棵树的选择、勾选、展开及拖放交互。
 - blockNode / showLine: boolean (default: true / false). 整行占宽或仅内容占宽；showLine 显示子节点的层级连线，顶层节点左侧不绘制独立短线。
 - showIcon: boolean. 控制节点图标。默认保留原有节点 icon；目录模式默认显示文件夹 / 文件图标。根 icon 需配合 showIcon。
-- expandIconOnHover: boolean (default: false). 已显示节点图标的可展开节点，在悬停或键盘聚焦时同位置淡入展开／收起箭头，不挪动标题。触屏始终显示展开控件；无已显示图标的分支及叶节点保持原样。加载指示保留，并尊重减少动态效果设置。
+- expandIconOnHover: boolean (default: false). 开启后节点图标与展开箭头共用一列，不留第二个空位。同层标题保持对齐；有图标的分支在悬停或键盘聚焦时淡入箭头，无图标的分支直接显示箭头，叶节点不增加展开操作。触屏直接显示展开控件，并尊重减少动态效果设置。
 - icon / switcherIcon: ReactNode | (info: TreeNodeInfo) => ReactNode. 根级节点图标或展开图标；info 含 node、expanded、selected、checked、loading。节点自身 icon 优先，节点 icon 函数接收 TreeItem。
 - switcherLoadingIcon: ReactNode. 自定义加载图标。
 - titleRender: (node: TreeItem) => ReactNode. 自定义行内标题内容，支持图标、徽标和链接；节点字符串 label 仍提供默认可访问名称。

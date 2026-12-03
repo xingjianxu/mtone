@@ -12,14 +12,11 @@
 .mt-tree > .mt-tree-item + .mt-tree-item {
   margin-block-start: var(--_mt-tree-row-gap);
 }
-.mt-tree-toggle,
-.mt-tree-toggle-spacer {
+.mt-tree-toggle {
   width: 16px;
   height: 20px;
   flex: 0 0 16px;
   justify-content: center;
-}
-.mt-tree-toggle {
   cursor: pointer;
 }
 .mt-tree-icon {
@@ -27,15 +24,26 @@
   align-items: center;
   flex: 0 0 auto;
 }
+/* One shared leading column in hover-icon mode keeps sibling labels aligned. */
+.mt-tree-icon-column {
+  inline-size: 16px;
+  block-size: 20px;
+  flex: 0 0 16px;
+  justify-content: center;
+}
+.mt-tree-icon-column :is(svg, img) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
 .mt-tree-icon-swap {
   --_mt-tree-switcher-opacity: 1;
   display: inline-grid;
   place-items: center;
-  min-inline-size: 16px;
-  min-block-size: 20px;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 .mt-tree-icon-swap > span {
   grid-area: 1 / 1;
+  inline-size: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -56,7 +64,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mt-tree-icon-swap > span { transition: none; }
 }
-.mt-tree-item > :is(.mt-tree-toggle, .mt-tree-toggle-spacer, .mt-tree-check, .mt-tree-icon) {
+.mt-tree-item > :is(.mt-tree-toggle, .mt-tree-check, .mt-tree-icon) {
   margin-inline-end: 6px;
 }
 .mt-tree-title {
@@ -245,7 +253,7 @@
 }
 /* A child leaf needs no toggle clearance. Continue in one segment to
  * the far edge of the former 7px dash, without a second painted seam. */
-.mt-tree-item:has(> .mt-tree-toggle:empty) > .mt-tree-guide-direct::after {
+.mt-tree-item:has(> :is(.mt-tree-toggle, .mt-tree-icon-column):empty) > .mt-tree-guide-direct::after {
   inline-size: calc(var(--_mt-tree-indent) + 3.5px);
 }
 .mt-tree-guide-last {

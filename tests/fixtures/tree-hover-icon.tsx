@@ -15,6 +15,7 @@ createRoot(document.getElementById("root")!).render(
     <button type="button">Outside</button>
     <Tree label="Hover icon" items={items} expandIconOnHover checkable showLine
       switcherIcon={({ expanded }) => <span>{expanded ? "−" : "+"}</span>} />
+    <Tree label="RTL hover icon" dir="rtl" items={items} expandIconOnHover checkable showLine />
     <Tree label="Default" items={items} checkable showLine />
     <Tree label="Hidden icons" items={items} showIcon={false} expandIconOnHover />
   </MtoneProvider>,

@@ -29,6 +29,32 @@ try {
   const parent = row(page);
   await expect(parent).toHaveAttribute("aria-expanded", "false");
   assert(await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches));
+  await expect(parent.locator(":scope > .mt-tree-toggle-spacer")).toHaveCount(0);
+  const titleBox = (p) => p.locator(".mt-tree-title").boundingBox();
+  const sameLevel = ["Icon parent", "Plain parent", "Icon leaf", "Empty icon parent"];
+  for (const tree of ["Hover icon", "RTL hover icon"]) {
+    const positions = [];
+    for (const name of sameLevel) {
+      const sibling = row(page, name, tree);
+      await expect(sibling.locator(":scope > .mt-tree-icon-column")).toHaveCount(1);
+      const { x, width } = await titleBox(sibling);
+      positions.push(tree.startsWith("RTL") ? x + width : x);
+    }
+    assert(positions.every((x) => Math.abs(x - positions[0]) <= 0.5),
+      `one title column for mixed branches and leaves in ${tree}: ${positions}`);
+  }
+  const before = await titleBox(row(page, "Icon parent", "Default"));
+  const after = await titleBox(parent);
+  assert(before.x - after.x >= 15, "the old arrow column no longer consumes width");
+  const rtl = row(page, "Icon parent", "RTL hover icon");
+  await labels(rtl).slot.click();
+  const rtlChild = row(page, "Child", "RTL hover icon");
+  await expect(rtlChild.locator(".mt-tree-guide-direct")).toBeVisible();
+  const rtlParentTitle = await titleBox(rtl);
+  const rtlChildTitle = await titleBox(rtlChild);
+  assert(rtlParentTitle.x + rtlParentTitle.width > rtlChildTitle.x + rtlChildTitle.width,
+    "RTL nesting keeps its indentation");
+  await labels(rtl).slot.click();
   const { icon, toggle, slot } = labels(parent);
   const outside = page.getByRole("button", { name: "Outside" });
   await outside.hover();

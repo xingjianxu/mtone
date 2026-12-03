@@ -3877,7 +3877,7 @@ export default function Demo() {
         name: "expandIconOnHover",
         type: "boolean",
         default: "false",
-        description: "已显示节点图标的可展开节点，在悬停或键盘聚焦时同位置淡入展开／收起箭头，不挪动标题。触屏始终显示展开控件；无已显示图标的分支及叶节点保持原样。加载指示保留，并尊重减少动态效果设置。",
+        description: "开启后节点图标与展开箭头共用一列，不留第二个空位。同层标题保持对齐；有图标的分支在悬停或键盘聚焦时淡入箭头，无图标的分支直接显示箭头，叶节点不增加展开操作。触屏直接显示展开控件，并尊重减少动态效果设置。",
       },
       {
         name: "icon / switcherIcon",

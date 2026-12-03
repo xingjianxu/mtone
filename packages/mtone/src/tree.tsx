@@ -778,8 +778,9 @@ export const TreeViewport = React.forwardRef<
           const nodeIcon = actualIcon ?? (directory ? (
             isBranch ? (isOpen ? <FolderOpen size={15} /> : <Folder size={15} />) : <File size={15} />
           ) : null);
-          const swapIcon = expandIconOnHover && isBranch && showNodeIcon &&
-            nodeIcon != null && typeof nodeIcon !== "boolean" && nodeIcon !== "";
+          const visibleNodeIcon = showNodeIcon ? nodeIcon : null;
+          const swapIcon = expandIconOnHover && isBranch &&
+            visibleNodeIcon != null && typeof visibleNodeIcon !== "boolean" && visibleNodeIcon !== "";
           const toggleIcon = busy
             ? (switcherLoadingIcon ?? <LoaderCircle size={14} />)
             : isBranch
@@ -1064,16 +1065,30 @@ export const TreeViewport = React.forwardRef<
                       />
                     );
                   })}
-              {swapIcon ? (
-                // Retain the guide and alignment column, but not a second hit target.
-                <span aria-hidden className="mt-tree-toggle-spacer" />
+              {expandIconOnHover && !isBranch ? (
+                <span aria-hidden className="mt-tree-icon mt-tree-icon-column">
+                  {visibleNodeIcon}
+                </span>
               ) : (
                 <span
                   aria-hidden="true"
-                  className={cn("mt-tree-toggle", busy && "mt-tree-loading")}
+                  className={cn(
+                    "mt-tree-toggle",
+                    expandIconOnHover && "mt-tree-icon-column",
+                    swapIcon && "mt-tree-icon mt-tree-icon-swap",
+                    !swapIcon && busy && "mt-tree-loading",
+                  )}
+                  data-busy={swapIcon && busy || undefined}
                   onClick={handleToggle}
                 >
-                  {toggleIcon}
+                  {swapIcon ? (
+                    <>
+                      <span className="mt-tree-icon-swap-node">{visibleNodeIcon}</span>
+                      <span className={cn("mt-tree-icon-swap-toggle", busy && "mt-tree-loading")}>
+                        {toggleIcon}
+                      </span>
+                    </>
+                  ) : toggleIcon}
                 </span>
               )}
               {checkable && node.checkable !== false && (
@@ -1106,22 +1121,8 @@ export const TreeViewport = React.forwardRef<
                   </BCheckbox.Root>
                 </span>
               )}
-              {showNodeIcon && (
-                swapIcon ? (
-                  <span
-                    className="mt-tree-icon mt-tree-icon-swap"
-                    aria-hidden
-                    data-busy={busy || undefined}
-                    onClick={handleToggle}
-                  >
-                    <span className="mt-tree-icon-swap-node">{nodeIcon}</span>
-                    <span className={cn("mt-tree-icon-swap-toggle", busy && "mt-tree-loading")}>
-                      {toggleIcon}
-                    </span>
-                  </span>
-                ) : (
-                  <span className="mt-tree-icon" aria-hidden>{nodeIcon}</span>
-                )
+              {!expandIconOnHover && showNodeIcon && (
+                <span className="mt-tree-icon" aria-hidden>{nodeIcon}</span>
               )}
               {marquee ? (
                 <HoverMarquee
