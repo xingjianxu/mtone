@@ -4,9 +4,11 @@ import * as React from "react";
 import {
   BlockNoteEditor,
   BlockNoteSchema,
+  defaultBlockSpecs,
+  type BlockSchemaFromSpecs,
+  type BlockSpecs,
   type CustomInlineContentConfig,
   type InlineContentSpec,
-  type Block,
   type PartialBlock,
 } from "@blocknote/core";
 import { SuggestionMenu } from "@blocknote/core/extensions";
@@ -21,45 +23,63 @@ import { safeMediaUrl } from "./editor-media";
 import { AudioLocale } from "./editor-audio-player";
 
 import { schema, setCodePresentation } from "./editor-blocks";
+import { ImageRendererContext, type BlockEditorImageRenderer } from "./editor-image-renderer";
 
-type TextSchema = typeof schema.blockSchema;
 type InlineSpecs = Record<string, InlineContentSpec<CustomInlineContentConfig>>;
-type NoInlineSpecs = Record<never, never>;
+type NoExtraSpecs = Record<never, never>;
 type InlineSchema<Extra extends InlineSpecs> =
   typeof schema.inlineContentSchema & {
     [Key in keyof Extra]: Extra[Key]["config"];
   };
+type TextSchema<Blocks extends BlockSpecs = NoExtraSpecs> =
+  typeof schema.blockSchema & BlockSchemaFromSpecs<Blocks>;
 
-export type BlockEditorBlock<Extra extends InlineSpecs = NoInlineSpecs> = Block<
-  TextSchema,
-  InlineSchema<Extra>,
-  typeof schema.styleSchema
->;
-export type BlockEditorInput<Extra extends InlineSpecs = NoInlineSpecs> =
-  PartialBlock<TextSchema, InlineSchema<Extra>, typeof schema.styleSchema>;
-export type BlockEditorInstance<Extra extends InlineSpecs = NoInlineSpecs> =
-  BlockNoteEditor<TextSchema, InlineSchema<Extra>, typeof schema.styleSchema>;
+export type BlockEditorBlock<
+  Extra extends InlineSpecs = NoExtraSpecs,
+  Blocks extends BlockSpecs = NoExtraSpecs,
+> = BlockEditorInstance<Extra, Blocks>["document"][number];
+
+export type BlockEditorInput<
+  Extra extends InlineSpecs = NoExtraSpecs,
+  Blocks extends BlockSpecs = NoExtraSpecs,
+> = PartialBlock<TextSchema<Blocks>, InlineSchema<Extra>, typeof schema.styleSchema>;
+
+export type BlockEditorInstance<
+  Extra extends InlineSpecs = NoExtraSpecs,
+  Blocks extends BlockSpecs = NoExtraSpecs,
+> = BlockNoteEditor<TextSchema<Blocks>, InlineSchema<Extra>, typeof schema.styleSchema>;
+
 export type Editor = BlockEditorInstance;
 
-export interface BlockEditorRef<Extra extends InlineSpecs = NoInlineSpecs> {
+export interface BlockEditorRef<
+  Extra extends InlineSpecs = NoExtraSpecs,
+  Blocks extends BlockSpecs = NoExtraSpecs,
+> {
   /** Focus the editable document. Does nothing in read-only mode. */
   focus(): void;
   /** Return the native editor for this mounted document. Re-read the ref after remounts. */
-  getEditor(): BlockEditorInstance<Extra>;
+  getEditor(): BlockEditorInstance<Extra, Blocks>;
 }
 
-export interface BlockEditorProps<Extra extends InlineSpecs = NoInlineSpecs> {
+export interface BlockEditorProps<
+  Extra extends InlineSpecs = NoExtraSpecs,
+  Blocks extends BlockSpecs = NoExtraSpecs,
+> {
   /** Change the key to load a different document. */
   documentKey?: string | number;
   /** Read once per document key. */
-  initialContent?: readonly BlockEditorInput<Extra>[];
-  onChange?: (blocks: BlockEditorBlock<Extra>[]) => void;
+  initialContent?: readonly BlockEditorInput<NoInfer<Extra>, NoInfer<Blocks>>[];
+  onChange?: (blocks: BlockEditorBlock<Extra, Blocks>[]) => void;
   /** Additional native inline specs, read once per document key. Built-ins cannot be replaced. */
   inlineContentSpecs?: Extra;
+  /** Register new blocks once per document key. Built-ins cannot be replaced. */
+  blockSpecs?: Blocks;
   /** Mount edit-only controllers inside the native BlockNote view. */
-  renderExtensions?: (editor: BlockEditorInstance<Extra>) => React.ReactNode;
+  renderExtensions?: (editor: BlockEditorInstance<NoInfer<Extra>, NoInfer<Blocks>>) => React.ReactNode;
+  /** Customize supported images only while reading; undefined keeps the default. */
+  renderImage?: BlockEditorImageRenderer;
   readOnly?: boolean;
-  /** Hide the outer frame without changing editor content or controls. */
+  /** Hide the frame. Defaults to true while reading, false while editing. */
   borderless?: boolean;
   /** Fill a parent with a definite height; content may still grow beyond it. */
   fillHeight?: boolean;
@@ -76,11 +96,14 @@ export interface BlockEditorProps<Extra extends InlineSpecs = NoInlineSpecs> {
   uploadImage?: (file: File) => Promise<string>;
 }
 
-export function BlockEditor<Extra extends InlineSpecs = NoInlineSpecs>({
+export function BlockEditor<
+  Extra extends InlineSpecs = NoExtraSpecs,
+  Blocks extends BlockSpecs = NoExtraSpecs,
+>({
   documentKey,
   ref,
   ...props
-}: BlockEditorProps<Extra> & { ref?: React.Ref<BlockEditorRef<Extra>> }) {
+}: BlockEditorProps<Extra, Blocks> & { ref?: React.Ref<BlockEditorRef<Extra, Blocks>> }) {
   const [client, setClient] = React.useState(false);
   React.useEffect(() => setClient(true), []);
   if (!client)
@@ -98,9 +121,9 @@ export function BlockEditor<Extra extends InlineSpecs = NoInlineSpecs>({
   );
 }
 
-function documentSchema<Extra extends InlineSpecs>(extra?: Extra) {
-  if (!extra || !Object.keys(extra).length) return schema;
-  for (const [name, spec] of Object.entries(extra)) {
+function documentSchema(inlineSpecs?: InlineSpecs, blockSpecs?: BlockSpecs) {
+  if (!Object.keys(inlineSpecs ?? {}).length && !Object.keys(blockSpecs ?? {}).length) return schema;
+  for (const [name, spec] of Object.entries(inlineSpecs ?? {})) {
     if (
       Object.hasOwn(schema.inlineContentSpecs, name) ||
       spec.config.type !== name
@@ -108,21 +131,34 @@ function documentSchema<Extra extends InlineSpecs>(extra?: Extra) {
       throw new Error(`Invalid BlockEditor inline content spec: ${name}`);
     }
   }
+  for (const [name, spec] of Object.entries(blockSpecs ?? {})) {
+    if (
+      !name ||
+      Object.hasOwn(Object.prototype, name) ||
+      Object.hasOwn(defaultBlockSpecs, name) ||
+      Object.hasOwn(schema.blockSpecs, name) ||
+      spec?.config?.type !== name
+    ) {
+      throw new Error(`Invalid BlockEditor block spec: ${name}`);
+    }
+  }
   // Build a fresh schema: BlockNote's extend() mutates the receiver.
   return BlockNoteSchema.create({
-    blockSpecs: schema.blockSpecs,
-    inlineContentSpecs: { ...schema.inlineContentSpecs, ...extra },
+    blockSpecs: { ...schema.blockSpecs, ...blockSpecs },
+    inlineContentSpecs: { ...schema.inlineContentSpecs, ...inlineSpecs },
     styleSpecs: schema.styleSpecs,
   });
 }
 
-function EditorInstance<Extra extends InlineSpecs>({
+function EditorInstance<Extra extends InlineSpecs, Blocks extends BlockSpecs>({
   initialContent,
   onChange,
   inlineContentSpecs,
+  blockSpecs,
   renderExtensions,
+  renderImage,
   readOnly = false,
-  borderless = false,
+  borderless = readOnly,
   fillHeight = false,
   locale: explicitLocale,
   label,
@@ -130,7 +166,7 @@ function EditorInstance<Extra extends InlineSpecs>({
   uploadImage,
   uploadFile,
   editorRef,
-}: BlockEditorProps<Extra> & { editorRef?: React.Ref<BlockEditorRef<Extra>> }) {
+}: BlockEditorProps<Extra, Blocks> & { editorRef?: React.Ref<BlockEditorRef<Extra, Blocks>> }) {
   const { locale: inheritedLocale, theme } = useMtone();
   const locale = explicitLocale ?? inheritedLocale;
   const name = label ?? (locale === "zh" ? "块编辑器" : "Block editor");
@@ -143,9 +179,9 @@ function EditorInstance<Extra extends InlineSpecs>({
   }, [uploadFile]);
   const [editor] = React.useState(() =>
     BlockNoteEditor.create({
-      // The native constructor merges the exact spec configs described by InlineSchema.
-      schema: documentSchema(inlineContentSpecs) as unknown as BlockNoteSchema<
-        TextSchema,
+      // documentSchema preserves the exact registered configs represented by the types.
+      schema: documentSchema(inlineContentSpecs, blockSpecs) as unknown as BlockNoteSchema<
+        TextSchema<Blocks>,
         InlineSchema<Extra>,
         typeof schema.styleSchema
       >,
@@ -251,12 +287,14 @@ function EditorInstance<Extra extends InlineSpecs>({
         }
       >
         <AudioLocale.Provider value={locale}>
-          <BlockNoteViewEditor />
+          <ImageRendererContext.Provider value={readOnly ? renderImage : undefined}>
+            <BlockNoteViewEditor />
+          </ImageRendererContext.Provider>
         </AudioLocale.Provider>
         {!readOnly && <EditorTableExtend zh={locale === "zh"} />}
         {!readOnly && (
           <EditorControls
-            // Built-in controls target the base blocks and treat extra inline content as opaque.
+            // Built-in controls target base blocks without interpreting custom content.
             editor={editor as unknown as Editor}
             locale={locale}
             uploadImage={uploadImage}

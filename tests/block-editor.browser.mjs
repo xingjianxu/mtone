@@ -129,11 +129,15 @@ try {
   assert.equal(await editor.getAttribute("contenteditable"), "true");
   await editor.press("Control+Home");
   assert.equal(
-    await editor.evaluate((node) => getComputedStyle(node).outlineWidth),
-    "1px",
+    await editor.evaluate((node) => getComputedStyle(node).outlineStyle),
+    "none",
+    "borderless editor does not draw a focus ring on the document",
   );
   await borderless.click();
   assert.equal(await frameWidth(), "1px");
+  await editor.press("Control+Home");
+  await expect(editor).toHaveCSS("outline-style", "solid");
+  await expect(editor).toHaveCSS("outline-width", "1px");
   const readOnly = page.getByRole("switch", { name: "只读预览", exact: true });
   const frameInlineMetrics = () => editor.evaluate((node) => {
     const frame = node.closest(".mt-block-editor");
@@ -1141,6 +1145,32 @@ try {
   await page.getByRole("switch", { name: "只读提及预览" }).click();
   await expect(mentionBody).toHaveAttribute("contenteditable", "false");
   await expect(mentionBody.locator('[data-mention-id="lin-xiao"]')).toHaveText("@林晓");
+  await page.goto(base + "#/components/BlockEditor?section=custom-blocks");
+  const customBody = page.getByRole("textbox", { name: "自定义块示例正文" });
+  const customFrame = page.locator(".mt-block-editor").filter({ has: customBody });
+  const mode = page.getByRole("switch", { name: "阅览模式", exact: true });
+  const viewImage = customBody.getByRole("button", { name: "查看大图：发布流程" });
+  await expect(customBody.getByRole("region", { name: "项目 WIKI-01" })).toContainText("整理文档目录");
+  await expect(customBody).toHaveAttribute("contenteditable", "false");
+  await expect(customFrame).toHaveCSS("border-top-width", "0px");
+  await viewImage.focus();
+  await viewImage.press("Enter");
+  const viewer = page.getByRole("dialog", { name: "图片查看器" });
+  await expect(viewer.getByRole("img", { name: "发布流程" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await mode.click();
+  await expect(customBody).toHaveAttribute("contenteditable", "true");
+  await expect(customFrame).toHaveCSS("border-top-width", "1px");
+  await expect(viewImage).toHaveCount(0);
+  await expect(customBody.getByRole("img", { name: "发布流程" })).toBeVisible();
+  await page.getByRole("button", { name: "插入项目卡片", exact: true }).click();
+  const inserted = customBody.getByRole("region", { name: "项目 WIKI-02" });
+  await expect(inserted).toContainText("记录本次变更。");
+  await mode.click();
+  await expect(customBody).toHaveAttribute("contenteditable", "false");
+  await expect(inserted).toContainText("记录本次变更。");
+  await expect(viewImage).toBeVisible();
   assert.deepEqual(botLogs, []);
   console.log(`Passed BlockEditor targeted browser demo on ${engine}`);
 } finally {

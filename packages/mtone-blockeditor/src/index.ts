@@ -9,3 +9,7 @@ export type {
   BlockEditorProps,
   BlockEditorRef,
 } from "./block-editor";
+export type {
+  BlockEditorImageRenderProps,
+  BlockEditorImageRenderer,
+} from "./editor-image-renderer";

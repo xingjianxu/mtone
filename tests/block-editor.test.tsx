@@ -100,6 +100,20 @@ test("can remove just the frame without remounting the editor", () => {
   expect(onChange).not.toHaveBeenCalled();
 });
 
+test("uses a borderless frame by default only while reading, with explicit overrides", () => {
+  const { rerender } = render(<BlockEditor label="Modes" />);
+  const editor = screen.getByRole("textbox", { name: "Modes" });
+  const frame = editor.closest(".mt-block-editor");
+  expect(frame).not.toHaveAttribute("data-borderless");
+  rerender(<BlockEditor label="Modes" readOnly />);
+  expect(frame).toHaveAttribute("data-borderless");
+  rerender(<BlockEditor label="Modes" readOnly borderless={false} />);
+  expect(frame).not.toHaveAttribute("data-borderless");
+  rerender(<BlockEditor label="Modes" />);
+  expect(frame).not.toHaveAttribute("data-borderless");
+  expect(screen.getByRole("textbox", { name: "Modes" })).toBe(editor);
+});
+
 test("opts into filling the host without replacing the document", () => {
   const { rerender } = render(
     <BlockEditor

@@ -1,4 +1,10 @@
-import type { BlockEditorInput } from "./block-editor";
+interface StatsBlock {
+  id?: string;
+  type?: string;
+  props?: object;
+  content?: unknown;
+  children?: readonly StatsBlock[];
+}
 
 export interface BlockEditorStats {
   /** Each Han character and each run of other letters or numbers counts once. */
@@ -41,7 +47,7 @@ const word =
  * document content is counted, not metadata such as captions or link URLs.
  */
 export function getBlockEditorStats(
-  blocks: readonly BlockEditorInput[],
+  blocks: readonly StatsBlock[],
 ): BlockEditorStats {
   const stats: BlockEditorStats = {
     wordCount: 0,
@@ -74,17 +80,21 @@ export function getBlockEditorStats(
     }
   };
 
-  const visit = (list: readonly BlockEditorInput[]) => {
+  const visit = (list: readonly StatsBlock[]) => {
     for (const { content, children } of list) {
       stats.blockCount++;
       if (
         content &&
         typeof content === "object" &&
         !Array.isArray(content) &&
-        content.type === "tableContent"
+        "type" in content &&
+        content.type === "tableContent" &&
+        "rows" in content && Array.isArray(content.rows)
       ) {
-        for (const { cells } of content.rows) {
-          for (const cell of cells) countText(cell);
+        for (const row of content.rows) {
+          if (row && typeof row === "object" && "cells" in row && Array.isArray(row.cells)) {
+            for (const cell of row.cells) countText(cell);
+          }
         }
       } else countText(content);
       if (children?.length) visit(children);

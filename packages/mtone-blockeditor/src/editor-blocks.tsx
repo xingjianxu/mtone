@@ -8,6 +8,7 @@ import {
 import { createReactBlockSpec } from "@blocknote/react";
 import { Image, Tooltip, Typography } from "@bixlab/mtone";
 import { Info, Lightbulb, TriangleAlert } from "lucide-react";
+import { ImageRendererContext } from "./editor-image-renderer";
 import { safeLink } from "./editor-link";
 import { audio, file, video } from "./editor-media";
 
@@ -68,7 +69,19 @@ const image = createReactBlockSpec(
         () => mode.state.readOnly,
         () => false,
       );
+      const renderImage = React.useContext(ImageRendererContext);
       const url = safeImageUrl(block.props.url);
+      const image =
+        readOnly && url
+          ? renderImage?.({
+              id: block.id,
+              src: url,
+              alt: block.props.alt,
+              caption: block.props.caption,
+              readOnly: true,
+            })
+          : undefined;
+      if (image === null) return null;
       const figure = (
         <figure
           className="mt-block-editor-image"
@@ -84,15 +97,17 @@ const image = createReactBlockSpec(
                 }
           }
         >
-          {url && (
-            <Image
-              src={url}
-              preview={readOnly}
-              alt={block.props.alt}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-            />
-          )}
+          {image !== undefined
+            ? image
+            : url && (
+                <Image
+                  src={url}
+                  preview={readOnly}
+                  alt={block.props.alt}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+              )}
         </figure>
       );
       return block.props.caption.trim() ? (

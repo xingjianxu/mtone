@@ -60,6 +60,9 @@
   outline: 1px solid var(--mt-focus, #93b4dc);
   outline-offset: -1px;
 }
+.mt-block-editor[data-borderless] > .bn-container > .bn-editor:focus-visible {
+  outline: none;
+}
 .mt-block-editor .bn-editor a {
   color: var(--mt-accent-blue, #1763ab);
 }
