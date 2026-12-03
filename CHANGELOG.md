@@ -1,5 +1,9 @@
 # Changelog
 
+## BlockEditor 1.2.1 (separate package)
+
+- Use one system monospace font stack for inline code, editable code blocks, and highlighted previews. Inline code retains the surrounding text size; block size and highlighting are unchanged.
+
 ## 3.2.1
 
 - Fix `Tree.expandIconOnHover` leaving an empty expand/collapse column. Node icons and expand controls share one column, keeping sibling labels aligned without layout shifts. The default layout is unchanged.

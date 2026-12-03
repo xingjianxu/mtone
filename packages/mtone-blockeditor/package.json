@@ -1,6 +1,6 @@
 {
   "name": "@bixlab/mtone-blockeditor",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "module",
   "description": "Optional BlockNote editor styled with mtone",
   "license": "MIT",
