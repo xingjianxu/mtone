@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.3.0
+
+- Add `BorderBeam`, a decorative gradient that travels along a container border. Supports individual beam settings, optional hover or focus activation, and reduced motion.
+- Document BorderBeam in the shared interactive playground and reuse one panel for static and live documentation examples.
+
+### BlockEditor 1.2.1 (separate package)
+
+- Use one system monospace font stack for inline code, editable code blocks, and highlighted previews. Inline code retains the surrounding text size; block size and highlighting are unchanged.
+
 ## 3.2.1
 
 - Fix `Tree.expandIconOnHover` leaving an empty expand/collapse column. Node icons and expand controls share one column, keeping sibling labels aligned without layout shifts. The default layout is unchanged.
