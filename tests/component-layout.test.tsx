@@ -239,3 +239,23 @@ test.each([
   expect(left?.querySelector("details.component-demo-source")).not.toBeNull();
   expect(right?.querySelector("details.component-demo-source")).not.toBeNull();
 });
+
+test.each([
+  ["#/components/BorderBeam?section=playground", "playground", "playground", "BorderBeam 示例设置"],
+  ["#/components/Input?section=input-number", "input-number", "playground", "Input.Number 示例设置"],
+  ["#/components/PageLayout?section=sidebar", "sidebar", "playground", "PageLayout 示例设置"],
+  ["#/components/Input?section=input-form", "input-form", "standard", undefined],
+] as const)("shares exactly one panel and keeps source outside the preview for %s", (hash, anchor, mode, toolbar) => {
+  window.location.hash = hash;
+  render(<DocsApp />);
+  const section = document.getElementById(anchor)?.closest(".component-doc-section")!;
+  const card = section.querySelector(":scope > .component-demo-card")!;
+  expect(card).toHaveAttribute("data-demo-panel", mode);
+  expect(card.querySelectorAll(".component-demo-card")).toHaveLength(0);
+  const stage = card.querySelector(":scope > .component-demo-stage")!;
+  expect(stage).toBeInTheDocument();
+  expect(stage.classList.contains("component-demo-stage--playground")).toBe(mode === "playground");
+  if (toolbar) expect(within(stage as HTMLElement).getByRole("group", { name: toolbar })).toBeInTheDocument();
+  expect(stage.querySelector(".component-demo-source")).toBeNull();
+  expect(card.querySelectorAll(":scope > details.component-demo-source")).toHaveLength(1);
+});

@@ -6,7 +6,7 @@ import {
   Switch,
 } from "../../../packages/mtone/src";
 
-import { DemoSource } from "../code-block";
+import { DemoPanel } from "../demo-panel";
 import { PlaygroundFrame } from "./toolbar-frame";
 
 type Value = boolean | number | string;
@@ -227,7 +227,7 @@ export function playground<F extends Fields>(
     ]);
     const liveCode = options?.code?.(values as Inferred<F>) ?? defaultCode;
     return (
-      <>
+      <DemoPanel variant="playground" code={liveCode}>
         <PlaygroundFrame
           name={name}
           start={controls(false)}
@@ -248,8 +248,7 @@ export function playground<F extends Fields>(
             {render(values as Inferred<F>)}
           </div>
         </PlaygroundFrame>
-        {liveCode && <DemoSource code={liveCode} />}
-      </>
+      </DemoPanel>
     );
   };
 }

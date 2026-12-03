@@ -24,6 +24,21 @@ try {
   });
   const base = server.resolvedUrls.local[0];
   const go = (name) => page.goto(new URL(`#/components/${name}`, base).href);
+  for (const width of [1360, 375]) {
+    await page.setViewportSize({ width, height: 860 });
+    await go("BorderBeam?section=playground");
+    const panel = page.locator(".component-doc-section").filter({ has: page.locator("h2#playground") })
+      .locator(":scope > [data-demo-panel=playground]");
+    await expect(panel).toHaveCount(1);
+    await expect(panel.locator(":scope > .component-demo-stage .docs-playground-toolbar")).toBeVisible();
+    await expect(panel.locator(":scope > .component-demo-source")).toHaveCount(1);
+    await expect(panel.locator(".component-demo-card")).toHaveCount(0);
+  }
+  await page.setViewportSize({ width: 1360, height: 860 });
+  await go("Input?section=input-form");
+  const formPanel = page.locator(".component-doc-section").filter({ has: page.locator("h2#input-form") })
+    .locator(":scope > [data-demo-panel=standard]");
+  await expect(formPanel.locator(":scope > .component-demo-source")).toHaveCount(1);
   await go("Kbd");
   const instruction = page.locator("main p").filter({
     hasText: "依次按下",

@@ -11,7 +11,7 @@ import TagDemo1 from "./inline-demos/tag-colors";
 import TagDemoRaw1 from "./inline-demos/tag-colors.tsx?raw";
 import TagDemo0 from "./inline-demos/tag-usage";
 import TagDemoRaw0 from "./inline-demos/tag-usage.tsx?raw";
-import type { DocSection } from "./doc-section";
+import { playgroundDemo, type DocSection } from "./doc-section";
 import { popoverMenuPlayground } from "./playgrounds/overlays";
 import PanelIde from "./inline-demos/panel-ide";
 import PanelIdeSource from "./inline-demos/panel-ide.tsx?raw";
@@ -64,7 +64,7 @@ const source = (raw: string) =>
 export const inlineDocSections: Readonly<
   Record<string, readonly DocSection[]>
 > = {
-  BorderBeam: [{ id: "playground", title: "光束预览", note: "比较浅色单束和深色双束，在更多设置中调节速度、长度与线宽。", Demo: BorderBeamPlayground, playground: true }],
+  BorderBeam: [{ id: "playground", title: "光束预览", note: "比较浅色单束和深色双束，在更多设置中调节速度、长度与线宽。", ...playgroundDemo(BorderBeamPlayground) }],
   ToastProvider: [
     {
       id: "update",
@@ -167,8 +167,7 @@ export const inlineDocSections: Readonly<
       id: "menu",
       title: "操作菜单 Popover.Menu",
       note: "为按钮或触发元素绑定下拉操作菜单，支持点击或悬停打开、分组、子菜单与键盘导航。",
-      Demo: popoverMenuPlayground,
-      playground: true,
+      ...playgroundDemo(popoverMenuPlayground),
     },
     {
       id: "controlled",

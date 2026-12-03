@@ -30,7 +30,8 @@ import { componentLlmsPath, globalLlmsPath } from "./llms-reference";
 import { ShowcasePage } from "./showcase-page";
 import { ThemeSelect, useThemePreference } from "./theme-preference";
 import { ThemePlayground } from "./theme-playground";
-import { CodeBlock, DemoSource } from "./code-block";
+import { CodeBlock } from "./code-block";
+import { DemoPanel } from "./demo-panel";
 import { ColorPresets, colorPresetsHeading, colorPresetsHref } from "./color-presets";
 import { ThemeTokens } from "./theme-tokens";
 export type Route =
@@ -138,10 +139,11 @@ function DocDemo({ item, level, owner }: { item: DocSection; level: number; owne
     {nested && <div className="component-reference-section"><ComponentReference name={nested.name} /></div>}
     {item.note && <p>{item.note}</p>}
     {item.relatedLink && <p>另见：<a className="docs-inline-link" href={item.relatedLink.href}>{item.relatedLink.label}</a>。</p>}
-    {item.Demo && <div className="component-demo-card">
-      <div className={item.playground ? "component-demo-stage example-stage component-demo-stage--playground" : "component-demo-stage example-stage"}><item.Demo /></div>
-      {item.source && <DemoSource code={item.source} />}
-    </div>}
+    {item.Demo && (item.ownsPanel ? <item.Demo /> : (
+      <DemoPanel variant={item.playground ? "playground" : "standard"} code={item.source}>
+        <item.Demo />
+      </DemoPanel>
+    ))}
     {item.children && <DocDemos items={item.children} level={level + 1} owner={owner} />}
   </section>;
 }

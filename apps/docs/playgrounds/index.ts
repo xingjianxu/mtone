@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { componentDocs } from "../catalog";
 import { isTypographySection } from "../typography-navigation";
 import { aiDemoId } from "../component-navigation";
-import type { DocSection } from "../doc-section";
+import { playgroundDemo, type DocSection } from "../doc-section";
 import type { PlaygroundComponent } from "./frame";
 import { aiPlaygrounds } from "./ai";
 import { basicPlaygrounds } from "./basic";
@@ -64,8 +64,7 @@ export function withPlaygrounds(
         {
           id,
           title,
-          Demo: BoundDemo,
-          playground: true,
+          ...playgroundDemo(BoundDemo),
           ...playgroundMeta[doc.name],
         },
         ...previous.filter((section) => section.id !== id),
@@ -83,8 +82,7 @@ export function withPlaygrounds(
       section.id === id
         ? {
             ...section,
-            Demo: BoundDemo,
-            playground: true,
+            ...playgroundDemo(BoundDemo),
             source: undefined,
           }
         : section,

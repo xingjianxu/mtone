@@ -11,10 +11,17 @@ export interface DocSection extends OutlineEntry {
   /** Can share a row with an adjacent compact demo in the same group. */
   compact?: boolean;
   playground?: boolean;
+  /** The interactive demo renders its own DemoPanel so its live code stays in sync. */
+  ownsPanel?: boolean;
   source?: string;
   note?: string;
   relatedLink?: { href: string; label: string };
   children?: readonly DocSection[];
+}
+
+/** Register a factory playground that renders its own shared panel. */
+export function playgroundDemo(Demo: NonNullable<DocSection["Demo"]>) {
+  return { Demo, playground: true, ownsPanel: true } as const;
 }
 
 export function componentSectionHref(name: string, id: string) {
