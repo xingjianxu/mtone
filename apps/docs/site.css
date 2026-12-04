@@ -886,3 +886,21 @@ section:not(:where(.example-stage *)) > p {
   border-block-start: 1px solid var(--docs-border, var(--mt-border));
   padding-block-start: var(--mt-space-6, 6px);
 }
+
+/* Keep the searchable theme reference usable on narrow screens. */
+.theme-variable-search {
+  display: grid;
+  gap: var(--mt-space-6, 6px);
+  max-inline-size: 26rem;
+}
+.theme-variable-search input {
+  min-inline-size: 0;
+  padding: var(--mt-space-6, 6px) var(--mt-space-10, 10px);
+  color: var(--docs-fg);
+  background: var(--docs-canvas);
+  border: 1px solid var(--docs-border);
+  border-radius: 4px;
+}
+.theme-variable-table td code { white-space: normal; overflow-wrap: anywhere; }
+.theme-variable-table td small { display: inline; }
+.theme-variable-table td:last-child small { display: block; }

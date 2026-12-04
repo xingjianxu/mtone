@@ -54,6 +54,13 @@ where their values match.
 | BlockEditor and third-party styles | Editor surfaces and controls reuse mtone roles where applicable. BlockNote layout constants, content-authored colors and Shiki syntax palettes are separate. A theme is not a content recoloring filter. |
 | Docs shell | The site navigation and layout keep their own `--docs-*` roles. The interactive preview exercises the library rather than recoloring the whole site. |
 
+The [theme variable index](https://xingjianxu.github.io/mtone/#/theme) lists
+the inherited and component-scope theme inputs, with their built-in values,
+fallbacks and consumers. It keeps component runtime properties, accents, and
+the compatibility spacing scale separate. Regenerate the index from source
+with `node apps/docs/theme-token-inventory.mjs` when editing a listed variable
+or adding a new theme input.
+
 Consume a role by name, not by reading or duplicating the displayed color
 table. Shared role defaults reset at mtone scope boundaries; setting an
 explicit named design also resets the compact option gap and the optional

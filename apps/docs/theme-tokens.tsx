@@ -1,6 +1,7 @@
 import React from "react";
 import { Button, MtoneProvider } from "../../packages/mtone/src";
 import { CodeBlock } from "./code-block";
+import { ThemeVariableIndex } from "./theme-variable-index";
 
 // Some role-specific variables are optional overrides. Match the component
 // paint expressions so the samples also show their effective defaults.
@@ -176,6 +177,8 @@ const geometry = [
   ],
   ["--mt-button-padding-inline", "9px", "标准 Button 文字左右的内边距。"],
   ["--mt-card-body-padding", "16px", "Card 区域留白，默认使用 --mt-space-16。"],
+  ["--mt-layout-content-padding-block", "12px", "AdminLayout.Content、AppLayout.Content 和有边框 PageLayout 正文的上下留白。"],
+  ["--mt-app-layout-content-padding", "上下 12px，左右 clamp(12px, 3%, 32px)", "AppLayout 主区专属覆盖；设置后优先于共享正文留白。"],
   [
     "--mt-layout-header-height",
     "48px",
@@ -231,17 +234,7 @@ export function ThemeTokens() {
               </tr>
             </thead>
             <tbody>
-              {[
-                ...geometry,
-                ...scale.map(
-                  (step) =>
-                    [
-                      `--mt-space-${step}`,
-                      `${step}px`,
-                      "共享排版间距，用于内边距、外边距及元素间隔。",
-                    ] as const,
-                ),
-              ].map(([token, value, usage]) => (
+              {geometry.map(([token, value, usage]) => (
                 <tr key={token}>
                   <td>
                     <code>{token}</code>
@@ -267,6 +260,27 @@ export function ThemeTokens() {
         <p>
           仅需调整选项行间距时，优先覆盖 <code>--mt-option-row-gap</code>，无需改动全局间距档位。
         </p>
+      </section>
+      <ThemeVariableIndex />
+      <section aria-labelledby="spacing-scale-heading">
+        <h2 id="spacing-scale-heading">基础间距刻度</h2>
+        <p>
+          <code>--mt-space-*</code> 是可覆盖的基础间距刻度，不是语义变量。数字是默认像素值，保留变量可在主题里统一调整多个间距；
+          只想调整某个用途时，优先改对应的语义变量。
+        </p>
+        <details className="theme-token-advanced">
+          <summary>查看间距刻度</summary>
+          <div className="props-scroll">
+            <table className="props-table" aria-label="基础间距刻度">
+              <thead><tr><th scope="col">变量</th><th scope="col">默认</th></tr></thead>
+              <tbody>
+                {scale.map((step) => (
+                  <tr key={step}><td><code>{`--mt-space-${step}`}</code></td><td>{step}px</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       </section>
       <section aria-labelledby="role-overrides-heading">
         <h2 id="role-overrides-heading">按用途局部覆盖</h2>

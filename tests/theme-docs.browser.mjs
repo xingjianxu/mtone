@@ -141,7 +141,20 @@ try {
 
   await expect(page.getByRole("table", { name: "常用语义颜色" })).toHaveCount(0);
   await page.goto(base + "#/theme");
-  await expect(page.getByRole("table", { name: "尺寸与间距变量" })).toBeVisible();
+  const geometry = page.getByRole("table", { name: "尺寸与间距变量" });
+  await expect(geometry).toBeVisible();
+  await expect(geometry.getByRole("row").filter({ hasText: "--mt-layout-content-padding-block" }).getByText("12px", { exact: true })).toBeVisible();
+  await expect(geometry.getByText("--mt-space-12", { exact: true })).toHaveCount(0);
+  const variableSearch = page.getByRole("searchbox", { name: "搜索语义变量" });
+  await variableSearch.fill("mt-timeline-rail-width");
+  const lookup = page.getByRole("table", { name: "卡片、头像与标记" });
+  await expect(lookup.getByRole("cell", { name: "--mt-timeline-rail-width", exact: true })).toBeVisible();
+  await variableSearch.fill("--mt-space-12");
+  await expect(page.getByRole("status")).toHaveText(/^显示 0 \/ /);
+  await variableSearch.fill("");
+  await page.getByText("查看间距刻度", { exact: true }).click();
+  await expect(page.getByRole("table", { name: "基础间距刻度" }).getByText("--mt-space-12", { exact: true })).toBeVisible();
+  expect(await page.locator("html").evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true);
   const semantic = page.getByRole("table", { name: "常用语义颜色" });
   await expect(semantic.getByRole("columnheader", { name: "浅色" })).toBeVisible({ timeout: 3000 });
   await expect(semantic.getByRole("columnheader", { name: "深色" })).toBeVisible();

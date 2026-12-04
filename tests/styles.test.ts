@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import {readFileSync} from 'node:fs';import {it,expect} from 'vitest';
 it('does not ship preflight or unscoped host element rules',()=>{const css=readFileSync('packages/mtone/dist/styles.css','utf8');expect(css).not.toMatch(/(?:^|})\s*(?:body|h1|button|input|small)\s*[{,]/);expect(css).not.toContain('box-sizing:border-box;border:0 solid');expect(css).toContain('.mt-table');expect(css).toContain('.mt-modal');});
 
@@ -217,4 +218,8 @@ it('paints hover feedback on the circular field clear mark rather than the Input
   expect(mark).toMatch(/button:is\(:hover, :focus-visible\):not\(:disabled\)\s*>\s*\.mt-clear-mark\s*\{[^}]*background-color:\s*var\(--mt-control-icon-hover\)/);
   expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*transition:\s*background-color 120ms ease-out;/);
   expect(input).toContain('.mt-input-action:hover:not(:disabled, :has(> .mt-clear-mark))');
+});
+
+it("the theme variable index is current with shipped component CSS and fallback values", () => {
+  expect(() => execFileSync(process.execPath, ["apps/docs/theme-token-inventory.mjs", "--check"])).not.toThrow();
 });

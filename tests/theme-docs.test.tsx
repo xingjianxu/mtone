@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { ThemeSelect, useThemePreference } from "../apps/docs/theme-preference";
 if (!window.PointerEvent) window.PointerEvent = MouseEvent as typeof PointerEvent;
@@ -76,5 +76,29 @@ test("docs expose one 32px control baseline without density API or switches", as
   expect(tagSize?.description).toContain("最小高度默认 18 / 20 / 24px");
   for (const size of ["sm", "md", "lg"]) {
     expect(tagSize?.description).toContain(`--mt-inline-height-${size}`);
+  }
+});
+
+test("the theme reference separates semantic inputs from the spacing scale and searches component scopes", async () => {
+  const { ThemeTokens } = await import("../apps/docs/theme-tokens");
+  render(<ThemeTokens />);
+  const common = screen.getByRole("table", { name: "尺寸与间距变量" });
+  const content = within(common).getByRole("row", { name: /--mt-layout-content-padding-block/ });
+  expect(content).toHaveTextContent("12px");
+  expect(content).toHaveTextContent("PageLayout");
+  expect(common).not.toHaveTextContent("--mt-space-12");
+  const scale = screen.getByText("查看间距刻度", { exact: true }).closest("details")!;
+  expect(scale).not.toHaveAttribute("open");
+  expect(scale).toHaveTextContent("--mt-space-12");
+
+  const input = screen.getByRole("searchbox", { name: "搜索语义变量" });
+  fireEvent.change(input, { target: { value: "app-layout-content-padding" } });
+  const rows = within(screen.getByRole("table", { name: "布局、导航与滚动" }));
+  expect(rows.getByRole("row", { name: /--mt-app-layout-content-padding/ })).toHaveTextContent("12px");
+  fireEvent.change(input, { target: { value: "Timeline rail" } });
+  expect(screen.getByRole("cell", { name: "--mt-timeline-rail-width" })).toBeInTheDocument();
+  for (const nonPublic of ["--mt-space-12", "--_mt-original-nav-bg", "--mt-card-group-span-xs"]) {
+    fireEvent.change(input, { target: { value: nonPublic } });
+    expect(screen.getByRole("status")).toHaveTextContent(/^显示 0 \/ /);
   }
 });
