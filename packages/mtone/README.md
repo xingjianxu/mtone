@@ -22,6 +22,19 @@ export function App() {
 
 One package, no component-copy CLI, no Tailwind setup in the consuming application. React/ReactDOM ^19.2.0 are peer dependencies. ESM only. The install command above uses published npm releases. To try an unreleased checkout, build and pack it locally with `npm ci`, `npm run build -w @bixlab/mtone`, and `npm pack -w @bixlab/mtone`, then install the generated `.tgz` in your application.
 
+### Optional document reset
+
+If your app does not already load a reset, you can add one global import in the app entry:
+
+```ts
+import '@bixlab/mtone/reset.css'; // optional
+import '@bixlab/mtone/styles.css'; // component styles
+```
+
+The reset sets border-box sizing, removes the body margin, and makes native form controls inherit the page font. Its default document stack is `'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif`; it does not download any fonts. Heading, list, and focus defaults are left alone. Skip the reset if you use Tailwind Preflight or your own reset.
+
+To override the font, set `font-family` on `html` in your app CSS. If using cascade layers, declare `@layer mtone-reset, components, utilities;` before either the reset or your app layers first appear, using your actual layer names. The component stylesheet works without the reset.
+
 ## Develop
 
 ```bash

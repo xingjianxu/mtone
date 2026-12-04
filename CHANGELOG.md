@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.4.0
+
+- Add the optional `@bixlab/mtone/reset.css` entry for minimal document defaults and an overridable Inter/system/CJK font stack. Existing styles and applications do not opt in automatically.
+
 ## 3.3.0
 
 - Add `BorderBeam`, a decorative gradient that travels along a container border. Supports individual beam settings, optional hover or focus activation, and reduced motion.

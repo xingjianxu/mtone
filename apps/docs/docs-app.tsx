@@ -322,6 +322,13 @@ function Start() {
         />
         <p>全局导入一次样式即可。组件默认使用中文与 32px 单行控件基准，需要切换主题、语言或自定义变量时再包裹 <code>MtoneProvider</code>。</p>
       </section>
+      <section id="css-reset">
+        <h2>可选 CSS Reset</h2>
+        <p>应用没有全局 reset 时，可以在入口显式导入一次。已有 Tailwind Preflight 或自有 reset 时，不需要再导入。组件样式不依赖这个入口。</p>
+        <CodeBlock code={'import "@bixlab/mtone/reset.css"; // 可选\nimport "@bixlab/mtone/styles.css"; // 组件样式'} />
+        <p>Reset 统一盒模型、清除 body 默认外边距，并让原生表单控件继承页面字体。默认字体依次为 <code>Inter, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif</code>，不会联网加载字体，也不修改标题、列表或焦点轮廓。</p>
+        <p>应用可以在 <code>html</code> 上覆盖默认字体。使用 CSS 级联层的应用，请先声明层顺序，将 <code>mtone-reset</code> 放在应用样式层之前，例如 <code>@layer mtone-reset, components, utilities;</code>。</p>
+      </section>
       <section id="ai-coding">
         <h2>配合 AI 编程</h2>
         <p>

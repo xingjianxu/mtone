@@ -26,6 +26,7 @@ try {
     "dist/index.js",
     "dist/index.d.ts",
     "dist/styles.css",
+    "dist/reset.css",
     "README.md",
     "LICENSE",
     "llms.txt",
@@ -214,6 +215,7 @@ assert(TagToggleGroup && AdminLayout.Sider && Dialog && ToastProvider && Input.N
 const submenuHtml = renderToStaticMarkup(createElement(NavSubmenu, { label: 'Billing', defaultExpanded: true }, createElement(NavItem, { active: true }, 'Usage')));
 assert(submenuHtml.includes('aria-expanded="true"') && submenuHtml.includes('aria-current="page"'));
 assert(import.meta.resolve('@bixlab/mtone/styles.css').endsWith('/dist/styles.css'));
+assert(import.meta.resolve('@bixlab/mtone/reset.css').endsWith('/dist/reset.css'));
 `,
   );
   execFileSync(process.execPath, ["smoke.mjs"], { cwd: dir, stdio: "inherit" });

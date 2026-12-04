@@ -64,6 +64,8 @@ jobs:
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/focus-unify.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+      - run: node tests/css-reset.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/control-height.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/control-sizes.browser.mjs
