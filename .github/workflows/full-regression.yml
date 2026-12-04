@@ -174,6 +174,8 @@ jobs:
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/avatar-popconfirm.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+      - run: node tests/scroll-layout.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/affix.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/result.browser.mjs

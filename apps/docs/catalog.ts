@@ -15,7 +15,7 @@ const taxonomy = {
     "Paragraph", "Link", "Blockquote", "HoverMarquee",
   ],
   "布局容器": [
-    "AppLayout", "AdminLayout", "PageLayout", "Container",
+    "AppLayout", "AdminLayout", "PageLayout", "ScrollLayout", "Container",
     "Topbar", "Toolbar", "SectionGroup", "Panel", "SplitterLayout",
     "Divider", "Affix", "Collapse", "Accordion",
   ],
@@ -2284,6 +2284,38 @@ export default function Demo() {
       "作为 AdminLayout.Content 的唯一直接子元素时，默认自动撑满主内容区高度，宽屏侧栏同步延伸到底部。",
       "容器可用宽度达到 640px 时左右分栏（侧栏默认 240px，可通过 --mt-page-layout-sidebar-width 调整），更窄时自动转为上下堆叠。",
       "仅负责单页内部布局，不管理路由、侧栏折叠或标签页状态。",
+    ],
+  },
+  {
+    name: "ScrollLayout",
+    description: "单列容器。头部和底部可选；容器高度受限时只有中间内容滚动，头尾占位、不覆盖内容。",
+    importNames: ["ScrollLayout"],
+    code: `import { ScrollLayout } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return (
+    <ScrollLayout
+      style={{ blockSize: 280 }}
+      header={<h2>通知设置</h2>}
+      footer={<button type="button">保存设置</button>}
+      contentProps={{ role: "region", "aria-label": "通知列表", tabIndex: 0 }}
+    >
+      {Array.from({ length: 12 }, (_, index) => <p key={index}>通知 {index + 1}</p>)}
+    </ScrollLayout>
+  );
+}`,
+    props: [
+      { name: "header", type: "ReactNode", description: "可选头部，随内容撑开，不参与中间滚动。省略、null 或 false 不占位。" },
+      { name: "footer", type: "ReactNode", description: "可选底部，随内容撑开，不参与中间滚动。省略、null 或 false 不占位。" },
+      { name: "children", type: "ReactNode", description: "中间内容。容器有限高且内容溢出时，此区域可滚动。" },
+      { name: "contentProps", type: 'Omit<ComponentPropsWithRef<"div">, "children" | "dangerouslySetInnerHTML">', description: "传给滚动区域，可设置 className、style、ref 或键盘可访问属性。" },
+      { name: "HTML div 属性", type: 'Omit<ComponentPropsWithRef<"div">, "dangerouslySetInnerHTML">', description: "className、style、ref 等传给根元素。" },
+    ],
+    notes: [
+      "通过 blockSize、maxBlockSize 或父级 flex/grid 分配的空间限制高度。没有高度约束时，内容、头部和底部按文档流自然撑开。",
+      "基础布局不添加边框、内边距或固定的头尾高度；需要的话由调用侧设置。不会固定在视口，也不处理侧栏或多列。",
+      "只含静态文本的滚动区可通过 contentProps 设置 tabIndex: 0、role: region 和 aria-label，方便键盘进入。",
     ],
   },
   {

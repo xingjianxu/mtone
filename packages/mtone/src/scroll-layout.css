@@ -1,0 +1,20 @@
+.mt-scroll-layout {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.mt-scroll-layout-header,
+.mt-scroll-layout-footer {
+  flex: none;
+  min-inline-size: 0;
+}
+
+.mt-scroll-layout-content {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+}

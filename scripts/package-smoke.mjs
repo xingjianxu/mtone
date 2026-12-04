@@ -70,6 +70,7 @@ try {
   );
   const installed = join(dir, "node_modules/@bixlab/mtone");
   const declarations = readFileSync(join(installed, "dist/index.d.ts"), "utf8");
+  assert.match(readFileSync(join(installed, "dist/styles.css"), "utf8"), /\.mt-scroll-layout-content\b/, "Missing the packaged scrollport stylesheet");
   assert.doesNotMatch(declarations, /\bMultiSelect(?:Props)?\b/, "Removed Select aliases must not appear in the public declarations");
   const main = readFileSync(join(installed, "dist/index.js"), "utf8");
   assert(!main.includes("@shikijs/"), "Shiki cannot be in the package's eager entry");
@@ -101,7 +102,7 @@ try {
     join(dir, "smoke.mjs"),
     `import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { moveTreeItem, MtoneProvider, MtoneScope, Input, ShortcutsProvider, ShortcutScope, useShortcut, formatShortcut, TreeSelect, TagToggleGroup, List, ListItem, Progress, LoadingOverlay, HoverCard, Menubar, Popover, Typography, Text, Title, Paragraph, Link, Menu, Transfer, Cascader, CascaderPanel, AutoComplete, Divider, Tabs, TableOfContents, Image, ImageGroup, ImagePreview, Tree, Affix, Result, Button, Container, PageLayout, AdminLayout, Dialog, AiTask, ToastProvider, Select, Spotlight, Tooltip, TooltipProvider, Form, DataList, Toolbar, Card, CardGroup, SplitterLayout, Table, DataTable, Calendar, Timeline, Rate, Avatar, AvatarGroup, Popconfirm, MentionInput, getMentions, Questionnaire, NavSubmenu, NavItem } from '@bixlab/mtone';
+import { moveTreeItem, MtoneProvider, MtoneScope, Input, ShortcutsProvider, ShortcutScope, useShortcut, formatShortcut, TreeSelect, TagToggleGroup, List, ListItem, Progress, LoadingOverlay, HoverCard, Menubar, Popover, Typography, Text, Title, Paragraph, Link, Menu, Transfer, Cascader, CascaderPanel, AutoComplete, Divider, Tabs, TableOfContents, Image, ImageGroup, ImagePreview, Tree, Affix, Result, Button, Container, ScrollLayout, PageLayout, AdminLayout, Dialog, AiTask, ToastProvider, Select, Spotlight, Tooltip, TooltipProvider, Form, DataList, Toolbar, Card, CardGroup, SplitterLayout, Table, DataTable, Calendar, Timeline, Rate, Avatar, AvatarGroup, Popconfirm, MentionInput, getMentions, Questionnaire, NavSubmenu, NavItem } from '@bixlab/mtone';
 import assert from 'node:assert/strict';
 assert(!Object.hasOwn(await import('@bixlab/mtone'), 'IconButton'));
 assert.equal(formatShortcut('Mod+K', 'other'), 'Ctrl+K');
@@ -209,6 +210,7 @@ for (const virtual of [false, true]) {
 }
 assert(renderToStaticMarkup(createElement(Card, {title:"Card title",htmlTitle:"Tooltip"}, "Body")).includes("Card title"));
 assert(!Object.hasOwn(await import('@bixlab/mtone'), 'Layout'));
+assert(renderToStaticMarkup(createElement(ScrollLayout, { header: "Heading", footer: "Footer" }, "Content")).includes("mt-scroll-layout-content"));
 assert(renderToStaticMarkup(createElement(Container, { maxWidth: "xl" }, "Content")).includes("--mt-container-max-width:1440px"));
 assert(renderToStaticMarkup(createElement(PageLayout, { title: "Project", headingLevel: 2 })).includes('<h2 class="mt-page-layout-title">Project</h2>'));
 assert(TagToggleGroup && AdminLayout.Sider && Dialog && ToastProvider && Input.Number && Select && Spotlight && Form.useForm && Form.Item);
@@ -221,7 +223,7 @@ assert(import.meta.resolve('@bixlab/mtone/reset.css').endsWith('/dist/reset.css'
   execFileSync(process.execPath, ["smoke.mjs"], { cwd: dir, stdio: "inherit" });
   writeFileSync(
     join(dir, "smoke.tsx"),
-    `import { MtoneProvider, MtoneScope, type MtoneTheme, type MtoneProviderProps, type MtoneScopeProps, TagToggleGroup, type TagToggleGroupProps, List, ListItem, type ListHandle, type ListProps, type ListSortHandleProps, Progress, type ProgressProps, LoadingOverlay, type LoadingOverlayProps, Menubar, type MenubarProps, Popover, type PopoverProps, type PopoverMenuProps, Typography, Text, Title, Paragraph, Link, Menu, type MenuProps, type MenuEntry, Transfer, Cascader, CascaderPanel, type CascaderProps, type CascaderPath, type CascaderOption, AutoComplete, Divider, type DividerProps, Tabs, type TabsProps, type TabItem, TableOfContents, type TableOfContentsProps, type TableOfContentsItem, type TableOfContentsHandle, Image, ImageGroup, ImagePreview, type ImageProps, type ImageItem, Tree, type TreeProps, type TreeRef, type TreeKey, Affix, Result, type AffixProps, Button, AdminLayout, type AdminLayoutProps, type AdminLayoutSiderProps, type AdminLayoutHeaderProps, type AdminLayoutContentProps, ToastProvider, useToast, Form, Input, DataList, Toolbar, Tooltip, TooltipProvider, type TooltipProps, ShortcutsProvider, ShortcutScope, useShortcut, type ShortcutOptions, Card, CardGroup, type CardGroupProps, type CardGroupItemProps, SplitterLayout, type SplitterLayoutProps, type SplitterLayoutPanelProps, type SplitterLayoutSize, Table, type TableProps, DataTable, type DataTableRef, Calendar, type CalendarProps, Timeline, type TimelineProps, Rate, type RateProps, Avatar, AvatarGroup, type AvatarProps, Popconfirm, type PopconfirmProps, MentionInput, type MentionInputRef, Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers, Container, type ContainerProps, PageLayout, type PageLayoutProps, NavSubmenu, NavItem, type NavSubmenuProps } from '@bixlab/mtone';
+    `import { MtoneProvider, MtoneScope, type MtoneTheme, type MtoneProviderProps, type MtoneScopeProps, TagToggleGroup, type TagToggleGroupProps, List, ListItem, type ListHandle, type ListProps, type ListSortHandleProps, Progress, type ProgressProps, LoadingOverlay, type LoadingOverlayProps, Menubar, type MenubarProps, Popover, type PopoverProps, type PopoverMenuProps, Typography, Text, Title, Paragraph, Link, Menu, type MenuProps, type MenuEntry, Transfer, Cascader, CascaderPanel, type CascaderProps, type CascaderPath, type CascaderOption, AutoComplete, Divider, type DividerProps, Tabs, type TabsProps, type TabItem, TableOfContents, type TableOfContentsProps, type TableOfContentsItem, type TableOfContentsHandle, Image, ImageGroup, ImagePreview, type ImageProps, type ImageItem, Tree, type TreeProps, type TreeRef, type TreeKey, Affix, Result, type AffixProps, Button, AdminLayout, type AdminLayoutProps, type AdminLayoutSiderProps, type AdminLayoutHeaderProps, type AdminLayoutContentProps, ToastProvider, useToast, Form, Input, DataList, Toolbar, Tooltip, TooltipProvider, type TooltipProps, ShortcutsProvider, ShortcutScope, useShortcut, type ShortcutOptions, Card, CardGroup, type CardGroupProps, type CardGroupItemProps, SplitterLayout, type SplitterLayoutProps, type SplitterLayoutPanelProps, type SplitterLayoutSize, Table, type TableProps, DataTable, type DataTableRef, Calendar, type CalendarProps, Timeline, type TimelineProps, Rate, type RateProps, Avatar, AvatarGroup, type AvatarProps, Popconfirm, type PopconfirmProps, MentionInput, type MentionInputRef, Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers, Container, type ContainerProps, ScrollLayout, type ScrollLayoutProps, PageLayout, type PageLayoutProps, NavSubmenu, NavItem, type NavSubmenuProps } from '@bixlab/mtone';
 // @ts-expect-error The former component and its props are no longer exported.
 import { Layout, type LayoutProps } from '@bixlab/mtone';
 // @ts-expect-error There is no old standalone Dropdown alias or type.
@@ -259,6 +261,8 @@ const menu = <Menu {...menuProps}/>;
 const popupMenuProps: PopoverMenuProps = {trigger:<button>Actions</button>,items:menuEntries,width:240,align:'left'};
 const popupMenu = <Popover.Menu {...popupMenuProps}/>;
 import '@bixlab/mtone/styles.css';
+const scrollLayoutProps: ScrollLayoutProps = { header: <span>Heading</span>, footer: <button>Save</button>, contentProps: { tabIndex: 0 } };
+export const scrollLayoutDemo = <ScrollLayout {...scrollLayoutProps}>Content</ScrollLayout>;
 const containerProps: ContainerProps = { maxWidth: "65ch", paddingInline: 0 };
 export const containerDemo = <Container {...containerProps}>Content</Container>;
 const pageLayoutProps: PageLayoutProps = { title: 'Project', headingLevel: 3 };

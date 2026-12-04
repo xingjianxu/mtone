@@ -22,6 +22,7 @@ export * from "./app-layout";
 export { Topbar, type TopbarProps } from "./topbar";
 export * from "./global-notice";
 export * from "./page-layout";
+export * from "./scroll-layout";
 export * from "./container";
 export * from "./panel";
 export * from "./section-group";
