@@ -26,9 +26,9 @@ try {
   const footer = panel.locator(".mt-scroll-layout-footer");
   const save = footer.getByRole("button", { name: "保存设置" });
   await expect(save).toBeVisible();
-  const outerToggle = page.getByRole("checkbox", { name: "显示外框" });
-  const headToggle = page.getByRole("checkbox", { name: "头部分隔线" });
-  const footToggle = page.getByRole("checkbox", { name: "底部分隔线" });
+  const outerToggle = page.getByRole("button", { name: "显示外框" });
+  const headToggle = page.getByRole("button", { name: "头部分隔线" });
+  const footToggle = page.getByRole("button", { name: "底部分隔线" });
   await expect(panel).toHaveCSS("border-top-width", "1px");
   await expect(header).toHaveCSS("border-bottom-width", "1px");
   await expect(footer).toHaveCSS("border-top-width", "1px");
@@ -81,20 +81,20 @@ try {
   await save.click();
   await expect(footer.getByRole("status")).toHaveText("已保存");
 
-  await page.getByRole("checkbox", { name: "显示头部" }).click();
+  await page.getByRole("button", { name: "显示头部" }).click();
   await expect(header).toHaveCount(0);
   const footOnly = await geometry();
   assert(footOnly.rows[0][2] > before.rows[1][2], "removing header yields space to content");
-  await page.getByRole("checkbox", { name: "显示底部" }).click();
+  await page.getByRole("button", { name: "显示底部" }).click();
   await expect(footer).toHaveCount(0);
   const onlyBody = await geometry();
   assert.equal(onlyBody.rows.length, 1);
   same(onlyBody.rows[0][2], onlyBody.root[2] - 2, "both missing slots reserve no space");
 
-  await page.getByRole("checkbox", { name: "显示头部" }).click();
+  await page.getByRole("button", { name: "显示头部" }).click();
   await expect(header).toHaveCount(1);
   assert.equal(await panel.locator(":scope > div").count(), 2, "head-only mode remains a single column");
-  await page.getByRole("checkbox", { name: "显示底部" }).click();
+  await page.getByRole("button", { name: "显示底部" }).click();
   await expect(footer).toHaveCount(1);
   await page.setViewportSize({ width: 360, height: 800 });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "narrow demo does not overflow horizontally");
