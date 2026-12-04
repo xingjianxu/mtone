@@ -20,7 +20,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1024, height: 900 } });
   await page.goto(new URL("#/components/ScrollLayout?section=scrolling-panel", server.resolvedUrls.local[0]).href);
 
-  const panel = page.locator(".mt-scroll-layout");
+  const panel = page.getByRole("group", { name: "通知面板", exact: true });
   const header = panel.locator(".mt-scroll-layout-header");
   const content = panel.getByRole("region", { name: "通知列表" });
   const footer = panel.locator(".mt-scroll-layout-footer");
