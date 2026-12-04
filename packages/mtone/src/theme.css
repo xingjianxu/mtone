@@ -42,6 +42,9 @@
   --mt-space-40: 40px;
   --mt-space-48: 48px;
 
+  /* Block-axis inset for page-level main content, independent of headers. */
+  --mt-layout-content-padding-block: 12px;
+
   /* Vertical space between adjacent compact interactive rows. */
   --mt-option-row-gap: 3px;
   --_mt-original-option-row-gap: var(--mt-option-row-gap);

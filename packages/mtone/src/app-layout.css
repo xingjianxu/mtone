@@ -91,7 +91,7 @@
   min-inline-size: 0;
   min-block-size: 0;
   overflow: auto;
-  padding: var(--mt-app-layout-content-padding, clamp(12px, 3%, 32px));
+  padding: var(--mt-app-layout-content-padding, var(--mt-layout-content-padding-block, 12px) clamp(12px, 3%, 32px));
   overflow-wrap: anywhere;
 }
 

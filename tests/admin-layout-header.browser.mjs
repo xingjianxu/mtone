@@ -63,6 +63,16 @@ try {
       );
       if (mode === "extra") assert.equal(breadcrumb, 20);
       const content = page.locator(".mt-layout-content");
+      const inlineInset = Math.min(40, Math.max(16, width * 0.03));
+      assert.deepEqual(await content.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [style.paddingTop, style.paddingBottom, parseFloat(style.paddingLeft), parseFloat(style.paddingRight)];
+      }), ["12px", "12px", inlineInset, inlineInset]);
+      await content.evaluate((el) => el.parentElement.style.setProperty("--mt-layout-content-padding-block", "20px"));
+      await expect(content).toHaveCSS("padding-top", "20px");
+      await expect(content).toHaveCSS("padding-bottom", "20px");
+      await expect(content).toHaveCSS("padding-left", `${inlineInset}px`);
+      await content.evaluate((el) => el.parentElement.style.removeProperty("--mt-layout-content-padding-block"));
       assert(
         await content.evaluate((el) => {
           el.scrollTop = 120;
@@ -286,6 +296,22 @@ try {
     assert(rects.bounded && Math.abs(rects.sideRight - rects.mainLeft) < 1);
     assert.equal(rects.height, 640);
     assert(Math.abs(rects.sideWidth - Math.min(240, width * 0.4)) < 1);
+
+    const inline = await main.evaluate((el) => getComputedStyle(el).paddingLeft);
+    await expect(main).toHaveCSS("padding-top", "12px");
+    await expect(main).toHaveCSS("padding-bottom", "12px");
+    await main.evaluate((el) => el.parentElement.style.setProperty("--mt-layout-content-padding-block", "20px"));
+    await expect(main).toHaveCSS("padding-top", "20px");
+    await expect(main).toHaveCSS("padding-bottom", "20px");
+    await expect(main).toHaveCSS("padding-left", inline);
+    await main.evaluate((el) => el.style.setProperty("--mt-app-layout-content-padding", "4px 6px 8px"));
+    await expect(main).toHaveCSS("padding-top", "4px");
+    await expect(main).toHaveCSS("padding-left", "6px");
+    await expect(main).toHaveCSS("padding-bottom", "8px");
+    await main.evaluate((el) => {
+      el.style.removeProperty("--mt-app-layout-content-padding");
+      el.parentElement.style.removeProperty("--mt-layout-content-padding-block");
+    });
 
     const start = await account.boundingBox();
     await nav.getByRole("button").last().scrollIntoViewIfNeeded();

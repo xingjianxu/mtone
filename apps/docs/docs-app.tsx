@@ -406,6 +406,7 @@ function Theme() {
         <ul className="notes">
           <li>不导出全局 CSS Reset，不会影响宿主页面已有的标题与正文排版。</li>
           <li>优先通过 <code>tokens</code> 或语义 CSS 变量定制样式，避免依赖不稳定的内部类名覆盖。</li>
+          <li>页面主体上下默认各 12px。设置 <code>--mt-layout-content-padding-block</code> 可调整 AdminLayout.Content、AppLayout.Content 默认样式与有边框 PageLayout 的正文；左右边距不受影响。</li>
           <li>浮层默认 <code>z-index</code> 位于 1200–1300 区间，请与应用自身层级协调。</li>
           <li>纯图标按钮请提供 <code>aria-label</code>，输入框提供可见或无障碍标签，并保留键盘焦点样式。</li>
         </ul>

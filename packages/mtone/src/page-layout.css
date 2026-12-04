@@ -236,9 +236,11 @@
 .mt-page-layout-body-bordered[data-padding="none"] {
   padding-inline: 0;
 }
-.mt-page-layout-row-bordered,
-.mt-page-layout-body-bordered {
+.mt-page-layout-row-bordered {
   padding-block: var(--mt-space-12, 12px);
+}
+.mt-page-layout-body-bordered {
+  padding-block: var(--mt-layout-content-padding-block, 12px);
 }
 .mt-page-layout-details-bordered {
   padding-block-end: var(--mt-space-12, 12px);
