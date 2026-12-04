@@ -34,8 +34,6 @@
   overflow: hidden;
 }
 .mt-sidebar.mt-layout-sider {
-  display: flex;
-  flex-direction: column;
   flex: 0 0 auto;
   width: var(--mt-layout-sider-width, 240px);
   min-width: 0;
@@ -64,7 +62,6 @@
   flex-shrink: 0;
 }
 .mt-layout-sider .mt-sidebar-heading {
-  flex: 0 0 auto;
   height: var(--mt-layout-header-height, 48px);
   box-sizing: border-box;
   padding: 0 var(--mt-space-12, 12px);
@@ -80,23 +77,13 @@
   margin: var(--mt-space-12, 12px);
 }
 .mt-layout-sider .mt-sidebar-content {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: auto;
   padding: var(--mt-space-12, 12px) var(--mt-space-8, 8px);
   scrollbar-width: thin;
 }
 .mt-layout-sider :is(.mt-nav-item:not(.mt-nav-item-row > .mt-nav-item), .mt-nav-item-row) {
   margin-bottom: var(--mt-option-row-gap, 3px);
 }
-.mt-sidebar-with-tabs {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  min-block-size: 0;
-  min-inline-size: 0;
-}
-.mt-sidebar-with-tabs > :is(.mt-sidebar-heading, .mt-sidebar-footer, .mt-sidebar-toggle),
+.mt-sidebar-with-tabs > .mt-sidebar-toggle,
 .mt-sidebar-tab-region > .mt-sidebar-tabs > .mt-tab-bar {
   flex: none;
 }
@@ -110,9 +97,6 @@
   flex: 1 1 auto;
 }
 .mt-sidebar-tab-region > .mt-sidebar-tabs > .mt-tab-panel > .mt-sidebar-content {
-  flex: 1 1 auto;
-  min-block-size: 0;
-  overflow: auto;
   scrollbar-width: thin;
 }
 /* In tabbed navigation, reserve the blue cue for the category underline. */
@@ -260,7 +244,6 @@
   flex-shrink: 0;
 }
 .mt-layout-sider .mt-sidebar-footer {
-  flex: 0 0 auto;
   height: var(--mt-layout-footer-height, 42px);
   padding: var(--mt-space-6, 6px) var(--mt-space-12, 12px);
   box-sizing: border-box;

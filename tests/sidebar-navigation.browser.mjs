@@ -51,19 +51,21 @@ const assertGroupStartInset = async (group) => {
     `Sidebar padding stays 12px (got ${inset}px)`,
   );
 };
-const assertPinnedNavigation = async (sidebar, content, name, minimumScrollRange) => {
+const assertPinnedNavigation = async (sidebar, content, name, minimumScrollRange, pinnedCount = 3) => {
   const pinned = sidebar.locator(".mt-sidebar-heading, .mt-tab-bar, .mt-sidebar-footer");
   const bounds = () => pinned.evaluateAll((elements) =>
     elements.map((element) => element.getBoundingClientRect().toJSON()));
   const beforeScroll = await bounds();
-  assert.equal(beforeScroll.length, 3);
+  assert.equal(beforeScroll.length, pinnedCount);
   const range = await content.evaluate((element) => element.scrollHeight - element.clientHeight);
   assert.ok(range > minimumScrollRange, `${name}: only the middle active panel is independently scrollable`);
   const scrollTop = Math.min(180, range);
   await content.evaluate((element, position) => { element.scrollTop = position; }, scrollTop);
   await expect.poll(() => content.evaluate((element) => element.scrollTop)).toBe(scrollTop);
-  assert.deepEqual(await bounds(), beforeScroll, `${name}: header, tabs and footer stay pinned`);
+  assert.deepEqual(await bounds(), beforeScroll, `${name}: visible slots stay pinned`);
   assert.equal(await sidebar.evaluate((element) => element.scrollTop), 0);
+  assert.ok(await sidebar.evaluate((element) => element.scrollHeight <= element.clientHeight + 1),
+    `${name}: the aside itself does not overflow`);
 };
 const alignment = (row) =>
   row.evaluate((element) => {
@@ -257,6 +259,20 @@ try {
       await expect(list).toBeVisible();
       await expect(projects).toHaveAttribute("aria-selected", "true");
       await expect(projectButton).toBeVisible();
+
+      const plain = page.getByRole("complementary", { name: "Standalone plain sidebar" });
+      const plainContent = plain.locator(":scope > .mt-sidebar-content");
+      await assertPinnedNavigation(plain, plainContent, `${name} plain Sidebar`, 200, 2);
+      const plainToggle = plain.getByRole("button", { name: "收起侧边栏" });
+      assert.equal(await plainToggle.getAttribute("aria-controls"), await plainContent.getAttribute("id"));
+      await plainToggle.press("Enter");
+      await expect(plain).toHaveAttribute("data-collapsed", "true");
+      await expect(plain.getByText("Plain sidebar footer")).toBeVisible();
+      await plain.getByRole("button", { name: "展开侧边栏" }).press("Enter");
+      await expect(plain).toHaveAttribute("data-collapsed", "false");
+      const footerOnly = page.getByRole("complementary", { name: "Footer-only sidebar" });
+      await assertPinnedNavigation(footerOnly, footerOnly.locator(":scope > .mt-sidebar-content"),
+        `${name} footer-only Sidebar`, 200, 1);
 
       const standalone = page.getByRole("complementary", { name: "Standalone tabbed sidebar" });
       await assertPinnedNavigation(standalone,

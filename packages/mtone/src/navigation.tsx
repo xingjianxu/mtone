@@ -13,6 +13,7 @@ import { Popover, type PopoverMenuProps, Tooltip } from "./interactive";
 import { Tabs, TabsStorageScopeContext, type TabItem, type TabsProps } from "./tabs";
 import { readBoolean, useLayoutPreference, SidebarResizeCollapseContext } from "./layout-persistence";
 import { NavSubmenuSelectionContext, SidebarContext } from "./navigation-context";
+import { ScrollLayoutFrame, ScrollLayoutSlot, ScrollLayoutViewport } from "./scroll-layout";
 export interface SidebarTabsOptions extends Pick<TabsProps, "label" | "value" | "defaultValue" | "onValueChange"> {
   items: readonly Pick<TabItem, "value" | "label" | "content" | "disabled" | "icon">[];
 }
@@ -56,9 +57,11 @@ export function Sidebar({
   const contentId = React.useId();
   const items = React.useMemo(() => tabs?.items.map(({ content, ...item }) => ({
     ...item,
-    content: <div className="mt-sidebar-content">{content}</div>,
+    content: <ScrollLayoutViewport className="mt-sidebar-content">{content}</ScrollLayoutViewport>,
   })), [tabs?.items]);
   const hasTabs = !!items?.length;
+  const usesScrollLayout = hasTabs || collapsible || header !== undefined || footer !== undefined;
+
   const toggle = collapsible && (
     <Button iconOnly
       className="mt-sidebar-toggle"
@@ -82,18 +85,20 @@ export function Sidebar({
   return (
     <SidebarResizeCollapseContext.Provider value={null}>
     <SidebarContext.Provider value={isCollapsed}>
-      <aside
+      <ScrollLayoutFrame
         {...p}
+        as="aside"
+        unframed={!usesScrollLayout}
         className={cn("mt-sidebar", hasTabs && "mt-sidebar-with-tabs", className)}
         data-collapsed={isCollapsed}
       >
         {header !== undefined ? (
-          <div className="mt-sidebar-heading">
+          <ScrollLayoutSlot placement="header" className="mt-sidebar-heading">
             <div className="mt-sidebar-brand">
               {typeof header === "function" ? header(isCollapsed) : header}
             </div>
             {collapsePlacement === "header" && toggle}
-          </div>
+          </ScrollLayoutSlot>
         ) : (
           collapsePlacement === "header" && toggle
         )}
@@ -107,25 +112,25 @@ export function Sidebar({
               indicatorColor="blue" destroyOnHidden={false} />
             </TabsStorageScopeContext.Provider>
           </div>
-        ) : collapsible || header !== undefined ? (
-          <div id={contentId} className="mt-sidebar-content">
+        ) : usesScrollLayout ? (
+          <ScrollLayoutViewport id={contentId} className="mt-sidebar-content">
             {children}
-          </div>
+          </ScrollLayoutViewport>
         ) : (
           children
         )}
         {(footer !== undefined ||
           (collapsePlacement === "footer" && collapsible)) && (
-          <div className="mt-sidebar-footer">
+          <ScrollLayoutSlot placement="footer" className="mt-sidebar-footer">
             {footer !== undefined && (
               <div className="mt-sidebar-footer-content">
                 {typeof footer === "function" ? footer(isCollapsed) : footer}
               </div>
             )}
             {collapsePlacement === "footer" && toggle}
-          </div>
+          </ScrollLayoutSlot>
         )}
-      </aside>
+      </ScrollLayoutFrame>
     </SidebarContext.Provider>
     </SidebarResizeCollapseContext.Provider>
   );

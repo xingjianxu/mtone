@@ -30,6 +30,14 @@ function SidebarTabsFixture() {
         }} />
       <AdminLayout.Content>Main page</AdminLayout.Content>
     </AdminLayout>
+    <Sidebar aria-label="Standalone plain sidebar" style={{ width: 240, height: 220 }}
+      header="Plain sidebar header" footer="Plain sidebar footer" collapsible>
+      {Array.from({ length: 20 }, (_, index) => <NavItem key={index}>Plain item {index + 1}</NavItem>)}
+    </Sidebar>
+    <Sidebar aria-label="Footer-only sidebar" style={{ width: 240, height: 220 }}
+      footer="Footer without a heading">
+      {Array.from({ length: 20 }, (_, index) => <NavItem key={index}>Footer item {index + 1}</NavItem>)}
+    </Sidebar>
     <Sidebar aria-label="Standalone tabbed sidebar" style={{ width: 240, height: 220 }}
       header="Team identity" footer="Fixture version"
       tabs={{

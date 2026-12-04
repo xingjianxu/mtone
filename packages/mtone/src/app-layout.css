@@ -23,21 +23,21 @@
   border-radius: 0;
 }
 .mt-app-layout-sidebar > .mt-sidebar-heading {
-  flex: none;
   min-block-size: 48px;
   padding: var(--mt-space-8, 8px) var(--mt-space-12, 12px);
 }
-.mt-app-layout-sidebar > .mt-sidebar-content,
 .mt-app-layout-sidebar > .mt-app-layout-navigation {
   flex: 1 1 auto;
   min-block-size: 0;
   min-inline-size: 0;
   overflow: auto;
+}
+.mt-app-layout-sidebar > .mt-sidebar-content,
+.mt-app-layout-sidebar > .mt-app-layout-navigation {
   padding: var(--mt-space-10, 10px) var(--mt-space-12, 12px);
   scrollbar-width: thin;
 }
 .mt-app-layout-sidebar > .mt-sidebar-footer {
-  flex: none;
   margin-block-start: auto;
   border-block-start: 1px solid var(--mt-border, #e9e9e7);
   padding: var(--mt-space-6, 6px) var(--mt-space-8, 8px);
