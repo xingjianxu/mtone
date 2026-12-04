@@ -68,7 +68,7 @@ test("the docs search keeps one stable keyboard registration across rerenders", 
 
 test("Spotlight centers only a newly selected component in the left navigation", async () => {
   const { container } = render(<DocsApp />);
-  const sidebar = container.querySelector<HTMLElement>(".docs-sidebar")!;
+  const sidebar = container.querySelector<HTMLElement>(".docs-sidebar-scrollport")!;
   const nav = within(sidebar);
   const treeSelect = nav.getByRole("link", { name: "TreeSelect" });
   const cascader = nav.getByRole("link", { name: "Cascader" });
