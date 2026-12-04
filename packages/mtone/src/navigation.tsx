@@ -13,7 +13,7 @@ import { Popover, type PopoverMenuProps, Tooltip } from "./interactive";
 import { Tabs, TabsStorageScopeContext, type TabItem, type TabsProps } from "./tabs";
 import { readBoolean, useLayoutPreference, SidebarResizeCollapseContext } from "./layout-persistence";
 import { NavSubmenuSelectionContext, SidebarContext } from "./navigation-context";
-import { ScrollLayoutFrame, ScrollLayoutSlot, ScrollLayoutViewport } from "./scroll-layout";
+import { ScrollLayoutFrame, ScrollLayoutSlot, ScrollLayoutViewport } from "./scroll-layout-parts";
 export interface SidebarTabsOptions extends Pick<TabsProps, "label" | "value" | "defaultValue" | "onValueChange"> {
   items: readonly Pick<TabItem, "value" | "label" | "content" | "disabled" | "icon">[];
 }

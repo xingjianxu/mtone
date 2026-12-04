@@ -1,7 +1,15 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
-import { ScrollLayout } from "../packages/mtone/src";
+import * as M from "../packages/mtone/src";
+
+const { ScrollLayout } = M;
+
+test("does not export internal ScrollLayout building blocks", () => {
+  for (const name of ["ScrollLayoutFrame", "ScrollLayoutSlot", "ScrollLayoutViewport"]) {
+    expect(M).not.toHaveProperty(name);
+  }
+});
 
 test("renders one column in header, content, footer order and forwards attributes", () => {
   const ref = React.createRef<HTMLDivElement>();
