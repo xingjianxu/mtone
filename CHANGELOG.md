@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.0
+
+- Unify the default UI font stack across mtone components and the optional CSS reset. The documentation and standalone showcase opt into the reset. Apps can override `--mt-ui-font`; without the reset, component styles do not change the document font. Code fonts are unchanged.
+
 ## 3.4.0
 
 - Add the optional `@bixlab/mtone/reset.css` entry for minimal document defaults and an overridable Inter/system/CJK font stack. Existing styles and applications do not opt in automatically.

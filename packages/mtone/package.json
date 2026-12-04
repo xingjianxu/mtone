@@ -1,6 +1,6 @@
 {
   "name": "@bixlab/mtone",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "type": "module",
   "description": "Compact, ready-styled React components powered by Base UI",
   "files": [
@@ -22,7 +22,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "node ../../scripts/generate-llms.mjs && tsup src/index.ts --format esm --dts --external react --external react-dom --external @base-ui/react --external lucide-react && tailwindcss -i src/styles.css -o dist/styles.css --minify && node --input-type=module -e \"import { copyFileSync } from 'node:fs'; copyFileSync('src/reset.css', 'dist/reset.css')\""
+    "build": "node ../../scripts/generate-llms.mjs && tsup src/index.ts --format esm --dts --external react --external react-dom --external @base-ui/react --external lucide-react && tailwindcss -i src/styles.css -o dist/styles.css --minify && node ../../scripts/build-reset.mjs"
   },
   "peerDependencies": {
     "react": "^19.2.0",

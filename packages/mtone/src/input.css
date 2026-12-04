@@ -7,6 +7,7 @@
   box-sizing: border-box;
   color: var(--mt-fg, #37352f);
   font: inherit;
+  font-family: var(--mt-ui-font);
 }
 .mt-input-wrap.mt-input-size-sm {
   --mt-input-height: var(--mt-control-height-xs, 24px);

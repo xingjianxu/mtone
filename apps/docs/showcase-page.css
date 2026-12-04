@@ -1,4 +1,4 @@
-.showcase-page { height: 100dvh; overflow: hidden; background: var(--docs-canvas); color: var(--docs-text); font: 14px/1.6 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif; }
+.showcase-page { height: 100dvh; overflow: hidden; background: var(--docs-canvas); color: var(--docs-text); font-size: 14px; line-height: 1.6; }
 .showcase-page *, .showcase-page *::before, .showcase-page *::after { box-sizing: border-box; }
 .showcase-page .showcase-page-main { width: 100%; height: 100%; max-width: none; margin: 0; padding: 0; }
 .showcase-page .showcase { height: 100%; }

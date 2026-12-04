@@ -106,13 +106,7 @@
   }
 }
 .mt-auto-complete {
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "Noto Sans SC",
-    sans-serif;
+  font-family: var(--mt-ui-font);
   font-size: 14px;
   line-height: 1.5;
 }

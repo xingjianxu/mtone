@@ -1,12 +1,4 @@
 :root {
-  font-family:
-    Inter,
-    ui-sans-serif,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "Noto Sans SC",
-    sans-serif;
   color: var(--docs-fg);
   background: var(--docs-canvas);
   font-synthesis: none;

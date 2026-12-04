@@ -1,11 +1,6 @@
 .mt-calendar {
   color: var(--mt-fg, #37352f);
-  font:
-    14px/1.45 Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  font: 14px/1.45 var(--mt-ui-font);
   background: var(--mt-bg, #fff);
   width: 100%;
   min-width: 0;

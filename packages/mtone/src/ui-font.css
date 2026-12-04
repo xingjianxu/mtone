@@ -1,0 +1,8 @@
+/* Shared by the component and optional reset entry points. An app can set
+   --mt-ui-font on :root to reach both in-page controls and body portals. */
+@layer mtone-defaults {
+  :root {
+    --mt-ui-font: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+      'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  }
+}

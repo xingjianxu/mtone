@@ -14,6 +14,12 @@ try {
   assert.match(await entry.getAttribute("rel"), /noopener/);
   const [appTab] = await Promise.all([page.waitForEvent("popup"), entry.click()]);
   await appTab.getByRole("heading", { name: "团队知识库", exact: true }).waitFor();
+  assert.deepEqual(await appTab.evaluate(() => {
+    const font = (selector) => getComputedStyle(document.querySelector(selector)).fontFamily
+      .split(",").map((part) => part.trim().replace(/["']/g, ""));
+    return ["html", ".showcase-page", ".showcase-page h2"].map(font);
+  }), Array(3).fill(["Inter", "-apple-system", "BlinkMacSystemFont", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "sans-serif"]));
   assert.match(page.url(), /#\/gallery$/);
   assert.equal(await appTab.evaluate(() => window.opener === null), true);
   assert.equal(await appTab.locator(".content-layout, .sidebar, .topbar").count(), 0, "No documentation frame in app");

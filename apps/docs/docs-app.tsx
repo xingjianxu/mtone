@@ -327,7 +327,7 @@ function Start() {
         <p>应用没有全局 reset 时，可以在入口显式导入一次。已有 Tailwind Preflight 或自有 reset 时，不需要再导入。组件样式不依赖这个入口。</p>
         <CodeBlock code={'import "@bixlab/mtone/reset.css"; // 可选\nimport "@bixlab/mtone/styles.css"; // 组件样式'} />
         <p>Reset 统一盒模型、清除 body 默认外边距，并让原生表单控件继承页面字体。默认字体依次为 <code>Inter, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif</code>，不会联网加载字体，也不修改标题、列表或焦点轮廓。</p>
-        <p>应用可以在 <code>html</code> 上覆盖默认字体。使用 CSS 级联层的应用，请先声明层顺序，将 <code>mtone-reset</code> 放在应用样式层之前，例如 <code>@layer mtone-reset, components, utilities;</code>。</p>
+        <p>组件默认使用同一套字体，不依赖 reset。要统一覆盖组件（包括弹出的菜单和选项）及 reset 的默认字体，请在 <code>:root</code> 上设置 <code>--mt-ui-font</code>；仅覆盖页面正文时，可以改 <code>html</code> 的 <code>font-family</code>。使用级联层时，请预先声明层顺序，例如 <code>@layer mtone-defaults, mtone-reset, components, utilities;</code>。</p>
       </section>
       <section id="ai-coding">
         <h2>配合 AI 编程</h2>

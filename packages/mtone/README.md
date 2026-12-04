@@ -33,7 +33,7 @@ import '@bixlab/mtone/styles.css'; // component styles
 
 The reset sets border-box sizing, removes the body margin, and makes native form controls inherit the page font. Its default document stack is `'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif`; it does not download any fonts. Heading, list, and focus defaults are left alone. Skip the reset if you use Tailwind Preflight or your own reset.
 
-To override the font, set `font-family` on `html` in your app CSS. If using cascade layers, declare `@layer mtone-reset, components, utilities;` before either the reset or your app layers first appear, using your actual layer names. The component stylesheet works without the reset.
+Components use the same default UI font stack with or without the reset. Without the reset, the application still owns its document font. To override the component font (including popups), set `--mt-ui-font` on `:root` in your app CSS. The reset uses that token, too; set `font-family` on `html` instead if you only want to override document text. When using cascade layers, declare `@layer mtone-defaults, mtone-reset, components, utilities;` before any of those layers first appear, using your actual app layer names.
 
 ## Develop
 

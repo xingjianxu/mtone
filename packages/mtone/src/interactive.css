@@ -151,6 +151,7 @@
 .mt-select-multiple,
 .mt-number-group {
   font: inherit;
+  font-family: var(--mt-ui-font);
   font-size: 14px;
   box-sizing: border-box;
   line-height: var(--mt-control-line-height, 20px);
