@@ -6,7 +6,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--mt-space-16, 16px);
+  gap: 16px;
   margin-bottom: 18px;
 }
 .showcase .showcase-eyebrow {
@@ -18,7 +18,7 @@
 .showcase .showcase-intro h1 {
   font-size: 28px;
   letter-spacing: -0.04em;
-  margin: var(--mt-space-6, 6px) 0 var(--mt-space-8, 8px);
+  margin: 6px 0 8px;
 }
 .showcase .showcase-intro p {
   font-size: 13px;
@@ -29,8 +29,8 @@
 .showcase .showcase-note {
   display: flex;
   align-items: flex-start;
-  gap: var(--mt-space-8, 8px);
-  padding: 11px var(--mt-space-14, 14px);
+  gap: 8px;
+  padding: 11px 14px;
   background: var(--docs-showcase-tag);
   border: 1px solid var(--docs-border);
   border-radius: 7px;
@@ -41,7 +41,7 @@
 }
 .showcase-note svg {
   flex: 0 0 15px;
-  margin-top: var(--mt-space-2, 2px);
+  margin-top: 2px;
 }
 .showcase .showcase-shell {
   border: 1px solid var(--docs-showcase-shell-border);
@@ -58,18 +58,18 @@
 .showcase-brand {
   display: flex;
   align-items: center;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
   font-size: 13px;
   font-weight: 650;
   white-space: nowrap;
 }
 .showcase .showcase-sidebar .mt-sidebar-content {
-  padding: var(--mt-space-16, 16px) var(--mt-space-10, 10px);
+  padding: 16px 10px;
 }
 .showcase-nav-label {
   color: var(--docs-showcase-muted);
   font-size: 11px;
-  margin: var(--mt-space-2, 2px) var(--mt-space-8, 8px) var(--mt-space-12, 12px);
+  margin: 2px 8px 12px;
   letter-spacing: 0.05em;
 }
 .showcase .showcase-sidebar .mt-nav-item {
@@ -79,14 +79,14 @@
   margin-top: var(--mt-option-row-gap);
 }
 .showcase-sidebar-guide {
-  margin: 60px 5px var(--mt-space-12, 12px);
+  margin: 60px 5px 12px;
   border-top: 1px solid var(--docs-showcase-card-border);
   padding-top: 18px;
 }
 .showcase-guide-mark {
   display: inline-flex;
   color: var(--docs-showcase-muted);
-  margin-bottom: var(--mt-space-10, 10px);
+  margin-bottom: 10px;
 }
 .showcase-sidebar-guide strong {
   display: block;
@@ -97,7 +97,7 @@
   font-size: 11px;
   color: var(--docs-showcase-muted);
   line-height: 1.8;
-  margin: var(--mt-space-6, 6px) 0 var(--mt-space-12, 12px);
+  margin: 6px 0 12px;
 }
 .showcase-sidebar-guide .mt-btn {
   padding-left: 0;
@@ -112,12 +112,12 @@
   display: none;
 }
 .showcase .showcase-sidebar[data-collapsed="true"] .mt-sidebar-content {
-  padding: var(--mt-space-14, 14px) 5px;
+  padding: 14px 5px;
 }
 .showcase .showcase-topbar {
   font-size: 11px;
-  padding-left: var(--mt-space-24, 24px);
-  padding-right: var(--mt-space-24, 24px);
+  padding-left: 24px;
+  padding-right: 24px;
   min-height: 48px;
 }
 .showcase-member {
@@ -129,7 +129,7 @@
 }
 .showcase .showcase-content {
   margin: 0;
-  padding: var(--mt-space-28, 28px) 26px var(--mt-space-16, 16px);
+  padding: 28px 26px 16px;
   background: var(--docs-canvas);
 }
 .showcase .showcase-heading {
@@ -137,12 +137,12 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--mt-space-14, 14px);
+  gap: 14px;
 }
 .showcase-kicker {
   display: flex;
   align-items: center;
-  gap: var(--mt-space-6, 6px);
+  gap: 6px;
   font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--docs-showcase-muted);
@@ -159,7 +159,7 @@
   letter-spacing: -0.04em;
   border: 0;
   padding: 0;
-  margin: var(--mt-space-8, 8px) 0;
+  margin: 8px 0;
 }
 .showcase .showcase-heading p {
   color: var(--docs-showcase-muted);
@@ -175,14 +175,14 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin: 26px 0 27px;
-  padding: var(--mt-space-16, 16px) 0;
+  padding: 16px 0;
   border-block: 1px solid var(--docs-showcase-toolbar-border);
 }
 .showcase-stats > div {
   display: flex;
   flex-direction: column;
-  gap: var(--mt-space-8, 8px);
-  padding-left: var(--mt-space-20, 20px);
+  gap: 8px;
+  padding-left: 20px;
   border-left: 1px solid var(--docs-showcase-divider);
 }
 .showcase-stats > div:first-child {
@@ -203,12 +203,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: var(--mt-space-12, 12px);
+  margin-bottom: 12px;
 }
 .showcase .showcase-library-head h3 {
   display: flex;
   align-items: center;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
   font-size: 13px;
   margin: 0;
 }
@@ -221,7 +221,7 @@
   display: flex;
   gap: 3px;
   background: var(--docs-subtle);
-  padding: var(--mt-space-2, 2px);
+  padding: 2px;
   border-radius: 5px;
 }
 .showcase .showcase-view .mt-btn {
@@ -240,7 +240,7 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--mt-space-10, 10px);
+  gap: 10px;
 }
 .showcase-categories {
   display: flex;
@@ -249,7 +249,7 @@
 .showcase .showcase-categories .mt-btn {
   font-size: 11px;
   min-height: 25px;
-  padding: var(--mt-space-2, 2px) 9px;
+  padding: 2px 9px;
 }
 .showcase .showcase-filters .mt-search {
   width: 170px;
@@ -267,7 +267,7 @@
 }
 .showcase-documents {
   display: grid;
-  gap: var(--mt-space-12, 12px);
+  gap: 12px;
 }
 .showcase-documents-cards {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
@@ -290,8 +290,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--mt-space-8, 8px);
-  margin-bottom: var(--mt-space-14, 14px);
+  gap: 8px;
+  margin-bottom: 14px;
 }
 .showcase-document-icon {
   display: inline-flex;
@@ -349,8 +349,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--mt-space-8, 8px);
-  margin: 0 0 var(--mt-space-8, 8px);
+  gap: 8px;
+  margin: 0 0 8px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.6;
@@ -381,7 +381,7 @@
 }
 .showcase-document-meta > span {
   display: flex;
-  gap: var(--mt-space-4, 4px);
+  gap: 4px;
   flex-wrap: wrap;
 }
 .showcase .showcase-document-meta .mt-tag {
@@ -420,19 +420,19 @@
 }
 .showcase-documents-list .showcase-document-meta {
   grid-column: 1 / -1;
-  margin-top: var(--mt-space-10, 10px);
+  margin-top: 10px;
 }
 .showcase .showcase-empty {
   text-align: center;
   border: 1px dashed var(--docs-showcase-empty-border);
   border-radius: 7px;
-  padding: 42px var(--mt-space-12, 12px);
+  padding: 42px 12px;
   color: var(--docs-showcase-muted);
 }
 .showcase .showcase-empty h4 {
   color: var(--docs-strong-muted);
   font-size: 13px;
-  margin: var(--mt-space-14, 14px) 0 7px;
+  margin: 14px 0 7px;
 }
 .showcase .showcase-empty p {
   margin: 0 0 18px;
@@ -441,7 +441,7 @@
 .showcase-bottom {
   display: flex;
   justify-content: space-between;
-  gap: var(--mt-space-10, 10px);
+  gap: 10px;
   color: var(--docs-showcase-muted);
   font-size: 11px;
   margin-top: 25px;
@@ -455,12 +455,12 @@
 }
 .showcase-editor {
   display: grid;
-  gap: var(--mt-space-14, 14px);
+  gap: 14px;
 }
 .showcase-editor-meta {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--mt-space-12, 12px);
+  gap: 12px;
 }
 .showcase-editor-meta .mt-select {
   width: 100%;
@@ -471,7 +471,7 @@
 }
 @media (max-width: 1050px) {
   .showcase .showcase-content {
-    padding: var(--mt-space-24, 24px) 18px var(--mt-space-16, 16px);
+    padding: 24px 18px 16px;
   }
   .showcase .showcase-topbar {
     padding-inline: 18px;
@@ -488,10 +488,10 @@
     min-height: 680px;
   }
   .showcase .showcase-content {
-    padding: var(--mt-space-20, 20px) var(--mt-space-12, 12px) var(--mt-space-14, 14px);
+    padding: 20px 12px 14px;
   }
   .showcase .showcase-topbar {
-    padding-inline: var(--mt-space-12, 12px);
+    padding-inline: 12px;
   }
   .showcase-member {
     display: none;
@@ -499,13 +499,13 @@
   .showcase .showcase-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: var(--mt-space-14, 14px);
+    gap: 14px;
   }
   .showcase .showcase-heading h2 {
     font-size: 23px;
   }
   .showcase .showcase-stats {
-    margin: var(--mt-space-20, 20px) 0;
+    margin: 20px 0;
   }
   .showcase-stats > div {
     padding-left: 9px;

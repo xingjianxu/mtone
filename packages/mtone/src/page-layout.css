@@ -1,6 +1,6 @@
 .mt-page-layout {
   display: grid;
-  gap: var(--mt-space-16, 16px);
+  gap: var(--mt-page-layout-section-gap, 16px);
   min-inline-size: 0;
   color: var(--mt-fg, #37352f);
 }
@@ -27,13 +27,13 @@
 .mt-page-layout-columns {
   display: flex;
   flex-direction: column;
-  gap: var(--mt-space-16, 16px);
+  gap: var(--mt-page-layout-section-gap, 16px);
   min-inline-size: 0;
 }
 .mt-page-layout-main {
   display: grid;
   align-content: start;
-  gap: var(--mt-space-16, 16px);
+  gap: var(--mt-page-layout-section-gap, 16px);
   min-inline-size: 0;
 }
 .mt-page-layout-sidebar {
@@ -68,7 +68,7 @@
 }
 .mt-page-layout-header {
   display: grid;
-  gap: var(--mt-space-12, 12px);
+  gap: 12px;
   min-inline-size: 0;
 }
 .mt-page-layout-row,
@@ -76,7 +76,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--mt-space-8, 8px) var(--mt-space-12, 12px);
+  gap: 8px 12px;
   min-inline-size: 0;
 }
 .mt-page-layout-icon {
@@ -105,14 +105,14 @@
   color: var(--mt-muted, #787774);
 }
 .mt-page-layout-subtitle {
-  margin-block-start: var(--mt-space-4, 4px);
+  margin-block-start: 4px;
 }
 .mt-page-layout-actions,
 .mt-page-layout-extra {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--mt-space-6, 6px);
+  gap: 6px;
   min-inline-size: 0;
   max-inline-size: 100%;
   margin-inline-start: auto;
@@ -153,7 +153,7 @@
 }
 .mt-sidebar-resize-page[data-compact] > .mt-splitter {
   flex-direction: column !important;
-  gap: var(--mt-space-16, 16px);
+  gap: 16px;
 }
 .mt-sidebar-resize-page[data-compact] > .mt-splitter > [data-sidebar-resize-pane] {
   flex: 0 0 auto !important;
@@ -178,7 +178,7 @@
 /* The framed design owns the edges between its slots. Unframed PageLayout,
  * and PageLayout instances nested inside a slot, keep their own layout. */
 .mt-page-layout-bordered {
-  --_mt-page-layout-inset: var(--mt-space-16, 16px);
+  --_mt-page-layout-inset: 16px;
   box-sizing: border-box;
   display: flex;
   flex: 1 0 auto;
@@ -213,7 +213,7 @@
  * margin. Offset the scrollport contents, not the full-width baseline. */
 .mt-page-layout-tabs-bordered > .mt-tabs[data-placement="top"][data-variant="line"]:not([data-centered])
   > .mt-tab-bar > .mt-tab-list {
-  padding-inline-start: max(0px, calc(var(--_mt-page-layout-inset) - var(--mt-space-2, 2px) - var(--mt-space-6, 6px)));
+  padding-inline-start: max(0px, calc(var(--_mt-page-layout-inset) - 2px - 6px));
 }
 .mt-page-layout-tabs-bordered > .mt-tabs[data-placement="top"][data-variant="line"] > .mt-tab-panel:not(:empty),
 .mt-page-layout-tabs-bordered:not(:has(> .mt-tabs)) {
@@ -237,13 +237,13 @@
   padding-inline: 0;
 }
 .mt-page-layout-row-bordered {
-  padding-block: var(--mt-space-12, 12px);
+  padding-block: 12px;
 }
 .mt-page-layout-body-bordered {
   padding-block: var(--mt-layout-content-padding-block, 12px);
 }
 .mt-page-layout-details-bordered {
-  padding-block-end: var(--mt-space-12, 12px);
+  padding-block-end: 12px;
 }
 .mt-page-layout-sidebar-bordered {
   box-sizing: border-box;

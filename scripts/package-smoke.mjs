@@ -22,6 +22,15 @@ try {
     npm(["pack", "-w", "@bixlab/mtone", "--json", "--pack-destination", dir]),
   );
   assert.equal(pack.name, "@bixlab/mtone");
+  const editorPack = process.argv.includes("--with-editor")
+    ? JSON.parse(npm(["pack", "-w", "@bixlab/mtone-blockeditor", "--json", "--pack-destination", dir]))[0]
+    : null;
+  if (editorPack) {
+    assert.equal(editorPack.name, "@bixlab/mtone-blockeditor");
+    for (const required of ["dist/index.js", "dist/index.d.ts", "dist/styles.css", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
+      assert(editorPack.files.some((f) => f.path === required), `Missing BlockEditor file ${required}`);
+    }
+  }
   for (const path of [
     "dist/index.js",
     "dist/index.d.ts",
@@ -53,6 +62,7 @@ try {
       "--no-audit",
       "--no-fund",
       join(dir, pack.filename),
+      ...(editorPack ? [join(dir, editorPack.filename)] : []),
       "react@^19.2.0",
       "react-dom@^19.2.0",
       "@types/react@^19.2.0",
@@ -390,6 +400,19 @@ export const action = () => useToast().success({title:'Saved', body:'Ready', pos
   );
   const css = readFileSync(join(dir, "node_modules/@bixlab/mtone/dist/styles.css"), "utf8");
   for (const token of ['data-mt-theme', 'prefers-color-scheme', '.mt-tag-toggle-group', '--mt-bg']) assert(css.includes(token), token);
+  const removedScale = /--mt-space-\d+\b/;
+  assert.doesNotMatch(css, removedScale);
+  if (editorPack) {
+    const editorDir = join(dir, "node_modules/@bixlab/mtone-blockeditor");
+    const editorStyles = readFileSync(join(editorDir, "dist/styles.css"), "utf8");
+    assert.doesNotMatch(editorStyles, removedScale);
+    assert.match(editorStyles, /--mt-block-editor-toolbar-gap/);
+    assert.match(readFileSync(join(editorDir, "dist/index.d.ts"), "utf8"), /\bBlockEditorProps\b/);
+    const editorMetadata = JSON.parse(readFileSync(join(editorDir, "package.json"), "utf8"));
+    assert.equal(editorMetadata.version, editorPack.version);
+    assert.match(editorMetadata.peerDependencies["@bixlab/mtone"], /\^4\.0\.0/);
+    console.log(`Paired package smoke passed: ${editorPack.filename} with ${pack.filename}`);
+  }
   console.log(
     `Package smoke passed: ${pack.filename} (${pack.files.length} files)`,
   );

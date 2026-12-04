@@ -26,7 +26,7 @@ export default function Demo() {
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",
-        gap: "var(--mt-space-8)",
+        gap: "8px",
       }}
     >
       <Rate

@@ -13,7 +13,7 @@ export default function Demo() {
         multiple
         value={value}
         onValueChange={setValue}
-        style={{ marginTop: "var(--mt-space-8)" }}
+        style={{ marginTop: "8px" }}
         items={[
           {
             value: "plan",

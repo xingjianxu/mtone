@@ -1,5 +1,5 @@
 .mt-carousel {
-  --mt-carousel-inset: var(--mt-space-8, 8px);
+  --mt-carousel-inset: 8px;
   position: relative;
   min-inline-size: 0;
   border-radius: var(--mt-radius);
@@ -127,7 +127,7 @@
   cursor: pointer;
 }
 .mt-carousel-arrow {
-  --_mt-carousel-arrow-inset: var(--mt-space-12, 12px);
+  --_mt-carousel-arrow-inset: 12px;
   inline-size: var(--mt-carousel-arrow-size, 36px);
   block-size: var(--mt-carousel-arrow-size, 36px);
   border-radius: 8px;
@@ -251,7 +251,7 @@
   )
   > .mt-carousel-dots {
   inset-inline-start: calc(
-    var(--mt-space-12, 12px) + var(--mt-carousel-inset) +
+    12px + var(--mt-carousel-inset) +
       var(--mt-carousel-arrow-size, 36px)
   );
 }
@@ -260,7 +260,7 @@
   )
   > .mt-carousel-dots {
   inset-inline-end: calc(
-    var(--mt-space-12, 12px) + var(--mt-carousel-inset) +
+    12px + var(--mt-carousel-inset) +
       var(--mt-carousel-arrow-size, 36px)
   );
 }

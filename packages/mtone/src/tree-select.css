@@ -33,7 +33,7 @@
 .mt-tree-select-trigger {
   display: flex;
   align-items: center;
-  gap: var(--mt-space-6, 6px);
+  gap: 6px;
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -41,7 +41,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  padding: 0 var(--mt-space-8, 8px);
+  padding: 0 8px;
   text-align: start;
   cursor: pointer;
   outline: none;
@@ -84,7 +84,7 @@
   border: 0;
   background: transparent;
   color: var(--mt-muted, #787774);
-  padding: var(--mt-space-2, 2px);
+  padding: 2px;
   border-radius: 3px;
   cursor: pointer;
   flex: none;
@@ -104,20 +104,20 @@
 }
 .mt-tree-select-tags {
   display: flex;
-  gap: var(--mt-space-4, 4px);
+  gap: 4px;
   flex-wrap: wrap;
-  margin-block-start: var(--mt-space-4, 4px);
+  margin-block-start: 4px;
 }
 .mt-tree-select-tag {
   display: inline-flex;
   align-items: center;
-  gap: var(--mt-space-4, 4px);
+  gap: 4px;
   max-width: 100%;
   overflow-wrap: anywhere;
   background: var(--mt-hover, #f1f1ef);
   color: var(--mt-fg, #37352f);
   border-radius: 3px;
-  padding: var(--mt-space-2, 2px) 5px;
+  padding: 2px 5px;
   font-size: 12px;
 }
 
@@ -129,16 +129,16 @@
   width: var(--anchor-width);
   min-width: 180px;
   max-width: calc(100vw - 24px);
-  padding: var(--mt-space-4, 4px);
+  padding: 4px;
   box-sizing: border-box;
 }
 .mt-tree-select-search {
   width: 100%;
   box-sizing: border-box;
-  margin-bottom: var(--mt-space-4, 4px);
+  margin-bottom: 4px;
 }
 .mt-tree-select-empty {
-  padding: var(--mt-space-8, 8px);
+  padding: 8px;
   color: var(--mt-muted);
   font-size: 13px;
 }

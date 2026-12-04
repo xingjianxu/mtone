@@ -22,7 +22,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build:docs
-      - run: npm run test:package
+      - run: npm run test:package -- --with-editor
       - run: cmp packages/mtone/llms.txt dist/docs/llms.txt
       - id: browser_setup
         run: npx playwright install --with-deps chromium firefox webkit

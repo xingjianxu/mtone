@@ -5,7 +5,6 @@ import postcss from "postcss";
 
 const project = fileURLToPath(new URL("../../", import.meta.url));
 const entries = ["packages/mtone/src", "packages/mtone-blockeditor/src"];
-const spacing = /^--mt-space-\d+$/;
 const scaleNames = /^(--mt-accent-(?!neutral$)[a-z]+)$/;
 
 // These are derived sizing, direction and paint values set by the components,
@@ -40,7 +39,7 @@ const compact = (value) => value.replace(/\s+/g, " ").trim();
 export function buildThemeTokenReference(root = project) {
   const uses = new Map(), declared = new Map();
   const record = (name, fallback, component, property) => {
-    if (implementation.test(name) || spacing.test(name) || scaleNames.test(name)) return;
+    if (implementation.test(name) || scaleNames.test(name)) return;
     const item = uses.get(name) ?? { fallbacks: new Set(), scopes: new Set(), properties: new Set() };
     if (fallback) item.fallbacks.add(compact(fallback));
     if (component) item.scopes.add(component);

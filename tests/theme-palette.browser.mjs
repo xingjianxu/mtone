@@ -80,13 +80,16 @@ try {
       ${sizeSamples}
     </div>
     <div class="mt-scope" id="custom-geometry"
-      style="--mt-height: 34px; --mt-control-height-sm: 26px; --mt-control-height-lg: 40px; --mt-space-8: 11px; --mt-option-row-gap: 5px">
+      style="--mt-height: 34px; --mt-control-height-sm: 26px; --mt-control-height-lg: 40px; --mt-toolbar-padding-block: 11px; --mt-toolbar-padding-inline: 17px; --mt-toolbar-gap: 10px; --mt-page-layout-section-gap: 22px; --mt-option-row-gap: 5px">
       <button class="mt-btn mt-size-sm">Compact button</button>
       <div class="mt-tabs" data-size="md"><div class="mt-tab-item"><button class="mt-tab">Standard tab</button></div></div>
       <div class="mt-input-wrap mt-input-size-lg"><input class="mt-input mt-input-control"></div>
-      <div class="mt-toolbar"></div>
+      <div class="mt-toolbar"><div class="mt-toolbar-layout"></div></div>
+      <div class="mt-page-layout"></div>
       <div class="mt-layout-sider"><div class="mt-nav-item">Navigation</div></div>
     </div>
+    <div class="mt-block-editor-toolbar-track" id="editor-gap-default"></div>
+    <div class="mt-block-editor-toolbar-track" id="editor-gap-custom" style="--mt-block-editor-toolbar-gap: 7px"></div>
     <div class="mt-block-editor-media" data-media="default"><video></video></div>
     <div class="mt-block-editor-media" data-media="override" style="--mt-media-stage-bg: #28405a"><video></video></div>
     ${semanticColorMarkup}
@@ -147,6 +150,11 @@ try {
   await expect(geometry.locator(".mt-tab")).toHaveCSS("height", "34px");
   await expect(geometry.locator(".mt-input")).toHaveCSS("height", "40px");
   await expect(geometry.locator(".mt-toolbar")).toHaveCSS("padding-top", "11px");
+  await expect(geometry.locator(".mt-toolbar")).toHaveCSS("padding-left", "17px");
+  await expect(geometry.locator(".mt-toolbar-layout")).toHaveCSS("column-gap", "10px");
+  await expect(geometry.locator(".mt-page-layout")).toHaveCSS("row-gap", "22px");
+  await expect(page.locator("#editor-gap-default")).toHaveCSS("column-gap", "2px");
+  await expect(page.locator("#editor-gap-custom")).toHaveCSS("column-gap", "7px");
   await expect(geometry.locator(".mt-nav-item")).toHaveCSS("margin-bottom", "5px");
   const expectSemanticColors = async (dark) => {
     const paints = await page.evaluate(measureSemanticColors, semanticColorCases(dark));

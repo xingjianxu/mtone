@@ -31,9 +31,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
   max-width: 100%;
-  padding: var(--mt-space-12, 12px);
+  padding: 12px;
   box-sizing: border-box;
   overflow-wrap: anywhere;
   text-align: center;

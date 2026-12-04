@@ -1,3 +1,27 @@
+# mtone 4.0.0 / BlockEditor 2.0.0: numeric spacing tokens removed
+
+The shared numeric scale `--mt-space-*` has been removed from both packages.
+Default geometry is unchanged; settings for those names no longer affect
+mtone components. There is no one-to-one replacement: choose the role that
+you meant to change, or use a fixed length in your application's own CSS.
+
+| Intent | Override | Default |
+| --- | --- | --- |
+| Main content vertical padding | `--mt-layout-content-padding-block` | 12px |
+| Toolbar vertical / horizontal padding | `--mt-toolbar-padding-block` / `--mt-toolbar-padding-inline` | 8px / 12px |
+| Toolbar group and control gap | `--mt-toolbar-gap` | 8px |
+| Unframed PageLayout section/column gap | `--mt-page-layout-section-gap` | 16px |
+| Adjacent menu and navigation row spacing | `--mt-option-row-gap` | 3px |
+| Card content padding | `--mt-card-body-padding` | 16px |
+| BlockEditor toolbar track gap | `--mt-block-editor-toolbar-gap` | 2px |
+
+Set the override on an application theme scope or the specific component.
+The framed page layout still has no section gap by default; opt into the
+unframed layout if you want to use its section gap. If your application
+previously used `var(--mt-space-12)` for its own layout, use `12px` or define
+an app-owned token. No component props or document formats changed.
+BlockEditor 2.0 also accepts mtone 4.x as a peer. Upgrade both together.
+
 # Unreleased
 
 ## Input.Number

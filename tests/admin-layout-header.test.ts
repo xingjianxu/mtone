@@ -12,6 +12,6 @@ it("keeps the AdminLayout brand and topbar at the same fixed height without vert
       /^\s+height: var\(--mt-layout-header-height, 48px\);/m,
     );
     expect(rule, selector).toMatch(/box-sizing: border-box;/);
-    expect(rule, selector).toMatch(/padding: 0 var\(--mt-space-\d+, \d+px\);/);
+    expect(rule, selector).toMatch(/padding: 0 (?:12|24)px;/);
   }
 });

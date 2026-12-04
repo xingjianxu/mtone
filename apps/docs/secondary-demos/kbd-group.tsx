@@ -8,7 +8,7 @@ export default function Demo() {
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",
-        gap: "var(--mt-space-4, 4px)",
+        gap: "4px",
       }}
     >
       <span>依次按下</span>{" "}

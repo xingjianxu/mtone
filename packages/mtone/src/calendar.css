@@ -14,9 +14,9 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--mt-space-6, 6px);
+  gap: 6px;
   flex-wrap: wrap;
-  padding: var(--mt-space-10, 10px) 0;
+  padding: 10px 0;
 }
 .mt-calendar-header .mt-select {
   width: auto;
@@ -24,7 +24,7 @@
 }
 .mt-calendar-modes {
   display: flex;
-  gap: var(--mt-space-2, 2px);
+  gap: 2px;
 }
 .mt-calendar-body {
   border-collapse: collapse;
@@ -51,7 +51,7 @@
   min-height: 90px;
   min-width: 0;
   overflow-wrap: anywhere;
-  padding: var(--mt-space-8, 8px);
+  padding: 8px;
   border: 1px solid transparent;
   border-radius: 4px;
   background: transparent;
@@ -100,7 +100,7 @@
 }
 .mt-calendar-mini .mt-calendar-day {
   min-height: 32px;
-  padding: var(--mt-space-4, 4px);
+  padding: 4px;
   align-items: center;
 }
 .mt-calendar-mini .mt-calendar-number {
@@ -108,7 +108,7 @@
 }
 .mt-calendar-mini .mt-calendar-cell {
   border: 0;
-  padding: var(--mt-space-2, 2px);
+  padding: 2px;
 }
 .mt-calendar-mini .mt-calendar-header {
   justify-content: center;
@@ -120,7 +120,7 @@
 @media (max-width: 480px) {
   .mt-calendar-day {
     min-height: 64px;
-    padding: var(--mt-space-4, 4px);
+    padding: 4px;
   }
   .mt-calendar-cell {
     padding: 1px;

@@ -3,21 +3,21 @@
   --_mt-collapse-duration: 200ms;
   --_mt-collapse-fade-duration: 160ms;
   --_mt-collapse-height: var(--mt-height, 32px);
-  --_mt-collapse-inline: var(--mt-space-12, 12px);
-  --_mt-collapse-block: var(--mt-space-10, 10px);
+  --_mt-collapse-inline: 12px;
+  --_mt-collapse-block: 10px;
   min-inline-size: 0;
   color: var(--mt-fg, CanvasText);
   border-radius: var(--_mt-collapse-radius);
 }
 .mt-collapse[data-size="sm"] {
   --_mt-collapse-height: var(--mt-control-height-sm, 28px);
-  --_mt-collapse-inline: var(--mt-space-8, 8px);
-  --_mt-collapse-block: var(--mt-space-8, 8px);
+  --_mt-collapse-inline: 8px;
+  --_mt-collapse-block: 8px;
 }
 .mt-collapse[data-size="lg"] {
   --_mt-collapse-height: var(--mt-control-height-lg, 36px);
-  --_mt-collapse-inline: var(--mt-space-16, 16px);
-  --_mt-collapse-block: var(--mt-space-12, 12px);
+  --_mt-collapse-inline: 16px;
+  --_mt-collapse-block: 12px;
 }
 .mt-collapse[data-variant="bordered"] {
   border: 1px solid var(--mt-border, #e9e9e7);
@@ -64,11 +64,11 @@
 .mt-collapse-trigger {
   display: flex;
   align-items: center;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
   min-inline-size: 0;
   inline-size: 100%;
   min-block-size: var(--_mt-collapse-height);
-  padding: var(--mt-space-4, 4px) var(--_mt-collapse-inline);
+  padding: 4px var(--_mt-collapse-inline);
   border: 0;
   border-radius: inherit;
   background: transparent;
@@ -93,7 +93,7 @@
 .mt-collapse-title {
   display: flex;
   align-items: center;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
   min-inline-size: 0;
   overflow-wrap: anywhere;
   font-weight: 600;
@@ -101,7 +101,7 @@
 .mt-collapse-header[data-trigger="icon"]
   > .mt-collapse-heading
   > .mt-collapse-title {
-  padding: var(--mt-space-4, 4px) var(--_mt-collapse-inline);
+  padding: 4px var(--_mt-collapse-inline);
 }
 .mt-collapse-item[data-disabled]
   > .mt-collapse-header
@@ -131,7 +131,7 @@
 .mt-collapse-trigger[data-trigger="icon"] {
   inline-size: auto;
   min-inline-size: var(--_mt-collapse-height);
-  padding-inline: var(--mt-space-4, 4px);
+  padding-inline: 4px;
   justify-content: center;
 }
 .mt-collapse-trigger[data-trigger="icon"] > .mt-collapse-indicator {
@@ -165,7 +165,7 @@
 .mt-collapse-extra {
   flex: 0 0 auto;
   padding-inline-end: var(--_mt-collapse-inline);
-  padding-inline-start: var(--mt-space-4, 4px);
+  padding-inline-start: 4px;
 }
 .mt-collapse-panel {
   overflow: hidden;
@@ -208,7 +208,7 @@
 }
 
 .mt-collapse[data-variant="separated"] > .mt-collapse-item + .mt-collapse-item {
-  margin-block-start: var(--mt-space-8, 8px);
+  margin-block-start: 8px;
 }
 
 .mt-collapse[data-variant="separated"]

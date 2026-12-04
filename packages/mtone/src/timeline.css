@@ -4,8 +4,8 @@
   --mt-timeline-dot-size: 9px;
   --mt-timeline-rail-width: 1px;
   --mt-timeline-rail-color: var(--mt-border, #e9e9e7);
-  --mt-timeline-item-gap: var(--mt-space-24, 24px);
-  --mt-timeline-column-gap: var(--mt-space-10, 10px);
+  --mt-timeline-item-gap: 24px;
+  --mt-timeline-column-gap: 10px;
   --_mt-marker-half: calc(var(--mt-timeline-marker-size) / 2);
   --_mt-rail-half: calc(var(--mt-timeline-rail-width) / 2);
   --_mt-rail-icon-clearance: calc(var(--_mt-marker-half) + 3px);
@@ -97,7 +97,7 @@
   color: inherit;
 }
 .mt-timeline-title + .mt-timeline-content {
-  margin-block-start: var(--mt-space-4, 4px);
+  margin-block-start: 4px;
 }
 .mt-timeline-time {
   color: var(--mt-muted, #787774);
@@ -209,17 +209,17 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(172px, 1fr);
   grid-template-rows: auto var(--mt-timeline-marker-size) auto;
-  row-gap: var(--mt-space-6, 6px);
+  row-gap: 6px;
   overflow-x: auto;
   max-width: 100%;
-  padding-block-end: var(--mt-space-8, 8px);
+  padding-block-end: 8px;
 }
 .mt-timeline[data-orientation="horizontal"] .mt-timeline-item {
   grid-row: 1 / 4;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: subgrid;
   padding: 0;
-  padding-inline-end: var(--mt-space-16, 16px);
+  padding-inline-end: 16px;
 }
 .mt-timeline[data-orientation="horizontal"] .mt-timeline-icon {
   grid-column: 1;
@@ -237,7 +237,7 @@
   width: max(
     0px,
     calc(
-      100% + var(--mt-space-16, 16px) - var(--_mt-rail-start) -
+      100% + 16px - var(--_mt-rail-start) -
         var(--_mt-rail-end)
     )
   );

@@ -7,7 +7,7 @@ export default function Demo() {
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",
-        gap: "var(--mt-space-8)",
+        gap: "8px",
       }}
     >
       <Rate aria-label="平均评分" readOnly value={4.5} allowHalf />

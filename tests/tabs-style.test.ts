@@ -50,10 +50,10 @@ it("sets line label margin and default list gap without adding item margins", ()
   const list = '.mt-tabs[data-variant="line"] > .mt-tab-bar > .mt-tab-list';
   const item = list + " > .mt-tab-item";
   const tab = item + " > .mt-tab";
-  expect(declarations(tab + " > span.mt-tab-label")).toEqual({ "margin-inline": "var(--mt-space-6, 6px)" });
+  expect(declarations(tab + " > span.mt-tab-label")).toEqual({ "margin-inline": "6px" });
   expect(declarations(tab)["padding-inline"]).toBeUndefined();
   expect(declarations(item)["margin-inline"]).toBeUndefined();
-  expect(declarations(list).gap).toBe("var(--mt-tabs-gap, var(--mt-space-6, 6px))");
+  expect(declarations(list).gap).toBe("var(--mt-tabs-gap, 6px)");
 });
 
 it("keeps the tab trigger transparent on active card hover", () => {

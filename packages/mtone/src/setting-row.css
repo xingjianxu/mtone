@@ -9,8 +9,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--mt-space-8, 8px) var(--mt-space-20, 20px);
-  padding: var(--mt-space-12, 12px) var(--mt-space-16, 16px);
+  gap: 8px 20px;
+  padding: 12px 16px;
   color: var(--mt-fg, #37352f);
   font-size: 14px;
   line-height: 1.45;
@@ -31,7 +31,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--mt-space-4, 4px) var(--mt-space-8, 8px);
+  gap: 4px 8px;
 }
 .mt-setting-row-title {
   min-inline-size: 0;

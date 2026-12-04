@@ -49,14 +49,14 @@
   position: absolute;
   inset: 0;
   display: flex;
-  gap: var(--mt-space-6, 6px);
+  gap: 6px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   font-size: 12px;
   line-height: 1.4;
   color: var(--mt-muted, #787774);
-  padding: var(--mt-space-4, 4px);
+  padding: 4px;
   text-align: center;
   background: var(--mt-subtle, #f7f7f5);
   pointer-events: none;
@@ -81,7 +81,7 @@
 .mt-image-group {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
 }
 .mt-image-group-trigger {
   width: auto;
@@ -99,7 +99,7 @@
   z-index: 1501;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: var(--mt-space-12, 12px);
+  gap: 12px;
   outline: none;
   color: var(--mt-image-preview-ink, #fff);
   pointer-events: auto;
@@ -108,10 +108,10 @@
 }
 .mt-image-preview-header {
   display: flex;
-  gap: var(--mt-space-12, 12px);
+  gap: 12px;
   align-items: center;
   min-width: 0;
-  padding: var(--mt-space-4, 4px) var(--mt-space-8, 8px);
+  padding: 4px 8px;
   background: var(--mt-image-preview-chrome, #202020);
   border-radius: 6px;
 }
@@ -196,8 +196,8 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: var(--mt-space-4, 4px);
-  padding: var(--mt-space-6, 6px);
+  gap: 4px;
+  padding: 6px;
   justify-self: center;
   border-radius: 6px;
   background: var(--mt-image-preview-chrome, #202020);
@@ -227,11 +227,11 @@
 @media (max-width: 480px) {
   .mt-image-preview {
     inset: 8px;
-    gap: var(--mt-space-8, 8px);
+    gap: 8px;
   }
   .mt-image-toolbar {
     gap: 0;
-    padding: var(--mt-space-4, 4px);
+    padding: 4px;
   }
   .mt-image-preview button {
     width: 30px;

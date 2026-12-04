@@ -3,7 +3,8 @@
   container: mt-toolbar / inline-size;
   inline-size: 100%;
   min-inline-size: 0;
-  padding: var(--mt-space-8, 8px) var(--mt-space-12, 12px);
+  padding-block: var(--mt-toolbar-padding-block, 8px);
+  padding-inline: var(--mt-toolbar-padding-inline, 12px);
   background: var(--mt-bg, #fff);
 }
 .mt-toolbar[data-background="gray"] {
@@ -16,7 +17,7 @@
   flex-wrap: wrap;
   align-items: center;
   min-inline-size: 0;
-  gap: var(--mt-space-8, 8px);
+  gap: var(--mt-toolbar-gap, 8px);
 }
 .mt-toolbar-search {
   flex: 0 1 12.5rem;

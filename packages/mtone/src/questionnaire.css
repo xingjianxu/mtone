@@ -1,8 +1,8 @@
 .mt-questionnaire {
   display: grid;
-  gap: var(--mt-space-16, 16px);
+  gap: 16px;
   min-inline-size: 0;
-  padding: var(--mt-space-16, 16px);
+  padding: 16px;
   border: 1px solid var(--mt-border, #e9e9e7);
   border-radius: var(--mt-radius, 4px);
   color: var(--mt-fg, #37352f);
@@ -25,7 +25,7 @@
 .mt-questionnaire-main,
 .mt-questionnaire-checks {
   display: grid;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
   min-inline-size: 0;
 }
 .mt-questionnaire-description,
@@ -41,7 +41,7 @@
 .mt-questionnaire-forward {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
 }
 .mt-questionnaire-actions {
   justify-content: space-between;

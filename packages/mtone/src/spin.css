@@ -31,7 +31,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
   max-inline-size: 100%;
   text-align: center;
 }
@@ -60,7 +60,7 @@
 }
 .mt-spin-description {
   max-inline-size: 100%;
-  padding-inline: var(--mt-space-8, 8px);
+  padding-inline: 8px;
   overflow-wrap: anywhere;
   font-size: var(--mt-font-size-sm, 13px);
   line-height: 1.45;

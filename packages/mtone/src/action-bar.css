@@ -1,6 +1,6 @@
 .mt-action-bar {
-  --_mt-action-bar-default-offset: var(--mt-space-16, 16px);
-  --_mt-action-bar-default-bottom: var(--mt-space-32, 32px);
+  --_mt-action-bar-default-offset: 16px;
+  --_mt-action-bar-default-bottom: 32px;
   --_mt-action-bar-side-offset: max(
     0px,
     var(--_mt-action-bar-x, var(--_mt-action-bar-default-offset))
@@ -22,8 +22,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--mt-space-8, 8px);
-  padding: var(--mt-space-8, 8px) var(--mt-space-12, 12px);
+  gap: 8px;
+  padding: 8px 12px;
   border: 0 solid var(--mt-border, #e7e7e3);
   border-radius: var(--mt-radius, 4px);
   box-shadow: var(--_mt-action-bar-shadow);

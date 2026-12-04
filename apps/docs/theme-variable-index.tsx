@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { themeTokenReference, type ThemeTokenRow } from "./theme-token-reference.generated";
 
 const groups = [
-  ["布局、导航与滚动", /^--mt-(?:app-layout|layout|page-layout|nav|panel|tabs|spotlight|affix|divider)-/],
-  ["字体与控件", /^--mt-(?:ui-font$|font-|control-|height(?:-|$)|inline-height-|icon-size-|button-|action-|option-|switch-|toggle-|input-|radius$|mark-)/],
+  ["布局、导航与滚动", /^--mt-(?:app-layout|layout|page-layout|nav|panel|tabs|toolbar|spotlight|affix|divider)-/],
+  ["字体与控件", /^--mt-(?:ui-font$|font-|control-|block-editor-|height(?:-|$)|inline-height-|icon-size-|button-|action-|option-|switch-|toggle-|input-|radius$|mark-)/],
   ["提示、反馈与浮层", /^--mt-(?:alert|dialog|modal|overlay|shadow|toast|status|result|progress|spin|tooltip|field|error|warning|danger|success)-|^--mt-(?:warning|danger|success)$/],
   ["卡片、头像与标记", /^--mt-(?:card|check-card|avatar|badge|timeline|rate)-/],
   ["表格、列表与选项", /^--mt-(?:calendar|select|data|table|list|choice|drop-target|mentions)-/],
@@ -90,7 +90,7 @@ export function ThemeVariableIndex() {
         「回退」表示未设该变量时组件使用的值。标为「组件内」的内置值应在组件自身覆盖，而非只设在祖先上。
       </p>
       <p>
-        显式组件属性可能优先于 CSS 变量。基础间距刻度、颜色预设和组件内部状态不列在本索引中。
+        显式组件属性可能优先于 CSS 变量。固定像素值不作为主题接口；颜色预设和组件内部状态不列在本索引中。
       </p>
       <label className="theme-variable-search">
         <span>搜索语义变量</span>

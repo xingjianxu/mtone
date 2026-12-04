@@ -1,5 +1,9 @@
 # @bixlab/mtone-blockeditor
 
+BlockEditor 2.0 no longer reads the former numeric spacing scale. See the
+[spacing migration guide](https://github.com/xingjianxu/mtone/blob/master/docs/MIGRATION.md#mtone-400--blockeditor-200-numeric-spacing-tokens-removed)
+for role-specific theme overrides. Default editor spacing is unchanged.
+
 An optional React block editor using mtone controls and the BlockNote editing engine. The package is not part of, installed by, or exported by `@bixlab/mtone`.
 
 Install `npm install @bixlab/mtone @bixlab/mtone-blockeditor` and import both stylesheets:

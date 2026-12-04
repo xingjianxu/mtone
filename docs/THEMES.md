@@ -48,7 +48,6 @@ where their values match.
 | Shared semantic palette | Yes: text, surfaces, borders, focus, navigation selection, form feedback, statuses, shadows and overlays. Stock values are defined by mode in `packages/mtone/src/theme.css`. See [COLOR-TOKENS.md](COLOR-TOKENS.md) for optional component-role overrides. |
 | Shared accent choices | Yes, but independent of semantic colors: the eight `--mt-accent-*` colors remain selectable hues. |
 | Shared control geometry | Yes: `--mt-height` (32px), `--mt-control-height-xs/sm/lg` (24/28/36px), `--mt-control-line-height` (20px), `--mt-radius` (4px), and `--mt-option-row-gap` (3px). The latter also reaches the BlockEditor suggestion list. |
-| Shared spacing scale | `--mt-space-{2,4,6,8,10,12,14,16,20,24,28,32,40,48}` supplies reusable gaps and insets in the library, editor and doc layout. The suffix is the default pixel value, not a required value in another theme. Prefer a role or component-specific override when adjusting only one use. |
 | Page content insets | `--mt-layout-content-padding-block` (12px) is the default block-axis padding for `AdminLayout.Content`, `AppLayout.Content` and the bordered `PageLayout` body. Set it on `:root`, a theme scope or a single layout. Horizontal insets do not change. An explicit `--mt-app-layout-content-padding` still overrides the AppLayout shorthand. Borderless PageLayout keeps its no-inset behavior; `bodyPadding` still only controls horizontal insets. |
 | Component size and layout | Keep local: Tree's measured row stride and indent, CSS breakpoints, explicit size props, artwork, avatar/icon dimensions, editor frame and pane constraints. Preserve each component’s own sizing roles rather than grouping identical numbers indiscriminately. The same numerical value does not make them one design role. |
 | BlockEditor and third-party styles | Editor surfaces and controls reuse mtone roles where applicable. BlockNote layout constants, content-authored colors and Shiki syntax palettes are separate. A theme is not a content recoloring filter. |
@@ -56,8 +55,9 @@ where their values match.
 
 The [theme variable index](https://xingjianxu.github.io/mtone/#/theme) lists
 the inherited and component-scope theme inputs, with their built-in values,
-fallbacks and consumers. It keeps component runtime properties, accents, and
-the compatibility spacing scale separate. Regenerate the index from source
+fallbacks and consumers. It keeps component runtime properties and accents
+separate. Fixed spacing has no theme token; use a role-specific override for
+a spacing decision that is part of your theme. Regenerate the index from source
 with `node apps/docs/theme-token-inventory.mjs` when editing a listed variable
 or adding a new theme input.
 

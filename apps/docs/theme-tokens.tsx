@@ -176,7 +176,11 @@ const geometry = [
     "导航、菜单、选择列表及编辑器提及建议的相邻选项间距。",
   ],
   ["--mt-button-padding-inline", "9px", "标准 Button 文字左右的内边距。"],
-  ["--mt-card-body-padding", "16px", "Card 区域留白，默认使用 --mt-space-16。"],
+  ["--mt-toolbar-padding-block", "8px", "Toolbar 上下内边距。"],
+  ["--mt-toolbar-padding-inline", "12px", "Toolbar 左右内边距。"],
+  ["--mt-toolbar-gap", "8px", "Toolbar 分组及控件的内部间隔。"],
+  ["--mt-page-layout-section-gap", "16px", "无边框 PageLayout 顶层、栏目和正文部分之间的间隔。"],
+  ["--mt-card-body-padding", "16px", "Card 正文区域留白。"],
   ["--mt-layout-content-padding-block", "12px", "AdminLayout.Content、AppLayout.Content 和有边框 PageLayout 正文的上下留白。"],
   ["--mt-app-layout-content-padding", "上下 12px，左右 clamp(12px, 3%, 32px)", "AppLayout 主区专属覆盖；设置后优先于共享正文留白。"],
   [
@@ -190,7 +194,6 @@ const geometry = [
     "AdminLayout 主体与侧栏底部的对齐高度。",
   ],
 ] as const;
-const scale = [2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 48] as const;
 
 export function ThemeTokens() {
   return (
@@ -258,30 +261,10 @@ export function ThemeTokens() {
 </MtoneProvider>`}
         />
         <p>
-          仅需调整选项行间距时，优先覆盖 <code>--mt-option-row-gap</code>，无需改动全局间距档位。
+          仅需调整选项行间距时，优先覆盖 <code>--mt-option-row-gap</code>，不会改动其他用途的留白。
         </p>
       </section>
       <ThemeVariableIndex />
-      <section aria-labelledby="spacing-scale-heading">
-        <h2 id="spacing-scale-heading">基础间距刻度</h2>
-        <p>
-          <code>--mt-space-*</code> 是可覆盖的基础间距刻度，不是语义变量。数字是默认像素值，保留变量可在主题里统一调整多个间距；
-          只想调整某个用途时，优先改对应的语义变量。
-        </p>
-        <details className="theme-token-advanced">
-          <summary>查看间距刻度</summary>
-          <div className="props-scroll">
-            <table className="props-table" aria-label="基础间距刻度">
-              <thead><tr><th scope="col">变量</th><th scope="col">默认</th></tr></thead>
-              <tbody>
-                {scale.map((step) => (
-                  <tr key={step}><td><code>{`--mt-space-${step}`}</code></td><td>{step}px</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </section>
       <section aria-labelledby="role-overrides-heading">
         <h2 id="role-overrides-heading">按用途局部覆盖</h2>
         <p>

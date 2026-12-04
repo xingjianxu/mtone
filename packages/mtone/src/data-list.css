@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
   min-inline-size: 0;
 }
 .mt-data-list-toolbar {
@@ -45,7 +45,7 @@
   color: var(--mt-muted, #787774);
 }
 .mt-data-list > .mt-list > .mt-list-row {
-  padding-inline: var(--mt-space-12, 12px);
+  padding-inline: 12px;
   border-bottom-color: var(--_mt-data-list-border);
 }
 .mt-data-list > .mt-list > .mt-list-row:last-child {
@@ -79,8 +79,8 @@
   position: relative;
 }
 .mt-data-list-detail {
-  margin-block-start: var(--mt-space-8, 8px);
-  padding: var(--mt-space-8, 8px);
+  margin-block-start: 8px;
+  padding: 8px;
   border-radius: var(--mt-radius, 4px);
   background: var(--mt-subtle, #f7f7f5);
   overflow-wrap: anywhere;

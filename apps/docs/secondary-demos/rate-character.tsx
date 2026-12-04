@@ -9,7 +9,7 @@ export default function Demo() {
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",
-        gap: "var(--mt-space-12)",
+        gap: "12px",
       }}
     >
       <Rate

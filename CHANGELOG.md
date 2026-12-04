@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.0.0
+
+- **Breaking:** Remove the shared numeric spacing CSS variables from the library, docs and defaults. Default pixel geometry stays the same. Use topic-specific theme overrides or fixed lengths in your own CSS; see the migration guide.
+- Add focused overrides for Toolbar padding/group gaps and unframed PageLayout section gaps. The theme guide includes a searchable semantic CSS variable index.
+
+### BlockEditor 2.0.0 (separate package)
+
+- **Breaking:** Remove consumption of the old numeric spacing variables. Default editor geometry and document format are unchanged. The toolbar track gap is configurable through `--mt-block-editor-toolbar-gap`.
+- Add support for mtone 4.x alongside existing peer ranges.
+
 ## 3.6.0
 
 - Add `ScrollLayout`, a single-column layout with optional header and footer. The middle scrolls when height is constrained. The 1px outer frame and separators use the theme border color and can be controlled independently with `bordered` and `divider`.

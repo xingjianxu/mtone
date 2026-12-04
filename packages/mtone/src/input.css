@@ -26,8 +26,8 @@
   border: 1px solid var(--mt-border, #e9e9e7);
   border-radius: var(--mt-radius, 4px);
   background: var(--mt-bg, #fff);
-  gap: var(--mt-space-6, 6px);
-  padding: 0 var(--mt-space-8, 8px);
+  gap: 6px;
+  padding: 0 8px;
 }
 .mt-input-decorated > .mt-input-control {
   border: 0;
@@ -49,7 +49,7 @@
 .mt-input-suffix {
   display: inline-flex;
   align-items: center;
-  gap: var(--mt-space-6, 6px);
+  gap: 6px;
   flex: none;
   color: var(--mt-muted, #787774);
 }
@@ -152,7 +152,7 @@
 .mt-textarea-wrap {
   flex-direction: column;
   align-items: stretch;
-  gap: var(--mt-space-4, 4px);
+  gap: 4px;
 }
 .mt-textarea-wrap > .mt-input-count {
   align-self: flex-end;
@@ -160,13 +160,13 @@
 .mt-input-otp {
   display: inline-flex;
   align-items: center;
-  gap: var(--mt-space-6, 6px);
+  gap: 6px;
 }
 .mt-input-otp > .mt-input {
   width: 32px;
   flex: none;
   text-align: center;
-  padding: var(--mt-space-4, 4px);
+  padding: 4px;
 }
 .mt-input-otp-sm > .mt-input {
   width: 28px;

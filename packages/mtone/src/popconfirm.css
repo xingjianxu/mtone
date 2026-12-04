@@ -4,7 +4,7 @@
   overflow: visible;
   max-height: none;
   max-width: min(320px, calc(100vw - 24px));
-  padding: var(--mt-space-12, 12px);
+  padding: 12px;
   overflow-wrap: anywhere;
 }
 .mt-popconfirm-body {
@@ -15,12 +15,12 @@
 .mt-popconfirm-message {
   display: flex;
   align-items: flex-start;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
 }
 .mt-popconfirm-icon {
   flex: none;
   display: flex;
-  padding-top: var(--mt-space-2, 2px);
+  padding-top: 2px;
   color: var(--mt-muted);
 }
 .mt-popconfirm-copy {
@@ -33,7 +33,7 @@
   font-weight: 600;
 }
 .mt-popconfirm-description {
-  margin: var(--mt-space-4, 4px) 0 0;
+  margin: 4px 0 0;
   font-size: 12px;
   line-height: 1.5;
   color: var(--mt-muted);
@@ -42,13 +42,13 @@
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: var(--mt-space-6, 6px);
-  margin-top: var(--mt-space-12, 12px);
+  gap: 6px;
+  margin-top: 12px;
 }
 .mt-popconfirm-error {
   color: var(--mt-danger, var(--mt-error-strong, #b42318));
   font-size: 12px;
-  margin-top: var(--mt-space-8, 8px);
+  margin-top: 8px;
 }
 .mt-popconfirm-arrow {
   display: flex;

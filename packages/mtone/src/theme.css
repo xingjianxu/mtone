@@ -27,20 +27,6 @@
   --mt-inline-height-sm: 18px;
   --mt-inline-height-md: 20px;
   --mt-inline-height-lg: 24px;
-  --mt-space-2: 2px;
-  --mt-space-4: 4px;
-  --mt-space-6: 6px;
-  --mt-space-8: 8px;
-  --mt-space-10: 10px;
-  --mt-space-12: 12px;
-  --mt-space-14: 14px;
-  --mt-space-16: 16px;
-  --mt-space-20: 20px;
-  --mt-space-24: 24px;
-  --mt-space-28: 28px;
-  --mt-space-32: 32px;
-  --mt-space-40: 40px;
-  --mt-space-48: 48px;
 
   /* Block-axis inset for page-level main content, independent of headers. */
   --mt-layout-content-padding-block: 12px;

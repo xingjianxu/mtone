@@ -24,7 +24,7 @@
 }
 .mt-app-layout-sidebar > .mt-sidebar-heading {
   min-block-size: 48px;
-  padding: var(--mt-space-8, 8px) var(--mt-space-12, 12px);
+  padding: 8px 12px;
 }
 .mt-app-layout-sidebar > .mt-app-layout-navigation {
   flex: 1 1 auto;
@@ -34,17 +34,17 @@
 }
 .mt-app-layout-sidebar > .mt-sidebar-content,
 .mt-app-layout-sidebar > .mt-app-layout-navigation {
-  padding: var(--mt-space-10, 10px) var(--mt-space-12, 12px);
+  padding: 10px 12px;
   scrollbar-width: thin;
 }
 .mt-app-layout-sidebar > .mt-sidebar-footer {
   margin-block-start: auto;
   border-block-start: 1px solid var(--mt-border, #e9e9e7);
-  padding: var(--mt-space-6, 6px) var(--mt-space-8, 8px);
+  padding: 6px 8px;
 }
 .mt-app-layout-sidebar > .mt-sidebar-footer > .mt-sidebar-footer-content {
   display: grid;
-  gap: var(--mt-space-4, 4px);
+  gap: 4px;
   inline-size: 100%;
 }
 .mt-app-layout-sidebar .mt-app-layout-account {
@@ -56,8 +56,8 @@
   block-size: auto;
   min-block-size: 44px;
   box-sizing: border-box;
-  padding: 5px var(--mt-space-6, 6px);
-  gap: var(--mt-space-8, 8px);
+  padding: 5px 6px;
+  gap: 8px;
   text-align: start;
   color: var(--mt-fg, #37352f);
 }
@@ -117,7 +117,7 @@
   > .mt-splitter-content
   > .mt-app-layout-content {
   --_mt-app-layout-shadow-x: -3px;
-  margin-inline-start: var(--mt-space-4, 4px);
+  margin-inline-start: 4px;
   background: var(--mt-bg, #fff);
   border-inline-start: 1px solid var(--mt-border, #e9e9e7);
   box-shadow: var(--_mt-app-layout-shadow-x) 0 8px -3px
@@ -142,11 +142,11 @@
 }
 .mt-app-layout-sidebar[data-collapsed="true"] > .mt-sidebar-heading {
   justify-content: center;
-  padding-inline: var(--mt-space-4, 4px);
+  padding-inline: 4px;
 }
 .mt-app-layout-sidebar[data-collapsed="true"] > .mt-sidebar-content,
 .mt-app-layout-sidebar[data-collapsed="true"] > .mt-app-layout-navigation {
-  padding-inline: var(--mt-space-4, 4px);
+  padding-inline: 4px;
 }
 .mt-app-layout-sidebar[data-collapsed="true"]
   > .mt-sidebar-heading
@@ -169,7 +169,7 @@
   clip-path: inset(50%);
 }
 .mt-app-layout-sidebar[data-collapsed="true"] > .mt-sidebar-footer {
-  padding-inline: var(--mt-space-4, 4px);
+  padding-inline: 4px;
 }
 .mt-app-layout-sidebar[data-collapsed="true"]
   > .mt-sidebar-footer:not(:has(.mt-app-layout-account)) {

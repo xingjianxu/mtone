@@ -9,7 +9,7 @@
 .mt-tab-bar {
   display: flex;
   align-items: center;
-  gap: var(--mt-space-8, 8px);
+  gap: 8px;
   min-width: 0;
   max-width: 100%;
 }
@@ -18,7 +18,7 @@
   min-width: 0;
   overflow: auto;
   scrollbar-width: thin;
-  gap: var(--mt-tabs-gap, var(--mt-space-16, 16px));
+  gap: var(--mt-tabs-gap, 16px);
 }
 .mt-tab-item {
   box-sizing: border-box;
@@ -36,12 +36,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--mt-space-6, 6px);
+  gap: 6px;
   white-space: nowrap;
   text-decoration: none;
 }
 .mt-tabs[data-variant="line"] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab > span.mt-tab-label {
-  margin-inline: var(--mt-space-6, 6px);
+  margin-inline: 6px;
 }
 .mt-tab:hover:not(:disabled):not([data-disabled]) {
   color: var(--mt-fg, #37352f);
@@ -65,7 +65,7 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: var(--mt-space-6, 6px);
+  gap: 6px;
 }
 .mt-tab-add,
 .mt-tab-close,
@@ -74,7 +74,7 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  padding: var(--mt-space-4, 4px);
+  padding: 4px;
   border: 0;
   border-radius: 4px;
   color: var(--mt-muted, #787774);
@@ -107,7 +107,7 @@
   > .mt-tab-list
   > .mt-tab-item
   > .mt-tab {
-  padding-inline: var(--mt-space-2, 2px);
+  padding-inline: 2px;
   font-size: 12px;
 }
 .mt-tabs[data-size="large"]
@@ -115,11 +115,11 @@
   > .mt-tab-list
   > .mt-tab-item
   > .mt-tab {
-  padding-inline: var(--mt-space-4, 4px);
+  padding-inline: 4px;
   font-size: 15px;
 }
 .mt-tabs[data-variant="line"] > .mt-tab-bar > .mt-tab-list {
-  gap: var(--mt-tabs-gap, var(--mt-space-6, 6px));
+  gap: var(--mt-tabs-gap, 6px);
   position: relative;
 }
 /* Reserve the same 1px for the baseline inside the scrollport, so the
@@ -228,7 +228,7 @@
 }
 .mt-tabs[data-variant="card"] > .mt-tab-bar > .mt-tab-list,
 .mt-tabs[data-variant="editable-card"] > .mt-tab-bar > .mt-tab-list {
-  gap: var(--mt-tabs-gap, var(--mt-space-4, 4px));
+  gap: var(--mt-tabs-gap, 4px);
 }
 .mt-tabs[data-variant="card"] > .mt-tab-bar > .mt-tab-list > .mt-tab-item,
 .mt-tabs[data-variant="editable-card"]
@@ -249,7 +249,7 @@
   > .mt-tab-list
   > .mt-tab-item
   > .mt-tab {
-  padding-inline: var(--mt-space-10, 10px);
+  padding-inline: 10px;
   border-bottom-color: transparent;
 }
 .mt-tabs[data-variant="card"]
@@ -292,7 +292,7 @@
 .mt-tabs:is([data-placement="start"], [data-placement="end"]) {
   display: flex;
   align-items: stretch;
-  gap: var(--mt-space-16, 16px);
+  gap: 16px;
 }
 .mt-tabs:is([data-placement="start"], [data-placement="end"]) > .mt-tab-bar {
   flex: none;
@@ -318,7 +318,7 @@
   flex: 1;
   border-bottom: 0;
   border-inline-end: 2px solid transparent;
-  padding-inline: var(--mt-space-10, 10px);
+  padding-inline: 10px;
 }
 .mt-tabs:is([data-placement="start"], [data-placement="end"])
   > .mt-tab-bar
@@ -435,8 +435,8 @@
   --mt-tabs-attached-scrollbar: 0px;
   position: relative;
   isolation: isolate;
-  padding-block-start: var(--mt-space-4, 4px);
-  padding-inline: var(--mt-space-6, 6px);
+  padding-block-start: 4px;
+  padding-inline: 6px;
   background: var(--mt-subtle, #f7f7f5);
 }
 .mt-tabs[data-variant="attached"] > .mt-tab-bar::before,
@@ -462,10 +462,10 @@
   overflow-y: hidden;
   border-block-end: 0;
   scrollbar-color: var(--mt-muted, #787774) var(--mt-tabs-attached-surface);
-  gap: var(--mt-tabs-gap, var(--mt-space-4, 4px));
+  gap: var(--mt-tabs-gap, 4px);
 }
 .mt-tabs[data-variant="attached"] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab {
-  padding-inline: var(--mt-space-10, 10px);
+  padding-inline: 10px;
   border: 1px solid transparent;
   border-block-end: 0;
   border-radius: 6px 6px 0 0;

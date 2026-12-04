@@ -79,17 +79,13 @@ test("docs expose one 32px control baseline without density API or switches", as
   }
 });
 
-test("the theme reference separates semantic inputs from the spacing scale and searches component scopes", async () => {
+test("the theme reference lists semantic spacing and searches component scopes", async () => {
   const { ThemeTokens } = await import("../apps/docs/theme-tokens");
   render(<ThemeTokens />);
   const common = screen.getByRole("table", { name: "尺寸与间距变量" });
   const content = within(common).getByRole("row", { name: /--mt-layout-content-padding-block/ });
   expect(content).toHaveTextContent("12px");
   expect(content).toHaveTextContent("PageLayout");
-  expect(common).not.toHaveTextContent("--mt-space-12");
-  const scale = screen.getByText("查看间距刻度", { exact: true }).closest("details")!;
-  expect(scale).not.toHaveAttribute("open");
-  expect(scale).toHaveTextContent("--mt-space-12");
 
   const input = screen.getByRole("searchbox", { name: "搜索语义变量" });
   fireEvent.change(input, { target: { value: "app-layout-content-padding" } });

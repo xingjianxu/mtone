@@ -65,11 +65,11 @@ test("theme guide consolidates role colors and documents shared geometry separat
     expect(table.queryByText(legacy)).not.toBeInTheDocument();
   }
   expect(screen.getByText("高级颜色覆盖").closest("details")).not.toHaveAttribute("open");
-  expect(screen.getByText("--mt-media-stage-bg").closest("details")).toBeTruthy();
+  expect(within(screen.getByRole("region", { name: "语义颜色" })).getByText("--mt-media-stage-bg").closest("details")).toBeTruthy();
   expect(screen.queryByRole("list", { name: "共享颜色预设" })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "局部主操作" })).toBeVisible();
   const geometry = within(screen.getByRole("table", { name: "尺寸与间距变量" }));
-  for (const token of ["--mt-height", "--mt-control-height-sm", "--mt-radius", "--mt-space-8", "--mt-option-row-gap"]) {
+  for (const token of ["--mt-height", "--mt-control-height-sm", "--mt-radius", "--mt-toolbar-padding-block", "--mt-option-row-gap"]) {
     expect(geometry.getByText(token)).toBeVisible();
   }
   for (const [size, height] of [["sm", "18px"], ["md", "20px"], ["lg", "24px"]]) {
