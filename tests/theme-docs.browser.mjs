@@ -150,7 +150,7 @@ try {
   const lookup = page.getByRole("table", { name: "卡片、头像与标记" });
   await expect(lookup.getByRole("cell", { name: "--mt-timeline-rail-width", exact: true })).toBeVisible();
   await variableSearch.fill("--mt-space-12");
-  await expect(page.getByRole("status")).toHaveText(/^显示 0 \/ /);
+  await expect(page.getByRole("region", { name: "语义变量索引" }).getByRole("status")).toHaveText(/^显示 0 \/ /);
   await variableSearch.fill("");
   await page.getByText("查看间距刻度", { exact: true }).click();
   await expect(page.getByRole("table", { name: "基础间距刻度" }).getByText("--mt-space-12", { exact: true })).toBeVisible();

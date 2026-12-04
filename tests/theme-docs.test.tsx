@@ -99,6 +99,6 @@ test("the theme reference separates semantic inputs from the spacing scale and s
   expect(screen.getByRole("cell", { name: "--mt-timeline-rail-width" })).toBeInTheDocument();
   for (const nonPublic of ["--mt-space-12", "--_mt-original-nav-bg", "--mt-card-group-span-xs"]) {
     fireEvent.change(input, { target: { value: nonPublic } });
-    expect(screen.getByRole("status")).toHaveTextContent(/^显示 0 \/ /);
+    expect(within(screen.getByRole("region", { name: "语义变量索引" })).getByRole("status")).toHaveTextContent(/^显示 0 \/ /);
   }
 });
