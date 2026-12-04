@@ -56,6 +56,26 @@ try {
     const toggle = page.locator(".mobile-menu");
     const mobile = await toggle.isVisible();
     if (mobile) await toggle.click();
+    const viewport = sidebar.locator(".docs-sidebar-scrollport");
+    const footer = sidebar.getByText("BASE UI · TAILWIND · LUCIDE", { exact: true });
+    await expect(footer).toBeInViewport();
+    const footerInsideSidebar = () => sidebar.evaluate((shell) => {
+      const rect = shell.getBoundingClientRect();
+      const viewportEnd = shell.querySelector(".docs-sidebar-scrollport").getBoundingClientRect().bottom;
+      const dock = shell.querySelector(".sidebar-foot").getBoundingClientRect();
+      return [dock.top - rect.top, dock.bottom - rect.top, dock.top >= viewportEnd, dock.bottom <= rect.bottom + 1, shell.scrollTop];
+    });
+    const docked = await footerInsideSidebar();
+    assert.deepEqual(docked.slice(2), [true, true, 0]);
+    const windowScroll = await page.evaluate(() => window.scrollY);
+    const max = await viewport.evaluate((element) => element.scrollHeight - element.clientHeight);
+    assert.ok(max > 500, "the middle region contains the complete navigation");
+    await viewport.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+    await expect.poll(() => viewport.evaluate((element) => element.scrollTop)).toBeGreaterThanOrEqual(max - 1);
+    await expect(viewport.getByRole("link", { name: "MtoneScope", exact: true })).toBeInViewport();
+    assert.deepEqual(await footerInsideSidebar(), docked);
+    assert.equal(await page.evaluate(() => window.scrollY), windowScroll);
+    await viewport.evaluate((element) => { element.scrollTop = 0; });
     const groups = sidebar.locator("nav > .mt-nav-group");
     assert.deepEqual((await groups.evaluateAll((elements) =>
       elements.slice(0, 2).map((group) => getComputedStyle(group).marginTop))), ["0px", "12px"]);
@@ -172,7 +192,7 @@ try {
       .toBeLessThan(130);
   };
   const centerDelta = (item) => item.evaluate((link) => {
-    const viewport = link.closest(".docs-sidebar");
+    const viewport = link.closest(".docs-sidebar-scrollport");
     const row = link.getBoundingClientRect();
     return row.top + row.height / 2
       - (viewport.getBoundingClientRect().top + viewport.clientTop + viewport.clientHeight / 2);
@@ -180,7 +200,7 @@ try {
   // Use fresh-document openings: changing an in-app hash must not run the initial alignment.
   const direct = await browser.newPage({ viewport: { width: 1280, height: 740 } });
   try {
-    const scrollport = direct.locator(".docs-sidebar");
+    const scrollport = direct.locator(".docs-sidebar-scrollport");
     const currentLink = (name) => scrollport.locator(`a[href="#/components/${name}"][aria-current="page"]`);
     const openDirect = async (path, name) => {
       await direct.goto("about:blank");

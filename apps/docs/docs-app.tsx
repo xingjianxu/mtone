@@ -422,14 +422,14 @@ function DocsBody() {
   const [route, setRoute] = useState(() => parseRoute(window.location.hash));
   const [query, setQuery] = useState("");
   const [mobile, setMobile] = useState(false);
-  const sidebarRef = useRef<HTMLElement>(null);
+  const sidebarScrollRef = useRef<HTMLDivElement>(null);
   const sidebarAlignmentHash = useRef<string | null>(window.location.hash);
   const results = searchDocs(query).filter((doc) => query.trim() || !doc.sidebarParent);
   useLayoutEffect(() => {
     // Align on initial load or after Spotlight, not on ordinary sidebar navigation.
     const align = sidebarAlignmentHash.current === window.location.hash;
     sidebarAlignmentHash.current = null;
-    const sidebar = sidebarRef.current;
+    const sidebar = sidebarScrollRef.current;
     if (!align || route.kind !== "component" || !sidebar) return;
     const current = sidebar.querySelector('nav a[aria-current="page"]');
     if (!current) return;
@@ -553,57 +553,62 @@ function DocsBody() {
             onClick={() => setMobile(false)}
           />
         )}
-        <aside ref={sidebarRef} className={`docs-sidebar ${mobile ? "is-open" : ""}`}>
-          <nav
-            aria-label="文档导航"
-            onClick={(event) => {
-              if ((event.target as HTMLElement).closest("a")) setMobile(false);
-            }}
+        <aside className={`docs-sidebar ${mobile ? "is-open" : ""}`}>
+          <M.ScrollLayout
+            className="docs-sidebar-layout"
+            contentProps={{ ref: sidebarScrollRef, className: "docs-sidebar-scrollport" }}
+            footer={<div className="sidebar-foot">BASE UI · TAILWIND · LUCIDE</div>}
           >
-            <M.NavGroup label="开始使用">
-              <M.NavItem
-                href="#/start"
-                active={route.kind === "start"}
-                icon={<BookOpen size={15} aria-hidden="true" />}
-              >
-                快速开始
-              </M.NavItem>
-              <M.NavItem
-                href="#/gallery"
-                active={route.kind === "gallery"}
-                icon={<Layers size={15} aria-hidden="true" />}
-              >
-                组件总览
-              </M.NavItem>
-              <M.NavItem href="./showcase.html" target="_blank" rel="noopener noreferrer" icon={<Layers size={15} aria-hidden="true" />}>
-                应用示例
-              </M.NavItem>
-              <M.NavItem
-                href="#/theme"
-                active={route.kind === "theme"}
-              >
-                主题与样式
-              </M.NavItem>
-              <M.NavItem href={colorPresetsHref} active={route.kind === "color-presets"}>
-                颜色预设
-              </M.NavItem>
-              <M.NavItem href={llmsHref} target="_blank" rel="noopener noreferrer">llms.txt</M.NavItem>
-            </M.NavGroup>
-            {sidebarGroups.map(({ label, members }) => (
-              <M.NavGroup key={label} label={label}>
-                {members.map((docItem) => (
-                  <M.NavItem
-                    key={docItem.name}
-                    href={componentDocHref(docItem.name)}
-                    active={doc?.name === docItem.name || doc?.sidebarParent === docItem.name}
-                  >
-                    {docItem.name}
-                  </M.NavItem>
-                ))}
+            <nav
+              aria-label="文档导航"
+              onClick={(event) => {
+                if ((event.target as HTMLElement).closest("a")) setMobile(false);
+              }}
+            >
+              <M.NavGroup label="开始使用">
+                <M.NavItem
+                  href="#/start"
+                  active={route.kind === "start"}
+                  icon={<BookOpen size={15} aria-hidden="true" />}
+                >
+                  快速开始
+                </M.NavItem>
+                <M.NavItem
+                  href="#/gallery"
+                  active={route.kind === "gallery"}
+                  icon={<Layers size={15} aria-hidden="true" />}
+                >
+                  组件总览
+                </M.NavItem>
+                <M.NavItem href="./showcase.html" target="_blank" rel="noopener noreferrer" icon={<Layers size={15} aria-hidden="true" />}>
+                  应用示例
+                </M.NavItem>
+                <M.NavItem
+                  href="#/theme"
+                  active={route.kind === "theme"}
+                >
+                  主题与样式
+                </M.NavItem>
+                <M.NavItem href={colorPresetsHref} active={route.kind === "color-presets"}>
+                  颜色预设
+                </M.NavItem>
+                <M.NavItem href={llmsHref} target="_blank" rel="noopener noreferrer">llms.txt</M.NavItem>
               </M.NavGroup>
-            ))}
-          </nav>
-          <div className="sidebar-foot">BASE UI · TAILWIND · LUCIDE</div>
+              {sidebarGroups.map(({ label, members }) => (
+                <M.NavGroup key={label} label={label}>
+                  {members.map((docItem) => (
+                    <M.NavItem
+                      key={docItem.name}
+                      href={componentDocHref(docItem.name)}
+                      active={doc?.name === docItem.name || doc?.sidebarParent === docItem.name}
+                    >
+                      {docItem.name}
+                    </M.NavItem>
+                  ))}
+                </M.NavGroup>
+              ))}
+            </nav>
+          </M.ScrollLayout>
         </aside>
         <div className={`content-layout ${doc ? "component-content-layout" : ""}`}>
           <main id="main-content" tabIndex={-1}>

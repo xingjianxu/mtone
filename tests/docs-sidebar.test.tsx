@@ -9,6 +9,11 @@ test("sidebar keeps semantic neighbors together and renders each component and g
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   const { container } = render(<DocsApp />);
   const sidebar = container.querySelector(".docs-sidebar")!;
+  const scrollport = sidebar.querySelector(".docs-sidebar-scrollport")!;
+  expect(scrollport).toHaveClass("mt-scroll-layout-content");
+  expect(scrollport.querySelector("nav")).toBeInTheDocument();
+  expect(sidebar.querySelector(".mt-scroll-layout-footer")).toHaveTextContent("BASE UI · TAILWIND · LUCIDE");
+  expect(scrollport.querySelector(".sidebar-foot")).toBeNull();
   const groups = Array.from(sidebar.querySelectorAll("nav > .mt-nav-group"));
   expect(groups).toHaveLength(componentCategories.length + 1);
   expect(groups[0].querySelector(".mt-nav-label")).toHaveTextContent("开始使用");

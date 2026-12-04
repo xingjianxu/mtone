@@ -103,11 +103,19 @@ a:hover:not(:where(.mt-nav-item)) {
   left: 0;
   bottom: 0;
   width: 240px;
-  overflow-y: auto;
-  padding: var(--mt-space-24, 24px) var(--mt-space-20, 20px) 30px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--docs-sidebar);
   border-right: 1px solid var(--docs-border);
   z-index: 90;
+}
+.docs-sidebar-layout {
+  flex: 1 1 auto;
+}
+.docs-sidebar-scrollport {
+  padding: var(--mt-space-24, 24px) var(--mt-space-20, 20px) var(--mt-space-12, 12px);
+  overscroll-behavior-y: contain;
 }
 /* The global search uses mtone Spotlight; the gallery keeps its local filter. */
 .top-actions .docs-search-trigger {
@@ -143,7 +151,7 @@ a:hover:not(:where(.mt-nav-item)) {
   font-size: 9px;
   color: var(--docs-faint);
   letter-spacing: 0.1em;
-  margin-top: var(--mt-space-32, 32px);
+  padding: var(--mt-space-8, 8px) var(--mt-space-20, 20px) var(--mt-space-16, 16px);
 }
 .content-layout {
   margin-left: 240px;
