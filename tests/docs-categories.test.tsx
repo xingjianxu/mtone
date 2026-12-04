@@ -11,7 +11,7 @@ const expected: Record<string, string[]> = {
     "Paragraph", "Link", "Blockquote", "HoverMarquee",
   ],
   "布局容器": [
-    "AppLayout", "AdminLayout", "PageLayout", "Container",
+    "AppLayout", "AdminLayout", "PageLayout", "ScrollLayout", "Container",
     "Topbar", "Toolbar", "SectionGroup", "Panel", "SplitterLayout",
     "Divider", "Affix", "Collapse", "Accordion",
   ],
