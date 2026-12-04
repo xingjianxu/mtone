@@ -410,14 +410,20 @@ try {
     await expect(popup).toBeVisible();
     await expect(popup.locator(overlay)).toHaveCount(count);
     if (title === "评审详情") {
-      await popup.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+      // Base UI moves focus into the popup when it opens. Scrolling before
+      // that move can be undone by focusing the close button at the top.
+      await expect(popup.getByRole("button", { name: /^(关闭|Close)$/ })).toBeFocused();
+      await expect.poll(() => popup.evaluate((element) => element.scrollHeight - element.clientHeight))
+        .toBeGreaterThan(0);
+      await popup.evaluate((element) => { element.scrollTop = Math.min(100, element.scrollHeight - element.clientHeight); });
+      await expect.poll(() => popup.evaluate((element) => element.scrollTop))
+        .toBeGreaterThan(0);
       await expect.poll(() => popup.evaluate(
         (element, selector) => {
           const layer = element.querySelector(selector);
-          const popupTop = element.getBoundingClientRect().top;
-          return element.scrollTop > 0 && Math.abs(layer.getBoundingClientRect().top - popupTop) < 3;
+          return Math.abs(layer.getBoundingClientRect().top - element.getBoundingClientRect().top);
         }, overlay,
-      )).toBe(true);
+      ), { message: "Watermark stays aligned with the scrolled popup" }).toBeLessThan(3);
     }
     await popup.press("Escape");
     await expect(popup).toBeHidden();
