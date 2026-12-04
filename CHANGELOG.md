@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.6.0
+
+- Add `ScrollLayout`, a single-column layout with optional header and footer. The middle scrolls when height is constrained. The 1px outer frame and separators use the theme border color and can be controlled independently with `bordered` and `divider`.
+- Reuse the single-column layout in Sidebar and AdminLayout.Sider without duplicating their borders. Keep the documentation navigation footer outside the scrolling menu.
+- Standardize page body block padding at 12px in AdminLayout.Content, AppLayout.Content, and the bordered PageLayout body. Override it with `--mt-layout-content-padding-block`; horizontal spacing and existing AppLayout overrides are unchanged.
+
 ## 3.5.0
 
 - Unify the default UI font stack across mtone components and the optional CSS reset. The documentation and standalone showcase opt into the reset. Apps can override `--mt-ui-font`; without the reset, component styles do not change the document font. Code fonts are unchanged.

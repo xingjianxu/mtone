@@ -26,6 +26,31 @@ try {
   const footer = panel.locator(".mt-scroll-layout-footer");
   const save = footer.getByRole("button", { name: "保存设置" });
   await expect(save).toBeVisible();
+  const outerToggle = page.getByRole("checkbox", { name: "显示外框" });
+  const headToggle = page.getByRole("checkbox", { name: "头部分隔线" });
+  const footToggle = page.getByRole("checkbox", { name: "底部分隔线" });
+  await expect(panel).toHaveCSS("border-top-width", "1px");
+  await expect(header).toHaveCSS("border-bottom-width", "1px");
+  await expect(footer).toHaveCSS("border-top-width", "1px");
+  await panel.evaluate((el) => el.style.setProperty("--mt-border", "rgb(12, 34, 56)"));
+  await expect(panel).toHaveCSS("border-top-color", "rgb(12, 34, 56)");
+  await expect(header).toHaveCSS("border-bottom-color", "rgb(12, 34, 56)");
+  await expect(footer).toHaveCSS("border-top-color", "rgb(12, 34, 56)");
+  await outerToggle.click();
+  await expect(panel).toHaveCSS("border-top-width", "0px");
+  await expect(footer).toHaveCSS("border-top-width", "1px");
+  await headToggle.click();
+  await expect(header).toHaveCSS("border-bottom-width", "0px");
+  await expect(footer).toHaveCSS("border-top-width", "1px");
+  await footToggle.click();
+  await expect(footer).toHaveCSS("border-top-width", "0px");
+  await outerToggle.click();
+  await headToggle.click();
+  await footToggle.click();
+
+  const docsSidebar = page.locator(".docs-sidebar");
+  await expect(docsSidebar.locator(".docs-sidebar-layout")).toHaveCSS("border-top-width", "0px");
+  await expect(docsSidebar.locator(".mt-scroll-layout-footer")).toHaveCSS("border-top-width", "1px");
   await content.focus();
   const geometry = () => panel.evaluate((root) => {
     const rect = (node) => {

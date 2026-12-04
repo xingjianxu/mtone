@@ -60,3 +60,24 @@ test("omitted, null and conditional slots reserve no wrapper and do not remount 
   expect(ref.current?.lastElementChild).toContainElement(screen.getByRole("button", { name: "Save" }));
   expect(screen.getByRole("textbox", { name: "Draft" })).toBe(node);
 });
+
+test("frame and slot dividers default on and can be configured independently", () => {
+  const { rerender } = render(<ScrollLayout aria-label="Panel" header="Head" footer="Foot">Body</ScrollLayout>);
+  const root = screen.getByLabelText("Panel");
+  const head = root.querySelector(".mt-scroll-layout-header");
+  const foot = root.querySelector(".mt-scroll-layout-footer");
+  expect(root).toHaveAttribute("data-bordered");
+  expect(head).toHaveAttribute("data-divider");
+  expect(foot).toHaveAttribute("data-divider");
+  rerender(<ScrollLayout aria-label="Panel" bordered={false} divider={{ header: false }} header="Head" footer="Foot">Body</ScrollLayout>);
+  expect(root).not.toHaveAttribute("data-bordered");
+  expect(head).not.toHaveAttribute("data-divider");
+  expect(foot).toHaveAttribute("data-divider");
+  rerender(<ScrollLayout aria-label="Panel" divider={false} header="Head" footer="Foot">Body</ScrollLayout>);
+  expect(root).toHaveAttribute("data-bordered");
+  expect(head).not.toHaveAttribute("data-divider");
+  expect(foot).not.toHaveAttribute("data-divider");
+  rerender(<ScrollLayout aria-label="Panel" divider={{ header: true, footer: true }}>Body</ScrollLayout>);
+  expect(root.children).toHaveLength(1);
+  expect(root.querySelector("[data-divider]")).toBeNull();
+});

@@ -557,6 +557,8 @@ function DocsBody() {
         <aside className={`docs-sidebar ${mobile ? "is-open" : ""}`}>
           <M.ScrollLayout
             className="docs-sidebar-layout"
+            bordered={false}
+            divider={{ header: false, footer: true }}
             contentProps={{ ref: sidebarScrollRef, className: "docs-sidebar-scrollport" }}
             footer={<div className="sidebar-foot">BASE UI · TAILWIND · LUCIDE</div>}
           >

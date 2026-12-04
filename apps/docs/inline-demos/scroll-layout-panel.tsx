@@ -22,22 +22,30 @@ export default function ScrollLayoutPanel() {
   const [hasHeader, setHeader] = useState(true);
   const [hasFooter, setFooter] = useState(true);
   const [saved, setSaved] = useState(false);
+  const [bordered, setBordered] = useState(true);
+  const [headerDivider, setHeaderDivider] = useState(true);
+  const [footerDivider, setFooterDivider] = useState(true);
 
   return (
     <div style={{ display: "grid", gap: 10 }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
         <Checkbox checked={hasHeader} onCheckedChange={setHeader}>显示头部</Checkbox>
         <Checkbox checked={hasFooter} onCheckedChange={setFooter}>显示底部</Checkbox>
+        <Checkbox checked={bordered} onCheckedChange={setBordered}>显示外框</Checkbox>
+        <Checkbox checked={headerDivider} onCheckedChange={setHeaderDivider} disabled={!hasHeader}>头部分隔线</Checkbox>
+        <Checkbox checked={footerDivider} onCheckedChange={setFooterDivider} disabled={!hasFooter}>底部分隔线</Checkbox>
       </div>
       <ScrollLayout
         role="group"
         aria-label="通知面板"
-        style={{ blockSize: 300, border: line, borderRadius: 6 }}
+        style={{ blockSize: 300 }}
+        bordered={bordered}
+        divider={{ header: headerDivider, footer: footerDivider }}
         header={hasHeader && (
-          <div style={{ ...bar, borderBlockEnd: line }}><strong>通知设置</strong></div>
+          <div style={bar}><strong>通知设置</strong></div>
         )}
         footer={hasFooter && (
-          <div style={{ ...bar, borderBlockStart: line }}>
+          <div style={bar}>
             <span role="status">{saved ? "已保存" : "未保存"}</span>
             <Button size="sm" tone="accent" variant="solid" onClick={() => setSaved(true)}>保存设置</Button>
           </div>

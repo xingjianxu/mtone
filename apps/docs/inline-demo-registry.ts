@@ -66,7 +66,7 @@ const source = (raw: string) =>
 export const inlineDocSections: Readonly<
   Record<string, readonly DocSection[]>
 > = {
-  ScrollLayout: [{ id: "scrolling-panel", title: "可滚动的设置面板", note: "在中间滚动，并切换是否显示头尾。省略的区域不占空间。", Demo: ScrollLayoutPanel, source: source(ScrollLayoutPanelSource) }],
+  ScrollLayout: [{ id: "scrolling-panel", title: "可滚动的设置面板", note: "滚动中间区域，并独立切换外框、头尾插槽和分隔线。", Demo: ScrollLayoutPanel, source: source(ScrollLayoutPanelSource) }],
   BorderBeam: [{ id: "playground", title: "光束预览", note: "比较浅色单束和深色双束，在更多设置中调节速度、长度与线宽。", ...playgroundDemo(BorderBeamPlayground) }],
   ToastProvider: [
     {

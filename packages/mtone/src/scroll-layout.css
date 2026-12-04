@@ -18,3 +18,14 @@
   min-inline-size: 0;
   overflow: auto;
 }
+
+/* Sidebar composes the same structural parts but keeps its own chrome. */
+.mt-scroll-layout[data-bordered] {
+  border: 1px solid var(--mt-border, #e9e9e7);
+}
+.mt-scroll-layout > .mt-scroll-layout-header[data-divider] {
+  border-block-end: 1px solid var(--mt-border, #e9e9e7);
+}
+.mt-scroll-layout > .mt-scroll-layout-footer[data-divider] {
+  border-block-start: 1px solid var(--mt-border, #e9e9e7);
+}
