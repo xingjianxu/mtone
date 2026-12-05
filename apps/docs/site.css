@@ -659,6 +659,13 @@ section:not(:where(.example-stage *)) > p {
   margin: 40px 0 50px;
 }
 .component-doc-pair > .component-doc-section { min-width: 0; margin: 0; }
+/* The audited compact examples can use smaller tracks than older previews.
+ * auto-fit uses the actual article width after the navigation and outline. */
+.component-common-demos > .component-doc-pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+}
+.component-common-demos .component-demo-source pre { max-inline-size: 100%; }
+
 .component-content-layout .component-doc-section > :is(.component-doc-section, .component-doc-pair) { margin-top: 22px; }
 .component-doc-section > .component-doc-pair { row-gap: 22px; }
 .component-doc-section :is(h3, h4):not(:where(.example-stage *)) { margin: 0 0 8px; }

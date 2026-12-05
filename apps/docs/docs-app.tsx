@@ -14,6 +14,7 @@ import {
 import * as M from "../../packages/mtone/src";
 import { componentCategories, componentDocGroups, componentDocs, type ComponentDoc } from "./catalog";
 import { withPlaygrounds } from "./playgrounds";
+import { withCommonDemos } from "./common-demos/registry";
 import { blockEditorDocSections } from "./block-editor-demos";
 import { ComponentExample } from "./examples";
 import { standaloneTypographySections, focusTypographySection, isTypographySection, typographySectionId, handleTypographyNavigation } from "./typography-navigation";
@@ -134,7 +135,8 @@ function DocDemo({ item, level, owner }: { item: DocSection; level: number; owne
   const nested = nestedComponentDoc(owner, item.id.startsWith("typography-")
     ? standaloneTypographySections.find(({ name }) => typographySectionId(name) === item.id)?.name
     : item.id);
-  return <section className="component-doc-section">
+  return <section className={item.id === "common-uses" || item.id.startsWith("common-uses-")
+    ? "component-doc-section component-common-demos" : "component-doc-section"}>
     <Heading id={item.id} tabIndex={-1}>{item.title}</Heading>
     {nested && <div className="component-reference-section"><ComponentReference name={nested.name} /></div>}
     {item.note && <p>{item.note}</p>}
@@ -169,7 +171,7 @@ function DocDemos({ items, level, owner }: { items: readonly DocSection[]; level
   return <>{rows}</>;
 }
 
-export const docSections = withPlaygrounds({
+export const docSections = withCommonDemos(withPlaygrounds({
   ...inlineDocSections,
   ...secondaryDocSections,
   ...aiDocSections,
@@ -184,7 +186,7 @@ export const docSections = withPlaygrounds({
     source: componentDocs.find((doc) => doc.name === "InlineList")!.code,
   }],
   BlockEditor: blockEditorDocSections,
-});
+}));
 
 const outlineOffset = () => (document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 68) + 32;
 

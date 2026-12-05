@@ -1,0 +1,53 @@
+import { componentDocs } from "../catalog";
+import { componentDocHref } from "../component-navigation";
+import type { DocSection } from "../doc-section";
+import { isTypographySection, typographySectionId } from "../typography-navigation";
+import { aiCommonDemos } from "./ai";
+import { dataCommonDemos } from "./data";
+import { feedbackCommonDemos } from "./feedback";
+import { formsCommonDemos } from "./forms";
+import { foundationCommonDemos } from "./foundation";
+
+export const commonDemos = Object.fromEntries(
+  [foundationCommonDemos, formsCommonDemos, dataCommonDemos, feedbackCommonDemos, aiCommonDemos]
+    .flatMap((family) => Object.entries(family)),
+) as Readonly<Record<string, readonly DocSection[]>>;
+
+const heading = "常见用法与样式";
+
+/** Keep existing sections/deep links intact; nest extra demos under the owner
+ * component's canonical section instead of inventing separate child pages. */
+export function withCommonDemos(
+  base: Record<string, readonly DocSection[]>,
+): Record<string, readonly DocSection[]> {
+  const result = { ...base };
+  for (const [name, demos] of Object.entries(commonDemos)) {
+    if (!demos.length) continue;
+    const href = componentDocHref(name);
+    const match = /^#\/components\/([^?]+)(?:\?section=(.+))?$/.exec(href);
+    if (!match || !componentDocs.some((doc) => doc.name === name)) {
+      throw new Error(`Unknown common demo owner: ${name}`);
+    }
+    const [, owner, canonical] = match;
+    const anchor = canonical && isTypographySection(canonical)
+      ? typographySectionId(canonical)
+      : canonical;
+    const group = {
+      id: anchor ? `common-uses-${anchor}` : "common-uses",
+      title: heading,
+      children: demos,
+    };
+    let found = false;
+    const append = (sections: readonly DocSection[]): DocSection[] => sections.map((section) => {
+      if (section.id === anchor) {
+        found = true;
+        return { ...section, children: [...(section.children ?? []), group] };
+      }
+      return section.children ? { ...section, children: append(section.children) } : section;
+    });
+    const sections = result[owner] ?? [];
+    result[owner] = anchor ? append(sections) : [...sections, group];
+    if (anchor && !found) throw new Error(`Missing common demo anchor: ${href}`);
+  }
+  return result;
+}

@@ -38,6 +38,7 @@ jobs:
           for browser in chromium firefox webkit; do
             BROWSER=$browser node tests/theme-palette.browser.mjs || status=1
             BROWSER=$browser node tests/theme-docs.browser.mjs || status=1
+            BROWSER=$browser node tests/common-demos.browser.mjs || status=1
             BROWSER=$browser node tests/form-placeholder.browser.mjs || status=1
           done
           exit $status
