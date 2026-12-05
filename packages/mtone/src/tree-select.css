@@ -69,7 +69,7 @@
   text-overflow: ellipsis;
 }
 .mt-tree-select-placeholder {
-  color: var(--mt-muted, #787774);
+  color: var(--mt-placeholder-color, #696863);
 }
 .mt-tree-select-prefix {
   display: flex;

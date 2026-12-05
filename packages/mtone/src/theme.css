@@ -72,6 +72,7 @@
   --mt-on-primary: white;
   --mt-hover: #f1f1ef;
   --mt-muted: #787774;
+  --mt-placeholder-color: #696863;
   --mt-border: #e9e9e7;
   --mt-subtle: #f7f7f5;
   --mt-focus: #93b4dc;
@@ -157,6 +158,7 @@
   --mt-on-primary: #20201f;
   --mt-hover: #30302e;
   --mt-muted: #aeaaa4;
+  --mt-placeholder-color: #aeaaa4;
   --mt-border: #3d3c39;
   --mt-subtle: #262624;
   --mt-focus: #86b5ed;
@@ -241,6 +243,7 @@
     --mt-on-primary: #20201f;
     --mt-hover: #30302e;
     --mt-muted: #aeaaa4;
+    --mt-placeholder-color: #aeaaa4;
     --mt-border: #3d3c39;
     --mt-subtle: #262624;
     --mt-focus: #86b5ed;

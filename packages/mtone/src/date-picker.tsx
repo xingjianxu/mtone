@@ -803,7 +803,9 @@ export function DatePicker(props: DatePickerProps) {
                 aria-label={inputLabel}
                 title={t("添加日期", "Add date")}
               >
-                {!selected.length && <span>{placeholder ?? inputLabel}</span>}
+                {!selected.length && (
+                  <span className="mt-date-placeholder">{placeholder ?? inputLabel}</span>
+                )}
               </Popover.Trigger>
             </span>
           )}

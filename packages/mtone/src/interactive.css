@@ -227,6 +227,9 @@
   white-space: nowrap;
   text-align: start;
 }
+.mt-select-value[data-placeholder] {
+  color: var(--mt-placeholder-color, #696863);
+}
 .mt-select-icon,
 .mt-select-item-indicator {
   display: inline-flex;

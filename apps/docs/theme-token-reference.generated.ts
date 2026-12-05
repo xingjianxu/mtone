@@ -161,6 +161,7 @@ export const themeTokenReference: readonly ThemeTokenRow[] = [
   ["--mt-page-layout-section-gap",[],["16px"],["page-layout"],["gap"]],
   ["--mt-page-layout-sidebar-width",[],["240px"],["page-layout"],["flex"]],
   ["--mt-panel-current-ink",[],["var(--mt-select-ink, var(--mt-selected-text, var(--mt-accent-blue, #2383e2)))"],["panel"],["color"]],
+  ["--mt-placeholder-color",[["#696863",""],["#aeaaa4","深色"]],["#696863"],["cascader","date-picker","interactive","input","tree-select"],["color"]],
   ["--mt-primary",[["#37352f",""],["#eeece8","深色"]],["var(--mt-fg, #37352f)","#37352f"],["data","interactive","spin","tag","BlockEditor"],["accent-color","background","border-color","border","color"]],
   ["--mt-progress-active-glint",[],["#ffffff70"],["progress-line"],["background"]],
   ["--mt-progress-failure-fill",[],["#b6403b"],["progress"],[]],

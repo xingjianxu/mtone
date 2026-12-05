@@ -10,6 +10,7 @@ type ColorRole = readonly [label: string, token: string, fallback?: string];
 const semanticColors = [
   ["正文", "--mt-fg"],
   ["次要文字", "--mt-muted"],
+  ["输入占位提示", "--mt-placeholder-color"],
   ["控件附属图标", "--mt-control-icon"],
   ["控件附属图标交互态", "--mt-control-icon-hover"],
   ["页面与浮层底色", "--mt-bg"],
@@ -204,6 +205,10 @@ export function ThemeTokens() {
           按界面用途而非色值选用变量，修改选中背景不会连带影响键盘焦点或信息提示。
         </p>
         <SemanticColorTable label="常用语义颜色" rows={semanticColors} />
+        <p>
+          <code>--mt-placeholder-color</code> 仅用于输入框或选择控件的占位提示，不改变已输入或已选中的值。
+          自定义时，建议与控件底色保持至少 4.5:1 的对比度。
+        </p>
         <p>
           上方色块对应默认「澄蓝」主题。同时覆盖 <code>--mt-selected-bg</code> 和{" "}
           <code>--mt-selected-text</code>{" "}

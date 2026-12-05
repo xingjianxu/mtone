@@ -359,8 +359,13 @@
   padding-block: max(0px, calc((var(--_mt-input-height) - var(--mt-control-line-height, 20px) - 2px) / 2));
   line-height: var(--mt-control-line-height, 20px);
 }
-.mt-input::placeholder {
-  color: var(--mt-muted, #787774);
+/* Only owned input surfaces; do not reset host application placeholders. */
+.mt-input::placeholder,
+.mt-select-inline-input::placeholder,
+.mt-combobox-input::placeholder,
+.mt-auto-complete-input::placeholder {
+  color: var(--mt-placeholder-color, #696863);
+  opacity: 1;
 }
 .mt-input:disabled {
   background: var(--mt-subtle, #f7f7f5);

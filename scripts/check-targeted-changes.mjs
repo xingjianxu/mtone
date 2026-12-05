@@ -9,6 +9,7 @@ const docsSearchBrowser = "tests/docs-search.browser.mjs";
 const releaseBrowsers = ["chromium", "firefox", "webkit"];
 const crossBrowserFixtures = new Set([
   docsSearchBrowser,
+  "tests/form-placeholder.browser.mjs",
   "tests/list.browser.mjs",
   "tests/sidebar-navigation.browser.mjs",
   "tests/theme-palette.browser.mjs",

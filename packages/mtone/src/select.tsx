@@ -525,7 +525,7 @@ function SelectPopupSearch({ options, renderOption, trigger, popupWidth = 320, p
           aria-describedby={describedBy} aria-labelledby={labelledBy} aria-required={undefined}
           className={cn(!renderTrigger && "mt-select", className)} data-size={renderTrigger ? undefined : size}>
           {!renderTrigger && <>
-            <span className="mt-select-value">{selectedLabel}</span>
+            <span className="mt-select-value" data-placeholder={selection.value === null ? "" : undefined}>{selectedLabel}</span>
             <Combobox.Icon className="mt-select-icon"><ChevronDown className="mt-control-icon" size={16} aria-hidden="true" /></Combobox.Icon>
           </>}
         </Combobox.Trigger>

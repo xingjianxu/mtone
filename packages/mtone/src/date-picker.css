@@ -301,3 +301,6 @@
   padding-inline-start: 4px;
   color: var(--mt-muted, #787774);
 }
+.mt-date-placeholder {
+  color: var(--mt-placeholder-color, #696863);
+}
