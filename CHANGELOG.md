@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.3.0
+
+- Add `InlineList` for inline metadata and links, with middle-dot, bullet, slash, pipe and dash presets, plus custom text or icon separators. Empty entries are skipped.
+
 ## 4.2.0
 
 - Add optional `DataList.Item` slots for leading content, title, description, metadata, trailing content, and children. Plain titles use normal weight.
