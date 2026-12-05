@@ -93,6 +93,35 @@ test("searchable single uses the only combobox in its surface and keeps grouped 
   expect(search).toHaveValue("Help desk");
 });
 
+test("searchable single keeps focus without highlighting the committed label after mouse or keyboard selection", async () => {
+  const user = userEvent.setup();
+  render(<MtoneProvider locale="en">
+    <Select searchable label="Project" options={grouped} defaultValue="desk" />
+  </MtoneProvider>);
+  const field = screen.getByRole<HTMLInputElement>("combobox", { name: "Project" });
+  const expectCaret = () => {
+    expect(field).toHaveFocus();
+    expect(field.selectionStart).toBe(field.selectionEnd);
+  };
+  await user.click(field);
+  await user.click(screen.getByRole("option", { name: "Vault" }));
+  expect(field).toHaveValue("Vault");
+  expectCaret();
+
+  await user.paste("desk");
+  expect(field).toHaveValue("desk");
+  expect(screen.getByRole("option", { name: "Help desk" })).toBeVisible();
+  await user.keyboard("{Enter}");
+  expect(field).toHaveValue("Help desk");
+  expectCaret();
+
+  await user.keyboard("vault");
+  expect(field).toHaveValue("vault");
+  await user.keyboard("{Escape}");
+  expect(field).toHaveValue("Help desk");
+  expectCaret();
+});
+
 test("searchable single drops a draft on Escape, outside press and blur without changing committed state", async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();

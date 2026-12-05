@@ -268,8 +268,25 @@ try {
   await expect(options).toBeHidden();
   await expect(field).toBeFocused();
   await expect(field).toHaveValue("Repository 0");
+  const expectNoMarkedValue = async (value) => {
+    await expect(field).toHaveValue(value);
+    await expect(field).toBeFocused();
+    await expect.poll(() => field.evaluate(
+      (input) => input.selectionStart === input.selectionEnd,
+    )).toBe(true);
+  };
+  await expectNoMarkedValue("Repository 0");
   await field.pressSequentially("Repository 3");
-  await expect(options.getByRole("option", { name: "Repository 3", exact: true })).toBeVisible();
+  await options.getByRole("option", { name: "Repository 3", exact: true }).click();
+  await expect(options).toBeHidden();
+  await expectNoMarkedValue("Repository 3");
+  await field.pressSequentially("Repository 0");
+  await expect(options.getByRole("option", { name: "Repository 0", exact: true })).toBeVisible();
+  await field.press("Enter");
+  await expect(options).toBeHidden();
+  await expectNoMarkedValue("Repository 0");
+  await field.pressSequentially("Repository 4");
+  await expect(options.getByRole("option", { name: "Repository 4", exact: true })).toBeVisible();
   await outsideSelect.click();
   await expect(options).toBeHidden();
   await expect(field).toHaveValue("Repository 0");

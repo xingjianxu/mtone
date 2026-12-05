@@ -296,11 +296,22 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
   React.useEffect(() => {
     if (!popup.open) setDraft("");
   }, [popup.open]);
+  const wasOpen = React.useRef(popup.open);
   React.useLayoutEffect(() => {
-    // On cancel/commit, keep focus on the same field and let the next keystroke
-    // start a new query instead of appending to the restored display value.
-    if (!popup.open && input.current === input.current?.ownerDocument.activeElement) input.current?.select();
-  }, [popup.open, valueText]);
+    const field = input.current;
+    if (wasOpen.current && !popup.open && field && field === field.ownerDocument.activeElement) {
+      const caret = field.value.length;
+      field.setSelectionRange(caret, caret);
+    }
+    wasOpen.current = popup.open;
+  }, [popup.open]);
+
+  // Start a fresh query only on an actual edit, not when displaying a committed
+  // label. Keep any range the user has deliberately selected.
+  const prepareQuery = (field: HTMLInputElement) => {
+    if (!popup.open && field.value && field.selectionStart === field.selectionEnd)
+      field.setSelectionRange(0, field.value.length);
+  };
 
   return (
     <Combobox.Root<string> items={data.comboItems}
@@ -345,8 +356,12 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
             aria-describedby={description} aria-labelledby={labelledBy} aria-required={required || undefined}
             className="mt-select-inline-input" data-rich-label={showRichLabel || undefined}
             placeholder={popup.open ? searchPrompt : prompt}
-            onFocus={(event) => { if (!popup.open) event.currentTarget.select(); }}
-            onCompositionStart={() => { composingRef.current = true; }}
+            onBeforeInput={(event) => { prepareQuery(event.currentTarget); }}
+            onPaste={(event) => { prepareQuery(event.currentTarget); }}
+            onCompositionStart={(event) => {
+              prepareQuery(event.currentTarget);
+              composingRef.current = true;
+            }}
             onCompositionEnd={() => { composingRef.current = false; }}
             onKeyDown={(event) => {
               const composing = composingRef.current || event.nativeEvent.isComposing;
@@ -355,6 +370,10 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
                 if (!composing) event.preventDefault();
                 return;
               }
+              const plainEdit = !event.metaKey && (
+                (!event.ctrlKey && !event.altKey) || event.getModifierState("AltGraph")
+              ) && (Array.from(event.key).length === 1 || event.key === "Backspace" || event.key === "Delete");
+              if (!composing && plainEdit) prepareQuery(event.currentTarget);
               if (event.key === "Enter") {
                 event.preventDefault();
                 if (!popup.open) {
