@@ -448,3 +448,52 @@ test("only ordinary single Select measures placeholder and every option label in
   expect(select).toHaveTextContent("Choose");
   expect(measure).toHaveAttribute("data-labels", candidates);
 });
+
+test.each([false, true, "popup"] as const)("clear option is first and clears rather than submitting an option value (%s)", async (searchable) => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  const popup = searchable === "popup";
+  const props = popup ? { searchable: "popup" as const } : { searchable };
+  const options = [...grouped, { value: "__mt-select-clear__", label: "Actual option" }];
+  const { container } = render(<MtoneProvider locale="en"><form>
+    <Select {...props} label="Filter" name="filter" options={options} clearable
+      {...(popup ? { clearOptionLabel: "全部状态" } : { showClearOption: true })}
+      defaultValue="__mt-select-clear__" onValueChange={change}
+      renderOption={(option) => <strong>{option.label}</strong>} />
+  </form></MtoneProvider>);
+  const form = container.querySelector("form")!;
+  const trigger = screen.getByRole(popup ? "button" : "combobox", { name: "Filter" });
+  expect(new FormData(form).get("filter")).toBe("__mt-select-clear__");
+  await user.click(trigger);
+  const list = await screen.findByRole("listbox");
+  const first = within(list).getAllByRole("option")[0];
+  expect(first).toHaveTextContent(popup ? "全部状态" : "全部");
+  expect(first.querySelector("strong")).toBeNull();
+  expect(within(list).getByRole("option", { name: "Actual option" })).toHaveAttribute("aria-selected", "true");
+  await user.click(first);
+  expect(change).toHaveBeenCalledExactlyOnceWith(null);
+  expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+  expect(trigger).toHaveFocus();
+  const clearedForm = new FormData(form).getAll("filter");
+  expect(clearedForm).not.toContain("__mt-select-clear__");
+
+  trigger.focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("option", { name: "Actual option" }));
+  expect(change).toHaveBeenLastCalledWith("__mt-select-clear__");
+  await user.click(screen.getByRole("button", { name: "Clear selection" }));
+  expect(new FormData(form).getAll("filter")).toEqual(clearedForm);
+});
+
+test.each([
+  { clearable: true },
+  { required: true, clearable: true, showClearOption: true },
+  { showClearOption: true },
+  { clearable: true, showClearOption: false, clearOptionLabel: "全部状态" },
+])("clear option stays opt-in and is unavailable in ineligible states (%j)", async (props) => {
+  render(<MtoneProvider locale="en">
+    <Select open label="Filter" options={grouped} {...props} />
+  </MtoneProvider>);
+  expect(await screen.findByRole("listbox")).toBeVisible();
+  expect(screen.queryByRole("option", { name: /全部/ })).not.toBeInTheDocument();
+});

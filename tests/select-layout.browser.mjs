@@ -464,6 +464,20 @@ try {
   } finally {
     await touch.close();
   }
+  await page.goto("http://127.0.0.1:5187/tests/fixtures/select-layout.html?clearOption");
+  const filterField = page.getByRole("combobox", { name: "Filter projects" });
+  await filterField.click();
+  const menuOptions = page.getByRole("option");
+  await expect(menuOptions.first()).toHaveText("全部");
+  await menuOptions.first().click();
+  await expect(page.getByText("No filter", { exact: true })).toBeVisible();
+  await expect(filterField).toHaveValue("");
+  await expect(filterField).toBeFocused();
+  await expect(page.getByRole("listbox")).toHaveCount(0);
+  await filterField.pressSequentially("Repository 2");
+  await filterField.press("Enter");
+  await expect(filterField).toHaveValue("Repository 2");
+  await expect(filterField).not.toBeFocused();
   await page.goto("http://127.0.0.1:5187/tests/fixtures/select-layout.html?tags");
   const tagsForm = page.getByRole("form", { name: "Tags example" });
   const tags = tagsForm.getByRole("combobox", { name: "Topics" });

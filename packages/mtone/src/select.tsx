@@ -41,6 +41,10 @@ interface SelectCommonProps extends OpenProps {
 }
 interface SelectSingleBaseProps extends SelectCommonProps {
   mode?: "single";
+  /** Adds a clear option first when clearable and not required. */
+  showClearOption?: boolean;
+  /** Enables and labels the clear option unless showClearOption is false. Defaults to "全部". */
+  clearOptionLabel?: string;
   searchPlaceholder?: string;
   value?: string | null;
   defaultValue?: string | null;
@@ -68,7 +72,11 @@ export type SelectProps = SelectSingleProps | SelectPopupSearchProps | SelectMul
 
 const noValues: string[] = [];
 type OptionSection = { items: readonly SelectOption[]; label?: React.ReactNode; grouped: boolean };
-function useOptions(options: SelectCommonProps["options"]) {
+function useOptions(
+  options: SelectCommonProps["options"],
+  clearLabel?: string,
+  selectedValue?: string | null,
+) {
   return React.useMemo(() => {
     const sections: OptionSection[] = [];
     let ungrouped: SelectOption[] = [];
@@ -85,12 +93,36 @@ function useOptions(options: SelectCommonProps["options"]) {
       }
     }
     flush();
-    const items = sections.flatMap((section) => section.items);
+    const measureItems = sections.flatMap((section) => section.items);
+    const byValue = new Map(measureItems.map((option) => [option.value, option]));
+    let clearValue: string | undefined;
+    if (clearLabel !== undefined) {
+      clearValue = "__mt-select-clear__";
+      while (byValue.has(clearValue) || clearValue === selectedValue) clearValue += "_";
+      const option = { value: clearValue, label: clearLabel };
+      sections.unshift({ items: [option], grouped: false });
+      byValue.set(clearValue, option);
+    }
+    const items = clearValue === undefined ? measureItems : [byValue.get(clearValue)!, ...measureItems];
     const comboItems = sections.some((section) => section.grouped)
       ? sections.map((section, index) => ({ section, index, items: section.items.map((item) => item.value) }))
       : items.map((item) => item.value);
-    return { sections, items, comboItems, byValue: new Map(items.map((option) => [option.value, option])) };
-  }, [options]);
+    return { sections, items, measureItems, comboItems, byValue, clearValue };
+  }, [options, clearLabel, selectedValue]);
+}
+
+function useSingleOptions(
+  options: SelectSingleBaseProps["options"],
+  clearable: boolean | undefined,
+  required: boolean | undefined,
+  showClearOption: boolean | undefined,
+  clearOptionLabel: string | undefined,
+  selectedValue: string | null,
+) {
+  const label = clearable && !required && (showClearOption ?? clearOptionLabel !== undefined)
+    ? clearOptionLabel?.trim() || "全部"
+    : undefined;
+  return useOptions(options, label, label === undefined ? undefined : selectedValue);
 }
 
 function optionText(option: SelectOption | undefined, value: string) {
@@ -188,7 +220,7 @@ function ClearSelection({ locale, focus, clear, className = "mt-select-clear" }:
 }
 
 const marker = <Check size={16} strokeWidth={1.5} aria-hidden="true" />;
-function SelectSingle({ options, clearable, emptyContent, renderOption,
+function SelectSingle({ options, clearable, showClearOption, clearOptionLabel, emptyContent, renderOption,
   placeholder, className, size = "md", name, form, label, id, onBlur, required,
   "aria-invalid": invalid, "aria-busy": busy,
   "aria-describedby": describedBy, "aria-labelledby": labelledBy, ...props
@@ -197,13 +229,20 @@ function SelectSingle({ options, clearable, emptyContent, renderOption,
   const disabled = useFieldsetDisabled(props.disabled);
   const popup = useSelectPopup(props, disabled);
   const selection = useSelection({ ...props, form }, null, popup.reset);
-  const optionData = useOptions(options);
+  const optionData = useSingleOptions(options, clearable, required, showClearOption, clearOptionLabel, selection.value);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const empty = emptyContent ?? (locale === "zh" ? "无匹配结果" : "No results");
   const prompt = placeholder ?? (locale === "zh" ? "请选择" : "Select…");
-  const measureText = React.useMemo(() => selectMeasureText(prompt, optionData.items), [prompt, optionData.items]);
+  const measureText = React.useMemo(() => selectMeasureText(prompt, optionData.measureItems), [prompt, optionData.measureItems]);
   const rootProps = {
-    value: selection.value, onValueChange: selection.change, inputRef: selection.inputRef,
+    value: selection.value, inputRef: selection.inputRef,
+    onValueChange(next: string | null) {
+      if (next === optionData.clearValue) {
+        if (selection.value !== null) selection.change(null);
+      } else {
+        selection.change(next);
+      }
+    },
     open: popup.open, onOpenChange: popup.change, disabled, name, form,
     // An explicitly chosen empty string is a value, not the unselected state.
     required: required && selection.value !== "",
@@ -222,7 +261,7 @@ function SelectSingle({ options, clearable, emptyContent, renderOption,
   const renderItem = (option: SelectOption) => (
     <BSelect.Item className="mt-option" key={option.value} value={option.value} disabled={option.disabled}
       label={renderOption ? optionText(option, option.value) : undefined}>
-      <BSelect.ItemText>{renderOption ? renderOption(option) : option.label}</BSelect.ItemText>
+      <BSelect.ItemText>{renderOption && option.value !== optionData.clearValue ? renderOption(option) : option.label}</BSelect.ItemText>
       <BSelect.ItemIndicator className="mt-select-item-indicator" aria-hidden="true">{marker}</BSelect.ItemIndicator>
     </BSelect.Item>
   );
@@ -263,7 +302,7 @@ function SelectSingle({ options, clearable, emptyContent, renderOption,
   );
 }
 
-function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent, renderOption,
+function SelectSearchable({ options, searchPlaceholder, clearable, showClearOption, clearOptionLabel, emptyContent, renderOption,
   placeholder, className, size = "md", name, form, label, id, onBlur, required,
   "aria-invalid": invalid, "aria-busy": busy,
   "aria-describedby": describedBy, "aria-labelledby": labelledBy, ...props
@@ -279,7 +318,7 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
   const richLabelId = React.useId();
   const reset = React.useCallback(() => { popup.reset(); setDraft(""); }, [popup.reset]);
   const selection = useSelection({ ...props, form }, null, reset);
-  const data = useOptions(options);
+  const data = useSingleOptions(options, clearable, required, showClearOption, clearOptionLabel, selection.value);
   const selected = selection.value === null ? undefined : data.byValue.get(selection.value);
   const selectedLabel = selected?.label ?? selection.value;
   const plainLabel = typeof selectedLabel === "string" || typeof selectedLabel === "number";
@@ -298,6 +337,7 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
   }, [popup.open]);
   const wasOpen = React.useRef(popup.open);
   const blurOnClose = React.useRef(false);
+  const clearingFromOption = React.useRef(false);
   React.useLayoutEffect(() => {
     const didClose = wasOpen.current && !popup.open;
     wasOpen.current = popup.open;
@@ -342,12 +382,18 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
           details.cancel();
           return;
         }
-        selection.change(next);
+        clearingFromOption.current = next === data.clearValue;
+        if (clearingFromOption.current) {
+          if (selection.value !== null) selection.change(null);
+        } else {
+          selection.change(next);
+        }
         setDraft("");
       }}
       open={popup.open} onOpenChange={(open, details) => {
         // Wait for the popup to actually close; a controlled parent may keep it open.
-        blurOnClose.current = !open && details.reason === "item-press";
+        blurOnClose.current = !open && details.reason === "item-press" && !clearingFromOption.current;
+        clearingFromOption.current = false;
         if (!open) setDraft("");
         popup.change(open);
       }}>
@@ -413,7 +459,7 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
 }
 
 function SelectPopupSearch({ options, renderOption, trigger, popupWidth = 320, popupTitle, searchPlaceholder,
-  clearable, emptyContent, placeholder, className, size = "md", name, form, label, id, onBlur, required,
+  clearable, showClearOption, clearOptionLabel, emptyContent, placeholder, className, size = "md", name, form, label, id, onBlur, required,
   "aria-invalid": invalid, "aria-busy": busy, "aria-describedby": describedBy, "aria-labelledby": labelledBy,
   ...props
 }: SelectPopupSearchProps) {
@@ -432,7 +478,7 @@ function SelectPopupSearch({ options, renderOption, trigger, popupWidth = 320, p
     setDraft("");
   }, [popup.reset]);
   const selection = useSelection({ ...props, form }, null, reset);
-  const data = useOptions(options);
+  const data = useSingleOptions(options, clearable, required, showClearOption, clearOptionLabel, selection.value);
   const searchName = locale === "zh" ? "搜索选项" : "Search options";
   const prompt = placeholder ?? (locale === "zh" ? "请选择" : "Select…");
   const title = popupTitle ?? (label ?? (locale === "zh" ? "选择选项" : "Choose an option"));
@@ -469,7 +515,8 @@ function SelectPopupSearch({ options, renderOption, trigger, popupWidth = 320, p
           details.cancel();
           return;
         }
-        if (next !== selection.value) selection.change(next);
+        const value = next === data.clearValue ? null : next;
+        if (value !== selection.value) selection.change(value);
       }}>
       <span ref={surface} onBlur={handleBlur}
         className={cn(renderTrigger ? "mt-select-popup-trigger-wrap" : clearable ? "mt-select-clearable" : undefined)}>
@@ -529,7 +576,7 @@ function ComboboxPopup({ size, data, empty, popupRef, label, searchable, renderO
 }) {
   const item = (value: string) => {
     const option = data.byValue.get(value);
-    const row = option && renderOption ? renderOption(option)
+    const row = option && renderOption && value !== data.clearValue ? renderOption(option)
       : option?.label ?? (value === createOption?.value ? createOption.label : value);
     const indicator = <Combobox.ItemIndicator className="mt-select-item-indicator" aria-hidden="true">{marker}</Combobox.ItemIndicator>;
     return (

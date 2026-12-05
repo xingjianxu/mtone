@@ -28,6 +28,16 @@ function UnifiedFixture() {
     </MtoneProvider>
   );
 }
+function ClearOptionFixture() {
+  const [value, setValue] = React.useState<string | null>("repo-0");
+  return <MtoneProvider locale="en">
+    <form aria-label="Clear option example">
+      <Select label="Filter projects" name="project" searchable clearable showClearOption
+        options={pickerOptions} value={value} onValueChange={setValue} />
+      <output>{value === null ? "No filter" : value}</output>
+    </form>
+  </MtoneProvider>;
+}
 function TagsFixture() {
   return (
     <MtoneProvider locale="en">
@@ -110,7 +120,7 @@ function IntrinsicFixture() {
 }
 const query = new URLSearchParams(location.search);
 createRoot(document.getElementById("root")!).render(
-  query.has("compactPopup") ? <CompactPopupFixture /> : query.has("intrinsic") ? <IntrinsicFixture /> : query.has("tags") ? <TagsFixture /> : query.has("clearSlot") ? <ClearSlotFixture /> : query.has("unified") ? <UnifiedFixture /> : <>
+  query.has("clearOption") ? <ClearOptionFixture /> : query.has("compactPopup") ? <CompactPopupFixture /> : query.has("intrinsic") ? <IntrinsicFixture /> : query.has("tags") ? <TagsFixture /> : query.has("clearSlot") ? <ClearSlotFixture /> : query.has("unified") ? <UnifiedFixture /> : <>
     <style>{`.case .mt-select { width: var(--width); min-width: 0; box-sizing: border-box; } .case { margin: 12px; } .case .tall { width: 200px; height: 48px; font-size: 24px; }`}</style>
     {(["light", "dark"] as const).map((theme) => (
       <MtoneProvider key={theme} theme={theme}>

@@ -3208,6 +3208,8 @@ export default function Demo() {
       { name: "searchable / searchPlaceholder", type: 'boolean | "popup" / string', description: '仅单选使用。true 在可见选择框内搜索，下拉只显示选项；"popup" 用按钮打开带独立搜索框的浮层。searchPlaceholder 设置搜索提示。' },
       { name: "trigger / popupWidth / popupTitle", type: "ReactElement | string / number | string / ReactNode", description: "仅 searchable=\"popup\" 使用。SelectPopupSearchProps 支持可选的自定义触发器、宽度和标题。宽度默认 320px（数字为 px）且受视口限制。省略触发器时使用标准 Select；省略标题时用 label 或本地化默认标题。" },
       { name: "renderOption", type: "(option: SelectOption) => ReactNode", description: "自定义选项行的内容，如图标或说明；不替换选项节点、键盘和禁用行为，不更改 value、搜索或已选显示。内容不应包含独立交互控件。" },
+      { name: "showClearOption", type: "boolean", default: "false", description: "可清空、非必填的单选可在下拉首项提供清除操作。与点 × 等价，返回 null，不加入业务选项值。未传时可通过 clearOptionLabel 启用。显式传 false 始终关闭。" },
+      { name: "clearOptionLabel", type: "string", default: "全部", description: "首项清除文案，例如「全部状态」。传入文案也会开启此功能，除非显式关闭 showClearOption。" },
       { name: "clearable", type: "boolean", default: "false", description: "标准触发器有可清除的选中值时，桌面悬停或键盘聚焦清除按钮会在箭头原位显示 ×；无悬停的触屏可直接点 ×。自定义浮层触发器保留原外观，清除按钮单独显示。清除不打开下拉；单选变为 null，多选与标签模式保留已选禁用项。" },
       { name: "emptyContent", type: "ReactNode", description: "替换空列表或搜索无结果的默认提示。" },
       { name: "required / form", type: "boolean / string", description: "原生必填校验、可选外部表单 ID；多选与标签模式通过重复 name 提交已选值。" },
