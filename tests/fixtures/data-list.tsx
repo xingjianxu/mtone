@@ -13,6 +13,7 @@ const items = [
 function Fixture() {
   const [selected, setSelected] = useState<readonly DataListKey[]>([]);
   const [action, setAction] = useState("none");
+  const [detailDisplay, setDetailDisplay] = useState<"always" | "expanded" | "collapsed">("collapsed");
   const [remotePage, setRemotePage] = useState(1);
   const [remoteQuery, setRemoteQuery] = useState("");
   return (
@@ -107,17 +108,19 @@ function Fixture() {
           <output data-testid="remote-page">{remotePage}</output>
         </section>
         <section data-testid="slots" style={{ width: "100%" }}>
+          <button onClick={() => setDetailDisplay("always")}>Always show details</button>
+          <button onClick={() => setDetailDisplay("expanded")}>Start details open</button>
           <DataList
+            key={detailDisplay}
             items={[items[0]]}
             getKey={(item) => item.id}
             getLabel={(item) => item.name}
             selection={{}}
-            expansion={{ renderDetail: () => <p>Independent detail</p> }}
+            expansion={{ display: detailDisplay, renderDetail: () => <p>Independent detail</p> }}
             renderItem={(item) => (
               <DataList.Item
                 leading={<span>AB</span>}
                 title={<>{item.name} <strong>Emphasis</strong></>}
-                contentDisplay="expanded"
                 description="A long description that can wrap inside a sidebar even on a desktop viewport."
                 meta="Updated today"
                 trailing={<span>Active</span>}

@@ -310,27 +310,27 @@ try {
       await disclosure.click();
       await expect(row.getByText("Independent detail")).toBeVisible();
       await expect(body).toBeVisible();
-      const itemToggle = row.getByRole("button", { name: /^(Collapse|Expand) item content$/ });
-      await expect(itemToggle).toHaveAccessibleName("Collapse item content");
-      await expect(itemToggle).toHaveAttribute("aria-expanded", "true");
-      await itemToggle.press("Enter");
-      await expect(body).toBeHidden();
-      await expect(row.getByText(/^A long description/)).toBeHidden();
-      await expect(row.getByText("Updated today")).toBeHidden();
-      for (const kept of [title, status, actionButton, checkbox, row.getByText("AB", { exact: true })]) {
+      const closeDetail = row.getByRole("button", { name: "Collapse Alpha", exact: true });
+      await closeDetail.press("Enter");
+      await expect(row.getByText("Independent detail")).toBeHidden();
+      for (const kept of [title, status, body, actionButton, checkbox, row.getByText("AB", { exact: true }),
+        row.getByText(/^A long description/), row.getByText("Updated today")]) {
         await expect(kept).toBeVisible();
       }
-      await expect(row.getByText("Independent detail")).toBeVisible();
-      await expect(row.getByRole("button", { name: "Collapse Alpha" })).toHaveAttribute("aria-expanded", "true");
-      await expect(itemToggle).toHaveAccessibleName("Expand item content");
-      await expect(itemToggle).toHaveAttribute("aria-expanded", "false");
-      await itemToggle.press("Space");
-      await expect(body).toBeVisible();
-      await expect(row.getByText(/^A long description/)).toBeVisible();
-      await expect(row.getByText("Updated today")).toBeVisible();
       await expect(checkbox).not.toBeChecked();
       await checkbox.check();
       await expect(checkbox).toBeChecked();
+      await slots.getByRole("button", { name: "Always show details" }).click();
+      await expect(row.getByText("Independent detail")).toBeVisible();
+      await expect(row.locator(".mt-data-list-disclosure")).toHaveCount(0);
+      await expect(body).toBeVisible();
+      await expect(actionButton).toBeVisible();
+      await slots.getByRole("button", { name: "Start details open" }).click();
+      await expect(closeDetail).toHaveAttribute("aria-expanded", "true");
+      await closeDetail.press("Space");
+      await expect(disclosure).toHaveAttribute("aria-expanded", "false");
+      await expect(row.getByText("Independent detail")).toBeHidden();
+      await expect(body).toBeVisible();
       expect(errors).toEqual([]);
     } catch (error) {
       failed = true;

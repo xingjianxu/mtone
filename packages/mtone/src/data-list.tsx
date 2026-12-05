@@ -39,7 +39,11 @@ export interface DataListSelection<T> {
   onChange?: (keys: DataListKey[]) => void;
   getDisabled?: (item: T) => boolean;
 }
+export type DataListDetailDisplay = "always" | "expanded" | "collapsed";
+
 export interface DataListExpansion<T> {
+  /** Controls renderDetail, not the item body. The default is "collapsed". */
+  display?: DataListDetailDisplay;
   expandedKeys?: readonly DataListKey[];
   defaultExpandedKeys?: readonly DataListKey[];
   onChange?: (keys: DataListKey[]) => void;
@@ -58,9 +62,6 @@ export interface DataListSelectionProps {
   children?: (context: DataListBatchContext) => React.ReactNode;
 }
 
-/** "expanded" and "collapsed" specify the initial state of a collapsible body. */
-export type DataListItemContentDisplay = "always" | "expanded" | "collapsed";
-
 /** Content layout for use inside DataList's renderItem; it does not render a list item. */
 export interface DataListItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   leading?: React.ReactNode;
@@ -68,8 +69,6 @@ export interface DataListItemProps extends Omit<React.HTMLAttributes<HTMLDivElem
   description?: React.ReactNode;
   meta?: React.ReactNode;
   trailing?: React.ReactNode;
-  /** How to show description, meta and children together. Always visible by default. */
-  contentDisplay?: DataListItemContentDisplay;
 }
 
 function hasSlot(node: React.ReactNode): boolean {
@@ -77,7 +76,7 @@ function hasSlot(node: React.ReactNode): boolean {
 }
 
 function DataListItem({
-  leading, title, description, meta, trailing, children, contentDisplay = "always", className, ...props
+  leading, title, description, meta, trailing, children, className, ...props
 }: DataListItemProps) {
   const hasLeading = hasSlot(leading);
   const hasTitle = hasSlot(title);
@@ -85,24 +84,7 @@ function DataListItem({
   const hasMeta = hasSlot(meta);
   const hasTrailing = hasSlot(trailing);
   const hasBody = hasSlot(children);
-  const hasContent = hasDescription || hasMeta || hasBody;
-  const collapsible = hasContent && contentDisplay !== "always";
-  const [expanded, setExpanded] = React.useState(contentDisplay === "expanded");
-  const bodyId = React.useId();
-  const zh = useMtone().locale === "zh";
-  const actionLabel = zh
-    ? (expanded ? "收起条目正文" : "展开条目正文")
-    : (expanded ? "Collapse item content" : "Expand item content");
-  const toggleLabel = typeof title === "string" && title
-    ? `${actionLabel} · ${title}`
-    : actionLabel;
-  const hasPrimary = hasTitle || collapsible || hasDescription || hasMeta;
-  const descriptiveContent = (
-    <>
-      {hasDescription && <div className="mt-data-list-item-description">{description}</div>}
-      {hasMeta && <div className="mt-data-list-item-meta">{meta}</div>}
-    </>
-  );
+  const hasPrimary = hasTitle || hasDescription || hasMeta;
   return (
     <div {...props} className={cn("mt-data-list-item", className)}>
       <div className="mt-data-list-item-layout">
@@ -111,39 +93,13 @@ function DataListItem({
           <div className="mt-data-list-item-main">
             {hasPrimary && (
               <div className="mt-data-list-item-primary">
-                {collapsible ? (
-                  <div className="mt-data-list-item-heading">
-                    {hasTitle && <div className="mt-data-list-item-title">{title}</div>}
-                    <Button
-                      className="mt-data-list-item-toggle"
-                      iconOnly
-                      size="sm"
-                      variant="ghost"
-                      type="button"
-                      aria-label={toggleLabel}
-                      aria-expanded={expanded}
-                      aria-controls={bodyId}
-                      onClick={() => setExpanded((previous) => !previous)}
-                    >
-                      {expanded ? <ChevronDown size={16} aria-hidden="true" /> : <ChevronRight size={16} aria-hidden="true" />}
-                    </Button>
-                  </div>
-                ) : hasTitle && <div className="mt-data-list-item-title">{title}</div>}
-                {!collapsible && descriptiveContent}
+                {hasTitle && <div className="mt-data-list-item-title">{title}</div>}
+                {hasDescription && <div className="mt-data-list-item-description">{description}</div>}
+                {hasMeta && <div className="mt-data-list-item-meta">{meta}</div>}
               </div>
             )}
             {hasTrailing && <div className="mt-data-list-item-trailing">{trailing}</div>}
-            {(hasBody || collapsible) && (
-              <div
-                className="mt-data-list-item-body"
-                id={collapsible ? bodyId : undefined}
-                hidden={collapsible && !expanded}
-                data-collapsible={collapsible || undefined}
-              >
-                {collapsible && descriptiveContent}
-                {children}
-              </div>
-            )}
+            {hasBody && <div className="mt-data-list-item-body">{children}</div>}
           </div>
         )}
       </div>
@@ -263,7 +219,7 @@ function DataListRow({
   detail?: {
     expanded: boolean;
     label: string;
-    onToggle: () => void;
+    onToggle?: () => void;
     render: () => React.ReactNode;
   };
 }) {
@@ -273,9 +229,9 @@ function DataListRow({
       <div className="mt-data-list-row">
         {checkbox}
         <div className="mt-data-list-content">{children}</div>
-        {(actions != null || detail) && (
+        {(actions != null || detail?.onToggle) && (
           <div className="mt-data-list-actions">
-            {detail && (
+            {detail?.onToggle && (
               <Button
                 iconOnly
                 className="mt-data-list-disclosure"
@@ -343,13 +299,22 @@ function DataListRoot<T>({
     readonly DataListKey[]
   >(selection?.defaultSelectedKeys ?? []);
   const [localExpanded, setLocalExpanded] = React.useState<
-    readonly DataListKey[]
-  >(expansion?.defaultExpandedKeys ?? []);
+    readonly DataListKey[] | undefined
+  >(expansion?.defaultExpandedKeys);
+  const [detailOverrides, setDetailOverrides] = React.useState(
+    () => new Map<DataListKey, boolean>(),
+  );
 
   const query = search?.value ?? localQuery;
   const trimmedQuery = query.trim();
   const selected = new Set(selection?.selectedKeys ?? localSelected);
-  const expanded = new Set(expansion?.expandedKeys ?? localExpanded);
+  const detailAlways = expansion?.display === "always";
+  const defaultAllDetails = expansion?.display === "expanded"
+    && expansion.expandedKeys === undefined && localExpanded === undefined;
+  const explicitExpanded = new Set(expansion?.expandedKeys ?? localExpanded);
+  const detailIsOpen = (key: DataListKey) => detailAlways || (defaultAllDetails
+    ? (detailOverrides.get(key) ?? true)
+    : explicitExpanded.has(key));
   const rows = React.useMemo(() => {
     const keys = new Set<DataListKey>();
     return items.map((item) => {
@@ -464,7 +429,7 @@ function DataListRoot<T>({
           emptyContent={empty ?? (zh ? "暂无数据" : "No items")}
           renderItem={({ item, key }, index) => {
             const label = getLabel?.(item) ?? String(key);
-            const isExpanded = expanded.has(key);
+            const isExpanded = detailIsOpen(key);
             const detail =
               expansion && (expansion.isExpandable?.(item) ?? true)
                 ? {
@@ -473,11 +438,23 @@ function DataListRoot<T>({
                       ? `${isExpanded ? "收起" : "展开"} ${label}`
                       : `${isExpanded ? "Collapse" : "Expand"} ${label}`,
                     render: () => expansion.renderDetail(item),
-                    onToggle: () => {
-                      const next = updateKeys(expanded, [key], !isExpanded);
-                      if (expansion.expandedKeys === undefined)
-                        setLocalExpanded(next);
-                      expansion.onChange?.(next);
+                    onToggle: detailAlways ? undefined : () => {
+                      if (defaultAllDetails) {
+                        const nextOverrides = new Map(detailOverrides).set(key, !isExpanded);
+                        setDetailOverrides(nextOverrides);
+                        if (expansion.onChange) {
+                          const next = rows
+                            .filter(({ item, key }) => (expansion.isExpandable?.(item) ?? true)
+                              && (nextOverrides.get(key) ?? true))
+                            .map(({ key }) => key);
+                          expansion.onChange(next);
+                        }
+                      } else {
+                        const next = updateKeys(explicitExpanded, [key], !isExpanded);
+                        if (expansion.expandedKeys === undefined)
+                          setLocalExpanded(next);
+                        expansion.onChange?.(next);
+                      }
                     },
                   }
                 : undefined;

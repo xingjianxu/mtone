@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, DataList, Progress, Select, Tag, Text, type DataListItemContentDisplay } from "../../../packages/mtone/src";
+import { Button, DataList, Progress, Select, Tag, Text, type DataListDetailDisplay } from "../../../packages/mtone/src";
 import { FolderClosed, MoreHorizontal } from "lucide-react";
 
 const projects = [
@@ -9,7 +9,7 @@ const projects = [
 
 export default function DataListItemSlotsDemo() {
   const [compact, setCompact] = useState(false);
-  const [contentDisplay, setContentDisplay] = useState<DataListItemContentDisplay>("always");
+  const [detailDisplay, setDetailDisplay] = useState<DataListDetailDisplay>("collapsed");
   const [notice, setNotice] = useState("");
   return (
     <div>
@@ -17,26 +17,28 @@ export default function DataListItemSlotsDemo() {
         <Button size="sm" aria-pressed={compact} onClick={() => setCompact(!compact)}>窄容器预览</Button>
         <Select
           size="sm"
-          label="条目正文显示方式"
-          value={contentDisplay}
+          label="行详情显示方式"
+          value={detailDisplay}
           options={[
             { value: "always", label: "始终显示" },
             { value: "expanded", label: "默认展开" },
             { value: "collapsed", label: "默认收起" },
           ]}
           onValueChange={(value) => {
-            if (value === "always" || value === "expanded" || value === "collapsed") setContentDisplay(value);
+            if (value === "always" || value === "expanded" || value === "collapsed") setDetailDisplay(value);
           }}
         />
       </div>
       <div style={{ maxWidth: compact ? 340 : 760, marginBlock: 12 }}>
         <DataList
+          key={detailDisplay}
           aria-label="项目列表"
           items={projects}
           getKey={(item) => item.id}
           getLabel={(item) => item.name}
           selection={{ defaultSelectedKeys: ["wiki"] }}
           expansion={{
+            display: detailDisplay,
             isExpandable: (item) => item.progress !== undefined,
             renderDetail: () => <Text muted>详情：团队本周已完成 7 个整理任务。</Text>,
           }}
@@ -44,8 +46,6 @@ export default function DataListItemSlotsDemo() {
             <DataList.Item title={item.name} />
           ) : (
             <DataList.Item
-              key={contentDisplay}
-              contentDisplay={contentDisplay}
               leading={<FolderClosed size={24} aria-hidden="true" />}
               title={item.name}
               description={item.description}

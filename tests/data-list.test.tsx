@@ -455,59 +455,59 @@ describe("DataList.Item", () => {
   });
 });
 
-describe("DataList.Item content display", () => {
-  it.each([undefined, "always"] as const)("shows the item body with no toggle in %s mode", (contentDisplay) => {
-    render(english(<DataList.Item title="Alpha" description="Description" meta="Meta" contentDisplay={contentDisplay}>Body</DataList.Item>));
-    for (const text of ["Description", "Meta", "Body"]) expect(screen.getByText(text)).toBeVisible();
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+describe("DataList row detail display", () => {
+  const renderDetail = (item: (typeof rows)[number]) => <span>Detail: {item.title}</span>;
+  const titleItem = (item: (typeof rows)[number]) => (
+    <DataList.Item title={item.title} description={`Description: ${item.title}`}>
+      <span>Content: {item.title}</span>
+    </DataList.Item>
+  );
+
+  it("shows eligible details in always mode without disclosure or selection changes", () => {
+    const onChange = vi.fn();
+    render(english(
+      <DataList {...props} renderItem={titleItem} selection={{}} expansion={{
+        display: "always", expandedKeys: [], onChange, renderDetail, isExpandable: (item) => !item.archived,
+      }} />,
+    ));
+    expect(screen.getByText("Detail: Alpha")).toBeVisible();
+    expect(screen.queryByText("Detail: Beta")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^(Expand|Collapse) / })).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Select Alpha" })).not.toBeChecked();
+    expect(onChange).not.toHaveBeenCalled();
   });
 
-  it.each(["expanded", "collapsed"] as const)("toggles from the %s initial state using the keyboard", async (contentDisplay) => {
+  it.each(["expanded", "collapsed"] as const)("applies the %s preset to details only", async (display) => {
     const user = userEvent.setup();
-    render(english(
-      <DataList.Item title="Alpha" contentDisplay={contentDisplay}>
-        <input aria-label="Draft" defaultValue="kept" />
-      </DataList.Item>,
-    ));
-    const initiallyOpen = contentDisplay === "expanded";
-    const toggle = screen.getByRole("button", {
-      name: (initiallyOpen ? "Collapse" : "Expand") + " item content · Alpha",
-    });
+    render(english(<DataList {...props} renderItem={titleItem} expansion={{ display, renderDetail }} />));
+    const open = display === "expanded";
+    const toggle = screen.getByRole("button", { name: open ? "Collapse Alpha" : "Expand Alpha" });
     const panel = document.getElementById(toggle.getAttribute("aria-controls")!)!;
-    const input = within(panel).getByDisplayValue("kept");
-    expect(toggle).toHaveAttribute("aria-expanded", String(initiallyOpen));
-    expect(panel.hidden).toBe(!initiallyOpen);
-    await user.tab();
+    expect(panel.hidden).toBe(!open);
+    await user.click(toggle);
+    expect(panel.hidden).toBe(open);
+    for (const text of ["Description: Alpha", "Content: Alpha"]) expect(screen.getByText(text)).toBeVisible();
     expect(toggle).toHaveFocus();
-    await user.keyboard("{Enter}");
-    expect(toggle).toHaveAttribute("aria-expanded", String(!initiallyOpen));
-    expect(panel.hidden).toBe(initiallyOpen);
-    expect(toggle).toHaveFocus();
-    await user.keyboard(" ");
-    expect(toggle).toHaveAttribute("aria-expanded", String(initiallyOpen));
-    expect(within(panel).getByDisplayValue("kept")).toBe(input);
   });
 
-  it("collapses description and meta even without children, keeping header slots visible", async () => {
+  it("preserves explicit initial and controlled key lists over the expanded preset", () => {
+    const { rerender } = render(english(<DataList {...props} expansion={{ display: "expanded", renderDetail, defaultExpandedKeys: [] }} />));
+    expect(screen.getByRole("button", { name: "Expand Alpha" })).toBeVisible();
+    rerender(english(<DataList {...props} expansion={{ display: "expanded", renderDetail, expandedKeys: ["b"] }} />));
+    expect(screen.getByRole("button", { name: "Expand Alpha" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Collapse Beta" })).toBeVisible();
+  });
+
+  it("keeps a manually closed detail closed while opening newly loaded records by default", async () => {
     const user = userEvent.setup();
-    render(english(
-      <DataList.Item
-        contentDisplay="collapsed"
-        title="Project"
-        leading={<span>Icon</span>}
-        trailing={<span>Active</span>}
-        description="Project description"
-        meta="Last updated today"
-      />,
-    ));
-    for (const text of ["Project", "Icon", "Active"]) expect(screen.getByText(text)).toBeVisible();
-    for (const text of ["Project description", "Last updated today"]) expect(screen.getByText(text)).not.toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Expand item content · Project" }));
-    for (const text of ["Project description", "Last updated today"]) expect(screen.getByText(text)).toBeVisible();
-  });
-
-  it("does not add a toggle when the item body is empty", () => {
-    render(english(<DataList.Item title="Alpha" contentDisplay="collapsed">{null}</DataList.Item>));
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    const onChange = vi.fn();
+    const expansion = { display: "expanded" as const, renderDetail, onChange };
+    const { rerender } = render(english(<DataList {...props} items={rows.slice(0, 2)} expansion={expansion} />));
+    await user.click(screen.getByRole("button", { name: "Collapse Alpha" }));
+    expect(onChange).toHaveBeenLastCalledWith(["b"]);
+    rerender(english(<DataList {...props} items={rows.slice(1, 3)} expansion={expansion} />));
+    expect(screen.getByRole("button", { name: "Collapse Gamma" })).toBeVisible();
+    rerender(english(<DataList {...props} items={rows} expansion={expansion} />));
+    expect(screen.getByRole("button", { name: "Expand Alpha" })).toBeVisible();
   });
 });
