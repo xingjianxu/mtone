@@ -4906,7 +4906,7 @@ export default function Demo() {
 },
   {
   "name": "Link",
-  "description": "中性风格的语义化链接，支持次要与语义状态色及禁用态。",
+  "description": "默认无下划线的语义化链接，支持自定义线型、语义状态色及禁用态。",
   "importNames": [
     "Link"
   ],
@@ -4927,10 +4927,16 @@ export default function Demo() {
       "type": "boolean",
       "default": "false",
       "description": "移除 href，从 Tab 顺序移除，阻止自身点击，并设置 aria-disabled。"
+    },
+    {
+      "name": "underline",
+      "type": "'none' | 'solid' | 'dotted' | 'dashed' | 'double' | 'wavy'",
+      "default": "none",
+      "description": "默认无下划线，悬停也不会自动出现。可选择实线、点线、虚线、双线或波浪线。正文中若链接和普通文字难以区分，建议显式开启下划线。"
     }
   ],
   "notes": [
-    "支持原生 a 标签属性及 muted / type / disabled，不继承 Text 的编辑或文字修饰属性；禁用链接内请勿放置其他交互元素。",
+    "Link 与 Typography.Link 的 API 相同。除自己的 underline 线型属性外，不继承 Text 的编辑或文字修饰属性；禁用链接内请勿放置其他交互元素。",
   ]
 },
   {

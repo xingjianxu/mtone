@@ -22,6 +22,18 @@ createRoot(document.getElementById("root")!).render(
       <Typography.Link data-testid="danger-link" type="danger" href="#end">
         Next link
       </Typography.Link>
+      <p>
+        {(["solid", "dotted", "dashed", "double", "wavy"] as const).map((line) => (
+          <React.Fragment key={line}>
+            <Typography.Link data-testid={`underline-${line}`} href="#end" underline={line}>
+              {line}
+            </Typography.Link>{" "}
+          </React.Fragment>
+        ))}
+        <Typography.Link data-testid="disabled-link" disabled href="#end">
+          Disabled
+        </Typography.Link>
+      </p>
       <Typography.Blockquote data-testid="quote-default" cite="— 设计笔记">
         让内容成为主角。
       </Typography.Blockquote>

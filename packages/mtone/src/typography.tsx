@@ -51,10 +51,19 @@ export interface TitleProps extends TextProps {
   divider?: boolean;
 }
 export type ParagraphProps = TextProps;
+export type LinkUnderline =
+  | "none"
+  | "solid"
+  | "dotted"
+  | "dashed"
+  | "double"
+  | "wavy";
 export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   muted?: boolean;
   type?: TypographyTone;
   disabled?: boolean;
+  /** Underline line style. Defaults to "none", including on hover. */
+  underline?: LinkUnderline;
 }
 function plainText(node: React.ReactNode): string {
   return React.Children.toArray(node)
@@ -337,6 +346,7 @@ export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
       href,
       onClick,
       tabIndex,
+      underline = "none",
       rel,
       target,
       ...props
@@ -351,6 +361,7 @@ export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
       rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
       tabIndex={disabled ? -1 : tabIndex}
       aria-disabled={disabled || undefined}
+      data-underline={underline === "none" ? undefined : underline}
       className={cn(
         "mt-typography-link",
         muted && "mt-muted",

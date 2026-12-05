@@ -161,10 +161,28 @@
 }
 .mt-typography-link {
   color: var(--mt-fg, #37352f);
-  text-decoration: underline;
+  text-decoration-line: none;
   text-decoration-color: var(--mt-border, #e9e9e7);
   text-underline-offset: 3px;
   border-radius: 2px;
+}
+.mt-typography-link[data-underline] {
+  text-decoration-line: underline;
+}
+.mt-typography-link[data-underline="solid"] {
+  text-decoration-style: solid;
+}
+.mt-typography-link[data-underline="dotted"] {
+  text-decoration-style: dotted;
+}
+.mt-typography-link[data-underline="dashed"] {
+  text-decoration-style: dashed;
+}
+.mt-typography-link[data-underline="double"] {
+  text-decoration-style: double;
+}
+.mt-typography-link[data-underline="wavy"] {
+  text-decoration-style: wavy;
 }
 .mt-typography-link:hover:not([aria-disabled]) {
   background: var(--mt-hover, #f1f1ef);

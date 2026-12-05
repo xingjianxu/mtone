@@ -23,6 +23,21 @@ it("gives every Typography subcomponent a separate named demo", () => {
   expect(screen.getByRole("button", { name: "展开" })).toBeVisible();
 });
 
+it("shows the default and each underline style in the Link demo", () => {
+  render(<TypographyExample />);
+  const preview = within(screen.getByRole("region", { name: "Link 链接" }));
+  expect(preview.getByRole("link", { name: "默认无下划线" })).not.toHaveAttribute("data-underline");
+  for (const [label, value] of [
+    ["实线", "solid"],
+    ["点线", "dotted"],
+    ["虚线", "dashed"],
+    ["双线", "double"],
+    ["波浪线", "wavy"],
+  ]) {
+    expect(preview.getByRole("link", { name: label })).toHaveAttribute("data-underline", value);
+  }
+});
+
 it("does not apply the site's page footer layout to quotation attributions", async () => {
   const { readFileSync } = await import("node:fs");
   const css = readFileSync("apps/docs/site.css", "utf8");

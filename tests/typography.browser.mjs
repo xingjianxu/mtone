@@ -37,6 +37,25 @@ try {
         "color",
         "rgb(212, 76, 71)",
       );
+      const plainLink = page.getByTestId("danger-link");
+      await expect(plainLink).toHaveCSS("text-decoration-line", "none");
+      await plainLink.hover();
+      await expect(plainLink).toHaveCSS("text-decoration-line", "none");
+      // Move the pointer away before verifying each resting state.
+      await page.mouse.move(0, 0);
+      for (const style of ["solid", "dotted", "dashed", "double", "wavy"]) {
+        const link = page.getByTestId(`underline-${style}`);
+        await expect(link).toHaveCSS("text-decoration-line", "underline");
+        await expect(link).toHaveCSS("text-decoration-style", style);
+        await link.hover();
+        await expect(link).toHaveCSS("text-decoration-style", style);
+      }
+      await page.keyboard.press("Tab");
+      const focusedLink = page.getByTestId("underline-solid");
+      await focusedLink.focus();
+      await expect(focusedLink).toBeFocused();
+      await expect(focusedLink).toHaveCSS("outline-style", "solid");
+      assert.equal(await page.getByTestId("disabled-link").getAttribute("href"), null);
       await expect(page.getByTestId("single").locator("span")).toHaveCSS(
         "text-overflow",
         "ellipsis",

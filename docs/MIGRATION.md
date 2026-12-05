@@ -24,6 +24,13 @@ BlockEditor 2.0 also accepts mtone 4.x as a peer. Upgrade both together.
 
 # Unreleased
 
+## Link
+
+`Link` and `Typography.Link` no longer have an underline by default, including
+on hover. Use `underline="solid"` for the previous appearance or choose
+`dotted`, `dashed`, `double` or `wavy`. Preserve an explicit underline when an
+inline link otherwise looks like the surrounding text.
+
 ## Input.Number
 
 Import `Input` and use `<Input.Number />` instead of the former `NumberInput` export.

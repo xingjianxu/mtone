@@ -7,6 +7,7 @@ import {
   handleTypographyNavigation,
 } from "./typography-navigation";
 import TypographyCodeDemo from "./secondary-demos/typography-code";
+import TypographyLinkDemo from "./secondary-demos/typography-link";
 import { Typography, Button } from "../../packages/mtone/src";
 
 function DemoSection({
@@ -182,17 +183,13 @@ export function TypographyExample() {
       </DemoSection>
       <DemoSection
         name="Link 链接"
-        code={
-          '<Typography.Link href="#/components/Button">查看 Button 文档</Typography.Link>\n<Typography.Link href="/unavailable" disabled>暂不可用</Typography.Link>'
-        }
+        code={[
+          '<Typography.Link href="/docs">默认无下划线</Typography.Link>',
+          '<Typography.Link href="/docs" underline="dotted">点线</Typography.Link>',
+          '<Typography.Link disabled>暂不可用</Typography.Link>',
+        ].join("\n")}
       >
-        <Typography.Link href="#/components/Button">
-          查看 Button 文档
-        </Typography.Link>
-        {" · "}
-        <Typography.Link href="#/components/Typography" disabled>
-          暂不可用
-        </Typography.Link>
+        <TypographyLinkDemo />
       </DemoSection>
       <DemoSection
         name="Blockquote 引用"

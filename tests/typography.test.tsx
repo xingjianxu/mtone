@@ -175,6 +175,19 @@ describe("Typography interaction boundaries", () => {
     expect(onError).toHaveBeenCalled();
     expect(onCopy).not.toHaveBeenCalled();
   });
+  it("opts into a Link underline without forwarding the prop as an anchor attribute", () => {
+    const { rerender } = render(<Link href="/docs">Docs link</Link>);
+    const link = screen.getByRole("link", { name: "Docs link" });
+    expect(link).not.toHaveAttribute("data-underline");
+    for (const underline of ["solid", "dotted", "dashed", "double", "wavy"] as const) {
+      rerender(<Link href="/docs" underline={underline}>Docs link</Link>);
+      expect(link).toHaveAttribute("data-underline", underline);
+      expect(link).not.toHaveAttribute("underline");
+    }
+    rerender(<Link href="/docs" underline="none">Docs link</Link>);
+    expect(link).not.toHaveAttribute("data-underline");
+  });
+
   it("supports formatting, refs and disabled links", () => {
     const ref = React.createRef<HTMLHeadingElement>(),
       click = vi.fn();

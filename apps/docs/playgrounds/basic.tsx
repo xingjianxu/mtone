@@ -53,6 +53,7 @@ function TypographyPreview({
   codeBlock,
   language,
   quoteAccent,
+  linkUnderline,
   ...props
 }: {
   type: "default" | "secondary" | "success" | "warning" | "danger";
@@ -62,6 +63,7 @@ function TypographyPreview({
   codeBlock: boolean;
   language: "tsx" | "json" | "bash";
   quoteAccent: "none" | "blue" | "green" | "orange";
+  linkUnderline: M.LinkUnderline;
 } & Omit<React.ComponentProps<typeof M.Typography.Text>, "type" | "ref">) {
   const tone = type === "default" ? undefined : type;
   const message = "通过统一字阶与行高呈现标题、正文、链接、引用和代码。";
@@ -89,6 +91,7 @@ function TypographyPreview({
         <M.Typography.Link
           href="#/components/Typography?section=Link"
           type={tone}
+          underline={linkUnderline}
         >
           查看链接样式
         </M.Typography.Link>
@@ -455,6 +458,17 @@ export const basicPlaygrounds = {
         ...c("语言", "tsx", ["tsx", "json", "bash"]),
         when: (o) => o.kind === "code" && !!o.codeBlock,
       },
+      linkUnderline: {
+        ...c("链接下划线", "none", [
+          ["none", "无"],
+          ["solid", "实线"],
+          ["dotted", "点线"],
+          ["dashed", "虚线"],
+          ["double", "双线"],
+          ["wavy", "波浪线"],
+        ]),
+        when: (o) => o.kind === "link",
+      },
       quoteAccent: {
         ...c("强调色", "none", [
           ["none", "默认"],
@@ -486,6 +500,7 @@ export const basicPlaygrounds = {
         codeBlock,
         language,
         quoteAccent,
+        linkUnderline,
         type,
         strong,
         italic,
@@ -529,7 +544,7 @@ export const basicPlaygrounds = {
         if (kind === "link") {
           return demoCode(
             ["Typography"],
-            `return <Typography.Link${jsxAttrs({ href: "#/components/Typography", type: tone })}>查看链接样式</Typography.Link>;`,
+            `return <Typography.Link${jsxAttrs({ href: "#/components/Typography?section=Link", type: tone, underline: linkUnderline === "none" ? undefined : linkUnderline })}>查看链接样式</Typography.Link>;`,
           );
         }
         if (kind === "quote") {
