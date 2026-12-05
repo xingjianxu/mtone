@@ -143,9 +143,6 @@
   display: grid;
   gap: 4px;
 }
-.mt-data-list-item-title {
-  font-weight: 600;
-}
 .mt-data-list-item-description,
 .mt-data-list-item-meta {
   color: var(--mt-muted, #787774);

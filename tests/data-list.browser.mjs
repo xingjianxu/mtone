@@ -276,6 +276,8 @@ try {
       const slots = page.getByTestId("slots");
       const row = slots.getByRole("listitem");
       const title = row.locator(".mt-data-list-item-title");
+      await expect(title).toHaveCSS("font-weight", "400");
+      await expect(title.locator("strong")).toHaveCSS("font-weight", "700");
       const status = row.getByText("Active", { exact: true });
       const body = row.getByText("Always visible content");
       const actionButton = row.getByRole("button", { name: "Open" });
