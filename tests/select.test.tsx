@@ -81,7 +81,7 @@ test("searchable single uses the only combobox in its surface and keeps grouped 
   expect(changed).toHaveBeenCalledExactlyOnceWith("");
   expect(container.querySelector(".mt-select strong")).toHaveTextContent("Default workspace");
   expect(search).toHaveAccessibleDescription("Default workspace");
-  expect(search).toHaveFocus();
+  expect(search).not.toHaveFocus();
   expect(new FormData(form).get("project")).toBe("");
   expect(form.checkValidity()).toBe(true);
   await user.click(screen.getByRole("button", { name: "Clear selection" }));
@@ -93,33 +93,68 @@ test("searchable single uses the only combobox in its surface and keeps grouped 
   expect(search).toHaveValue("Help desk");
 });
 
-test("searchable single keeps focus without highlighting the committed label after mouse or keyboard selection", async () => {
+test("searchable single blurs without highlighting after mouse or keyboard selection, but not on Escape", async () => {
   const user = userEvent.setup();
   render(<MtoneProvider locale="en">
     <Select searchable label="Project" options={grouped} defaultValue="desk" />
   </MtoneProvider>);
   const field = screen.getByRole<HTMLInputElement>("combobox", { name: "Project" });
-  const expectCaret = () => {
-    expect(field).toHaveFocus();
-    expect(field.selectionStart).toBe(field.selectionEnd);
-  };
+  const expectCaret = () => expect(field.selectionStart).toBe(field.selectionEnd);
   await user.click(field);
   await user.click(screen.getByRole("option", { name: "Vault" }));
   expect(field).toHaveValue("Vault");
+  expect(field).not.toHaveFocus();
   expectCaret();
 
+  field.focus();
   await user.paste("desk");
   expect(field).toHaveValue("desk");
   expect(screen.getByRole("option", { name: "Help desk" })).toBeVisible();
   await user.keyboard("{Enter}");
   expect(field).toHaveValue("Help desk");
+  expect(field).not.toHaveFocus();
   expectCaret();
 
+  field.focus();
   await user.keyboard("vault");
   expect(field).toHaveValue("vault");
   await user.keyboard("{Escape}");
   expect(field).toHaveValue("Help desk");
+  expect(field).toHaveFocus();
   expectCaret();
+});
+
+test("searchable single waits for controlled closure and leaves focus alone if a caller moved it", async () => {
+  const user = userEvent.setup();
+  const requestOpen = vi.fn();
+  const change = vi.fn();
+  const blur = vi.fn();
+  const sample = (open: boolean) => <MtoneProvider locale="en">
+    <Select searchable open={open} onOpenChange={requestOpen}
+      label="Project" options={grouped} defaultValue="desk"
+      onValueChange={change} onBlur={blur} />
+    <button type="button">Continue</button>
+  </MtoneProvider>;
+  const { rerender } = render(sample(true));
+  const input = screen.getByRole("combobox", { name: "Project" });
+  input.focus();
+  await user.click(screen.getByRole("option", { name: "Vault" }));
+  expect(change).toHaveBeenCalledWith("vault");
+  expect(requestOpen).toHaveBeenCalledWith(false);
+  expect(input).toHaveFocus();
+  expect(blur).not.toHaveBeenCalled();
+  rerender(sample(false));
+  expect(input).not.toHaveFocus();
+  expect(blur).toHaveBeenCalledOnce();
+
+  rerender(sample(true));
+  input.focus();
+  // Picking the currently committed option still closes like any other pick.
+  await user.click(screen.getByRole("option", { name: "Vault" }));
+  const next = screen.getByText("Continue");
+  next.focus();
+  rerender(sample(false));
+  expect(next).toHaveFocus();
 });
 
 test("searchable single drops a draft on Escape, outside press and blur without changing committed state", async () => {

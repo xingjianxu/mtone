@@ -270,7 +270,6 @@ try {
   await expect(field).toHaveValue("Repository 0");
   const expectNoMarkedValue = async (value) => {
     await expect(field).toHaveValue(value);
-    await expect(field).toBeFocused();
     await expect.poll(() => field.evaluate(
       (input) => input.selectionStart === input.selectionEnd,
     )).toBe(true);
@@ -280,11 +279,13 @@ try {
   await options.getByRole("option", { name: "Repository 3", exact: true }).click();
   await expect(options).toBeHidden();
   await expectNoMarkedValue("Repository 3");
+  await expect(field).not.toBeFocused();
   await field.pressSequentially("Repository 0");
   await expect(options.getByRole("option", { name: "Repository 0", exact: true })).toBeVisible();
   await field.press("Enter");
   await expect(options).toBeHidden();
   await expectNoMarkedValue("Repository 0");
+  await expect(field).not.toBeFocused();
   await field.pressSequentially("Repository 4");
   await expect(options.getByRole("option", { name: "Repository 4", exact: true })).toBeVisible();
   await outsideSelect.click();
@@ -298,9 +299,11 @@ try {
   await expect(options.getByRole("option", { name: "Default project" })).toBeVisible();
   await field.press("Enter");
   await expect(options).toBeHidden();
-  await expect(field).toBeFocused();
+  await expect(field).not.toBeFocused();
   const richLabel = form.locator(".mt-select-rich-label");
   await expect(richLabel).toHaveText("Default project");
+  await expect(richLabel).toHaveCSS("text-decoration-line", "none");
+  await field.focus();
   await expect(richLabel).toHaveCSS("text-decoration-line", "underline");
   assert.deepEqual(await selectionValue("project"), [""]);
   assert(await form.evaluate((node) => node.checkValidity()));

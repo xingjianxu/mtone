@@ -297,13 +297,20 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
     if (!popup.open) setDraft("");
   }, [popup.open]);
   const wasOpen = React.useRef(popup.open);
+  const blurOnClose = React.useRef(false);
   React.useLayoutEffect(() => {
+    const didClose = wasOpen.current && !popup.open;
+    wasOpen.current = popup.open;
+    if (!didClose) return;
+
+    const shouldBlur = blurOnClose.current;
+    blurOnClose.current = false;
     const field = input.current;
-    if (wasOpen.current && !popup.open && field && field === field.ownerDocument.activeElement) {
+    if (field && field === field.ownerDocument.activeElement) {
       const caret = field.value.length;
       field.setSelectionRange(caret, caret);
+      if (shouldBlur) field.blur();
     }
-    wasOpen.current = popup.open;
   }, [popup.open]);
 
   // Start a fresh query only on an actual edit, not when displaying a committed
@@ -338,7 +345,9 @@ function SelectSearchable({ options, searchPlaceholder, clearable, emptyContent,
         selection.change(next);
         setDraft("");
       }}
-      open={popup.open} onOpenChange={(open) => {
+      open={popup.open} onOpenChange={(open, details) => {
+        // Wait for the popup to actually close; a controlled parent may keep it open.
+        blurOnClose.current = !open && details.reason === "item-press";
         if (!open) setDraft("");
         popup.change(open);
       }}>

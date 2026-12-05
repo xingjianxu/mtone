@@ -1559,7 +1559,7 @@ export default function Demo() {
 - onOpenChange: (open: boolean) => void. 开关变化回调。
 - 默认单行高度 32px；普通单选按占位符与最长选项自动定宽，切换选项不跳宽；需要固定或铺满宽度时通过 className / style 指定。
 - 未选择时单选值为 null、多选与标签模式为 []；空字符串可作为合法显式选项值。
-- searchable={true} 启用框内搜索，searchable="popup" 启用独立触发器与浮层顶部搜索框；输入搜索不会直接改变已选值，按 Enter 或点击选项后提交。
+- searchable={true} 启用框内搜索，searchable="popup" 启用独立触发器与浮层顶部搜索框；输入搜索不会直接改变已选值。框内搜索用鼠标或 Enter 确认后退出输入焦点，Escape 取消时保留焦点。
 - mode="tags" 按 Enter 或点击「创建」添加自定义标签（不会按逗号拆分或在失焦时误创建），仅更新已选数组而不修改原 options。
 - 多选与标签模式的下拉层按内容自适应宽度（上限 320px），并保留已选中的禁用标签。
 
