@@ -158,7 +158,7 @@ try {
   await expect(semantic.getByRole("columnheader", { name: "浅色" })).toBeVisible({ timeout: 3000 });
   await expect(semantic.getByRole("columnheader", { name: "深色" })).toBeVisible();
   const semanticRows = semantic.locator("tbody tr");
-  await expect(semanticRows).toHaveCount(20);
+  await expect(semanticRows).toHaveCount(21);
   for (const row of await semanticRows.all()) {
     const colors = await row.locator(".semantic-swatch").evaluateAll((samples) =>
       samples.map((sample) => {
@@ -178,6 +178,7 @@ try {
 
   for (const [token, light, dark] of [
     ["--mt-selected-bg", "#E9F2FF", "#24384F"],
+    ["--mt-placeholder-color", "#696863", "#AEAAA4"],
     ["--mt-selected-text", "#2561AD", "#BCD9FF"],
     ["--mt-toggle-on-bg", "#2561AD", "#4D87CC"],
     ["--mt-control-icon", "#BFBFBF", "#BFBFBF"],
