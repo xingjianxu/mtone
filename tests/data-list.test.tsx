@@ -454,3 +454,42 @@ describe("DataList.Item", () => {
       expect(item.querySelector(".mt-data-list-item-" + name)).toBeNull();
   });
 });
+
+describe("DataList.Item children display", () => {
+  it.each([undefined, "always"] as const)("shows children with no toggle in %s mode", (childrenDisplay) => {
+    render(english(<DataList.Item title="Alpha" childrenDisplay={childrenDisplay}>Body</DataList.Item>));
+    expect(screen.getByText("Body")).toBeVisible();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it.each(["expanded", "collapsed"] as const)("toggles from the %s initial state using the keyboard", async (childrenDisplay) => {
+    const user = userEvent.setup();
+    render(english(
+      <DataList.Item title="Alpha" childrenDisplay={childrenDisplay}>
+        <input aria-label="Draft" defaultValue="kept" />
+      </DataList.Item>,
+    ));
+    const initiallyOpen = childrenDisplay === "expanded";
+    const toggle = screen.getByRole("button", {
+      name: (initiallyOpen ? "Collapse" : "Expand") + " additional content · Alpha",
+    });
+    const panel = document.getElementById(toggle.getAttribute("aria-controls")!)!;
+    const input = within(panel).getByDisplayValue("kept");
+    expect(toggle).toHaveAttribute("aria-expanded", String(initiallyOpen));
+    expect(panel.hidden).toBe(!initiallyOpen);
+    await user.tab();
+    expect(toggle).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(toggle).toHaveAttribute("aria-expanded", String(!initiallyOpen));
+    expect(panel.hidden).toBe(initiallyOpen);
+    expect(toggle).toHaveFocus();
+    await user.keyboard(" ");
+    expect(toggle).toHaveAttribute("aria-expanded", String(initiallyOpen));
+    expect(within(panel).getByDisplayValue("kept")).toBe(input);
+  });
+
+  it("does not add a toggle when the children slot is empty", () => {
+    render(english(<DataList.Item title="Alpha" childrenDisplay="collapsed">{null}</DataList.Item>));
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+});

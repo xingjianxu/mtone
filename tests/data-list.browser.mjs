@@ -310,6 +310,15 @@ try {
       await disclosure.click();
       await expect(row.getByText("Independent detail")).toBeVisible();
       await expect(body).toBeVisible();
+      const itemToggle = row.getByRole("button", { name: "Collapse additional content", exact: true });
+      await expect(itemToggle).toHaveAttribute("aria-expanded", "true");
+      await itemToggle.press("Enter");
+      await expect(body).toBeHidden();
+      await expect(row.getByText("Independent detail")).toBeVisible();
+      await expect(row.getByRole("button", { name: "Collapse Alpha" })).toHaveAttribute("aria-expanded", "true");
+      await expect(itemToggle).toHaveAttribute("aria-expanded", "false");
+      await itemToggle.press("Space");
+      await expect(body).toBeVisible();
       await expect(checkbox).not.toBeChecked();
       await checkbox.check();
       await expect(checkbox).toBeChecked();

@@ -58,6 +58,9 @@ export interface DataListSelectionProps {
   children?: (context: DataListBatchContext) => React.ReactNode;
 }
 
+/** "expanded" and "collapsed" specify the initial state of a collapsible body. */
+export type DataListItemChildrenDisplay = "always" | "expanded" | "collapsed";
+
 /** Content layout for use inside DataList's renderItem; it does not render a list item. */
 export interface DataListItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   leading?: React.ReactNode;
@@ -65,6 +68,8 @@ export interface DataListItemProps extends Omit<React.HTMLAttributes<HTMLDivElem
   description?: React.ReactNode;
   meta?: React.ReactNode;
   trailing?: React.ReactNode;
+  /** How to show children. Always visible, without a toggle, by default. */
+  childrenDisplay?: DataListItemChildrenDisplay;
 }
 
 function hasSlot(node: React.ReactNode): boolean {
@@ -72,7 +77,7 @@ function hasSlot(node: React.ReactNode): boolean {
 }
 
 function DataListItem({
-  leading, title, description, meta, trailing, children, className, ...props
+  leading, title, description, meta, trailing, children, childrenDisplay = "always", className, ...props
 }: DataListItemProps) {
   const hasLeading = hasSlot(leading);
   const hasTitle = hasSlot(title);
@@ -80,7 +85,17 @@ function DataListItem({
   const hasMeta = hasSlot(meta);
   const hasTrailing = hasSlot(trailing);
   const hasBody = hasSlot(children);
-  const hasPrimary = hasTitle || hasDescription || hasMeta;
+  const collapsible = hasBody && childrenDisplay !== "always";
+  const [expanded, setExpanded] = React.useState(childrenDisplay === "expanded");
+  const bodyId = React.useId();
+  const zh = useMtone().locale === "zh";
+  const actionLabel = zh
+    ? (expanded ? "收起附加内容" : "展开附加内容")
+    : (expanded ? "Collapse additional content" : "Expand additional content");
+  const toggleLabel = typeof title === "string" && title
+    ? `${actionLabel} · ${title}`
+    : actionLabel;
+  const hasPrimary = hasTitle || hasDescription || hasMeta || collapsible;
   return (
     <div {...props} className={cn("mt-data-list-item", className)}>
       <div className="mt-data-list-item-layout">
@@ -89,13 +104,38 @@ function DataListItem({
           <div className="mt-data-list-item-main">
             {hasPrimary && (
               <div className="mt-data-list-item-primary">
-                {hasTitle && <div className="mt-data-list-item-title">{title}</div>}
+                {collapsible ? (
+                  <div className="mt-data-list-item-heading">
+                    {hasTitle && <div className="mt-data-list-item-title">{title}</div>}
+                    <Button
+                      className="mt-data-list-item-toggle"
+                      iconOnly
+                      size="sm"
+                      variant="ghost"
+                      type="button"
+                      aria-label={toggleLabel}
+                      aria-expanded={expanded}
+                      aria-controls={bodyId}
+                      onClick={() => setExpanded((previous) => !previous)}
+                    >
+                      {expanded ? <ChevronDown size={16} aria-hidden="true" /> : <ChevronRight size={16} aria-hidden="true" />}
+                    </Button>
+                  </div>
+                ) : hasTitle && <div className="mt-data-list-item-title">{title}</div>}
                 {hasDescription && <div className="mt-data-list-item-description">{description}</div>}
                 {hasMeta && <div className="mt-data-list-item-meta">{meta}</div>}
               </div>
             )}
             {hasTrailing && <div className="mt-data-list-item-trailing">{trailing}</div>}
-            {hasBody && <div className="mt-data-list-item-body">{children}</div>}
+            {hasBody && (
+              <div
+                className="mt-data-list-item-body"
+                id={collapsible ? bodyId : undefined}
+                hidden={collapsible && !expanded}
+              >
+                {children}
+              </div>
+            )}
           </div>
         )}
       </div>

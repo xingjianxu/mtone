@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, DataList, Progress, Tag, Text } from "../../../packages/mtone/src";
+import { Button, DataList, Progress, Select, Tag, Text, type DataListItemChildrenDisplay } from "../../../packages/mtone/src";
 import { FolderClosed, MoreHorizontal } from "lucide-react";
 
 const projects = [
@@ -9,10 +9,26 @@ const projects = [
 
 export default function DataListItemSlotsDemo() {
   const [compact, setCompact] = useState(false);
+  const [childrenDisplay, setChildrenDisplay] = useState<DataListItemChildrenDisplay>("always");
   const [notice, setNotice] = useState("");
   return (
     <div>
-      <Button size="sm" aria-pressed={compact} onClick={() => setCompact(!compact)}>窄容器预览</Button>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        <Button size="sm" aria-pressed={compact} onClick={() => setCompact(!compact)}>窄容器预览</Button>
+        <Select
+          size="sm"
+          label="附加内容显示方式"
+          value={childrenDisplay}
+          options={[
+            { value: "always", label: "始终显示" },
+            { value: "expanded", label: "默认展开" },
+            { value: "collapsed", label: "默认收起" },
+          ]}
+          onValueChange={(value) => {
+            if (value === "always" || value === "expanded" || value === "collapsed") setChildrenDisplay(value);
+          }}
+        />
+      </div>
       <div style={{ maxWidth: compact ? 340 : 760, marginBlock: 12 }}>
         <DataList
           aria-label="项目列表"
@@ -28,6 +44,8 @@ export default function DataListItemSlotsDemo() {
             <DataList.Item title={item.name} />
           ) : (
             <DataList.Item
+              key={childrenDisplay}
+              childrenDisplay={childrenDisplay}
               leading={<FolderClosed size={24} aria-hidden="true" />}
               title={item.name}
               description={item.description}
