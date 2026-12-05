@@ -177,6 +177,12 @@ export const docSections = withPlaygrounds({
   Button: buttonDocSections,
   DataTable: dataTableDocSections,
   DataList: dataListDocSections,
+  InlineList: [{
+    id: "separators",
+    title: "文字与图标分隔符",
+    Demo: () => <ComponentExample name="InlineList" />,
+    source: componentDocs.find((doc) => doc.name === "InlineList")!.code,
+  }],
   BlockEditor: blockEditorDocSections,
 });
 
