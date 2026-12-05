@@ -272,6 +272,45 @@ try {
       await expect(
         page.getByTestId("loading").locator(".mt-data-list-toolbar"),
       ).toHaveCount(0);
+      await page.setViewportSize({ width: 900, height: 900 });
+      const slots = page.getByTestId("slots");
+      const row = slots.getByRole("listitem");
+      const title = row.locator(".mt-data-list-item-title");
+      const status = row.getByText("Active", { exact: true });
+      const body = row.getByText("Always visible content");
+      const actionButton = row.getByRole("button", { name: "Open" });
+      const disclosure = row.getByRole("button", { name: "Expand Alpha" });
+      const checkbox = row.getByRole("checkbox", { name: "Select Alpha" });
+      const location = async () => {
+        const [titleBox, statusBox, bodyBox, actionBox, rowBox] = await Promise.all(
+          [title, status, body, actionButton, row].map((locator) => locator.boundingBox()),
+        );
+        return { titleBox, statusBox, bodyBox, actionBox, rowBox };
+      };
+      let pos = await location();
+      expect(pos.statusBox.x).toBeGreaterThan(pos.titleBox.x + pos.titleBox.width);
+      expect(Math.abs(pos.statusBox.y - pos.titleBox.y)).toBeLessThan(10);
+      for (const width of [340, 260]) {
+        // A narrow panel on a wide screen must reflow independently of viewport.
+        await slots.evaluate((node, width) => { node.style.width = width + "px"; }, width);
+        pos = await location();
+        expect(pos.statusBox.y).toBeGreaterThan(pos.titleBox.y + pos.titleBox.height);
+        expect(Math.abs(pos.statusBox.x - pos.titleBox.x)).toBeLessThan(2);
+        expect(pos.bodyBox.y).toBeGreaterThan(pos.statusBox.y + pos.statusBox.height);
+        expect(Math.abs(pos.actionBox.y - pos.titleBox.y)).toBeLessThan(8);
+        expect(pos.actionBox.x + pos.actionBox.width).toBeLessThanOrEqual(pos.rowBox.x + pos.rowBox.width);
+        expect(await row.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      }
+      await actionButton.click();
+      await expect(page.getByTestId("action")).toHaveText("slots");
+      await expect(checkbox).not.toBeChecked();
+      await expect(row.getByText("Independent detail")).toBeHidden();
+      await disclosure.click();
+      await expect(row.getByText("Independent detail")).toBeVisible();
+      await expect(body).toBeVisible();
+      await expect(checkbox).not.toBeChecked();
+      await checkbox.check();
+      await expect(checkbox).toBeChecked();
       expect(errors).toEqual([]);
     } catch (error) {
       failed = true;

@@ -2647,6 +2647,7 @@ export default function Demo() {
 - items / getKey: readonly T[] / (item: T) => string | number. 必填。提供数据与稳定唯一的条目键（字符串或有限数值）；远程模式只传当前页记录。
 - getLabel: (item: T) => string. 为条目选择和展开按钮提供可读名称；省略时使用键的字符串。
 - renderItem: (item: T, index: number) => ReactNode. 必填。仅返回行内容；index 是从 0 开始的当前页索引，不要返回 li 或 ListItem。
+- DataList.Item: DataListItemProps. 可在 renderItem 中直接返回；leading 放头像或图标，title / description 放标题和说明，meta 放辅助信息，trailing 放状态或数值，children 放常显附加内容。均接收 ReactNode，不会生成额外的 li。
 - search: { value?, defaultValue?, onChange?, match? }. 配置查询状态和本地匹配，不自动渲染控件。match(item, query) 接收去掉首尾空白的查询；省略 match 不自动筛选。
 - DataList.Search: DataListSearchProps（label?: string；placeholder?: string）. 放在当前列表的 toolbar 内，连接 search 配置。默认可访问名称为“搜索列表”，占位符为“搜索…”，随语言设置变化。
 - filter: (item: T) => boolean. 额外的本地筛选条件；筛选控件放在 Toolbar 插槽中。远程模式只呈现应用提供的结果。
@@ -2660,10 +2661,11 @@ export default function Demo() {
 - 原生属性: HTMLAttributes<HTMLElement>. 转发 section 根元素属性，例如 aria-label、className、style；行由 renderItem 提供。
 - 仅需基础列表、分组吸顶或虚拟滚动时请使用 List；需要结构化多列视图请使用 DataTable。
 - 可在 toolbar 插槽中自由组合 DataList.Selection、DataList.Search 与自定义筛选/批量操作按钮。
+- 窄容器会把 trailing 移到正文下方，不隐藏信息。按钮用 renderActions，折叠内容用 expansion.renderDetail；现有自定义 renderItem 不受影响。
 - 本地模式下搜索与筛选先于分页并自动重置回第 1 页；远程模式下由应用管理当前页数据、总数、加载与错误状态。
 
 ```tsx
-import { DataList, Text, Toolbar } from "@bixlab/mtone";
+import { DataList, Toolbar } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 const records = [
@@ -2678,7 +2680,7 @@ export default function Demo() {
       items={records}
       getKey={(item) => item.id}
       getLabel={(item) => item.title}
-      renderItem={(item) => <Text>{item.title}</Text>}
+      renderItem={(item) => <DataList.Item title={item.title} />}
       search={{ match: (item, query) => item.title.includes(query) }}
       selection={{}}
       toolbar={

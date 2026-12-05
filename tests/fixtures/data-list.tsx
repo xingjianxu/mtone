@@ -106,6 +106,29 @@ function Fixture() {
           />
           <output data-testid="remote-page">{remotePage}</output>
         </section>
+        <section data-testid="slots" style={{ width: "100%" }}>
+          <DataList
+            items={[items[0]]}
+            getKey={(item) => item.id}
+            getLabel={(item) => item.name}
+            selection={{}}
+            expansion={{ renderDetail: () => <p>Independent detail</p> }}
+            renderItem={(item) => (
+              <DataList.Item
+                leading={<span>AB</span>}
+                title={item.name}
+                description="A long description that can wrap inside a sidebar even on a desktop viewport."
+                meta="Updated today"
+                trailing={<span>Active</span>}
+              >
+                <p style={{ margin: 0 }}>Always visible content</p>
+              </DataList.Item>
+            )}
+            renderActions={() => (
+              <Button size="sm" onClick={() => setAction("slots")}>Open</Button>
+            )}
+          />
+        </section>
         <section data-testid="loading">
           <h2>Loading state</h2>
           <DataList

@@ -418,3 +418,39 @@ describe("DataList", () => {
     expect(() => renderRows([NaN])).toThrow(/finite number/i);
   });
 });
+
+describe("DataList.Item", () => {
+  it("renders accessible custom content without taking ownership of the row", () => {
+    render(english(
+      <DataList
+        {...props}
+        items={rows.slice(0, 1)}
+        renderItem={(item) => (
+          <DataList.Item
+            title={<a href="#project">{item.title}</a>}
+            leading={<span>Icon</span>}
+            description="Description"
+            meta={0}
+            trailing={<span>Status</span>}
+          >
+            <strong>Extra content</strong>
+          </DataList.Item>
+        )}
+      />,
+    ));
+    const row = screen.getByRole("listitem");
+    expect(within(row).queryByRole("listitem")).not.toBeInTheDocument();
+    expect(within(row).getByRole("link", { name: "Alpha" })).toHaveAttribute("href", "#project");
+    for (const text of ["Icon", "Description", "0", "Status", "Extra content"])
+      expect(within(row).getByText(text)).toBeInTheDocument();
+  });
+
+  it("does not reserve empty slots and forwards attributes", () => {
+    render(<DataList.Item title="Compact" leading={false} meta={null} description="" className="custom" data-testid="compact" />);
+    const item = screen.getByTestId("compact");
+    expect(item).toHaveClass("mt-data-list-item", "custom");
+    expect(item).toHaveTextContent("Compact");
+    for (const name of ["leading", "description", "meta", "trailing", "body"])
+      expect(item.querySelector(".mt-data-list-item-" + name)).toBeNull();
+  });
+});

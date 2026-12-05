@@ -58,6 +58,51 @@ export interface DataListSelectionProps {
   children?: (context: DataListBatchContext) => React.ReactNode;
 }
 
+/** Content layout for use inside DataList's renderItem; it does not render a list item. */
+export interface DataListItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  leading?: React.ReactNode;
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  meta?: React.ReactNode;
+  trailing?: React.ReactNode;
+}
+
+function hasSlot(node: React.ReactNode): boolean {
+  return React.Children.toArray(node).some((child) => child !== "");
+}
+
+function DataListItem({
+  leading, title, description, meta, trailing, children, className, ...props
+}: DataListItemProps) {
+  const hasLeading = hasSlot(leading);
+  const hasTitle = hasSlot(title);
+  const hasDescription = hasSlot(description);
+  const hasMeta = hasSlot(meta);
+  const hasTrailing = hasSlot(trailing);
+  const hasBody = hasSlot(children);
+  const hasPrimary = hasTitle || hasDescription || hasMeta;
+  return (
+    <div {...props} className={cn("mt-data-list-item", className)}>
+      <div className="mt-data-list-item-layout">
+        {hasLeading && <div className="mt-data-list-item-leading">{leading}</div>}
+        {(hasPrimary || hasTrailing || hasBody) && (
+          <div className="mt-data-list-item-main">
+            {hasPrimary && (
+              <div className="mt-data-list-item-primary">
+                {hasTitle && <div className="mt-data-list-item-title">{title}</div>}
+                {hasDescription && <div className="mt-data-list-item-description">{description}</div>}
+                {hasMeta && <div className="mt-data-list-item-meta">{meta}</div>}
+              </div>
+            )}
+            {hasTrailing && <div className="mt-data-list-item-trailing">{trailing}</div>}
+            {hasBody && <div className="mt-data-list-item-body">{children}</div>}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export interface DataListProps<T> extends Omit<
   React.HTMLAttributes<HTMLElement>,
   "children"
@@ -429,6 +474,7 @@ function DataListRoot<T>({
 }
 
 export const DataList = Object.assign(DataListRoot, {
+  Item: DataListItem,
   Search: DataListSearchField,
   Selection: DataListSelectionControl,
 });
