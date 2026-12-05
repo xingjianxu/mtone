@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.2.0
+
+- Add optional `DataList.Item` slots for leading content, title, description, metadata, trailing content, and children. Plain titles use normal weight.
+- Add `DataList` row detail display modes (`expansion.display`): always visible without a disclosure, initially expanded, or initially collapsed. They control only `renderDetail`.
+- Add an opt-in clear option for optional single Selects and blur inline searchable single Selects after confirming an option.
+- Use `--mt-placeholder-color` for form placeholders without changing the color of actual values.
+
 ## 4.0.0
 
 - **Breaking:** Remove the shared numeric spacing CSS variables from the library, docs and defaults. Default pixel geometry stays the same. Use topic-specific theme overrides or fixed lengths in your own CSS; see the migration guide.
