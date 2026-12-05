@@ -28,7 +28,7 @@ const expected: Record<string, string[]> = {
   ],
   "数据展示": [
     "Card", "CardGroup", "PropertyList", "PropertyItem",
-    "List", "ListItem", "DataList", "DocumentList", "DocumentCard",
+    "List", "ListItem", "InlineList", "DataList", "DocumentList", "DocumentCard",
     "Table", "DataTable", "Tree",
     "Timeline", "Calendar",
     "Carousel", "Image", "ImageGroup", "ImagePreview", "BorderBeam", "Watermark", "Avatar", "AvatarGroup", "Badge", "Tag",

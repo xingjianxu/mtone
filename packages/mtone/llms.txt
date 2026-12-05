@@ -2640,6 +2640,40 @@ export default function Demo() {
 }
 ```
 
+### InlineList
+
+- [InlineList](https://xingjianxu.github.io/mtone/#/components/InlineList): 在一行内串联作者、状态、时间、链接等元信息。支持文字或图标分隔符，空项不占位。
+- Import: InlineList from @bixlab/mtone
+- children: ReactNode. 逐项传入文本或行内元素；支持数组和 Fragment。跳过空值、布尔值及空白字符串，保留数字 0。
+- separator: ReactNode (default: ·). 可直接传字符或图标，也可用 InlineList.separators.dot / bullet / slash / pipe / dash / none。传 null 不显示分隔符；图标仅作装饰，不可聚焦。
+- 原生属性: ComponentPropsWithoutRef<"span">. 支持 className、style、aria-label 等；ref 指向外层 span。
+- 每个项目保留独立链接和操作；分隔符不读出、不参与键盘焦点。
+- 空间不足时自动换行，分隔符随前一项移动，不移到下一行开头。
+
+```tsx
+import { InlineList, Link } from "@bixlab/mtone";
+import { ChevronRight } from "lucide-react";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return (
+    <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
+      <InlineList aria-label="默认中点">
+        <Link href="#issues">mtone #293</Link>
+        <span>作者：xingjianxu</span>
+        <time>3 小时前关闭</time>
+      </InlineList>
+      <InlineList aria-label="斜线" separator={InlineList.separators.slash}>
+        <span>项目</span><span>文档</span><span>已归档</span>
+      </InlineList>
+      <InlineList aria-label="图标" separator={<ChevronRight />}>
+        <span>草稿</span>{null}<span>审核</span><span>发布</span>
+      </InlineList>
+    </div>
+  );
+}
+```
+
 ### DataList
 
 - [DataList](https://xingjianxu.github.io/mtone/#/components/DataList): 面向数据管理场景的复合列表，集成搜索、筛选、分页、跨页勾选、批量操作与行详情展开。

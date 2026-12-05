@@ -32,7 +32,7 @@ const taxonomy = {
   ],
   "数据展示": [
     "Card", "CardGroup", "PropertyList", "PropertyItem",
-    "List", "ListItem", "DataList", "DocumentList", "DocumentCard",
+    "List", "ListItem", "InlineList", "DataList", "DocumentList", "DocumentCard",
     "Table", "DataTable", "Tree",
     "Timeline", "Calendar",
     "Carousel", "Image", "ImageGroup", "ImagePreview", "BorderBeam", "Watermark", "Avatar", "AvatarGroup", "Badge", "Tag",
@@ -5023,6 +5023,41 @@ export default function Demo() {
       "数据驱动渲染仍输出语义 ul / li；虚拟滚动支持动态测量不等高内容，跳转至未测量区域时先按估算定位再自动修正。",
       "在 renderItem 中放置 List.SortHandle 并传入 onReorder 即可启用同组内拖拽排序；建议同时提供上移/下移等键盘操作以兼顾无障碍。",
       "不包含内置分页、筛选或行选择，数据管理类列表请使用 DataList。",
+    ],
+  },
+  {
+    name: "InlineList",
+    description: "在一行内串联作者、状态、时间、链接等元信息。支持文字或图标分隔符，空项不占位。",
+    importNames: ["InlineList"],
+    code: `import { InlineList, Link } from "@bixlab/mtone";
+import { ChevronRight } from "lucide-react";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return (
+    <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
+      <InlineList aria-label="默认中点">
+        <Link href="#issues">mtone #293</Link>
+        <span>作者：xingjianxu</span>
+        <time>3 小时前关闭</time>
+      </InlineList>
+      <InlineList aria-label="斜线" separator={InlineList.separators.slash}>
+        <span>项目</span><span>文档</span><span>已归档</span>
+      </InlineList>
+      <InlineList aria-label="图标" separator={<ChevronRight />}>
+        <span>草稿</span>{null}<span>审核</span><span>发布</span>
+      </InlineList>
+    </div>
+  );
+}`,
+    props: [
+      { name: "children", type: "ReactNode", description: "逐项传入文本或行内元素；支持数组和 Fragment。跳过空值、布尔值及空白字符串，保留数字 0。" },
+      { name: "separator", type: "ReactNode", default: "·", description: "可直接传字符或图标，也可用 InlineList.separators.dot / bullet / slash / pipe / dash / none。传 null 不显示分隔符；图标仅作装饰，不可聚焦。" },
+      { name: "原生属性", type: 'ComponentPropsWithoutRef<"span">', description: "支持 className、style、aria-label 等；ref 指向外层 span。" },
+    ],
+    notes: [
+      "每个项目保留独立链接和操作；分隔符不读出、不参与键盘焦点。",
+      "空间不足时自动换行，分隔符随前一项移动，不移到下一行开头。",
     ],
   },
   {

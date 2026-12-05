@@ -45,7 +45,7 @@ import { ToastAction } from "./toast-example";
 import { AdminLayoutExample } from "./admin-layout-example";
 import React, { useState } from "react";
 import * as M from "../../packages/mtone/src";
-import { ChevronDown, BookOpen, FileText, Folder, Plus, Search, Star } from "lucide-react";
+import { ChevronDown, ChevronRight, BookOpen, FileText, Folder, Plus, Search, Star } from "lucide-react";
 
 const options = [
   { value: "design", label: "产品设计" },
@@ -553,6 +553,26 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
           <span>编辑</span>
           <M.Divider orientation="vertical" />
           <span>归档</span>
+        </div>
+      );
+    case "InlineList":
+      return (
+        <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
+          <M.InlineList aria-label="默认中点">
+            <M.Link href="#/components/DataList">mtone #293</M.Link>
+            <span>作者：xingjianxu</span>
+            <time>3 小时前关闭</time>
+          </M.InlineList>
+          {!compact && (
+            <>
+              <M.InlineList aria-label="斜线" separator={M.InlineList.separators.slash}>
+                <span>项目</span><span>文档</span><span>已归档</span>
+              </M.InlineList>
+              <M.InlineList aria-label="图标" separator={<ChevronRight />}>
+                <span>草稿</span>{null}<span>审核</span><span>发布</span>
+              </M.InlineList>
+            </>
+          )}
         </div>
       );
     case "DataList":

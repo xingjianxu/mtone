@@ -1,0 +1,30 @@
+.mt-inline-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  max-inline-size: 100%;
+  gap: 4px 6px;
+  vertical-align: baseline;
+}
+.mt-inline-list-item {
+  display: inline-flex;
+  align-items: baseline;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  gap: 6px;
+}
+.mt-inline-list-content {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.mt-inline-list-separator {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--mt-muted, #787774);
+}
+.mt-inline-list-separator > svg {
+  display: block;
+  inline-size: 0.85em;
+  block-size: 0.85em;
+}

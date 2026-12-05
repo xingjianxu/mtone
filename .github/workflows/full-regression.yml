@@ -156,6 +156,7 @@ jobs:
           status=0
           for browser in chromium firefox webkit; do
             BROWSER=$browser node tests/list.browser.mjs || status=1
+            BROWSER=$browser node tests/inline-list.browser.mjs || status=1
           done
           node tests/data-list.browser.mjs || status=1
           exit $status

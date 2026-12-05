@@ -3,6 +3,7 @@ export * from "./basic";
 export * from "./alert";
 export * from "./icon";
 export * from "./kbd";
+export * from "./inline-list";
 export * from "./badge";
 export { BorderBeam } from "./border-beam";
 export type { BorderBeamColor, BorderBeamGradient, BorderBeamItem, BorderBeamProps } from "./border-beam";
