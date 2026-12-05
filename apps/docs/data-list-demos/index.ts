@@ -23,7 +23,7 @@ export const dataListDocSections = [
   {
     id: "item-slots",
     title: "条目插槽与窄容器",
-    note: "DataList.Item 是 renderItem 内的可选布局。不传的区域不占位；空间不足时，右侧信息移到正文下方，行操作保留在右侧。附加内容可设为常显、默认展开或默认收起。",
+    note: "DataList.Item 是 renderItem 内的可选布局。不传的区域不占位；空间不足时，右侧信息移到正文下方，行操作保留在右侧。条目正文（描述、元信息、附加内容）可一起展开或收起，标题和状态保留。",
     Demo: DataListItemSlotsDemo,
     source: packageSource(itemSlotsSource),
   },

@@ -117,7 +117,7 @@ function Fixture() {
               <DataList.Item
                 leading={<span>AB</span>}
                 title={<>{item.name} <strong>Emphasis</strong></>}
-                childrenDisplay="expanded"
+                contentDisplay="expanded"
                 description="A long description that can wrap inside a sidebar even on a desktop viewport."
                 meta="Updated today"
                 trailing={<span>Active</span>}

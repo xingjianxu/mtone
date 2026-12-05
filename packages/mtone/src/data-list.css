@@ -169,6 +169,10 @@
 .mt-data-list-item-body {
   min-inline-size: 0;
 }
+.mt-data-list-item-body[data-collapsible]:not([hidden]) {
+  display: grid;
+  gap: 4px;
+}
 @container mt-data-list-item (min-width: 26rem) {
   .mt-data-list-item-main:has(> .mt-data-list-item-trailing) {
     grid-template-columns: minmax(0, 1fr) fit-content(35%);

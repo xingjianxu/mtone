@@ -455,23 +455,23 @@ describe("DataList.Item", () => {
   });
 });
 
-describe("DataList.Item children display", () => {
-  it.each([undefined, "always"] as const)("shows children with no toggle in %s mode", (childrenDisplay) => {
-    render(english(<DataList.Item title="Alpha" childrenDisplay={childrenDisplay}>Body</DataList.Item>));
-    expect(screen.getByText("Body")).toBeVisible();
+describe("DataList.Item content display", () => {
+  it.each([undefined, "always"] as const)("shows the item body with no toggle in %s mode", (contentDisplay) => {
+    render(english(<DataList.Item title="Alpha" description="Description" meta="Meta" contentDisplay={contentDisplay}>Body</DataList.Item>));
+    for (const text of ["Description", "Meta", "Body"]) expect(screen.getByText(text)).toBeVisible();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
-  it.each(["expanded", "collapsed"] as const)("toggles from the %s initial state using the keyboard", async (childrenDisplay) => {
+  it.each(["expanded", "collapsed"] as const)("toggles from the %s initial state using the keyboard", async (contentDisplay) => {
     const user = userEvent.setup();
     render(english(
-      <DataList.Item title="Alpha" childrenDisplay={childrenDisplay}>
+      <DataList.Item title="Alpha" contentDisplay={contentDisplay}>
         <input aria-label="Draft" defaultValue="kept" />
       </DataList.Item>,
     ));
-    const initiallyOpen = childrenDisplay === "expanded";
+    const initiallyOpen = contentDisplay === "expanded";
     const toggle = screen.getByRole("button", {
-      name: (initiallyOpen ? "Collapse" : "Expand") + " additional content · Alpha",
+      name: (initiallyOpen ? "Collapse" : "Expand") + " item content · Alpha",
     });
     const panel = document.getElementById(toggle.getAttribute("aria-controls")!)!;
     const input = within(panel).getByDisplayValue("kept");
@@ -488,8 +488,26 @@ describe("DataList.Item children display", () => {
     expect(within(panel).getByDisplayValue("kept")).toBe(input);
   });
 
-  it("does not add a toggle when the children slot is empty", () => {
-    render(english(<DataList.Item title="Alpha" childrenDisplay="collapsed">{null}</DataList.Item>));
+  it("collapses description and meta even without children, keeping header slots visible", async () => {
+    const user = userEvent.setup();
+    render(english(
+      <DataList.Item
+        contentDisplay="collapsed"
+        title="Project"
+        leading={<span>Icon</span>}
+        trailing={<span>Active</span>}
+        description="Project description"
+        meta="Last updated today"
+      />,
+    ));
+    for (const text of ["Project", "Icon", "Active"]) expect(screen.getByText(text)).toBeVisible();
+    for (const text of ["Project description", "Last updated today"]) expect(screen.getByText(text)).not.toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Expand item content · Project" }));
+    for (const text of ["Project description", "Last updated today"]) expect(screen.getByText(text)).toBeVisible();
+  });
+
+  it("does not add a toggle when the item body is empty", () => {
+    render(english(<DataList.Item title="Alpha" contentDisplay="collapsed">{null}</DataList.Item>));
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

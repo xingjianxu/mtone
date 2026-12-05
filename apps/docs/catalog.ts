@@ -5061,7 +5061,7 @@ export default function Demo() {
       { name: "getLabel", type: "(item: T) => string", description: "为条目选择和展开按钮提供可读名称；省略时使用键的字符串。" },
       { name: "renderItem", type: "(item: T, index: number) => ReactNode", description: "必填。仅返回行内容；index 是从 0 开始的当前页索引，不要返回 li 或 ListItem。" },
       { name: "DataList.Item", type: "DataListItemProps", description: "可在 renderItem 中直接返回；leading 放头像或图标，title / description 放标题和说明，meta 放辅助信息，trailing 放状态或数值，children 放附加内容。均接收 ReactNode，不会生成额外的 li。" },
-      { name: "DataList.Item.childrenDisplay", type: '"always" | "expanded" | "collapsed"', default: '"always"', description: "控制 children。always 始终显示、不渲染切换按钮；expanded 默认展开；collapsed 默认收起。后两种只设置初始状态，可独立点击切换，不影响行 expansion。没有 children 时不显示按钮。" },
+      { name: "DataList.Item.contentDisplay", type: '"always" | "expanded" | "collapsed"', default: '"always"', description: "一起控制条目正文（description、meta 和 children）。always 始终显示、不渲染切换按钮；expanded 默认展开；collapsed 默认收起。标题、前置图标、右侧状态和行操作不折叠。不影响行 expansion，正文为空时不显示按钮。" },
       { name: "search", type: "{ value?, defaultValue?, onChange?, match? }", description: "配置查询状态和本地匹配，不自动渲染控件。match(item, query) 接收去掉首尾空白的查询；省略 match 不自动筛选。" },
       { name: "DataList.Search", type: "DataListSearchProps（label?: string；placeholder?: string）", description: "放在当前列表的 toolbar 内，连接 search 配置。默认可访问名称为“搜索列表”，占位符为“搜索…”，随语言设置变化。" },
       { name: "filter", type: "(item: T) => boolean", description: "额外的本地筛选条件；筛选控件放在 Toolbar 插槽中。远程模式只呈现应用提供的结果。" },

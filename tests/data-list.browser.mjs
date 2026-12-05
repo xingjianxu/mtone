@@ -310,17 +310,24 @@ try {
       await disclosure.click();
       await expect(row.getByText("Independent detail")).toBeVisible();
       await expect(body).toBeVisible();
-      const itemToggle = row.getByRole("button", { name: /^(Collapse|Expand) additional content$/ });
-      await expect(itemToggle).toHaveAccessibleName("Collapse additional content");
+      const itemToggle = row.getByRole("button", { name: /^(Collapse|Expand) item content$/ });
+      await expect(itemToggle).toHaveAccessibleName("Collapse item content");
       await expect(itemToggle).toHaveAttribute("aria-expanded", "true");
       await itemToggle.press("Enter");
       await expect(body).toBeHidden();
+      await expect(row.getByText(/^A long description/)).toBeHidden();
+      await expect(row.getByText("Updated today")).toBeHidden();
+      for (const kept of [title, status, actionButton, checkbox, row.getByText("AB", { exact: true })]) {
+        await expect(kept).toBeVisible();
+      }
       await expect(row.getByText("Independent detail")).toBeVisible();
       await expect(row.getByRole("button", { name: "Collapse Alpha" })).toHaveAttribute("aria-expanded", "true");
-      await expect(itemToggle).toHaveAccessibleName("Expand additional content");
+      await expect(itemToggle).toHaveAccessibleName("Expand item content");
       await expect(itemToggle).toHaveAttribute("aria-expanded", "false");
       await itemToggle.press("Space");
       await expect(body).toBeVisible();
+      await expect(row.getByText(/^A long description/)).toBeVisible();
+      await expect(row.getByText("Updated today")).toBeVisible();
       await expect(checkbox).not.toBeChecked();
       await checkbox.check();
       await expect(checkbox).toBeChecked();

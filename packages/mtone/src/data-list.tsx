@@ -59,7 +59,7 @@ export interface DataListSelectionProps {
 }
 
 /** "expanded" and "collapsed" specify the initial state of a collapsible body. */
-export type DataListItemChildrenDisplay = "always" | "expanded" | "collapsed";
+export type DataListItemContentDisplay = "always" | "expanded" | "collapsed";
 
 /** Content layout for use inside DataList's renderItem; it does not render a list item. */
 export interface DataListItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
@@ -68,8 +68,8 @@ export interface DataListItemProps extends Omit<React.HTMLAttributes<HTMLDivElem
   description?: React.ReactNode;
   meta?: React.ReactNode;
   trailing?: React.ReactNode;
-  /** How to show children. Always visible, without a toggle, by default. */
-  childrenDisplay?: DataListItemChildrenDisplay;
+  /** How to show description, meta and children together. Always visible by default. */
+  contentDisplay?: DataListItemContentDisplay;
 }
 
 function hasSlot(node: React.ReactNode): boolean {
@@ -77,7 +77,7 @@ function hasSlot(node: React.ReactNode): boolean {
 }
 
 function DataListItem({
-  leading, title, description, meta, trailing, children, childrenDisplay = "always", className, ...props
+  leading, title, description, meta, trailing, children, contentDisplay = "always", className, ...props
 }: DataListItemProps) {
   const hasLeading = hasSlot(leading);
   const hasTitle = hasSlot(title);
@@ -85,17 +85,24 @@ function DataListItem({
   const hasMeta = hasSlot(meta);
   const hasTrailing = hasSlot(trailing);
   const hasBody = hasSlot(children);
-  const collapsible = hasBody && childrenDisplay !== "always";
-  const [expanded, setExpanded] = React.useState(childrenDisplay === "expanded");
+  const hasContent = hasDescription || hasMeta || hasBody;
+  const collapsible = hasContent && contentDisplay !== "always";
+  const [expanded, setExpanded] = React.useState(contentDisplay === "expanded");
   const bodyId = React.useId();
   const zh = useMtone().locale === "zh";
   const actionLabel = zh
-    ? (expanded ? "收起附加内容" : "展开附加内容")
-    : (expanded ? "Collapse additional content" : "Expand additional content");
+    ? (expanded ? "收起条目正文" : "展开条目正文")
+    : (expanded ? "Collapse item content" : "Expand item content");
   const toggleLabel = typeof title === "string" && title
     ? `${actionLabel} · ${title}`
     : actionLabel;
-  const hasPrimary = hasTitle || hasDescription || hasMeta || collapsible;
+  const hasPrimary = hasTitle || collapsible || hasDescription || hasMeta;
+  const descriptiveContent = (
+    <>
+      {hasDescription && <div className="mt-data-list-item-description">{description}</div>}
+      {hasMeta && <div className="mt-data-list-item-meta">{meta}</div>}
+    </>
+  );
   return (
     <div {...props} className={cn("mt-data-list-item", className)}>
       <div className="mt-data-list-item-layout">
@@ -122,17 +129,18 @@ function DataListItem({
                     </Button>
                   </div>
                 ) : hasTitle && <div className="mt-data-list-item-title">{title}</div>}
-                {hasDescription && <div className="mt-data-list-item-description">{description}</div>}
-                {hasMeta && <div className="mt-data-list-item-meta">{meta}</div>}
+                {!collapsible && descriptiveContent}
               </div>
             )}
             {hasTrailing && <div className="mt-data-list-item-trailing">{trailing}</div>}
-            {hasBody && (
+            {(hasBody || collapsible) && (
               <div
                 className="mt-data-list-item-body"
                 id={collapsible ? bodyId : undefined}
                 hidden={collapsible && !expanded}
+                data-collapsible={collapsible || undefined}
               >
+                {collapsible && descriptiveContent}
                 {children}
               </div>
             )}

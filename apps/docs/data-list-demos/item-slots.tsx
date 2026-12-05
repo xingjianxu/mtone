@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, DataList, Progress, Select, Tag, Text, type DataListItemChildrenDisplay } from "../../../packages/mtone/src";
+import { Button, DataList, Progress, Select, Tag, Text, type DataListItemContentDisplay } from "../../../packages/mtone/src";
 import { FolderClosed, MoreHorizontal } from "lucide-react";
 
 const projects = [
@@ -9,7 +9,7 @@ const projects = [
 
 export default function DataListItemSlotsDemo() {
   const [compact, setCompact] = useState(false);
-  const [childrenDisplay, setChildrenDisplay] = useState<DataListItemChildrenDisplay>("always");
+  const [contentDisplay, setContentDisplay] = useState<DataListItemContentDisplay>("always");
   const [notice, setNotice] = useState("");
   return (
     <div>
@@ -17,15 +17,15 @@ export default function DataListItemSlotsDemo() {
         <Button size="sm" aria-pressed={compact} onClick={() => setCompact(!compact)}>窄容器预览</Button>
         <Select
           size="sm"
-          label="附加内容显示方式"
-          value={childrenDisplay}
+          label="条目正文显示方式"
+          value={contentDisplay}
           options={[
             { value: "always", label: "始终显示" },
             { value: "expanded", label: "默认展开" },
             { value: "collapsed", label: "默认收起" },
           ]}
           onValueChange={(value) => {
-            if (value === "always" || value === "expanded" || value === "collapsed") setChildrenDisplay(value);
+            if (value === "always" || value === "expanded" || value === "collapsed") setContentDisplay(value);
           }}
         />
       </div>
@@ -44,8 +44,8 @@ export default function DataListItemSlotsDemo() {
             <DataList.Item title={item.name} />
           ) : (
             <DataList.Item
-              key={childrenDisplay}
-              childrenDisplay={childrenDisplay}
+              key={contentDisplay}
+              contentDisplay={contentDisplay}
               leading={<FolderClosed size={24} aria-hidden="true" />}
               title={item.name}
               description={item.description}
