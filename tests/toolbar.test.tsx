@@ -2,7 +2,7 @@ import React from "react";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, expectTypeOf, test, vi } from "vitest";
-import { Button, ButtonGroup, Select, Toolbar, type ToolbarProps } from "../packages/mtone/src";
+import { Button, ButtonGroup, DataList, DataTable, Select, Toolbar, type DataTableToolbarVariant, type ToolbarProps } from "../packages/mtone/src";
 
 test("groups standalone controls without managing their state or native tab order", async () => {
   const user = userEvent.setup();
@@ -105,4 +105,40 @@ test("defaults to gray borderless controls and honors explicit appearance opt-ou
   await user.click(await screen.findByRole("option", { name: "Bug" }));
   expect(select).toHaveBeenCalledWith("bug");
   expect(within(toolbar).getByRole("button", { name: "List" }).closest(".mt-button-group")).toHaveClass("mt-button-group-connected");
+});
+
+test("uses the table surface only for implicit Toolbar appearance inside DataTable's slot", () => {
+  expectTypeOf<DataTableToolbarVariant>().toEqualTypeOf<"classic" | "separated">();
+  function WrappedToolbar() {
+    return <Toolbar aria-label="In table" end={<Toolbar aria-label="Nested toolbar" />} />;
+  }
+  render(<>
+    <Toolbar aria-label="Standalone" />
+    <DataList items={[]} getKey={() => 0} toolbar={<Toolbar aria-label="In list" />} renderItem={() => null} />
+    <DataTable
+      dataSource={[]}
+      columns={[]}
+      toolbarVariant="classic"
+      toolbar={<Toolbar aria-label="Classic table" />}
+    />
+    <DataTable
+      dataSource={[{ key: 1, name: "Row" }]}
+      columns={[{ title: "Name", dataIndex: "name", render: () => <Toolbar aria-label="In cell" /> }]}
+      toolbar={<>
+        <WrappedToolbar />
+        <Toolbar aria-label="Explicit gray in table" background="gray" />
+        <Toolbar aria-label="Explicit borderless in table" controlStyle="borderless" />
+        <Toolbar aria-label="Explicit standard in table" controlStyle="default" />
+      </>}
+    />
+  </>);
+  const get = (name: string) => screen.getByRole("group", { name });
+  expect(get("In table")).toHaveAttribute("data-background", "white");
+  expect(get("In table")).toHaveAttribute("data-control-style", "default");
+  for (const name of ["Standalone", "In list", "Classic table", "Nested toolbar", "In cell", "Explicit gray in table", "Explicit borderless in table"]) {
+    expect(get(name)).toHaveAttribute("data-background", "gray");
+    expect(get(name)).toHaveAttribute("data-control-style", "borderless");
+  }
+  expect(get("Explicit standard in table")).toHaveAttribute("data-background", "gray");
+  expect(get("Explicit standard in table")).toHaveAttribute("data-control-style", "default");
 });

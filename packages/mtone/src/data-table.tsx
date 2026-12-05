@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { cn, useMtone } from "./basic";
 import { Tooltip } from "./interactive";
-import { hasToolbarContent } from "./toolbar-slot";
+import { DataTableToolbarContext, hasToolbarContent } from "./toolbar-slot";
 import type {
   DataTableProps,
   DataTableColumn,
@@ -269,6 +269,7 @@ function DataTableInner<T>(
     onTableChange,
     pagination = false,
     toolbar,
+    toolbarVariant = "separated",
     rowSelection,
     selectable,
     selectedKeys,
@@ -840,7 +841,11 @@ function DataTableInner<T>(
       aria-busy={spinning || undefined}
     >
       {hasToolbarContent(toolbar) && (
-        <div className="mt-table-toolbar">{toolbar}</div>
+        <div className="mt-table-toolbar">
+          <DataTableToolbarContext.Provider value={toolbarVariant === "separated"}>
+            {toolbar}
+          </DataTableToolbarContext.Provider>
+        </div>
       )}
       {paginationNodes("top")}
       <div className="mt-table-container">

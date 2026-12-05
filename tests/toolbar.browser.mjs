@@ -92,9 +92,18 @@ try {
       const { borderTopLeftRadius: toolbarRadius } = getComputedStyle(node);
       const toolbarBox = seam.getBoundingClientRect();
       const tableBox = table.getBoundingClientRect();
+      const color = (element) => getComputedStyle(element).backgroundColor;
+      const stroke = (element) => getComputedStyle(element).borderTopColor;
+      const search = node.querySelector(".mt-toolbar-search .mt-input-wrap");
+      const status = node.querySelector(".mt-toolbar-start button");
+      const primary = node.querySelector(".mt-toolbar-end .mt-btn-solid");
+      const secondary = node.querySelector(".mt-toolbar-end .mt-btn-ghost");
       return { isDataTableSlot: seam.matches(".mt-table-toolbar") && frame.matches(".mt-table-wrap"),
         frame: edges(frame), toolbar: edges(node), divider: edges(seam), table: edges(table), overflow,
         outerRadius, toolbarRadius, seam: toolbarBox.bottom - tableBox.top,
+        colors: [color(node), color(table.querySelector("thead th")), color(table.querySelector("tbody tr[data-row-key] td")), color(frame)],
+        controls: [stroke(search), stroke(status), color(primary), color(secondary)],
+        layoutWidths: [node.scrollWidth, node.clientWidth],
         left: toolbarBox.left - tableBox.left, right: toolbarBox.right - tableBox.right };
     });
     assert(metrics.isDataTableSlot);
@@ -108,6 +117,41 @@ try {
     equalPx(metrics.seam, 0, `${size}: joined surfaces`);
     equalPx(metrics.left, 0, `${size}: left edges join the outer frame`);
     equalPx(metrics.right, 0, `${size}: right edges join the outer frame`);
+    const [toolbarColor, headerColor, bodyColor, frameColor] = metrics.colors;
+    assert.equal(toolbarColor, frameColor);
+    assert.equal(toolbarColor, bodyColor);
+    assert.notEqual(toolbarColor, headerColor);
+    const [inputStroke, filterStroke, primaryColor, secondaryColor] = metrics.controls;
+    assert.notEqual(inputStroke, "rgba(0, 0, 0, 0)");
+    assert.notEqual(filterStroke, "rgba(0, 0, 0, 0)");
+    assert.notEqual(inputStroke, toolbarColor);
+    assert.notEqual(filterStroke, toolbarColor);
+    assert.notEqual(primaryColor, "rgba(0, 0, 0, 0)");
+    assert.notEqual(primaryColor, toolbarColor);
+    assert.equal(secondaryColor, "rgba(0, 0, 0, 0)");
+    assert(metrics.layoutWidths[0] <= metrics.layoutWidths[1] + 1);
+    const search = toolbar.getByRole("textbox", { name: "搜索项目" });
+    await search.fill("组件");
+    await expect(demo.getByRole("cell", { name: "组件文档整理" })).toBeVisible();
+    await expect(demo.getByRole("cell", { name: "界面规范更新" })).toHaveCount(0);
+    await search.fill("");
+    await toolbar.getByRole("button", { name: "状态", exact: true }).click();
+    await page.getByRole("menuitem", { name: "已完成", exact: true }).click();
+    await expect(demo.getByRole("cell", { name: "组件文档整理" })).toHaveCount(0);
+    await expect(demo.getByRole("cell", { name: "界面规范更新" })).toBeVisible();
+    if (size === "wide") {
+      await demo.getByRole("button", { name: "经典风格", exact: true }).click();
+      await expect(toolbar).toHaveAttribute("data-background", "gray");
+      assert(await toolbar.evaluate((node) => {
+        const head = node.closest(".mt-table-wrap").querySelector("thead th");
+        return getComputedStyle(node).backgroundColor === getComputedStyle(head).backgroundColor;
+      }));
+      await expect(toolbar.getByRole("button", { name: "已完成", exact: true })).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+      await expect(demo.getByRole("cell", { name: "组件文档整理" })).toHaveCount(0);
+      await demo.getByRole("button", { name: "分层风格", exact: true }).click();
+      await expect(toolbar).toHaveAttribute("data-background", "white");
+      await expect(demo.getByRole("cell", { name: "界面规范更新" })).toBeVisible();
+    }
   }
   url.searchParams.delete("framed");
   url.searchParams.set("control-style", "");

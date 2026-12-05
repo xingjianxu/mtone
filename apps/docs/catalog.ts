@@ -2364,13 +2364,13 @@ export default function Demo() {
       { name: "search", type: "ReactNode", description: "可选搜索控件，空间不足时独占第一行。" },
       { name: "start", type: "ReactNode", description: "可选起始侧控件，例如筛选、分类或状态。" },
       { name: "end", type: "ReactNode", description: "可选末端控件，例如导出、视图切换或新建。在窄容器内可换行，沿逻辑末端对齐。" },
-      { name: "background", type: '"white" | "gray"', default: '"gray"', description: "默认使用随主题适配的灰色表面。显式传入 white 时恢复普通表面及标准控件样式。" },
+      { name: "background", type: '"white" | "gray"', default: '"gray"', description: "独立使用、嵌入 DataList 或经典 DataTable 时默认浅灰；分层 DataTable 默认 white，即当前主题底色。显式外观优先。" },
       { name: "controlStyle", type: '"default" | "borderless"', default: '"borderless"', description: "灰底默认无边框：独立按钮和 Select 悬停有灰色反馈。显式传入 default 恢复标准控件样式；white 始终使用标准样式。ButtonGroup 和键盘焦点样式不变。" },
       { name: "原生属性 / ref", type: "div 原生属性（不含 children）/ HTMLDivElement", description: "支持 className、style、ref 和可访问名称；有 aria-label 或 aria-labelledby 时默认作为 group。内容通过三个插槽传入。" },
     ],
     notes: [
       "基于自身容器宽度自适应排布（而非仅依赖视口宽度），start 与 end 自动适配 RTL 方向。",
-      "默认采用浅灰底与无边框控件风格；可通过 toolbar 插槽直接嵌入 DataTable 或 DataList 共享外框。",
+      "嵌入 DataTable 时，未指定 background 和 controlStyle 的 Toolbar 随 toolbarVariant 切换；显式外观、独立 Toolbar 和 DataList 不受影响。",
     ],
   },
   {
@@ -5285,7 +5285,13 @@ export default function Demo() {
       {
         name: "toolbar",
         type: "ReactNode",
-        description: "可选的表格工具栏，放在同一外框内、表头和滚动区域之前。可传入 Toolbar；应用负责搜索、过滤和操作状态。",
+        description: "可选的表格工具栏，与表头共用外框、中间保留细分隔线。应用仍负责搜索、过滤和操作状态。",
+      },
+      {
+        name: "toolbarVariant",
+        type: '"separated" | "classic"',
+        default: "separated",
+        description: "分层风格使用主题底色，表头保留浅灰，搜索与筛选可使用标准细描边；经典风格恢复原有浅灰同色工具栏。仅影响槽内未显式指定外观的 Toolbar。",
       },
       {
         name: "title / footer / summary",

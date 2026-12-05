@@ -66,7 +66,9 @@ createRoot(document.getElementById("root")!).render(
   new URLSearchParams(location.search).has("framed") ? (
     <MtoneProvider>
       <div data-testid="wide-frame-demo" style={{ width: 720, maxWidth: "100%" }}><WideDemo /></div>
-      <div data-testid="narrow-frame-demo" style={{ width: 320, maxWidth: "100%" }}><NarrowDemo /></div>
+      <MtoneProvider theme="dark">
+        <div data-testid="narrow-frame-demo" style={{ width: 320, maxWidth: "100%" }}><NarrowDemo /></div>
+      </MtoneProvider>
     </MtoneProvider>
   ) : (
     <>

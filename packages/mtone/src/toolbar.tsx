@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "./basic";
+import { DataTableToolbarContext } from "./toolbar-slot";
 
 export interface ToolbarProps extends Omit<React.ComponentPropsWithoutRef<"div">, "children"> {
   /** Search or another control that takes the full first row in a narrow toolbar. */
@@ -8,7 +9,7 @@ export interface ToolbarProps extends Omit<React.ComponentPropsWithoutRef<"div">
   start?: React.ReactNode;
   /** Controls aligned at the logical end. */
   end?: React.ReactNode;
-  /** Surface color resolved from the active mtone theme; defaults to gray. */
+  /** Theme surface. Defaults to gray except in a separated DataTable toolbar. */
   background?: "white" | "gray";
   /** Gray surfaces default to borderless Button and Select chrome; white stays standard. */
   controlStyle?: "default" | "borderless";
@@ -20,23 +21,28 @@ const hasSlot = (node: React.ReactNode) =>
 /** Standalone presentation for search, filters and actions. */
 export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(
   function Toolbar({
-    search, start, end, background = "gray", controlStyle = "borderless", className, role, ...props
+    search, start, end, background, controlStyle, className, role, ...props
   }, ref) {
+    const separated = React.useContext(DataTableToolbarContext);
+    const surface = background ?? (separated && controlStyle === undefined ? "white" : "gray");
+    const chrome = surface === "gray" ? (controlStyle ?? "borderless") : "default";
     const named = props["aria-label"]?.trim() || props["aria-labelledby"]?.trim();
     return (
       <div
         {...props}
         ref={ref}
         className={cn("mt-toolbar", className)}
-        data-background={background}
-        data-control-style={background === "gray" ? controlStyle : "default"}
+        data-background={surface}
+        data-control-style={chrome}
         role={role ?? (named ? "group" : undefined)}
       >
-        <div className="mt-toolbar-layout">
-          {hasSlot(search) && <div className="mt-toolbar-search">{search}</div>}
-          {hasSlot(start) && <div className="mt-toolbar-start">{start}</div>}
-          {hasSlot(end) && <div className="mt-toolbar-end">{end}</div>}
-        </div>
+        <DataTableToolbarContext.Provider value={false}>
+          <div className="mt-toolbar-layout">
+            {hasSlot(search) && <div className="mt-toolbar-search">{search}</div>}
+            {hasSlot(start) && <div className="mt-toolbar-start">{start}</div>}
+            {hasSlot(end) && <div className="mt-toolbar-end">{end}</div>}
+          </div>
+        </DataTableToolbarContext.Provider>
       </div>
     );
   },

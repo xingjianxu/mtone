@@ -639,7 +639,7 @@ export const dataTableDocSections = [
   {
     id: "toolbar",
     title: "工具栏与表格",
-    note: "通过 toolbar 插槽将 Toolbar 嵌入表格外框，搜索、状态筛选与导出由应用控制。",
+    note: "切换分层与经典风格可对比工具栏和表头层次。风格切换不清空关键词或状态筛选；这些状态仍由应用控制。",
     Demo: ToolbarTable,
     source: displayTableSource(toolbarTableSource),
   },

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Download, Plus } from "lucide-react";
-import { Button, Input, Popover, Status, DataTable, Toolbar } from "../../../packages/mtone/src";
+import { Button, Input, Popover, Status, DataTable, Toolbar, type DataTableToolbarVariant } from "../../../packages/mtone/src";
 
 const initialProjects = [
   { id: 1, name: "组件文档整理", owner: "林杉", status: "进行中", updated: "11月22日" },
@@ -13,6 +13,7 @@ export default function Demo() {
   const [projects, setProjects] = useState(initialProjects);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState(statuses[0]);
+  const [toolbarVariant, setToolbarVariant] = useState<DataTableToolbarVariant>("separated");
   const shown = projects.filter((project) =>
     project.name.includes(query.trim()) && (status === statuses[0] || project.status === status),
   );
@@ -33,29 +34,40 @@ export default function Demo() {
   }
 
   return (
-    <DataTable
-      style={{ width: "100%", minWidth: 0 }}
-      toolbar={
-        <Toolbar
-          aria-label="项目表格操作"
-          search={<Input.Search aria-label="搜索项目" placeholder="搜索项目" value={query} onChange={(event) => setQuery(event.target.value)} />}
-          start={<Popover.Menu trigger={status === statuses[0] ? "状态" : status} items={statuses.map((key) => ({ key, label: key }))} onSelect={setStatus} />}
-          end={<>
-            <Button leftSection={<Download size={16} aria-hidden="true" />} onClick={exportProjects}>导出</Button>
-            <Button variant="solid" leftSection={<Plus size={16} aria-hidden="true" />} onClick={addProject}>新建</Button>
-          </>}
-        />
-      }
-      rowKey="id"
-      rowSelection={{}}
-      pagination={false}
-      dataSource={shown}
-      columns={[
-        { title: "项目名称", dataIndex: "name" },
-        { title: "负责人", dataIndex: "owner" },
-        { title: "状态", dataIndex: "status", render: (value: string) => <Status tone={value === "进行中" ? "blue" : value === "已完成" ? "green" : "neutral"}>{value}</Status> },
-        { title: "更新时间", dataIndex: "updated" },
-      ]}
-    />
+    <div style={{ display: "grid", gap: 12, minWidth: 0 }}>
+      <div role="group" aria-label="工具栏风格" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        <Button size="sm" toggle pressed={toolbarVariant === "separated"} onClick={() => setToolbarVariant("separated")}>
+          分层风格
+        </Button>
+        <Button size="sm" toggle pressed={toolbarVariant === "classic"} onClick={() => setToolbarVariant("classic")}>
+          经典风格
+        </Button>
+      </div>
+      <DataTable
+        toolbarVariant={toolbarVariant}
+        style={{ width: "100%", minWidth: 0 }}
+        toolbar={
+          <Toolbar
+            aria-label="项目表格操作"
+            search={<Input.Search aria-label="搜索项目" placeholder="搜索项目" value={query} onChange={(event) => setQuery(event.target.value)} />}
+            start={<Popover.Menu trigger={status === statuses[0] ? "状态" : status} items={statuses.map((key) => ({ key, label: key }))} onSelect={setStatus} />}
+            end={<>
+              <Button variant={toolbarVariant === "separated" ? "ghost" : undefined} leftSection={<Download size={16} aria-hidden="true" />} onClick={exportProjects}>导出</Button>
+              <Button variant="solid" tone={toolbarVariant === "separated" ? "accent" : undefined} leftSection={<Plus size={16} aria-hidden="true" />} onClick={addProject}>新建</Button>
+            </>}
+          />
+        }
+        rowKey="id"
+        rowSelection={{}}
+        pagination={false}
+        dataSource={shown}
+        columns={[
+          { title: "项目名称", dataIndex: "name" },
+          { title: "负责人", dataIndex: "owner" },
+          { title: "状态", dataIndex: "status", render: (value: string) => <Status tone={value === "进行中" ? "blue" : value === "已完成" ? "green" : "neutral"}>{value}</Status> },
+          { title: "更新时间", dataIndex: "updated" },
+        ]}
+      />
+    </div>
   );
 }

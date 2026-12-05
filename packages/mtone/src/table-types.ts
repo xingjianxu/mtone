@@ -214,6 +214,9 @@ export type DataTableStyles = RcStyles & {
   root?: React.CSSProperties;
   pagination?: React.CSSProperties;
 };
+/** Visual relationship between the tool row and the column header. */
+export type DataTableToolbarVariant = "classic" | "separated";
+
 export type DataTableProps<T> = Omit<
   RcTableProps<T>,
   | "data"
@@ -255,6 +258,8 @@ export type DataTableProps<T> = Omit<
   pagination?: false | DataTablePagination;
   /** Toolbar inside the table frame, before top pagination and rows. */
   toolbar?: React.ReactNode;
+  /** Separated by default. Classic preserves the original gray toolbar. */
+  toolbarVariant?: DataTableToolbarVariant;
   empty?: React.ReactNode;
   locale?: DataTableLocale;
   size?: ControlSize | "small" | "middle" | "medium" | "large";
