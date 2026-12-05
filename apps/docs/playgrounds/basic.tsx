@@ -260,6 +260,36 @@ const providerSample = (
   <M.DatePicker label="选择日期" defaultValue="2026-11-18" clearable />
 );
 export const basicPlaygrounds = {
+  InlineList: p(
+    "InlineList",
+    {
+      separator: c("分隔符", "dot", [
+        ["dot", "中点"], ["bullet", "圆点"], ["slash", "斜线"],
+        ["pipe", "竖线"], ["dash", "短横线"], ["arrow", "箭头图标"], ["none", "无"],
+      ]),
+    },
+    ({ separator }) => (
+      <M.InlineList separator={separator === "arrow" ? <ArrowRight /> : M.InlineList.separators[separator]}>
+        <M.Link href="#/components/DataList">mtone #293</M.Link>
+        <span>作者：xingjianxu</span>
+        <time>3 小时前关闭</time>
+      </M.InlineList>
+    ),
+    {
+      code: ({ separator }) => {
+        const attrs = separator === "dot" ? "" : separator === "arrow"
+          ? " separator={<ArrowRight />}"
+          : ` separator={InlineList.separators.${separator}}`;
+        return demoCode(["InlineList", "Link"], `return (
+  <InlineList${attrs}>
+    <Link href="#/components/DataList">mtone #293</Link>
+    <span>作者：xingjianxu</span>
+    <time>3 小时前关闭</time>
+  </InlineList>
+);`, "@bixlab/mtone", separator === "arrow" ? 'import { ArrowRight } from "lucide-react";' : "");
+      },
+    },
+  ),
   Kbd: p(
     "Kbd",
     {
