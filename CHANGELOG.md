@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.1
+
+- Align InlineList text by its baseline when an item contains superscript or other raised text. Preserve separators on the same line and hide them at actual line ends.
+
 ## 5.0.0
 
 - **Breaking:** `List` and `ListItem` now wrap native `ul` / `ol` / `li` only. Move data-driven lists, grouping, virtualization, infinite scrolling and drag sorting to `DataList`. Old exports, props and demo entry points are removed; see the [migration guide](docs/MIGRATION.md#breaking-list-is-now-a-native-list).

@@ -84,7 +84,33 @@ try {
   await width.evaluate((el) => { el.style.width = "520px"; });
   await expect.poll(async () => (await positions(composed)).map((item) => item.visibility))
     .toEqual(["visible", "visible", null]);
-  console.log(`InlineList narrow wrapping, keyboard, and RTL passed (${name})`);
+  for (const dir of ["ltr", "rtl"]) {
+    const publication = page.getByRole("list", { name: `Publication ${dir}` });
+    const container = page.getByTestId(`baseline-width-${dir}`);
+    const baselines = () => publication.locator("[data-baseline]").evaluateAll(
+      (nodes) => nodes.map((node) => node.getBoundingClientRect().top),
+    );
+    await expect(publication.locator("sup")).toHaveText("*");
+    await expect(publication.locator("sup")).toHaveCSS("vertical-align", "super");
+    const wide = await baselines();
+    expect(Math.max(...wide) - Math.min(...wide)).toBeLessThan(0.5);
+    await expect.poll(async () => (await positions(publication)).map((item) => item.visibility))
+      .toEqual(["visible", "visible", null]);
+    const narrowWidth = await publication.evaluate((list) => {
+      const [author, journal] = [...list.children].map((item) => item.getBoundingClientRect());
+      return Math.ceil(Math.max(author.right, journal.right) - Math.min(author.left, journal.left)) + 2;
+    });
+    await container.evaluate((el, width) => { el.style.width = width + "px"; }, narrowWidth);
+    await expect.poll(async () => (await positions(publication)).map((item) => item.visibility))
+      .toEqual(["visible", "hidden", null]);
+    const narrow = await baselines();
+    expect(Math.abs(narrow[0] - narrow[1])).toBeLessThan(0.5);
+    expect(narrow[2]).toBeGreaterThan(narrow[1]);
+    await container.evaluate((el) => { el.style.width = "520px"; });
+    await expect.poll(async () => (await positions(publication)).map((item) => item.visibility))
+      .toEqual(["visible", "visible", null]);
+  }
+  console.log(`InlineList narrow wrapping, superscript baselines, keyboard, and RTL passed (${name})`);
 } finally {
   await browser?.close();
   await server.close();

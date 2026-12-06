@@ -2,7 +2,7 @@
 
 > Ready-styled React UI library built on Base UI, Tailwind CSS and Lucide icons. Install one package, not individual copied components.
 
-This file describes this package checkout, not necessarily the latest published npm release. Package version: 5.0.0. Prefer the llms.txt and dist/index.d.ts bundled with your installed version over the live website, which follows master.
+This file describes this package checkout, not necessarily the latest published npm release. Package version: 5.0.1. Prefer the llms.txt and dist/index.d.ts bundled with your installed version over the live website, which follows master.
 
 ## Setup
 
@@ -2645,7 +2645,7 @@ export default function Demo() {
 - InlineList.Time: InlineListTimeProps. 原生 time 语义。dateTime 提供机器可读的时间，children 决定显示文字；不会自动计算或刷新相对时间。
 - InlineList.Group: InlineListGroupProps. 多个子项优先整体换行；如果这组比整行还宽，组内也可以换行。separator 默认继承父列表，可独立覆盖，null 隐藏组内分隔符。
 - 原生属性 / ref: 原生元素属性. 各子组件支持 className 等原生属性，并转发对应元素的 ref。
-- 项内冒号与项间分隔符独立。每行只显示同一行内两项之间的分隔符。
+- 项内冒号与项间分隔符独立。同排文字按基线对齐，支持原生上标；分隔符只显示在同一行的相邻项之间。
 - 链接、状态和时间既可直接作为列表项，也可作为 Item 的值；Group 不自带背景或边框。
 
 ```tsx

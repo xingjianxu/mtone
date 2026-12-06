@@ -173,6 +173,16 @@ function InlineListParts() {
 // end-example
 
 // example:InlineListWrapping
+function InlineListSuperscript() {
+  return (
+    <InlineList aria-label="论文元信息">
+      <span>Alice<sup>*</sup></span>
+      <span>PLOS ONE</span>
+      <time dateTime="2026-01">2026-01</time>
+    </InlineList>
+  );
+}
+
 function InlineListWrapping() {
   return (
     <div style={{ display: "grid", gap: 10, width: "100%", maxWidth: 220 }}>
@@ -570,6 +580,14 @@ export const dataCommonDemos: Record<string, readonly DocSection[]> = {
       title: "Item、Link、Status、Time 与 Group",
       Demo: InlineListParts,
       source: source("InlineListParts", "InlineList", 'import { CalendarDays } from "lucide-react";'),
+      compact: true,
+    },
+    {
+      id: "inline-list-superscript",
+      title: "通讯作者上标与文字基线",
+      note: "星号保持上标，作者、刊物和月份按同一文字基线对齐。",
+      Demo: InlineListSuperscript,
+      source: source("InlineListSuperscript", "InlineList"),
       compact: true,
     },
     {

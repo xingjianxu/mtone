@@ -96,9 +96,21 @@ function observeLineEnds(list: HTMLSpanElement) {
   const marks = items.map((item) => item.querySelector(":scope > .mt-inline-list-separator"));
   if (!marks.some(Boolean)) return;
   const update = () => {
-    const tops = items.map((item) => item.getBoundingClientRect().top);
+    const { direction, flexDirection, writingMode } = getComputedStyle(list);
+    const vertical = !writingMode.startsWith("horizontal");
+    let reverse = direction === "rtl";
+    if (flexDirection === "row-reverse") reverse = !reverse;
+    if (writingMode === "sideways-lr") reverse = !reverse;
+    // Baseline-aligned items can have different block-start positions on the same
+    // line. Detect the reset along the inline axis instead of comparing their tops.
+    const bounds = items.map((item) => {
+      const rect = item.getBoundingClientRect();
+      const low = vertical ? rect.top : rect.left;
+      const high = vertical ? rect.bottom : rect.right;
+      return reverse ? { start: -high, end: -low } : { start: low, end: high };
+    });
     marks.forEach((mark, index) => {
-      if (mark) mark.toggleAttribute("data-line-end", Math.abs(tops[index] - tops[index + 1]) > 1);
+      if (mark) mark.toggleAttribute("data-line-end", bounds[index + 1].start + 0.5 < bounds[index].end);
     });
   };
   update();

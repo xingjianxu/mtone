@@ -1,7 +1,7 @@
 .mt-inline-list {
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: baseline;
   max-inline-size: 100%;
   gap: 4px 6px;
   vertical-align: baseline;
