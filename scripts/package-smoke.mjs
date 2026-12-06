@@ -82,6 +82,7 @@ try {
   const declarations = readFileSync(join(installed, "dist/index.d.ts"), "utf8");
   assert.match(readFileSync(join(installed, "dist/styles.css"), "utf8"), /\.mt-scroll-layout-content\b/, "Missing the packaged scrollport stylesheet");
   assert.doesNotMatch(declarations, /\bMultiSelect(?:Props)?\b/, "Removed Select aliases must not appear in the public declarations");
+  assert.doesNotMatch(declarations, /\bList(?:Handle|ScrollTarget|SortHandleProps)\b/, "Removed List types must not appear in public declarations");
   const main = readFileSync(join(installed, "dist/index.js"), "utf8");
   assert(!main.includes("@shikijs/"), "Shiki cannot be in the package's eager entry");
   const lazyChunk = main.match(/import\("\.\/(typography-highlight-[^"]+\.js)"\)/)?.[1];
@@ -131,7 +132,8 @@ for (const name of ['Toast', 'DirectoryTree', 'AiChainOfThought', 'Modal', 'Drop
 assert.match(renderToStaticMarkup(createElement(Select, {mode:'multiple', options:[{value:'one',label:'Package selection'}], defaultValue:['one']})), /Package selection/);
 assert(renderToStaticMarkup(createElement(Input.Search, {'aria-label':'Search package'})).includes('Search package'));
 assert(renderToStaticMarkup(createElement(Input.TextArea, {'aria-label':'Notes package'})).includes('<textarea'));
-assert.match(renderToStaticMarkup(createElement(List.SortHandle, {'aria-label':'Sort'})), /mt-list-sort-handle/);
+assert(!Object.hasOwn(List, 'SortHandle'));
+assert.match(renderToStaticMarkup(createElement(DataList.SortHandle, {title:'Sort'})), /mt-list-sort-handle/);
 assert.match(renderToStaticMarkup(createElement(TagToggleGroup, {options:[{value:'one',label:'Release tag'}],defaultValue:['one'],selectAll:true,expandable:false})), /aria-pressed="true"/);
 assert.match(renderToStaticMarkup(createElement(TagToggleGroup, {options:[{value:'one',label:'Release tag'}]})), /Release tag/);
 assert.match(renderToStaticMarkup(createElement(MtoneProvider, {theme:'system'},
@@ -144,8 +146,12 @@ assert(renderToStaticMarkup(createElement(TreeSelect,{items:[{id:'one',label:'Pa
 assert(renderToStaticMarkup(createElement(Image, {src:'/image.png',alt:'Image package check',preview:false})).includes('Image package check'));
 assert(renderToStaticMarkup(createElement(ImageGroup, {items:[{src:'/group.png',alt:'Group package check'}]})).includes('Group package check'));
 assert.equal(typeof ImagePreview, 'function');
-assert(renderToStaticMarkup(createElement(List,{items:['List package item'],renderItem:item=>item})).includes('List package item'));
-assert(renderToStaticMarkup(createElement(List,null,createElement(ListItem,null,'Legacy list'))).includes('Legacy list'));
+const nativeList = renderToStaticMarkup(createElement(List, {as: 'ol', start: 3},
+  createElement(ListItem, {value: 4}, 'Native list package item')));
+assert.match(nativeList, /^<ol[^>]*start="3"/);
+assert.match(nativeList, /<li[^>]*value="4"[^>]*>Native list package item/);
+assert(renderToStaticMarkup(createElement(DataList,{items:['Data list package item'],getKey:item=>item,renderItem:item=>item,
+  virtual:true,height:100})).includes('Data list package item'));
 assert(renderToStaticMarkup(createElement(Progress, {value:60,type:'dashboard',showInfo:true,steps:8,color:{from:'#7d9c84',to:'#5378aa'}})).includes('60%'));
 assert(renderToStaticMarkup(createElement(Tabs, {items:[{value:'one',label:'Package tab',content:'Panel'}],variant:'card',placement:'start'})).includes('Package tab'));
 assert(renderToStaticMarkup(createElement(Divider, {titlePlacement:'start',variant:'dashed'}, 'Section')).includes('Section'));
@@ -233,7 +239,7 @@ assert(import.meta.resolve('@bixlab/mtone/reset.css').endsWith('/dist/reset.css'
   execFileSync(process.execPath, ["smoke.mjs"], { cwd: dir, stdio: "inherit" });
   writeFileSync(
     join(dir, "smoke.tsx"),
-    `import { MtoneProvider, MtoneScope, type MtoneTheme, type MtoneProviderProps, type MtoneScopeProps, TagToggleGroup, type TagToggleGroupProps, List, ListItem, type ListHandle, type ListProps, type ListSortHandleProps, Progress, type ProgressProps, LoadingOverlay, type LoadingOverlayProps, Menubar, type MenubarProps, Popover, type PopoverProps, type PopoverMenuProps, Typography, Text, Title, Paragraph, Link, Menu, type MenuProps, type MenuEntry, Transfer, Cascader, CascaderPanel, type CascaderProps, type CascaderPath, type CascaderOption, AutoComplete, Divider, type DividerProps, Tabs, type TabsProps, type TabItem, TableOfContents, type TableOfContentsProps, type TableOfContentsItem, type TableOfContentsHandle, Image, ImageGroup, ImagePreview, type ImageProps, type ImageItem, Tree, type TreeProps, type TreeRef, type TreeKey, Affix, Result, type AffixProps, Button, AdminLayout, type AdminLayoutProps, type AdminLayoutSiderProps, type AdminLayoutHeaderProps, type AdminLayoutContentProps, ToastProvider, useToast, Form, Input, DataList, Toolbar, Tooltip, TooltipProvider, type TooltipProps, ShortcutsProvider, ShortcutScope, useShortcut, type ShortcutOptions, Card, CardGroup, type CardGroupProps, type CardGroupItemProps, SplitterLayout, type SplitterLayoutProps, type SplitterLayoutPanelProps, type SplitterLayoutSize, Table, type TableProps, DataTable, type DataTableRef, Calendar, type CalendarProps, Timeline, type TimelineProps, Rate, type RateProps, Avatar, AvatarGroup, type AvatarProps, Popconfirm, type PopconfirmProps, MentionInput, type MentionInputRef, Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers, Container, type ContainerProps, ScrollLayout, type ScrollLayoutProps, PageLayout, type PageLayoutProps, NavSubmenu, NavItem, type NavSubmenuProps } from '@bixlab/mtone';
+    `import { MtoneProvider, MtoneScope, type MtoneTheme, type MtoneProviderProps, type MtoneScopeProps, TagToggleGroup, type TagToggleGroupProps, List, ListItem, type DataListHandle, type ListProps, type DataListProps, type DataListSortHandleProps, Progress, type ProgressProps, LoadingOverlay, type LoadingOverlayProps, Menubar, type MenubarProps, Popover, type PopoverProps, type PopoverMenuProps, Typography, Text, Title, Paragraph, Link, Menu, type MenuProps, type MenuEntry, Transfer, Cascader, CascaderPanel, type CascaderProps, type CascaderPath, type CascaderOption, AutoComplete, Divider, type DividerProps, Tabs, type TabsProps, type TabItem, TableOfContents, type TableOfContentsProps, type TableOfContentsItem, type TableOfContentsHandle, Image, ImageGroup, ImagePreview, type ImageProps, type ImageItem, Tree, type TreeProps, type TreeRef, type TreeKey, Affix, Result, type AffixProps, Button, AdminLayout, type AdminLayoutProps, type AdminLayoutSiderProps, type AdminLayoutHeaderProps, type AdminLayoutContentProps, ToastProvider, useToast, Form, Input, DataList, Toolbar, Tooltip, TooltipProvider, type TooltipProps, ShortcutsProvider, ShortcutScope, useShortcut, type ShortcutOptions, Card, CardGroup, type CardGroupProps, type CardGroupItemProps, SplitterLayout, type SplitterLayoutProps, type SplitterLayoutPanelProps, type SplitterLayoutSize, Table, type TableProps, DataTable, type DataTableRef, Calendar, type CalendarProps, Timeline, type TimelineProps, Rate, type RateProps, Avatar, AvatarGroup, type AvatarProps, Popconfirm, type PopconfirmProps, MentionInput, type MentionInputRef, Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers, Container, type ContainerProps, ScrollLayout, type ScrollLayoutProps, PageLayout, type PageLayoutProps, NavSubmenu, NavItem, type NavSubmenuProps } from '@bixlab/mtone';
 // @ts-expect-error The former component and its props are no longer exported.
 import { Layout, type LayoutProps } from '@bixlab/mtone';
 // @ts-expect-error There is no old standalone Dropdown alias or type.
@@ -246,8 +252,8 @@ import { type DropdownAlign } from '@bixlab/mtone';
 import { type DropdownLayoutProps } from '@bixlab/mtone';
 const tagProps: TagToggleGroupProps = {options:[{value:'one',label:'Release tag'}],selectAll:true,value:['one'],onValueChange: value => { const selected: string[] = value; }};
 const tags = <TagToggleGroup {...tagProps} />;
-const handleProps: ListSortHandleProps = {title:'Sort',onDragStart: event => event.dataTransfer.setData('text/plain','one')};
-const handle = <List.SortHandle {...handleProps} />;
+const handleProps: DataListSortHandleProps = {title:'Sort',onDragStart: event => event.dataTransfer.setData('text/plain','one')};
+const handle = <DataList.SortHandle {...handleProps} />;
 const theme: MtoneTheme = 'system';
 const localTheme: MtoneScopeProps = {theme: 'dark'};
 const provider: MtoneProviderProps = {theme, children: <MtoneScope {...localTheme}>Themed child</MtoneScope>};
@@ -290,11 +296,16 @@ export const splitterProps: SplitterLayoutProps = { sizes: ["40%", "60%"] satisf
 export const splitterPanelProps: SplitterLayoutPanelProps = { id: "a", min: "20%" };
 export const splitterDemo = <SplitterLayout orientation="horizontal" sizes={["40%","60%"]} onResize={sizes=>console.log(sizes)} style={{height:240}}><SplitterLayout.Panel {...splitterPanelProps} collapsible>A</SplitterLayout.Panel><SplitterLayout.Panel id="b">B</SplitterLayout.Panel></SplitterLayout>;
 import {createRef} from 'react';
-const listRef=createRef<ListHandle>();
-const listProps: ListProps<{id:number;title:string}>={items:[{id:1,title:'One'}],getKey:item=>item.id,renderItem:item=>item.title,height:160,virtual:true};
-const list=<List {...listProps} ref={listRef}/>;
+const listRef=createRef<DataListHandle>();
+const listProps: DataListProps<{id:number;title:string}>={items:[{id:1,title:'One'}],getKey:item=>item.id,renderItem:item=>item.title,height:160,virtual:true};
+const list=<DataList {...listProps} ref={listRef}/>;
 listRef.current?.scrollTo({key:1,align:'center'});
-const legacyList=<List><ListItem description='Description'>Old content</ListItem></List>;
+const nativeProps: ListProps = {as:'ol', start:3, ref:createRef<HTMLOListElement>()};
+const nativeList=<List {...nativeProps}><ListItem value={4}>Ordered content</ListItem></List>;
+// @ts-expect-error Data mode is not supported on List.
+const oldList = <List items={['Old']} />;
+// @ts-expect-error Item layout belongs to DataList.Item.
+const oldItem = <ListItem description="Old" />;
 const tabsProps: TabsProps = {items:[{value:'one',label:'One',content:'Panel',icon:'x',forceRender:true}],placement:'end',variant:'editable-card',onEdit:(action,key)=>console.log(action,key),reorderable:true,onOrderChange:keys=>console.log(keys)};
 export const tabsDemo = <Tabs {...tabsProps}/>;
 const dividerProps: DividerProps = {orientation:"horizontal",variant:"dotted",size:"small",titlePlacement:"end",plain:true};
