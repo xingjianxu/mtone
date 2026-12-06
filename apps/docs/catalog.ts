@@ -4187,7 +4187,7 @@ export default function Demo() {
     importNames: ["Pagination"],
     code: 'import { useState } from "react";\nimport { Pagination } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [page, setPage] = useState(1);\n  return (\n    <Pagination total={80} pageSize={10} page={page} onPageChange={setPage} />\n  );\n}',
     props: [
-      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "控件高分别为 24 / 32 / 36px；单行栏高分别为 32 / 44 / 52px。" },
+      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "控件高分别为 24 / 32 / 36px；单行栏高分别为 31 / 37 / 45px，与同尺寸的普通数据行近似对齐。" },
       {
         name: "total",
         type: "number",
@@ -4217,7 +4217,7 @@ export default function Demo() {
     ],
     notes: [
       "当前页使用主题选中背景和文字色。按分页栏自身宽度切换完整页码或「上一页 / 当前页与总页数 / 下一页」，空间不足时允许换行。",
-      "DataTable、DataList 使用 pagination.size 共享三档，分隔线另计 1px。可通过 --mt-pagination-control-height 覆盖控件高度，--mt-pagination-padding-block 覆盖上下留白（默认 4 / 6 / 8px）。",
+      "DataTable、DataList 使用 pagination.size 共享三档，分隔线计入栏高，换行时允许自然增高。可通过 --mt-pagination-control-height 覆盖控件高度，--mt-pagination-padding-block 覆盖上下留白（默认 3 / 2 / 4px）。",
       "仅负责页码展示与翻页回调，数据切片或接口拉取由应用在 onPageChange 中处理。",
     ],
   },

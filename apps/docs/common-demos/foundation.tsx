@@ -190,7 +190,7 @@ function PaginationSizes() {
     <div style={{ display: "grid", gap: 12, width: "100%" }}>
       {(["sm", "md", "lg"] as const).map((size, index) => (
         <div key={size}>
-          <span>{size}{size === "md" ? "（默认）" : ""} · {[32, 44, 52][index]}px</span>
+          <span>{size}{size === "md" ? "（默认）" : ""} · {[31, 37, 45][index]}px</span>
           <div style={{ border: "1px solid var(--mt-border)", borderRadius: "var(--mt-radius)" }}>
             <Pagination size={size} total={120} page={page} onPageChange={setPage} />
           </div>
@@ -439,7 +439,7 @@ export const foundationCommonDemos: Record<string, readonly DocSection[]> = {
     {
       id: "pagination-sizes",
       title: "三档分页尺寸",
-      note: "sm / md / lg 的控件为 24 / 32 / 36px。默认 md；示例共享页码，方便逐档对照。",
+      note: "sm / md / lg 的控件为 24 / 32 / 36px。默认 md；分隔线计入单行栏高，窄容器换行可自然增高。",
       Demo: PaginationSizes,
       source: source(
         "Pagination",
@@ -448,7 +448,7 @@ export const foundationCommonDemos: Record<string, readonly DocSection[]> = {
     <div style={{ display: "grid", gap: 12, width: "100%" }}>
       {(["sm", "md", "lg"] as const).map((size, index) => (
         <div key={size}>
-          <span>{size}{size === "md" ? "（默认）" : ""} · {[32, 44, 52][index]}px</span>
+          <span>{size}{size === "md" ? "（默认）" : ""} · {[31, 37, 45][index]}px</span>
           <div style={{ border: "1px solid var(--mt-border)", borderRadius: "var(--mt-radius)" }}>
             <Pagination size={size} total={120} page={page} onPageChange={setPage} />
           </div>

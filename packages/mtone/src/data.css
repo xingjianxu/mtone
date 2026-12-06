@@ -524,16 +524,21 @@
 }
 .mt-pagination {
   display: flex;
+  box-sizing: border-box;
   container: mt-pagination / inline-size;
   --_mt-pagination-height: var(--mt-pagination-control-height, 32px);
-  --_mt-pagination-padding: var(--mt-pagination-padding-block, 6px);
+  --_mt-pagination-padding: var(--mt-pagination-padding-block, 2px);
   --_mt-pagination-pages-display: flex;
   --_mt-pagination-count-display: none;
   min-inline-size: 0;
+  /* Reserve the same outer band with or without the table/list separator.
+     This is a minimum so wrapped controls can add a second line. */
+  min-block-size: calc(var(--_mt-pagination-height) + 2 * var(--_mt-pagination-padding) + 1px);
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 4px 8px;
   align-items: center;
+  align-content: center;
   padding-block: var(--_mt-pagination-padding);
   padding-inline: 12px;
   font-size: 14px;
@@ -541,12 +546,12 @@
 }
 .mt-pagination[data-size="sm"] {
   --_mt-pagination-height: var(--mt-pagination-control-height, 24px);
-  --_mt-pagination-padding: var(--mt-pagination-padding-block, 4px);
+  --_mt-pagination-padding: var(--mt-pagination-padding-block, 3px);
   font-size: 12px;
 }
 .mt-pagination[data-size="lg"] {
   --_mt-pagination-height: var(--mt-pagination-control-height, 36px);
-  --_mt-pagination-padding: var(--mt-pagination-padding-block, 8px);
+  --_mt-pagination-padding: var(--mt-pagination-padding-block, 4px);
 }
 .mt-pagination > .mt-pagination-total {
   margin-inline-end: auto;

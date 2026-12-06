@@ -22,10 +22,10 @@ try {
   const selector = page.getByRole("combobox", { name: "Fixture size", exact: true });
   const tableRowHeight = (await table.getByRole("row").nth(1).boundingBox()).height;
   const presets = [
-    { value: "", attr: "md", control: 32, band: 44 },
-    { value: "sm", attr: "sm", control: 24, band: 32 },
-    { value: "md", attr: "md", control: 32, band: 44 },
-    { value: "lg", attr: "lg", control: 36, band: 52 },
+    { value: "", attr: "md", control: 32, band: 37 },
+    { value: "sm", attr: "sm", control: 24, band: 31 },
+    { value: "md", attr: "md", control: 32, band: 37 },
+    { value: "lg", attr: "lg", control: 36, band: 45 },
   ];
   for (const { value, attr, control, band } of presets) {
     if (value) await selector.selectOption(value);
@@ -33,8 +33,12 @@ try {
     await expect(nav(table)).toHaveAttribute("data-size", attr);
     await expect(nav(list)).toHaveAttribute("data-size", attr);
     expect((await nav(standalone).boundingBox()).height).toBe(band);
-    expect((await nav(table).boundingBox()).height).toBe(band + 1);
-    expect((await nav(list).boundingBox()).height).toBe(band + 1);
+    expect((await nav(table).boundingBox()).height).toBe(band);
+    expect((await nav(list).boundingBox()).height).toBe(band);
+    await expect(nav(standalone)).toHaveCSS("border-top-width", "0px");
+    await expect(nav(table)).toHaveCSS("border-top-width", "1px");
+    await expect(nav(list)).toHaveCSS("border-top-width", "1px");
+    if (attr === "md") expect(Math.abs(band - tableRowHeight)).toBeLessThan(1);
     expect(await size(standalone, ".mt-btn")).toEqual(Array(9).fill(control));
     expect(await size(table, ".mt-btn, .mt-table-page-size, .mt-table-quick-jump input")).toEqual(Array(12).fill(control));
     expect((await table.getByRole("row").nth(1).boundingBox()).height).toBe(tableRowHeight);
@@ -81,6 +85,7 @@ try {
   // Every optional table control stays operable when the bar needs two lines.
   await table.evaluate((el) => { el.style.width = "234px"; });
   await expect(nav(table).getByText("4 / 7", { exact: true })).toBeVisible();
+  expect((await nav(table).boundingBox()).height).toBeGreaterThan(37);
   await fit(table);
   expect((await table.getByRole("row").nth(1).boundingBox()).height).toBe(tableRowHeight);
   const jumper = nav(table).getByRole("textbox", { name: "Go to page", exact: true });
@@ -92,8 +97,8 @@ try {
   await expect(nav(table).getByText("1 / 4", { exact: true })).toBeVisible();
 
   await standalone.evaluate((el) => { el.style.setProperty("--mt-pagination-control-height", "28px"); });
-  expect((await nav(standalone).boundingBox()).height).toBe(40);
-  console.log(`Pagination 32/44/52px bands, table controls, narrow DataList, resize focus, and theming passed (${name})`);
+  expect((await nav(standalone).boundingBox()).height).toBe(33);
+  console.log(`Pagination 31/37/45px bands and included dividers, table controls, narrow DataList, resize focus, and theming passed (${name})`);
 } finally {
   await browser?.close();
   await server.close();
