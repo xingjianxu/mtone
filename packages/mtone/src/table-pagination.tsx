@@ -47,6 +47,7 @@ export function TablePaginationBar({
         className,
       )}
       style={{ ...config.style, ...style }}
+      data-size={config.size ?? "md"}
       data-page-size={config.showSizeChanger || undefined}
       data-quick-jump={config.showQuickJumper || undefined}
     >

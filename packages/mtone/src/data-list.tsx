@@ -1,7 +1,7 @@
 import * as React from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { Button, cn, useMtone } from "./basic";
-import { Pagination } from "./data";
+import { Pagination, type PaginationSize } from "./data";
 import { Input } from "./input";
 import { Checkbox } from "./interactive";
 import { List } from "./list";
@@ -17,6 +17,7 @@ export interface DataListSearch<T> {
   match?: (item: T, query: string) => boolean;
 }
 export interface DataListLocalPagination {
+  size?: PaginationSize;
   mode?: "local";
   page?: number;
   defaultPage?: number;
@@ -24,6 +25,7 @@ export interface DataListLocalPagination {
   onPageChange?: (page: number) => void;
 }
 export interface DataListRemotePagination {
+  size?: PaginationSize;
   mode: "remote";
   page: number;
   pageSize: number;
@@ -487,6 +489,7 @@ function DataListRoot<T>({
         {pagination && (
           <Pagination
             className="mt-data-list-pagination"
+            size={pagination.size}
             page={page}
             pageSize={pageSize}
             total={total}

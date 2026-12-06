@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, DataTable } from "../../../packages/mtone/src";
+import { Button, DataTable, Select, type PaginationSize } from "../../../packages/mtone/src";
 
 const tasks = Array.from({ length: 42 }, (_, index) => ({
   key: index + 1,
@@ -9,10 +9,18 @@ const tasks = Array.from({ length: 42 }, (_, index) => ({
 
 export default function CompactPagination() {
   const [narrow, setNarrow] = useState(false);
+  const [size, setSize] = useState<PaginationSize>("md");
   return (
     <div style={{ display: "grid", gap: 8, width: "100%", justifyItems: "start" }}>
-      <Button toggle pressed={narrow} onPressedChange={setNarrow}>窄容器</Button>
-      <div style={{ width: narrow ? 234 : 670, maxWidth: "100%" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        <Button toggle pressed={narrow} onPressedChange={setNarrow}>窄容器</Button>
+        <Select label="分页尺寸" value={size}
+          options={["sm", "md", "lg"].map((value) => ({ label: value, value }))}
+          onValueChange={(value) => {
+            if (value === "sm" || value === "md" || value === "lg") setSize(value);
+          }} />
+      </div>
+      <div style={{ width: narrow ? 234 : 740, maxWidth: "100%" }}>
         <DataTable
           dataSource={tasks}
           columns={[
@@ -20,6 +28,7 @@ export default function CompactPagination() {
             { title: "状态", key: "status", dataIndex: "status" },
           ]}
           pagination={{
+            size,
             defaultPageSize: 5,
             showSizeChanger: true,
             pageSizeOptions: [5, 10, 20],

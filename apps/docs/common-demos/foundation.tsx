@@ -184,6 +184,22 @@ function ControlledSubmenu() {
   );
 }
 
+function PaginationSizes() {
+  const [page, setPage] = useState(3);
+  return (
+    <div style={{ display: "grid", gap: 12, width: "100%" }}>
+      {(["sm", "md", "lg"] as const).map((size, index) => (
+        <div key={size}>
+          <span>{size}{size === "md" ? "（默认）" : ""} · {[32, 44, 52][index]}px</span>
+          <div style={{ border: "1px solid var(--mt-border)", borderRadius: "var(--mt-radius)" }}>
+            <Pagination size={size} total={120} page={page} onPageChange={setPage} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function LocalPagination() {
   const [page, setPage] = useState(1);
   const pageSize = 4;
@@ -420,6 +436,29 @@ export const foundationCommonDemos: Record<string, readonly DocSection[]> = {
     },
   ],
   Pagination: [
+    {
+      id: "pagination-sizes",
+      title: "三档分页尺寸",
+      note: "sm / md / lg 的控件为 24 / 32 / 36px。默认 md；示例共享页码，方便逐档对照。",
+      Demo: PaginationSizes,
+      source: source(
+        "Pagination",
+        `  const [page, setPage] = useState(3);
+  return (
+    <div style={{ display: "grid", gap: 12, width: "100%" }}>
+      {(["sm", "md", "lg"] as const).map((size, index) => (
+        <div key={size}>
+          <span>{size}{size === "md" ? "（默认）" : ""} · {[32, 44, 52][index]}px</span>
+          <div style={{ border: "1px solid var(--mt-border)", borderRadius: "var(--mt-radius)" }}>
+            <Pagination size={size} total={120} page={page} onPageChange={setPage} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );`,
+        'import { useState } from "react";',
+      ),
+    },
     {
       id: "common-pagination-local-list",
       title: "为列表做客户端分页",

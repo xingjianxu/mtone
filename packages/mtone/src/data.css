@@ -525,15 +525,28 @@
 .mt-pagination {
   display: flex;
   container: mt-pagination / inline-size;
+  --_mt-pagination-height: var(--mt-pagination-control-height, 32px);
+  --_mt-pagination-padding: var(--mt-pagination-padding-block, 6px);
+  --_mt-pagination-pages-display: flex;
+  --_mt-pagination-count-display: none;
   min-inline-size: 0;
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 4px 8px;
   align-items: center;
-  padding-block: var(--mt-pagination-padding-block, 4px);
+  padding-block: var(--_mt-pagination-padding);
   padding-inline: 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--mt-muted, #787774);
+}
+.mt-pagination[data-size="sm"] {
+  --_mt-pagination-height: var(--mt-pagination-control-height, 24px);
+  --_mt-pagination-padding: var(--mt-pagination-padding-block, 4px);
+  font-size: 12px;
+}
+.mt-pagination[data-size="lg"] {
+  --_mt-pagination-height: var(--mt-pagination-control-height, 36px);
+  --_mt-pagination-padding: var(--mt-pagination-padding-block, 8px);
 }
 .mt-pagination > .mt-pagination-total {
   margin-inline-end: auto;
@@ -551,16 +564,18 @@
 }
 .mt-pagination-navigation .mt-btn,
 .mt-table-quick-jump .mt-btn {
-  --_mt-button-height: var(--mt-pagination-control-height, 24px);
+  --_mt-button-height: var(--_mt-pagination-height);
   padding-inline: 6px;
-  font-size: 12px;
-  min-inline-size: var(--mt-pagination-control-height, 24px);
+  font-size: inherit;
+  min-inline-size: var(--_mt-pagination-height);
 }
 .mt-pagination-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.mt-pagination-count-responsive { display: none; }
+.mt-pagination-pages:focus-within { display: flex; }
+.mt-pagination-count-responsive { display: var(--_mt-pagination-count-display, none); }
+.mt-pagination-pages:focus-within + .mt-pagination-count-responsive { display: none; }
 
-/* The threshold is the pager's content width, not the viewport width.
-   A numbered button keeps keyboard focus during resizing, even across the breakpoint. */
+/* Use the bar's own width. Larger page buttons and optional controls need more room.
+   A focused page number stays visible until focus moves, even after resizing. */
 @container mt-pagination (inline-size < 300px) {
   .mt-pagination-total:not([data-custom]) {
     position: absolute;
@@ -570,21 +585,78 @@
     overflow: hidden;
     white-space: nowrap;
   }
-  .mt-pagination-pages:not(:focus-within) { display: none; }
-  .mt-pagination-pages:not(:focus-within) + .mt-pagination-count-responsive { display: inline; }
+  .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
+}
+@container mt-pagination (inline-size < 375px) {
+  .mt-pagination[data-size="md"] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
+}
+@container mt-pagination (inline-size < 420px) {
+  .mt-pagination[data-size="lg"] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
 }
 @container mt-pagination (inline-size < 390px) {
-  .mt-pagination[data-page-size] .mt-pagination-pages:not(:focus-within) { display: none; }
-  .mt-pagination[data-page-size] .mt-pagination-pages:not(:focus-within) + .mt-pagination-count-responsive { display: inline; }
+  .mt-pagination[data-size="sm"][data-page-size] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
+}
+@container mt-pagination (inline-size < 470px) {
+  .mt-pagination[data-size="md"][data-page-size] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
+}
+@container mt-pagination (inline-size < 515px) {
+  .mt-pagination[data-size="lg"][data-page-size] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
 }
 @container mt-pagination (inline-size < 440px) {
-  .mt-pagination[data-quick-jump] .mt-pagination-pages:not(:focus-within) { display: none; }
-  .mt-pagination[data-quick-jump] .mt-pagination-pages:not(:focus-within) + .mt-pagination-count-responsive { display: inline; }
+  .mt-pagination[data-size="sm"][data-quick-jump] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
+}
+@container mt-pagination (inline-size < 525px) {
+  .mt-pagination[data-size="md"][data-quick-jump] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
+}
+@container mt-pagination (inline-size < 570px) {
+  .mt-pagination[data-size="lg"][data-quick-jump] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
 }
 @container mt-pagination (inline-size < 530px) {
-  .mt-pagination[data-page-size][data-quick-jump] .mt-pagination-pages:not(:focus-within) { display: none; }
-  .mt-pagination[data-page-size][data-quick-jump] .mt-pagination-pages:not(:focus-within) + .mt-pagination-count-responsive { display: inline; }
+  .mt-pagination[data-size="sm"][data-page-size][data-quick-jump] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
 }
+@container mt-pagination (inline-size < 620px) {
+  .mt-pagination[data-size="md"][data-page-size][data-quick-jump] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
+}
+@container mt-pagination (inline-size < 670px) {
+  .mt-pagination[data-size="lg"][data-page-size][data-quick-jump] .mt-pagination-navigation {
+    --_mt-pagination-pages-display: none;
+    --_mt-pagination-count-display: inline;
+  }
+}
+
 .mt-table-pagination {
   background: var(--mt-bg, #fff);
 }
@@ -606,11 +678,11 @@
   margin-inline-end: 0;
 }
 .mt-select.mt-table-page-size {
-  --_mt-select-height: var(--mt-pagination-control-height, 24px);
+  --_mt-select-height: var(--_mt-pagination-height);
   width: auto;
   min-width: 82px;
   max-width: 140px;
-  font-size: 12px;
+  font-size: inherit;
   padding-block: 0;
   cursor: pointer;
 }
@@ -629,7 +701,8 @@
   white-space: nowrap;
 }
 .mt-table-quick-jump input {
-  --mt-input-height: var(--mt-pagination-control-height, 24px);
+  --mt-input-height: var(--_mt-pagination-height);
+  font-size: inherit;
   width: 42px;
   text-align: center;
 }
@@ -775,7 +848,7 @@
 }
 
 .mt-pagination-pages {
-  display: flex;
+  display: var(--_mt-pagination-pages-display, flex);
   flex-wrap: wrap;
   max-inline-size: 100%;
   min-inline-size: 0;

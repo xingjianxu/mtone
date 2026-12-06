@@ -1,4 +1,5 @@
 import type { ControlSize } from "./size";
+import type { PaginationSize } from "./data";
 import type * as React from "react";
 import type {
   TableProps as RcTableProps,
@@ -142,6 +143,7 @@ export type DataTableRowSelection<T> = {
       )[];
 };
 export type DataTablePagination = {
+  size?: PaginationSize;
   page?: number;
   current?: number;
   defaultCurrent?: number;

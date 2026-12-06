@@ -3,8 +3,12 @@ import { Button, cn, useMtone } from "./basic";
 import { ChevronDown, ChevronRight, Upload as UploadIcon } from "lucide-react";
 import { PaginationControls } from "./pagination-controls";
 import { useFieldsetDisabled } from "./fieldset-context";
+import type { ControlSize } from "./size";
+
+export type PaginationSize = ControlSize;
 
 export type PaginationProps = {
+  size?: PaginationSize;
   total: number;
   pageSize?: number;
   page: number;
@@ -14,6 +18,7 @@ export type PaginationProps = {
 export function Pagination({
   total,
   pageSize = 10,
+  size = "md",
   page,
   onPageChange,
   className,
@@ -28,6 +33,7 @@ export function Pagination({
     <nav
       aria-label={zh ? "分页" : "Pagination"}
       className={cn("mt-pagination", className)}
+      data-size={size}
     >
       <span className="mt-pagination-total">{zh ? `共 ${total} 条` : `${total} items`}</span>
       <PaginationControls

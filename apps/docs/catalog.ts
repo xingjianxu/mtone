@@ -4183,10 +4183,11 @@ export default function Demo() {
   },
   {
     name: "Pagination",
-    description: "受控的紧凑分页导航。默认控件 24px、单行栏 32px；窄容器自动显示当前页和总页数。",
+    description: "受控分页导航。支持 sm、md、lg，默认 md；窄容器自动显示当前页和总页数。",
     importNames: ["Pagination"],
     code: 'import { useState } from "react";\nimport { Pagination } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  const [page, setPage] = useState(1);\n  return (\n    <Pagination total={80} pageSize={10} page={page} onPageChange={setPage} />\n  );\n}',
     props: [
+      { name: "size", type: '"sm" | "md" | "lg"', default: "md", description: "控件高分别为 24 / 32 / 36px；单行栏高分别为 32 / 44 / 52px。" },
       {
         name: "total",
         type: "number",
@@ -4216,7 +4217,7 @@ export default function Demo() {
     ],
     notes: [
       "当前页使用主题选中背景和文字色。按分页栏自身宽度切换完整页码或「上一页 / 当前页与总页数 / 下一页」，空间不足时允许换行。",
-      "与 DataTable、DataList 共用主题变量 --mt-pagination-control-height（默认 24px）和 --mt-pagination-padding-block（默认 4px）；外部分隔线不计入 32px 单行高度。",
+      "DataTable、DataList 使用 pagination.size 共享三档，分隔线另计 1px。可通过 --mt-pagination-control-height 覆盖控件高度，--mt-pagination-padding-block 覆盖上下留白（默认 4 / 6 / 8px）。",
       "仅负责页码展示与翻页回调，数据切片或接口拉取由应用在 onPageChange 中处理。",
     ],
   },
@@ -5102,7 +5103,7 @@ export default function Demo() {
       { name: "DataList.Search", type: "DataListSearchProps（label?: string；placeholder?: string）", description: "放在当前列表的 toolbar 内，连接 search 配置。默认可访问名称为“搜索列表”，占位符为“搜索…”，随语言设置变化。" },
       { name: "filter", type: "(item: T) => boolean", description: "额外的本地筛选条件；筛选控件放在 Toolbar 插槽中。远程模式只呈现应用提供的结果。" },
       { name: "toolbar", type: "ReactNode", description: "可选的头部内容，例如 <Toolbar background=\"gray\" search={...} start={...} end={...} />。工具栏与列表、分页共享外框；不传时不渲染工具栏。" },
-      { name: "pagination", type: "DataListPagination", description: "省略时不分页。本地配置为 { mode?: 'local', page?, defaultPage?, pageSize?, onPageChange? }，默认第 1 页、每页 10 条；远程配置为 { mode: 'remote', page, pageSize, total, onPageChange }。使用共享紧凑分页样式，窄容器仍可翻到最后一页。" },
+      { name: "pagination", type: "DataListPagination", description: "省略时不分页。本地配置为 { mode?: 'local', page?, defaultPage?, pageSize?, onPageChange? }，默认第 1 页、每页 10 条；远程配置为 { mode: 'remote', page, pageSize, total, onPageChange }。本地和远程配置都支持 size: sm / md / lg（默认 md），窄容器仍可翻到最后一页。" },
       { name: "selection", type: "{ selectedKeys?, defaultSelectedKeys?, onChange?, getDisabled? }", description: "启用选择。使用稳定键保留跨页选择；全选或取消全选只影响当前页的可选条目。" },
       { name: "expansion", type: "{ display?, expandedKeys?, defaultExpandedKeys?, onChange?, isExpandable?, renderDetail }", description: "只控制 renderDetail(item) 的行详情。display 为 always 时始终显示、无箭头；expanded 时默认展开；collapsed（默认）时默认收起。后两种模式下可点击箭头，显式 expandedKeys 或初始 defaultExpandedKeys 优先。expanded 模式下新数据默认展开，回调返回当前提供记录中的展开键。" },
       { name: "renderActions", type: "(item: T) => ReactNode", description: "行尾操作；业务行为由应用处理，不会触发隐式选中。" },
@@ -5307,7 +5308,7 @@ export default function Demo() {
         name: "pagination",
         type: "false | DataTablePagination",
         description:
-          "支持 page/current、默认页、页容量、total、showSizeChanger、showQuickJumper、hideOnSinglePage、simple、disabled、showTotal、itemRender、placement/position 和变化回调。每页条数选择器使用本库 Select，支持键盘选择、Escape 取消与禁用状态，切换条数后回到第一页。分页控件默认 24px；窄容器收敛页码，不隐藏已启用的每页条数或跳页控件。",
+          "支持 page/current、默认页、页容量、total、showSizeChanger、showQuickJumper、hideOnSinglePage、simple、disabled、showTotal、itemRender、placement/position 和变化回调。每页条数选择器使用本库 Select，支持键盘选择、Escape 取消与禁用状态，切换条数后回到第一页。通过 size 选择 sm / md / lg（默认 md），仅改变分页栏，不改变数据行高；窄容器收敛页码，不隐藏已启用的每页条数或跳页控件。",
         default: "false",
       },
       {

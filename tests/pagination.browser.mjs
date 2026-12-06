@@ -19,12 +19,35 @@ try {
     nodes.filter((node) => node.getClientRects().length).map((node) => node.getBoundingClientRect().height),
   );
   await expect(nav(standalone).getByRole("button", { name: "Page 4", exact: true })).toBeVisible();
-  expect((await nav(standalone).boundingBox()).height).toBe(32);
-  expect((await nav(table).boundingBox()).height).toBe(33);
-  expect((await nav(list).boundingBox()).height).toBe(33);
-  expect(await size(standalone, ".mt-btn")).toEqual(Array(9).fill(24));
-  expect(await size(table, ".mt-btn, .mt-table-page-size, .mt-table-quick-jump input")).toEqual(Array(12).fill(24));
+  const selector = page.getByRole("combobox", { name: "Fixture size", exact: true });
   const tableRowHeight = (await table.getByRole("row").nth(1).boundingBox()).height;
+  const presets = [
+    { value: "", attr: "md", control: 32, band: 44 },
+    { value: "sm", attr: "sm", control: 24, band: 32 },
+    { value: "md", attr: "md", control: 32, band: 44 },
+    { value: "lg", attr: "lg", control: 36, band: 52 },
+  ];
+  for (const { value, attr, control, band } of presets) {
+    if (value) await selector.selectOption(value);
+    await expect(nav(standalone)).toHaveAttribute("data-size", attr);
+    await expect(nav(table)).toHaveAttribute("data-size", attr);
+    await expect(nav(list)).toHaveAttribute("data-size", attr);
+    expect((await nav(standalone).boundingBox()).height).toBe(band);
+    expect((await nav(table).boundingBox()).height).toBe(band + 1);
+    expect((await nav(list).boundingBox()).height).toBe(band + 1);
+    expect(await size(standalone, ".mt-btn")).toEqual(Array(9).fill(control));
+    expect(await size(table, ".mt-btn, .mt-table-page-size, .mt-table-quick-jump input")).toEqual(Array(12).fill(control));
+    expect((await table.getByRole("row").nth(1).boundingBox()).height).toBe(tableRowHeight);
+  }
+
+  await standalone.evaluate((el) => { el.style.width = "414px"; });
+  const pageFour = nav(standalone).getByRole("button", { name: "Page 4", exact: true });
+  await expect(pageFour).toBeHidden();
+  await selector.selectOption("sm");
+  await expect(pageFour).toBeVisible();
+  await selector.selectOption("md");
+  await expect(pageFour).toBeVisible();
+
   const fit = async (host) => {
     expect(await nav(host).evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
     for (const element of await nav(host).locator('button:visible, input:visible:not([aria-hidden="true"])').all()) {
@@ -35,7 +58,6 @@ try {
   };
 
   // Resize the container without changing the viewport. Don't hide a focused page number.
-  const pageFour = nav(standalone).getByRole("button", { name: "Page 4", exact: true });
   await pageFour.focus();
   await standalone.evaluate((el) => { el.style.width = "234px"; });
   await expect(pageFour).toBeFocused();
@@ -47,6 +69,7 @@ try {
   await expect(pageFour).toBeVisible();
 
   // The exact narrow DataList case still reaches the seventh page.
+  await list.evaluate((el) => { el.style.width = "234px"; });
   await expect(nav(list).getByText("1 / 7", { exact: true })).toBeVisible();
   await fit(list);
   for (let index = 1; index < 7; index++)
@@ -69,8 +92,8 @@ try {
   await expect(nav(table).getByText("1 / 4", { exact: true })).toBeVisible();
 
   await standalone.evaluate((el) => { el.style.setProperty("--mt-pagination-control-height", "28px"); });
-  expect((await nav(standalone).boundingBox()).height).toBe(36);
-  console.log(`Pagination 32px band, table controls, narrow DataList, resize focus, and theming passed (${name})`);
+  expect((await nav(standalone).boundingBox()).height).toBe(40);
+  console.log(`Pagination 32/44/52px bands, table controls, narrow DataList, resize focus, and theming passed (${name})`);
 } finally {
   await browser?.close();
   await server.close();
