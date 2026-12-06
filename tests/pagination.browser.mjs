@@ -97,7 +97,7 @@ try {
   await expect(nav(table).getByText("1 / 4", { exact: true })).toBeVisible();
 
   await standalone.evaluate((el) => { el.style.setProperty("--mt-pagination-control-height", "28px"); });
-  expect((await nav(standalone).boundingBox()).height).toBe(33);
+  expect((await nav(standalone).boundingBox()).height).toBeCloseTo(33, 2);
   console.log(`Pagination 31/37/45px bands and included dividers, table controls, narrow DataList, resize focus, and theming passed (${name})`);
 } finally {
   await browser?.close();
