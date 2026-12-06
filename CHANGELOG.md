@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.0.0
+
+- **Breaking:** `List` and `ListItem` now wrap native `ul` / `ol` / `li` only. Move data-driven lists, grouping, virtualization, infinite scrolling and drag sorting to `DataList`. Old exports, props and demo entry points are removed; see the [migration guide](docs/MIGRATION.md#breaking-list-is-now-a-native-list).
+- Expand `InlineList` with Item, Link, Status, Time and Group, including labeled metadata and separators that stop at line ends.
+- Add `sm`, `md`, and `lg` Pagination sizes (31 / 37 / 45px for a single-line bar, `md` by default) and use a compact page readout in narrow containers. Applies to DataTable and DataList pagination as well.
+- Keep focus on a searchable single Select after choosing an option without leaving it in search mode. Restore its normal background and allow ArrowDown to reopen the choices.
+- Expand the documentation with common examples and responsive demo layouts.
+
+### BlockEditor 2.0.1 (separate package)
+
+- Add mtone 5.x to the accepted peer range. No editor API or document-format changes.
+
 ## 4.3.0
 
 - Add `InlineList` for inline metadata and links, with middle-dot, bullet, slash, pipe and dash presets, plus custom text or icon separators. Empty entries are skipped.
