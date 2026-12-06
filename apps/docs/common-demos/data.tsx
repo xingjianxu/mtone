@@ -172,7 +172,7 @@ function InlineListParts() {
 }
 // end-example
 
-// example:InlineListWrapping
+// example:InlineListSuperscript
 function InlineListSuperscript() {
   return (
     <InlineList aria-label="论文元信息">
@@ -182,7 +182,9 @@ function InlineListSuperscript() {
     </InlineList>
   );
 }
+// end-example
 
+// example:InlineListWrapping
 function InlineListWrapping() {
   return (
     <div style={{ display: "grid", gap: 10, width: "100%", maxWidth: 220 }}>
