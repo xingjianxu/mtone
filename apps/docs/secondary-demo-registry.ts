@@ -222,18 +222,6 @@ import TypographyCodeDemo from "./secondary-demos/typography-code";
 import TypographyCodeSource from "./secondary-demos/typography-code.tsx?raw";
 import TreeSelect4 from "./secondary-demos/tree-select-async";
 import TreeSelect4Source from "./secondary-demos/tree-select-async.tsx?raw";
-import List1 from "./secondary-demos/list-virtual";
-import List1Source from "./secondary-demos/list-virtual.tsx?raw";
-import List2 from "./secondary-demos/list-variable-height";
-import List2Source from "./secondary-demos/list-variable-height.tsx?raw";
-import List3 from "./secondary-demos/list-sticky";
-import List3Source from "./secondary-demos/list-sticky.tsx?raw";
-import List4 from "./secondary-demos/list-horizontal";
-import List4Source from "./secondary-demos/list-horizontal.tsx?raw";
-import List5 from "./secondary-demos/list-load-more";
-import List5Source from "./secondary-demos/list-load-more.tsx?raw";
-import List6 from "./secondary-demos/list-sorting";
-import List6Source from "./secondary-demos/list-sorting.tsx?raw";
 import Calendar3 from "./secondary-demos/calendar-custom";
 import Calendar3Source from "./secondary-demos/calendar-custom.tsx?raw";
 import Avatar3 from "./secondary-demos/avatar-groups";
@@ -628,44 +616,6 @@ export default function Demo() {
       title: "异步加载子节点",
       Demo: TreeSelect4,
       source: source(TreeSelect4Source),
-    },
-  ],
-  List: [
-    {
-      id: "virtual",
-      title: "虚拟滚动与定位（一万条记录）",
-      Demo: List1,
-      source: source(List1Source),
-    },
-    {
-      id: "variable-height",
-      title: "可变行高",
-      Demo: List2,
-      source: source(List2Source),
-    },
-    {
-      id: "sticky",
-      title: "分组与吸顶",
-      Demo: List3,
-      source: source(List3Source),
-    },
-    {
-      id: "horizontal",
-      title: "横向滚动",
-      Demo: List4,
-      source: source(List4Source),
-    },
-    {
-      id: "load-more",
-      title: "滚动加载更多",
-      Demo: List5,
-      source: source(List5Source),
-    },
-    {
-      id: "sorting",
-      title: "受控拖拽排序",
-      Demo: List6,
-      source: source(List6Source),
     },
   ],
   DatePicker: datePickerDocSections,

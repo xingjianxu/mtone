@@ -1,7 +1,6 @@
 import { ButtonSizeContext } from "./button-size-context";
 import type { AlertDefaults } from "./alert";
 import { SpinIndicator } from "./spin-indicator";
-import { List, ListItem } from "./list";
 import { useFieldsetDisabled } from "./fieldset-context";
 import { FloatingOwnerContext } from "./floating-owner";
 import { Card } from "./card";
@@ -364,7 +363,7 @@ export type { DividerProps } from "./divider";
 export { Card } from "./card";
 export type { CardProps, CardTokens, CardSemantic, CardTabItem, CardMetaProps, CardMetaSemantic, CardGridProps } from "./card";
 export { List, ListItem } from "./list";
-export type { ListProps, ListItemProps, ListSortHandleProps, ListHandle, ListScrollTarget } from "./list";
+export type { ListProps, ListItemProps } from "./list";
 export type DocumentItem = {
   id: string;
   title: string;
@@ -375,20 +374,18 @@ export type DocumentItem = {
 };
 export function DocumentList({ items }: { items: DocumentItem[] }) {
   return (
-    <List>
+    <ul className="mt-list" role="list">
       {items.map((x) => (
-        <ListItem
-          key={x.id}
-          icon={x.icon || <FileText size={16} />}
-          description={x.description}
-          actions={<small>{x.updatedAt}</small>}
-        >
-          <button className="mt-link" type="button" onClick={x.onClick}>
-            {x.title}
-          </button>
-        </ListItem>
+        <li key={x.id} className="mt-list-item">
+          {x.icon || <FileText size={16} aria-hidden="true" />}
+          <div className="mt-list-content">
+            <div><button className="mt-link" type="button" onClick={x.onClick}>{x.title}</button></div>
+            {x.description && <small>{x.description}</small>}
+          </div>
+          {x.updatedAt && <small>{x.updatedAt}</small>}
+        </li>
       ))}
-    </List>
+    </ul>
   );
 }
 export function DocumentCard({

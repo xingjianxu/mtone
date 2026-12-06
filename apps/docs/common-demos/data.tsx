@@ -110,25 +110,14 @@ function PropertyRichLabel() {
 }
 // end-example
 
-// example:ListStates
-function ListStates() {
-  const [loading, setLoading] = useState(false);
+// example:NativeOrderedList
+function NativeOrderedList() {
   return (
-    <div style={{ width: "100%", display: "grid", gap: 8 }}>
-      <Button aria-pressed={loading} onClick={() => setLoading(!loading)}>
-        {loading ? "停止加载" : "模拟加载"}
-      </Button>
-      <List
-        aria-label="搜索结果列表"
-        items={[]}
-        renderItem={(item: string) => item}
-        loading={loading}
-        loadingContent={<span role="status">正在检索…</span>}
-        emptyContent={
-          <Empty title="没有匹配的记录" description="请尝试其他关键词" />
-        }
-      />
-    </div>
+    <List as="ol" type="A" start={3} aria-label="审核步骤">
+      <ListItem>核对材料</ListItem>
+      <ListItem>提交审核</ListItem>
+      <ListItem>确认归档</ListItem>
+    </List>
   );
 }
 // end-example
@@ -137,11 +126,11 @@ function ListStates() {
 function ListItemAction() {
   const [pinned, setPinned] = useState(false);
   return (
-    <List aria-label="收藏文档" hoverable>
-      <ListItem
-        icon={<FileText size={16} aria-hidden="true" />}
-        description="本周更新的排版约定"
-        actions={
+    <List aria-label="收藏文档">
+      <ListItem>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+          <FileText size={16} aria-hidden="true" />
+          设计规范
           <Button
             size="sm"
             variant="ghost"
@@ -151,9 +140,7 @@ function ListItemAction() {
           >
             置顶
           </Button>
-        }
-      >
-        设计规范
+        </span>
       </ListItem>
     </List>
   );
@@ -556,10 +543,10 @@ export const dataCommonDemos: Record<string, readonly DocSection[]> = {
   ],
   List: [
     {
-      id: "common-list-states",
-      title: "异步列表的空状态与加载态",
-      Demo: ListStates,
-      source: source("ListStates", "Button, Empty, List", stateImport),
+      id: "native-ordered-list",
+      title: "有序列表与起始编号",
+      Demo: NativeOrderedList,
+      source: source("NativeOrderedList", "List, ListItem"),
       compact: true,
     },
   ],

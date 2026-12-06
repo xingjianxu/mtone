@@ -1,3 +1,15 @@
+import List1 from "./virtual";
+import List1Source from "./virtual.tsx?raw";
+import List2 from "./variable-height";
+import List2Source from "./variable-height.tsx?raw";
+import List3 from "./sticky";
+import List3Source from "./sticky.tsx?raw";
+import List4 from "./horizontal";
+import List4Source from "./horizontal.tsx?raw";
+import List5 from "./load-more";
+import List5Source from "./load-more.tsx?raw";
+import List6 from "./sorting";
+import List6Source from "./sorting.tsx?raw";
 import type { DocSection } from "../doc-section";
 import LocalDataListDemo from "./local";
 import localSource from "./local.tsx?raw";
@@ -33,5 +45,41 @@ export const dataListDocSections = [
     note: "由应用管理查询参数、页码、总数、加载和错误状态，快速切换条件时自动忽略过期请求。",
     Demo: RemoteDataListDemo,
     source: packageSource(remoteSource),
+  },
+  {
+    id: "virtual",
+    title: "虚拟滚动与定位（一万条记录）",
+    Demo: List1,
+    source: packageSource(List1Source),
+  },
+  {
+    id: "variable-height",
+    title: "可变行高",
+    Demo: List2,
+    source: packageSource(List2Source),
+  },
+  {
+    id: "sticky",
+    title: "分组与吸顶",
+    Demo: List3,
+    source: packageSource(List3Source),
+  },
+  {
+    id: "horizontal",
+    title: "横向滚动",
+    Demo: List4,
+    source: packageSource(List4Source),
+  },
+  {
+    id: "load-more",
+    title: "滚动加载更多",
+    Demo: List5,
+    source: packageSource(List5Source),
+  },
+  {
+    id: "sorting",
+    title: "受控拖拽排序",
+    Demo: List6,
+    source: packageSource(List6Source),
   },
 ] satisfies DocSection[];

@@ -179,6 +179,12 @@ export const docSections = withCommonDemos(withPlaygrounds({
   Button: buttonDocSections,
   DataTable: dataTableDocSections,
   DataList: dataListDocSections,
+  List: [{
+    id: "native-list",
+    title: "原生无序与有序列表",
+    Demo: () => <ComponentExample name="List" />,
+    source: componentDocs.find((doc) => doc.name === "List")!.code,
+  }],
   InlineList: [{
     id: "composition",
     title: "组合示例：事项元信息",

@@ -54,6 +54,7 @@ const aliases = {
   watermark: ["component-playgrounds-docs", "modal-layout"],
   "confirm-transaction": ["interactive", "popconfirm", "avatar-popconfirm", "modal-layout"],
   data: ["list", "data-list", "table-advanced"],
+  "data-list-viewport": ["list", "data-list"],
   "data-table": ["table"],
   "layout-widths": ["container", "page-layout"],
   "fieldset-context": ["fieldset", "form"],

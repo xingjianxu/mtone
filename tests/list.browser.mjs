@@ -9,8 +9,16 @@ try {
  const page=await browser.newPage({viewport:{width:1280,height:900},colorScheme:"light"});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:5223/#/components/List');
+ await expect(page.locator("ul.mt-native-list").first()).toBeVisible();
+ const ordered = page.getByRole("list", { name: "有序步骤", exact: true });
+ await expect(ordered).toHaveAttribute("start", "3");
+ await expect(ordered).toHaveCSS("list-style-type", "decimal");
+ await expect(page.getByRole("list", { name: "审核步骤", exact: true })).toHaveCSS("list-style-type", "upper-alpha");
+ assert.equal(await page.locator(".mt-list-data").count(), 0);
+ await page.goto('http://127.0.0.1:5223/#/components/DataList?section=virtual');
  const virtual=page.getByRole('list',{name:'虚拟列表',exact:true});
  await virtual.waitFor();
+ assert.equal(await virtual.locator('xpath=..').locator('.mt-data-list-toolbar, .mt-data-list-pagination').count(), 0);
  assert((await virtual.locator('[data-list-key]').count())<40);
  await page.getByRole('button',{name:'跳至第 5000 条'}).click();
  await virtual.getByText('记录 5000',{exact:true}).waitFor();
@@ -96,7 +104,7 @@ try {
  const sourceRow = sorting.locator('[data-list-key="研究笔记"]');
  const neighbor = sorting.locator('[data-list-key="设计规范"]');
  const last = sorting.locator('[data-list-key="项目归档"]');
- const description = sorting.locator('xpath=preceding-sibling::p');
+ const description = sorting.locator('xpath=../preceding-sibling::p');
  // Expose both the grip and its drop target. Scrolling only the description
  // or the grip into view can leave the bottom row below the viewport.
  await sorting.evaluate(list => list.scrollIntoView({block:'center', behavior:'instant'}));
@@ -158,7 +166,7 @@ try {
    await page.mouse.down();
    // Cross the drag threshold while keeping the pointer over the grip.
    await page.mouse.move(x + 8, y, {steps: 4});
-   await expect(source, 'a real dragstart is dispatched on List.SortHandle')
+   await expect(source, 'a real dragstart is dispatched on DataList.SortHandle')
      .toHaveAttribute('data-test-native-drag-y', /^-?[0-9]+(?:\.[0-9]+)?$/);
    const dragStartY = Number(await source.getAttribute('data-test-native-drag-y'));
    assert(Math.abs(dragStartY - y) < 3, 'native drag starts at the actual grip position');

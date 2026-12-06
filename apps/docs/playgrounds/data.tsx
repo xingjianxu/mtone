@@ -127,47 +127,6 @@ function RemovableTag(props: {
     </M.Tag>
   );
 }
-function OrderList({
-  grouped,
-  sortable,
-  length,
-  ...props
-}: {
-  grouped: boolean;
-  sortable: boolean;
-  length: number;
-  stickyGroups: boolean;
-  hoverable: boolean;
-  loading: boolean;
-}) {
-  const [items, setItems] = useState(rows);
-  return (
-    <M.List
-      {...props}
-      items={items.slice(0, length)}
-      getKey={(d) => d.id}
-      height={164}
-      groupBy={grouped ? (item) => item.type : undefined}
-      renderItem={(item) => (
-        <div className="docs-playground-actions">
-          {sortable && <M.List.SortHandle />}
-          <strong>{item.title}</strong>{" "}
-          <M.Text muted>{item.description}</M.Text>
-        </div>
-      )}
-      onReorder={
-        sortable
-          ? (from, to) =>
-              setItems((list) => {
-                const next = [...list];
-                next.splice(to, 0, ...next.splice(from, 1));
-                return next;
-              })
-          : undefined
-      }
-    />
-  );
-}
 function Documents({
   count,
   descriptions,
@@ -412,56 +371,29 @@ export const dataPlaygrounds = {
   Tree: treePlayground,
   List: p(
     "List",
+    { ordered: f("编号列表"), start: n("起始编号", 1, 1, 9, true) },
+    ({ ordered, start }) => ordered
+      ? <M.List as="ol" start={start}><M.ListItem>设计规范</M.ListItem><M.ListItem>研究笔记</M.ListItem></M.List>
+      : <M.List><M.ListItem>设计规范</M.ListItem><M.ListItem>研究笔记</M.ListItem></M.List>,
     {
-      grouped: f("分组"),
-      sortable: { ...f("拖动排序"), disabled: (o) => !!o.grouped },
-      hoverable: f("悬停高亮", true),
-      stickyGroups: {
-        ...f("分组吸顶", false, true),
-        disabled: (o) => !o.grouped,
-      },
-      loading: f("加载中", false, true),
-      length: n("示例行数", 4, 0, 4, true),
+      code: ({ ordered, start }) => demoCode(["List", "ListItem"], `return (
+  <List${ordered ? ` as="ol" start={${start}}` : ""}>
+    <ListItem>设计规范</ListItem>
+    <ListItem>研究笔记</ListItem>
+  </List>
+);`),
     },
-    (props) => (
-      <OrderList {...props} sortable={props.sortable && !props.grouped} />
-    ),
   ),
   ListItem: p(
     "ListItem",
-    {
-      description: f("说明", true),
-      icon: f("图标", true),
-      actions: f("行末操作", true),
-    },
-    ({ description, icon, actions }) => (
-      <M.List>
-        <M.ListItem
-          description={description ? "组件规范与设计令牌" : undefined}
-          icon={icon ? <FileText size={16} /> : undefined}
-          actions={actions ? <M.Button size="sm">详情</M.Button> : undefined}
-        >
-          设计文档
-        </M.ListItem>
-      </M.List>
-    ),
-    {
-      code: ({ description, icon, actions }) => {
-        const imports = ["List", "ListItem", ...(actions ? ["Button"] : [])];
-        const extra = icon ? 'import { FileText } from "lucide-react";' : "";
-        const attrs = jsxAttrs({
-          description: description ? "组件规范与设计令牌" : undefined,
-          icon: icon ? "{<FileText size={16} />}" : undefined,
-          actions: actions ? '{<Button size="sm">详情</Button>}' : undefined,
-        });
-        return demoCode(
-          imports,
-          `return (\n  <List>\n    <ListItem${attrs}>设计文档</ListItem>\n  </List>\n);`,
-          "@bixlab/mtone",
-          extra,
-        );
-      },
-    },
+    { value: n("条目编号", 2, 1, 9) },
+    ({ value }) => <M.List as="ol"><M.ListItem value={value}>审核材料</M.ListItem><M.ListItem>确认归档</M.ListItem></M.List>,
+    { code: ({ value }) => demoCode(["List", "ListItem"], `return (
+  <List as="ol">
+    <ListItem value={${value}}>审核材料</ListItem>
+    <ListItem>确认归档</ListItem>
+  </List>
+);`) },
   ),
   DocumentList: p(
     "DocumentList",

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, List } from "../../../packages/mtone/src";
+import { Button, DataList } from "../../../packages/mtone/src";
 const records = Array.from({ length: 10000 }, (_, id) => ({
   id,
   title: `记录 ${id + 1}`,
@@ -14,7 +14,7 @@ export default function Demo() {
       <Button onClick={() => setExpanded((value) => !value)}>
         切换首行高度
       </Button>
-      <List
+      <DataList
         aria-label="可变行高列表"
         items={records.slice(0, 100)}
         getKey={getKey}

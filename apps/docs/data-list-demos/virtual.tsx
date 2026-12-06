@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Button, List, type ListHandle } from "../../../packages/mtone/src";
+import { Button, DataList, type DataListHandle } from "../../../packages/mtone/src";
 const records = Array.from({ length: 10000 }, (_, id) => ({
   id,
   title: `记录 ${id + 1}`,
@@ -8,7 +8,7 @@ const records = Array.from({ length: 10000 }, (_, id) => ({
 const getKey = (item: (typeof records)[number]) => item.id;
 
 export default function Demo() {
-  const ref = useRef<ListHandle>(null);
+  const ref = useRef<DataListHandle>(null);
   return (
     <div style={{ width: "100%", minWidth: 0 }}>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -17,10 +17,9 @@ export default function Demo() {
         </Button>
         <Button onClick={() => ref.current?.scrollTo(0)}>回到顶部</Button>
       </div>
-      <List
+      <DataList
         ref={ref}
         aria-label="虚拟列表"
-        tabIndex={0}
         items={records}
         getKey={getKey}
         renderItem={(item) => item.title}

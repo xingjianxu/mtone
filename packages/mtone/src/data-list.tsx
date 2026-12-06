@@ -4,7 +4,8 @@ import { Button, cn, useMtone } from "./basic";
 import { Pagination, type PaginationSize } from "./data";
 import { Input } from "./input";
 import { Checkbox } from "./interactive";
-import { List } from "./list";
+import { DataListSortHandle, DataListViewport, type DataListHandle } from "./data-list-viewport";
+export type { DataListHandle, DataListScrollTarget, DataListSortHandleProps } from "./data-list-viewport";
 import { hasToolbarContent } from "./toolbar-slot";
 
 export type DataListKey = string | number;
@@ -118,7 +119,7 @@ export interface DataListProps<T> extends Omit<
   getKey: (item: T) => DataListKey;
   /** Accessible row name; defaults to the stringified key. */
   getLabel?: (item: T) => string;
-  /** Row content only. DataList's underlying List owns the li. */
+  /** Row content only. DataList owns the li. */
   renderItem: (item: T, index: number) => React.ReactNode;
   search?: DataListSearch<T>;
   /** Client-side predicate. Remote lists ignore it. */
@@ -130,7 +131,24 @@ export interface DataListProps<T> extends Omit<
   expansion?: DataListExpansion<T>;
   renderActions?: (item: T) => React.ReactNode;
   loading?: boolean;
+  loadingContent?: React.ReactNode;
   empty?: React.ReactNode;
+  groupBy?: (item: T) => React.Key;
+  renderGroup?: (key: React.Key, items: readonly T[]) => React.ReactNode;
+  stickyGroups?: boolean;
+  height?: number;
+  contentWidth?: React.CSSProperties["minWidth"];
+  virtual?: boolean;
+  estimatedItemHeight?: number;
+  estimatedGroupHeight?: number;
+  overscan?: number;
+  hoverable?: boolean;
+  onEndReached?: () => void;
+  endThreshold?: number;
+  /** Report source items indices for the dragged item and its target. */
+  onReorder?: (fromIndex: number, toIndex: number) => void;
+  onViewportScroll?: React.UIEventHandler<HTMLUListElement>;
+  ref?: React.Ref<DataListHandle>;
 }
 
 type ToolbarContext = {
@@ -268,6 +286,8 @@ function DataListRow({
   );
 }
 
+const getViewportKey = (row: { key: DataListKey }) => row.key;
+
 function DataListRoot<T>({
   items,
   getKey,
@@ -281,7 +301,23 @@ function DataListRoot<T>({
   expansion,
   renderActions,
   loading = false,
+  loadingContent,
   empty,
+  groupBy,
+  renderGroup,
+  stickyGroups,
+  height,
+  contentWidth,
+  virtual,
+  estimatedItemHeight,
+  estimatedGroupHeight,
+  overscan,
+  hoverable,
+  onEndReached,
+  endThreshold,
+  onReorder,
+  onViewportScroll,
+  ref,
   className,
   ...props
 }: DataListProps<T>) {
@@ -319,7 +355,7 @@ function DataListRoot<T>({
     : explicitExpanded.has(key));
   const rows = React.useMemo(() => {
     const keys = new Set<DataListKey>();
-    return items.map((item) => {
+    return items.map((item, sourceIndex) => {
       const key = getKey(item);
       if (
         typeof key !== "string" &&
@@ -330,7 +366,7 @@ function DataListRoot<T>({
       if (keys.has(key))
         throw new Error(`DataList has a duplicate item key: ${String(key)}`);
       keys.add(key);
-      return { item, key };
+      return { item, key, sourceIndex };
     });
   }, [items, getKey]);
   const filtered =
@@ -355,6 +391,7 @@ function DataListRoot<T>({
     pagination && !remote
       ? filtered.slice((page - 1) * pageSize, page * pageSize)
       : filtered;
+  const viewportGroup = React.useCallback((row: { item: T }) => groupBy!(row.item), [groupBy]);
   const enabledKeys = selection
     ? visible
         .filter(({ item }) => !selection.getDisabled?.(item))
@@ -423,11 +460,29 @@ function DataListRoot<T>({
             </DataListToolbarContext.Provider>
           </div>
         )}
-        <List
+        <DataListViewport
+          ref={ref}
           items={visible}
-          getKey={(row) => row.key}
+          getKey={getViewportKey}
+          aria-label={props["aria-label"]}
+          aria-labelledby={props["aria-labelledby"]}
+          tabIndex={height === undefined ? undefined : 0}
+          height={height}
+          contentWidth={contentWidth}
+          virtual={virtual}
+          estimatedItemHeight={estimatedItemHeight}
+          estimatedGroupHeight={estimatedGroupHeight}
+          overscan={overscan}
+          hoverable={hoverable}
+          groupBy={groupBy ? viewportGroup : undefined}
+          renderGroup={renderGroup ? (key, group) => renderGroup(key, group.map(({ item }) => item)) : undefined}
+          stickyGroups={stickyGroups}
+          onEndReached={onEndReached}
+          endThreshold={endThreshold}
+          onScroll={onViewportScroll}
+          onReorder={onReorder ? (from, to) => onReorder(visible[from].sourceIndex, visible[to].sourceIndex) : undefined}
           loading={loading}
-          loadingContent={zh ? "加载中…" : "Loading…"}
+          loadingContent={loadingContent ?? (zh ? "加载中…" : "Loading…")}
           emptyContent={empty ?? (zh ? "暂无数据" : "No items")}
           renderItem={({ item, key }, index) => {
             const label = getLabel?.(item) ?? String(key);
@@ -503,6 +558,7 @@ function DataListRoot<T>({
 
 export const DataList = Object.assign(DataListRoot, {
   Item: DataListItem,
+  SortHandle: DataListSortHandle,
   Search: DataListSearchField,
   Selection: DataListSelectionControl,
 });

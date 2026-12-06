@@ -255,7 +255,7 @@ provider per application. Nested providers share the same listener.
 
 ## Content and status
 
-- Card, Text(muted), Divider and ListItem(icon,description,actions): styled semantic wrappers. `List` retains children-based use and also supports grouped/virtual data rendering; see [List](#list).
+- Card, Text(muted), Divider and ListItem: styled semantic wrappers. Use [List](#list) for native items and [DataList](#datalist) for data-driven rows.
 - DocumentList: items `{id,title,description?,updatedAt?,icon?,onClick?}`. DocumentCard accepts one item.
 - `Tag` (`TagProps`): `filled`, `solid`, or `outlined` appearance, with `sm`, `md`, and `lg` sizes. Use `Tag closable onClose={remove}` for applied conditions; keep filter state in the application. Use `TagToggleGroup` to select from visible options.
 - Status: tone, children. Avatar: name, src, size; falls back to initials on image error. AvatarGroup: items, max.
@@ -431,34 +431,17 @@ See [TreeSelect examples and full API](https://xingjianxu.github.io/mtone/#/comp
 
 ## List
 
-Existing `<List><ListItem ... /></List>` usage remains supported. Data mode uses
-`items`, stable `getKey(item, index)` and `renderItem(item, index)`. Return row
-**content**, not another `li` or `ListItem`: List owns the row element.
-
-- `groupBy(item)` and `renderGroup(key, items)` add groups; `stickyGroups` enables
-  sticky headers. `height` sets a scroll viewport and `contentWidth` allows wider,
-  horizontally scrollable content.
-- `virtual` requires data mode and a numeric `height`. Measured row heights support
-  rich content; `estimatedItemHeight` (36), `estimatedGroupHeight` (30) and `overscan`
-  (3) tune initial estimates/windowing. Estimates can make initial positioning
-  approximate until measurement; use stable keys when changing data.
-- The `ListHandle` ref exposes `element` (the native `ul`) and `scrollTo(target)`.
-  Targets are an offset number, `{ top?, left? }`, or `{ key | index | group,
-  align?, offset? }`, where align is `start`, `center`, `end` or `auto`.
-- `emptyContent`, `loading`, `loadingContent` and `hoverable` configure states.
-  `onEndReached` and `endThreshold` (80px) support loading more in data mode with
-  a height. The application owns requests, loading state, errors and appended data.
-- Sorting is application-controlled, illustrated with drag and keyboard-accessible
-  buttons; the component does not persist ordering or fetch data.
-
-For controlled drag sorting, render `List.SortHandle` first in each data-row flex layout or use `ListItem.sortHandle` in children mode. Only the six-dot grip starts dragging, but the native drag preview shows the entire row. Handle drop/reordering in the application and provide keyboard-accessible move controls. An application can still cancel the drag or supply its own preview in `onDragStart`.
+`List` wraps a native `ul`; `as="ol"` renders an ordered list. Native attributes
+(including `start`, `reversed` and `type` for an ordered list) and DOM refs
+are forwarded. `ListItem` wraps a native `li` and supports its native
+`value` attribute. Put text, links, icons or other elements directly in the
+item. No data rendering, scrolling, sorting or loading state is added.
 
 See [List examples and full API](https://xingjianxu.github.io/mtone/#/components/List).
 
 ## DataList
 
-`DataList<T>` composes the existing `List` for managing records without changing
-the base list contract. Provide `items: readonly T[]`, stable unique
+`DataList<T>` owns record presentation with a semantic list viewport. Provide `items: readonly T[]`, stable unique
 `getKey(item): string | number`, and `renderItem(item, index)` (content only, not
 a `ListItem` or `li`; the index is zero-based within the current page). Use
 `getLabel(item)` for readable selection and disclosure names; it defaults to
@@ -468,6 +451,24 @@ that shares the outer frame with the rows and pagination. DataList does not
 create a toolbar by default. Compose the toolbar with `Toolbar.search`,
 `Toolbar.start` and `Toolbar.end`; choose a background explicitly for a gray
 surface, for example.
+
+- `height` sets a scroll viewport; `contentWidth` allows horizontal scrolling.
+  `virtual` requires a numeric `height` and uses measured row heights.
+  `estimatedItemHeight` (36), `estimatedGroupHeight` (30) and `overscan` (3) tune
+  its estimates. Use `groupBy(item)`, `renderGroup(key, items)` and optionally
+  `stickyGroups` for the currently displayed records.
+- A `DataListHandle` ref exposes the viewport `element` (native `ul`) and
+  `scrollTo(target)`: pass a number, `{ top?, left? }`, or an object with
+  `key`, current-page `index` or `group` plus optional `align` and `offset`.
+  Use `onViewportScroll` to observe scrolling.
+- `onEndReached` works with a height and `endThreshold` (80px by default).
+  The application fetches more data and sets `loading`, `loadingContent`
+  and `empty`; the library does not request or persist records.
+- For controlled drag sorting, add `DataList.SortHandle` in each sortable
+  row with `onReorder(fromIndex, toIndex)`. Both refer to the supplied
+  `items` array, not the filtered or paginated slice. Only contiguous
+  enabled handles in the same group can swap; virtual rows do not drag.
+  Provide separate keyboard move controls for accessibility.
 
 - `search` configures the query. Use `value` with `onChange` for controlled
   search or `defaultValue` for the initial query. The local `match(item, query)`

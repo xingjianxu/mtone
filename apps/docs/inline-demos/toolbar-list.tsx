@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Ellipsis, FileText, Folder, LayoutGrid, List as ListIcon, Plus } from "lucide-react";
-import { Button, ButtonGroup, Card, Input, List, ListItem, Popover, Text, Toolbar } from "../../../packages/mtone/src";
+import { Button, ButtonGroup, Card, DataList, Input, Popover, Text, Toolbar } from "../../../packages/mtone/src";
 
 const initialDocuments = [
   { id: 1, name: "设计规范", kind: "资料库" },
@@ -43,20 +43,23 @@ export default function Demo() {
           {shown.map((item) => <Card key={item.id} title={item.name}>{item.kind}</Card>)}
         </div>
       ) : (
-        <List aria-label="资料" style={{ margin: 0 }}>
-          {shown.map((item) => (
-            <ListItem key={item.id} icon={item.kind === "资料库" ? <Folder size={16} aria-hidden="true" /> : <FileText size={16} aria-hidden="true" />}
-              actions={<>
-                <Text muted>{item.kind}</Text>
-                <Popover.Menu
-                  trigger={<Button iconOnly variant="ghost" aria-label={`${item.name}的操作`}><Ellipsis size={16} aria-hidden="true" /></Button>}
-                  items={[{ key: "remove", label: "从列表移除" }]}
-                  onSelect={() => setDocuments((current) => current.filter(({ id }) => id !== item.id))}
-                />
-              </>}
-            >{item.name}</ListItem>
-          ))}
-        </List>
+        <DataList
+          aria-label="资料"
+          items={shown}
+          getKey={(item) => item.id}
+          renderItem={(item) => <DataList.Item
+            title={item.name}
+            leading={item.kind === "资料库" ? <Folder size={16} aria-hidden="true" /> : <FileText size={16} aria-hidden="true" />}
+          />}
+          renderActions={(item) => <>
+            <Text muted>{item.kind}</Text>
+            <Popover.Menu
+              trigger={<Button iconOnly variant="ghost" aria-label={`${item.name}的操作`}><Ellipsis size={16} aria-hidden="true" /></Button>}
+              items={[{ key: "remove", label: "从列表移除" }]}
+              onSelect={() => setDocuments((current) => current.filter(({ id }) => id !== item.id))}
+            />
+          </>}
+        />
       )}
     </div>
   );

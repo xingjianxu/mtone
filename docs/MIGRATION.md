@@ -24,6 +24,36 @@ BlockEditor 2.0 also accepts mtone 4.x as a peer. Upgrade both together.
 
 # Unreleased
 
+## Breaking: List is now a native list
+
+`List` / `ListItem` only wrap `ul` or `ol` / `li`. Remove the old data mode
+props from List and move them to `DataList`. There are no compatibility
+aliases for removed props, types or compound children.
+
+| Previous usage | New usage |
+| --- | --- |
+| `List items={…}` | `DataList` with `items`, a stable `getKey` and `renderItem` for row content |
+| `List` virtualization, grouping, dimensions, end notification and drag sorting | Same capabilities on `DataList`, with opt-in controls |
+| `List.SortHandle`, or `ListItem sortHandle` | Put `DataList.SortHandle` inside a DataList `renderItem` and provide `onReorder` |
+| `ListHandle`, `ListScrollTarget`, `ListSortHandleProps` | `DataListHandle`, `DataListScrollTarget`, `DataListSortHandleProps` |
+| `ListItem icon / description / actions` | Compose native children yourself, or use `DataList.Item` and `renderActions` |
+| `List emptyContent`, viewport `onScroll` | `DataList empty`, `DataList onViewportScroll` |
+
+```tsx
+<List as="ol" start={3}>
+  <ListItem>审核材料</ListItem>
+  <ListItem>确认归档</ListItem>
+</List>
+
+<DataList
+  items={records}
+  getKey={(record) => record.id}
+  renderItem={(record) => record.title}
+  height={240}
+  virtual
+/>
+```
+
 ## Link
 
 `Link` and `Typography.Link` no longer have an underline by default, including

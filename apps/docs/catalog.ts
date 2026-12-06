@@ -5002,29 +5002,26 @@ export default function Demo() {
   },
   {
     name: "List",
-    description: "语义化列表容器，支持数据驱动渲染、虚拟滚动、可变行高、分组吸顶、横向滚动与拖拽排序。",
+    description: "原生语义列表的轻量包装：默认 ul，可切换为 ol。只呈现直接传入的条目。",
     importNames: ["List", "ListItem"],
-    code: 'import { List } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nconst items = Array.from({length: 10000}, (_, id) => ({id, title: `记录 ${id + 1}`}));\nexport default function Demo() {\n  return <List items={items} getKey={item => item.id} renderItem={item => item.title} height={240} virtual />;\n}',
+    code: `import { List, ListItem } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return (
+    <List as="ol" start={3} aria-label="审核步骤">
+      <ListItem>核对材料</ListItem>
+      <ListItem>提交审核</ListItem>
+    </List>
+  );
+}`,
     props: [
-      { name: "children", type: "ReactNode", description: "未传 items 时保留原 ul/ListItem 内容模式。" },
-      { name: "items / getKey", type: "readonly T[] / (item: T, index: number) => React.Key", description: "数据源与唯一稳定键；未提供 getKey 时使用原始索引，排序或增删时应提供稳定键。" },
-      { name: "renderItem", type: "(item: T, index: number) => ReactNode", description: "渲染条目内容，不要返回 li 或 ListItem；外层 li 由 List 创建。未提供时将数据转换为字符串。" },
-      { name: "onReorder", type: "(fromIndex: number, toIndex: number) => void", description: "非虚拟数据模式的可选受控排序回调。移动整行并实时预览插入位置；有效放下时报告两个原始数组索引，调用方更新 items；分组交错的数组需保留组的位置和顺序。拖出、按 Esc 或取消不会提交。" },
-      { name: "groupBy / renderGroup", type: "(item: T) => React.Key / (key: React.Key, items: readonly T[]) => ReactNode", description: "相同键的数据合并为一组，按组首次出现顺序展示；index 保持原始数据索引。默认组标题为键字符串。" },
-      { name: "stickyGroups", type: "boolean", default: "false", description: "组标题在滚动容器顶部吸顶；适用于普通和虚拟列表。" },
-      { name: "height / contentWidth", type: "number / CSSProperties[\"minWidth\"]", description: "滚动视口高度和内容最小宽度；内容更宽时横向滚动。非正或非有限 height 回退 240px。" },
-      { name: "virtual", type: "boolean", default: "false", description: "数据模式且提供 height 时只挂载可见行与缓冲行。未提供 height 时正常渲染全部行。" },
-      { name: "estimatedItemHeight / estimatedGroupHeight / overscan", type: "number", default: "36 / 30 / 3", description: "未测量条目/组标题高度估算与前后缓冲行数；挂载后使用 ResizeObserver 实测。" },
-      { name: "hoverable", type: "boolean", default: "true", description: "数据行 hover 时使用灰色背景；不改变原 ListItem。" },
-      { name: "loading / loadingContent / emptyContent", type: "boolean / ReactNode / ReactNode", default: "false / 加载中… / 暂无数据", description: "数据模式的加载与空状态；loading 不清空既有记录，空数据加载时不显示空提示。" },
-      { name: "onEndReached / endThreshold", type: "() => void / number", default: "— / 80", description: "提供 height 时，接近底部阈值（px）通知。加载中不通知；离开底部或数据数量/尾键改变后可再次通知。网络和结束状态由调用方管理。" },
-      { name: "ref", type: "Ref<ListHandle>", description: "element 访问 ul；scrollTo 支持像素 number、{top,left}、{key,align,offset}、{index,align,offset} 或 {group,align,offset}。align=start/center/end/auto；index 是原始数据索引。" },
-      { name: "原生属性", type: "HTMLAttributes<HTMLUListElement>", description: "支持 className、style、aria-label、tabIndex 和 onScroll 等。" },
+      { name: "as", type: '"ul" | "ol"', default: "ul", description: "渲染原生无序列表或有序列表；ol 转发 start、reversed、type 等原生属性。" },
+      { name: "children", type: "ReactNode", description: "直接传入 ListItem 或原生 li；条目可以包含文本、链接、组件或嵌套列表。" },
+      { name: "原生属性 / ref", type: "原生 ul / ol 属性", description: "转发 className、style、ARIA 属性和对应元素的 DOM ref。" },
     ],
     notes: [
-      "数据驱动渲染仍输出语义 ul / li；虚拟滚动支持动态测量不等高内容，跳转至未测量区域时先按估算定位再自动修正。",
-      "在 renderItem 中放置 List.SortHandle 并传入 onReorder 即可启用同组内拖拽排序；建议同时提供上移/下移等键盘操作以兼顾无障碍。",
-      "不包含内置分页、筛选或行选择，数据管理类列表请使用 DataList。",
+      "List 不管理数据。虚拟滚动、分组吸顶、拖拽重排、加载和分页使用 DataList。",
     ],
   },
   {
@@ -5065,7 +5062,7 @@ export default function Demo() {
   },
   {
     name: "DataList",
-    description: "面向数据管理场景的复合列表，集成搜索、筛选、分页、跨页勾选、批量操作与行详情展开。",
+    description: "数据驱动的列表：按需启用虚拟滚动、分组、拖拽、加载、搜索、筛选、分页、跨页勾选和详情。",
     importNames: ["DataList"],
     code: `import { DataList, Toolbar } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -5108,7 +5105,13 @@ export default function Demo() {
       { name: "expansion", type: "{ display?, expandedKeys?, defaultExpandedKeys?, onChange?, isExpandable?, renderDetail }", description: "只控制 renderDetail(item) 的行详情。display 为 always 时始终显示、无箭头；expanded 时默认展开；collapsed（默认）时默认收起。后两种模式下可点击箭头，显式 expandedKeys 或初始 defaultExpandedKeys 优先。expanded 模式下新数据默认展开，回调返回当前提供记录中的展开键。" },
       { name: "renderActions", type: "(item: T) => ReactNode", description: "行尾操作；业务行为由应用处理，不会触发隐式选中。" },
       { name: "DataList.Selection", type: "DataListSelectionProps（children?: (ctx: DataListBatchContext) => ReactNode）", description: "放在当前列表的 toolbar 内，连接 selection 配置。提供本页全选、已选数量与清除；已有选中项时调用可选的渲染函数。ctx.clearSelection() 清除全部选中键，包括其他页。" },
-      { name: "loading / empty", type: "boolean / ReactNode", description: "加载状态与空内容；请求、错误和记录更新由应用处理。" },
+      { name: "height / contentWidth", type: 'number / CSSProperties["minWidth"]', description: "滚动视口高度与内容最小宽度。内容更宽时横向滚动；非正或非有限 height 回退 240px。设置 height 后，列表视口可通过键盘聚焦。" },
+      { name: "virtual / estimatedItemHeight / estimatedGroupHeight / overscan", type: "boolean / number / number / number", default: "false / 36 / 30 / 3", description: "提供 height 且 virtual=true 时按窗口挂载，使用实际行高修正初始估算；未设置 height 时渲染全部行。" },
+      { name: "groupBy / renderGroup / stickyGroups", type: "(item: T) => React.Key / (key: React.Key, items: readonly T[]) => ReactNode / boolean", description: "对当前页按键分组；支持固定在滚动视口顶部的分组标题。组内按数据原来顺序展示。" },
+      { name: "onReorder / DataList.SortHandle", type: "(fromIndex: number, toIndex: number) => void / DataListSortHandleProps", description: "在非虚拟行渲染中放置 DataList.SortHandle，可拖拽重排当前页同组内的连续可拖动行；回调给出 items 的原始索引，由应用更新顺序并提供键盘上移/下移操作。" },
+      { name: "ref / onViewportScroll", type: "Ref<DataListHandle> / UIEventHandler<HTMLUListElement>", description: "element 访问内部 ul；scrollTo 接收像素偏移或按 key / index / group 定位，index 是当前页索引。onViewportScroll 监听内部视口滚动。" },
+      { name: "onEndReached / endThreshold", type: "() => void / number", default: "— / 80", description: "提供 height 时，接近底部触发；加载期间不重复通知，数组尾部更新或离开底部后可再次触发。请求由应用负责。" },
+      { name: "hoverable / loading / loadingContent / empty", type: "boolean / boolean / ReactNode / ReactNode", default: "true / false / 加载中… / 暂无数据", description: "悬停样式、加载与空内容。加载时保留已存在的条目；请求、错误和记录更新由应用处理。" },
       { name: "原生属性", type: "HTMLAttributes<HTMLElement>", description: "转发 section 根元素属性，例如 aria-label、className、style；行由 renderItem 提供。" },
     ],
     notes: [
@@ -5120,40 +5123,20 @@ export default function Demo() {
   },
   {
     name: "ListItem",
-    description: "标准列表行组件，内置图标、标题、辅助说明与右侧操作区。",
-    importNames: ["ListItem", "List", "Button"],
-    code: 'import { ListItem, List, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <List><ListItem description="记录项目过程" actions={<Button size="sm">打开</Button>}>研究笔记</ListItem></List>\n  );\n}',
+    description: "原生 li 的轻量包装。链接、图标和操作按钮作为普通子内容传入。",
+    importNames: ["ListItem", "List"],
+    code: `import { List, ListItem } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return <List as="ol"><ListItem value={2}>第二步</ListItem><ListItem>第三步</ListItem></List>;
+}`,
     props: [
-      { name: "sortHandle", type: "ListSortHandleProps", description: "可选拖拽手柄，在条目起始侧显示六点图标，拖动预览显示整行。传入 onDragStart、onDragEnd 等事件，排序由应用维护。" },
-      {
-        name: "children",
-        type: "ReactNode",
-        description: "组件内容。",
-      },
-      {
-        name: "icon",
-        type: "ReactNode",
-        description: "前置图标。",
-      },
-      {
-        name: "description",
-        type: "ReactNode",
-        description: "次级描述。",
-      },
-      {
-        name: "actions",
-        type: "ReactNode",
-        description: "尾部操作区域。",
-      },
-      {
-        name: "原生属性",
-        type: "HTMLAttributes",
-        description:
-          "支持对应元素的 className、style 与适用的 DOM 属性；以 TypeScript 定义为准。",
-      },
+      { name: "children", type: "ReactNode", description: "条目正文，支持普通文本、链接和组件。" },
+      { name: "原生属性 / ref", type: "原生 li 属性", description: "转发 value、className、style、ARIA 属性和 li 的 DOM ref。" },
     ],
     notes: [
-      "应作为 List 或原生 ul 的子项使用以保持正确的列表语义。",
+      "放在 List 或原生 ul / ol 里。数据列表的行由 DataList 创建，可在其 renderItem 中用 DataList.Item 组织条目正文。",
     ],
   },
   {

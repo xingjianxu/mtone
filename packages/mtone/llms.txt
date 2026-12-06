@@ -2612,33 +2612,24 @@ export default function Demo() {
 
 ### List
 
-- [List](https://xingjianxu.github.io/mtone/#/components/List): 语义化列表容器，支持数据驱动渲染、虚拟滚动、可变行高、分组吸顶、横向滚动与拖拽排序。
+- [List](https://xingjianxu.github.io/mtone/#/components/List): 原生语义列表的轻量包装：默认 ul，可切换为 ol。只呈现直接传入的条目。
 - Import: List, ListItem from @bixlab/mtone
-- children: ReactNode. 未传 items 时保留原 ul/ListItem 内容模式。
-- items / getKey: readonly T[] / (item: T, index: number) => React.Key. 数据源与唯一稳定键；未提供 getKey 时使用原始索引，排序或增删时应提供稳定键。
-- renderItem: (item: T, index: number) => ReactNode. 渲染条目内容，不要返回 li 或 ListItem；外层 li 由 List 创建。未提供时将数据转换为字符串。
-- onReorder: (fromIndex: number, toIndex: number) => void. 非虚拟数据模式的可选受控排序回调。移动整行并实时预览插入位置；有效放下时报告两个原始数组索引，调用方更新 items；分组交错的数组需保留组的位置和顺序。拖出、按 Esc 或取消不会提交。
-- groupBy / renderGroup: (item: T) => React.Key / (key: React.Key, items: readonly T[]) => ReactNode. 相同键的数据合并为一组，按组首次出现顺序展示；index 保持原始数据索引。默认组标题为键字符串。
-- stickyGroups: boolean (default: false). 组标题在滚动容器顶部吸顶；适用于普通和虚拟列表。
-- height / contentWidth: number / CSSProperties["minWidth"]. 滚动视口高度和内容最小宽度；内容更宽时横向滚动。非正或非有限 height 回退 240px。
-- virtual: boolean (default: false). 数据模式且提供 height 时只挂载可见行与缓冲行。未提供 height 时正常渲染全部行。
-- estimatedItemHeight / estimatedGroupHeight / overscan: number (default: 36 / 30 / 3). 未测量条目/组标题高度估算与前后缓冲行数；挂载后使用 ResizeObserver 实测。
-- hoverable: boolean (default: true). 数据行 hover 时使用灰色背景；不改变原 ListItem。
-- loading / loadingContent / emptyContent: boolean / ReactNode / ReactNode (default: false / 加载中… / 暂无数据). 数据模式的加载与空状态；loading 不清空既有记录，空数据加载时不显示空提示。
-- onEndReached / endThreshold: () => void / number (default: — / 80). 提供 height 时，接近底部阈值（px）通知。加载中不通知；离开底部或数据数量/尾键改变后可再次通知。网络和结束状态由调用方管理。
-- ref: Ref<ListHandle>. element 访问 ul；scrollTo 支持像素 number、{top,left}、{key,align,offset}、{index,align,offset} 或 {group,align,offset}。align=start/center/end/auto；index 是原始数据索引。
-- 原生属性: HTMLAttributes<HTMLUListElement>. 支持 className、style、aria-label、tabIndex 和 onScroll 等。
-- 数据驱动渲染仍输出语义 ul / li；虚拟滚动支持动态测量不等高内容，跳转至未测量区域时先按估算定位再自动修正。
-- 在 renderItem 中放置 List.SortHandle 并传入 onReorder 即可启用同组内拖拽排序；建议同时提供上移/下移等键盘操作以兼顾无障碍。
-- 不包含内置分页、筛选或行选择，数据管理类列表请使用 DataList。
+- as: "ul" | "ol" (default: ul). 渲染原生无序列表或有序列表；ol 转发 start、reversed、type 等原生属性。
+- children: ReactNode. 直接传入 ListItem 或原生 li；条目可以包含文本、链接、组件或嵌套列表。
+- 原生属性 / ref: 原生 ul / ol 属性. 转发 className、style、ARIA 属性和对应元素的 DOM ref。
+- List 不管理数据。虚拟滚动、分组吸顶、拖拽重排、加载和分页使用 DataList。
 
 ```tsx
-import { List } from "@bixlab/mtone";
+import { List, ListItem } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
-const items = Array.from({length: 10000}, (_, id) => ({id, title: `记录 ${id + 1}`}));
 export default function Demo() {
-  return <List items={items} getKey={item => item.id} renderItem={item => item.title} height={240} virtual />;
+  return (
+    <List as="ol" start={3} aria-label="审核步骤">
+      <ListItem>核对材料</ListItem>
+      <ListItem>提交审核</ListItem>
+    </List>
+  );
 }
 ```
 
@@ -2679,7 +2670,7 @@ export default function Demo() {
 
 ### DataList
 
-- [DataList](https://xingjianxu.github.io/mtone/#/components/DataList): 面向数据管理场景的复合列表，集成搜索、筛选、分页、跨页勾选、批量操作与行详情展开。
+- [DataList](https://xingjianxu.github.io/mtone/#/components/DataList): 数据驱动的列表：按需启用虚拟滚动、分组、拖拽、加载、搜索、筛选、分页、跨页勾选和详情。
 - Import: DataList from @bixlab/mtone
 - items / getKey: readonly T[] / (item: T) => string | number. 必填。提供数据与稳定唯一的条目键（字符串或有限数值）；远程模式只传当前页记录。
 - getLabel: (item: T) => string. 为条目选择和展开按钮提供可读名称；省略时使用键的字符串。
@@ -2694,7 +2685,13 @@ export default function Demo() {
 - expansion: { display?, expandedKeys?, defaultExpandedKeys?, onChange?, isExpandable?, renderDetail }. 只控制 renderDetail(item) 的行详情。display 为 always 时始终显示、无箭头；expanded 时默认展开；collapsed（默认）时默认收起。后两种模式下可点击箭头，显式 expandedKeys 或初始 defaultExpandedKeys 优先。expanded 模式下新数据默认展开，回调返回当前提供记录中的展开键。
 - renderActions: (item: T) => ReactNode. 行尾操作；业务行为由应用处理，不会触发隐式选中。
 - DataList.Selection: DataListSelectionProps（children?: (ctx: DataListBatchContext) => ReactNode）. 放在当前列表的 toolbar 内，连接 selection 配置。提供本页全选、已选数量与清除；已有选中项时调用可选的渲染函数。ctx.clearSelection() 清除全部选中键，包括其他页。
-- loading / empty: boolean / ReactNode. 加载状态与空内容；请求、错误和记录更新由应用处理。
+- height / contentWidth: number / CSSProperties["minWidth"]. 滚动视口高度与内容最小宽度。内容更宽时横向滚动；非正或非有限 height 回退 240px。设置 height 后，列表视口可通过键盘聚焦。
+- virtual / estimatedItemHeight / estimatedGroupHeight / overscan: boolean / number / number / number (default: false / 36 / 30 / 3). 提供 height 且 virtual=true 时按窗口挂载，使用实际行高修正初始估算；未设置 height 时渲染全部行。
+- groupBy / renderGroup / stickyGroups: (item: T) => React.Key / (key: React.Key, items: readonly T[]) => ReactNode / boolean. 对当前页按键分组；支持固定在滚动视口顶部的分组标题。组内按数据原来顺序展示。
+- onReorder / DataList.SortHandle: (fromIndex: number, toIndex: number) => void / DataListSortHandleProps. 在非虚拟行渲染中放置 DataList.SortHandle，可拖拽重排当前页同组内的连续可拖动行；回调给出 items 的原始索引，由应用更新顺序并提供键盘上移/下移操作。
+- ref / onViewportScroll: Ref<DataListHandle> / UIEventHandler<HTMLUListElement>. element 访问内部 ul；scrollTo 接收像素偏移或按 key / index / group 定位，index 是当前页索引。onViewportScroll 监听内部视口滚动。
+- onEndReached / endThreshold: () => void / number (default: — / 80). 提供 height 时，接近底部触发；加载期间不重复通知，数组尾部更新或离开底部后可再次触发。请求由应用负责。
+- hoverable / loading / loadingContent / empty: boolean / boolean / ReactNode / ReactNode (default: true / false / 加载中… / 暂无数据). 悬停样式、加载与空内容。加载时保留已存在的条目；请求、错误和记录更新由应用处理。
 - 原生属性: HTMLAttributes<HTMLElement>. 转发 section 根元素属性，例如 aria-label、className、style；行由 renderItem 提供。
 - 仅需基础列表、分组吸顶或虚拟滚动时请使用 List；需要结构化多列视图请使用 DataTable。
 - 可在 toolbar 插槽中自由组合 DataList.Selection、DataList.Search 与自定义筛选/批量操作按钮。
@@ -2733,24 +2730,18 @@ export default function Demo() {
 
 ### ListItem
 
-- [ListItem](https://xingjianxu.github.io/mtone/#/components/ListItem): 标准列表行组件，内置图标、标题、辅助说明与右侧操作区。
-- Import: ListItem, List, Button from @bixlab/mtone
-- sortHandle: ListSortHandleProps. 可选拖拽手柄，在条目起始侧显示六点图标，拖动预览显示整行。传入 onDragStart、onDragEnd 等事件，排序由应用维护。
-- children: ReactNode. 组件内容。
-- icon: ReactNode. 前置图标。
-- description: ReactNode. 次级描述。
-- actions: ReactNode. 尾部操作区域。
-- 原生属性: HTMLAttributes. 支持对应元素的 className、style 与适用的 DOM 属性；以 TypeScript 定义为准。
-- 应作为 List 或原生 ul 的子项使用以保持正确的列表语义。
+- [ListItem](https://xingjianxu.github.io/mtone/#/components/ListItem): 原生 li 的轻量包装。链接、图标和操作按钮作为普通子内容传入。
+- Import: ListItem, List from @bixlab/mtone
+- children: ReactNode. 条目正文，支持普通文本、链接和组件。
+- 原生属性 / ref: 原生 li 属性. 转发 value、className、style、ARIA 属性和 li 的 DOM ref。
+- 放在 List 或原生 ul / ol 里。数据列表的行由 DataList 创建，可在其 renderItem 中用 DataList.Item 组织条目正文。
 
 ```tsx
-import { ListItem, List, Button } from "@bixlab/mtone";
+import { List, ListItem } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
-  return (
-    <List><ListItem description="记录项目过程" actions={<Button size="sm">打开</Button>}>研究笔记</ListItem></List>
-  );
+  return <List as="ol"><ListItem value={2}>第二步</ListItem><ListItem>第三步</ListItem></List>;
 }
 ```
 

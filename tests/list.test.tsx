@@ -1,7 +1,7 @@
 import React, { createRef } from "react";
 import { render, screen, createEvent, fireEvent, act } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
-import { List, ListItem } from "../packages/mtone/src/basic";
+import { List, ListItem, DataList } from "../packages/mtone/src";
 const items = Array.from({ length: 1000 }, (_, id) => ({
   id,
   title: `Row ${id}`,
@@ -9,20 +9,27 @@ const items = Array.from({ length: 1000 }, (_, id) => ({
 }));
 const renderItem = (item: (typeof items)[number]) => item.title;
 const getKey = (item: (typeof items)[number]) => item.id;
-it("preserves children, ul attributes and rich ListItem", () => {
-  render(
-    <List aria-label="Legacy">
-      <ListItem description="Details" actions={<button>Open</button>}>
-        Title
-      </ListItem>
-    </List>,
-  );
-  expect(screen.getByRole("list")).toHaveAccessibleName("Legacy");
-  expect(screen.getByRole("listitem")).toHaveTextContent("TitleDetailsOpen");
+it("renders a native ul with plain li children and a DOM ref", () => {
+  const ref = createRef<HTMLUListElement>();
+  render(<List ref={ref} aria-label="Resources"><ListItem title="Open">Title</ListItem><li>Native item</li></List>);
+  expect(ref.current).toBe(screen.getByRole("list", { name: "Resources" }));
+  expect(ref.current?.tagName).toBe("UL");
+  expect(screen.getAllByRole("listitem").map((node) => node.tagName)).toEqual(["LI", "LI"]);
+  expect(List).not.toHaveProperty("SortHandle");
+});
+it("supports native ordered-list and list-item numbering", () => {
+  const ref = createRef<HTMLOListElement>();
+  const item = createRef<HTMLLIElement>();
+  render(<List as="ol" ref={ref} start={8} reversed type="A"><ListItem ref={item} value={6}>Entry</ListItem></List>);
+  expect(ref.current?.tagName).toBe("OL");
+  expect(ref.current?.start).toBe(8);
+  expect(ref.current?.type).toBe("A");
+  expect(ref.current?.reversed).toBe(true);
+  expect(item.current?.value).toBe(6);
 });
 it("renders data content as semantic list items and groups non-contiguous keys", () => {
   render(
-    <List
+    <DataList
       items={[items[0], items[501], items[1]]}
       getKey={getKey}
       renderItem={renderItem}
@@ -40,7 +47,7 @@ it("renders data content as semantic list items and groups non-contiguous keys",
 it("windows 1000 rows and scrolls by key and group", () => {
   const ref = createRef<any>();
   const { container } = render(
-    <List
+    <DataList
       ref={ref}
       items={items}
       getKey={getKey}
@@ -69,15 +76,15 @@ it("resets an out of range viewport after shrinking data", () => {
     virtual: true,
     estimatedItemHeight: 30,
   };
-  const { rerender } = render(<List ref={ref} items={items} {...props} />);
+  const { rerender } = render(<DataList ref={ref} items={items} {...props} />);
   act(() => ref.current.scrollTo({ key: 900 }));
-  rerender(<List ref={ref} items={items.slice(0, 2)} {...props} />);
+  rerender(<DataList ref={ref} items={items.slice(0, 2)} {...props} />);
   expect(screen.getByText("Row 0")).toBeInTheDocument();
 });
 it("deduplicates end notifications and waits while loading", () => {
   const onEndReached = vi.fn();
   const { rerender } = render(
-    <List
+    <DataList
       items={items.slice(0, 2)}
       getKey={getKey}
       renderItem={renderItem}
@@ -88,7 +95,7 @@ it("deduplicates end notifications and waits while loading", () => {
   );
   expect(onEndReached).not.toHaveBeenCalled();
   rerender(
-    <List
+    <DataList
       items={items.slice(0, 2)}
       getKey={getKey}
       renderItem={renderItem}
@@ -101,9 +108,9 @@ it("deduplicates end notifications and waits while loading", () => {
   expect(onEndReached).toHaveBeenCalledTimes(1);
 });
 it("shows explicit empty and loading states in data mode", () => {
-  const { rerender } = render(<List items={[]} emptyContent="Nothing here" />);
+  const { rerender } = render(<DataList items={[]} getKey={() => 0} renderItem={() => null} empty="Nothing here" />);
   expect(screen.getByText("Nothing here")).toBeInTheDocument();
-  rerender(<List items={[]} loading loadingContent="Fetching" />);
+  rerender(<DataList items={[]} getKey={() => 0} renderItem={() => null} loading loadingContent="Fetching" />);
   expect(screen.queryByText("Nothing here")).not.toBeInTheDocument();
   expect(screen.getByRole("status")).toHaveTextContent("Fetching");
 });
@@ -115,7 +122,7 @@ it("preserves original callback indices when grouping and stable numeric/string 
     { id: 3, group: "B" },
   ];
   render(
-    <List
+    <DataList
       items={rows}
       getKey={(x) => x.id}
       groupBy={(x) => x.group}
@@ -130,7 +137,7 @@ it("preserves original callback indices when grouping and stable numeric/string 
 });
 it("falls back to regular rendering without a virtual viewport", () => {
   render(
-    <List
+    <DataList
       virtual
       items={items.slice(0, 40)}
       getKey={getKey}
@@ -142,7 +149,7 @@ it("falls back to regular rendering without a virtual viewport", () => {
 it("supports horizontal pixel scrolling and ignores unknown keys", () => {
   const ref = createRef<any>();
   render(
-    <List
+    <DataList
       ref={ref}
       virtual
       height={120}
@@ -201,7 +208,7 @@ it("uses measured row heights and disconnects observers", () => {
   try {
     const ref = createRef<any>();
     const { unmount } = render(
-      <List
+      <DataList
         ref={ref}
         items={items.slice(0, 20)}
         getKey={getKey}
@@ -224,7 +231,7 @@ it("uses measured row heights and disconnects observers", () => {
 });
 it("reports grouped virtual positions in displayed order, not source order", () => {
   render(
-    <List
+    <DataList
       height={200}
       virtual
       items={[items[0], items[501], items[1]]}
@@ -271,7 +278,7 @@ it("keeps the visible scroll anchor when an overscan row above it grows", () => 
   try {
     const ref = createRef<any>();
     render(
-      <List
+      <DataList
         ref={ref}
         items={items}
         getKey={getKey}
@@ -308,63 +315,21 @@ it('anchors a batch of measurements against the original viewport',()=>{
  const previous=globalThis.ResizeObserver; const entries:{callback:()=>void,element?:Element}[]=[];let expanded=false;
  globalThis.ResizeObserver=class {entry:{callback:()=>void,element?:Element};constructor(callback:()=>void){this.entry={callback};entries.push(this.entry);}observe(element:Element){this.entry.element=element;}unobserve(){}disconnect(){}} as unknown as typeof ResizeObserver;
  const bounds=vi.spyOn(HTMLElement.prototype,'getBoundingClientRect').mockImplementation(function(this:HTMLElement){return {height:expanded&&['0','2'].includes(this.dataset.listKey||'')?80:30,width:200,top:0,left:0,right:200,bottom:30,x:0,y:0,toJSON(){}} as DOMRect;});
- try {const ref=createRef<any>();render(<List ref={ref} items={items} getKey={getKey} renderItem={renderItem} virtual height={120} estimatedItemHeight={30} overscan={3}/>);
+ try {const ref=createRef<any>();render(<DataList ref={ref} items={items} getKey={getKey} renderItem={renderItem} virtual height={120} estimatedItemHeight={30} overscan={3}/>);
  act(()=>ref.current.scrollTo({key:2}));expanded=true;
  act(()=>{for(const key of ['0','2']) entries.find(x=>(x.element as HTMLElement)?.dataset.listKey===key)!.callback();});
  expect(ref.current.element.scrollTop).toBe(110);
  } finally {bounds.mockRestore();globalThis.ResizeObserver=previous;}
 });
 
-it("opts into a leading grip without making the rest of the item draggable", () => {
+it("keeps DataList drag grips inert outside an enabled sorting viewport", () => {
   const onDragStart = vi.fn();
-  render(<List><ListItem sortHandle={{ onDragStart }} icon={<span>Icon</span>}>Sortable</ListItem><ListItem>Plain</ListItem></List>);
-  const [sortable, plain] = screen.getAllByRole("listitem");
-  const handle = sortable.querySelector("[draggable=true]")!;
-  expect(handle).toBe(sortable.firstElementChild);
-  expect(handle.querySelector("svg.lucide-grip-vertical")).toBeInTheDocument();
-  expect(sortable).not.toHaveAttribute("draggable");
-  expect(plain.querySelector("[draggable]")).toBeNull();
-  fireEvent.dragStart(screen.getByText("Sortable"));
-  expect(onDragStart).not.toHaveBeenCalled();
+  const { container } = render(<DataList.SortHandle onDragStart={onDragStart} />);
+  const handle = container.querySelector(".mt-list-sort-handle")!;
+  expect(handle).toHaveAttribute("draggable", "false");
   fireEvent.dragStart(handle);
-  expect(onDragStart).toHaveBeenCalledOnce();
+  expect(onDragStart).not.toHaveBeenCalled();
 });
-
-it("previews a children-mode row without overriding the caller's image or cancel action", () => {
-  const preview = document.createElement("span");
-  const setDragImage = vi.fn();
-  render(
-    <List>
-      <ListItem sortHandle={{
-        onDragStart(event) {
-          event.dataTransfer.setDragImage(preview, 1, 2);
-          event.preventDefault();
-        },
-      }}>
-        Row content
-      </ListItem>
-    </List>,
-  );
-  const row = screen.getByRole("listitem");
-  const handle = row.querySelector("[draggable]")!;
-  vi.spyOn(row, "getBoundingClientRect").mockReturnValue(new DOMRect(20, 30, 240, 40));
-  const event = createEvent.dragStart(handle, { dataTransfer: { setDragImage } });
-  // JSDOM lacks DragEvent; coordinates are populated by a real browser.
-  Object.defineProperties(event, { clientX: { value: 31 }, clientY: { value: 42 } });
-  fireEvent(handle, event);
-  expect(setDragImage.mock.calls).toEqual([[row, 11, 12], [preview, 1, 2]]);
-  expect(event.defaultPrevented).toBe(true);
-});
-
-it("uses the browser's own preview when a standalone sort grip has no List row", () => {
-  const setDragImage = vi.fn();
-  const onDragStart = vi.fn();
-  const { container } = render(<List.SortHandle onDragStart={onDragStart} />);
-  fireEvent.dragStart(container.querySelector("[draggable]")!, { dataTransfer: { setDragImage } });
-  expect(setDragImage).not.toHaveBeenCalled();
-  expect(onDragStart).toHaveBeenCalledOnce();
-});
-
 function startListDrag(list: HTMLElement, source: Element) {
   const transfer = { types: [], setData: vi.fn(), setDragImage: vi.fn() };
   const place = (node: Element, y: number) =>
@@ -400,14 +365,14 @@ it("only reorders a contiguous lane of enabled grips in the same group and repor
   const onReorder = vi.fn();
   const values = ["A1", "B1", "A2", "A3", "A4", "B2"];
   render(
-    <List
+    <DataList
       items={values}
       getKey={(value) => value}
       groupBy={(value) => value[0]}
       onReorder={onReorder}
       renderItem={(value) => (
         <>
-          <List.SortHandle aria-disabled={value === "A3" || undefined} />
+          <DataList.SortHandle aria-disabled={value === "A3" || undefined} />
           {value}
         </>
       )}
@@ -425,15 +390,16 @@ it("only reorders a contiguous lane of enabled grips in the same group and repor
   expect(list).not.toHaveAttribute("data-list-sort-active");
 });
 
-it("cancels stale drag data even when the default index keys reuse the same DOM rows", () => {
+it("cancels stale drag data when a replacement reuses DOM rows with the same keys", () => {
   const onReorder = vi.fn();
   const view = (values: string[]) => (
-    <List
-      items={values}
+    <DataList
+      items={values.map((value, id) => ({ value, id }))}
+      getKey={(item) => item.id}
       onReorder={onReorder}
-      renderItem={(value) => (
+      renderItem={({ value }) => (
         <>
-          <List.SortHandle />
+          <DataList.SortHandle />
           {value}
         </>
       )}
@@ -448,4 +414,16 @@ it("cancels stale drag data even when the default index keys reuse the same DOM 
   drop(list, 67);
   expect(onReorder).not.toHaveBeenCalled();
   expect(list).not.toHaveAttribute("data-list-sort-active");
+});
+
+it("reports source indices when only filtered records participate in DataList sorting", () => {
+  const onReorder = vi.fn();
+  render(<DataList items={["hidden", "Alpha", "Bravo"]} getKey={(value) => value}
+    filter={(value) => value !== "hidden"} onReorder={onReorder}
+    renderItem={(value) => <span><DataList.SortHandle />{value}</span>} />);
+  const viewport = screen.getByRole("list");
+  const handle = viewport.querySelector("[draggable=true]")!;
+  startListDrag(viewport, handle)(viewport, 67);
+  expect(onReorder).toHaveBeenCalledWith(1, 2);
+  expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
 });

@@ -591,20 +591,7 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
     case "List":
       return <ListExample compact={compact} />;
     case "ListItem":
-      return (
-        <M.List>
-          <M.ListItem
-            icon={<FileText size={16} />}
-            description="今天更新"
-            actions={<M.Tag>设计</M.Tag>}
-          >
-            组件规范
-          </M.ListItem>
-          <M.ListItem icon={<FileText size={16} />} description="昨天更新">
-            研究笔记
-          </M.ListItem>
-        </M.List>
-      );
+      return <M.List as="ol"><M.ListItem value={2}>第二步</M.ListItem><M.ListItem>第三步</M.ListItem></M.List>;
     case "DocumentList":
       return (
         <div style={stackStyle}>

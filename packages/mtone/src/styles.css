@@ -605,6 +605,19 @@ a.mt-tag-content:focus-visible,
   border-radius: var(--mt-card-border-radius, 6px);
   background: var(--mt-bg, #fff);
 }
+/* Restore native markers even when a consumer includes a CSS reset. */
+ul.mt-native-list { list-style-type: disc; }
+ol.mt-native-list { list-style-type: decimal; }
+ol.mt-native-list[data-mt-list-marker="lower-alpha"] { list-style-type: lower-alpha; }
+ol.mt-native-list[data-mt-list-marker="upper-alpha"] { list-style-type: upper-alpha; }
+ol.mt-native-list[data-mt-list-marker="lower-roman"] { list-style-type: lower-roman; }
+ol.mt-native-list[data-mt-list-marker="upper-roman"] { list-style-type: upper-roman; }
+.mt-native-list {
+  margin-block: 0;
+  padding-inline-start: 1.5em;
+}
+.mt-native-list-item { display: list-item; }
+
 .mt-list {
   padding: 0;
   margin: 0;
@@ -674,7 +687,7 @@ a.mt-tag-content:focus-visible,
   .mt-list[data-list-sort-active] > [data-list-sort-index] { transition: none; }
 }
 
-/* Data lists keep the original children/ListItem presentation intact. */
+/* Viewport styles for data-driven lists. */
 .mt-list-data { position: relative; isolation: isolate; }
 .mt-list-row { box-sizing: border-box; padding: 8px; border-bottom: 1px solid var(--mt-border, #e9e9e7); overflow-wrap: anywhere; }
 .mt-list-hoverable .mt-list-row:hover:where(:not([data-list-sort-moving])) { background: var(--mt-hover, #f1f1ef); }
