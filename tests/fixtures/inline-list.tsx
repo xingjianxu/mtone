@@ -22,5 +22,15 @@ createRoot(document.getElementById("root")!).render(
         <span>ראשון</span><span>שני</span>
       </InlineList>
     </div>
+    <div data-testid="group-width" style={{ width: 520, fontSize: 16 }}>
+      <InlineList aria-label="Grouped metadata" separator={<ChevronRight />}>
+        <InlineList.Group aria-label="Authors">
+          <InlineList.Item label="By"><InlineList.Link href="#author">Author</InlineList.Link></InlineList.Item>
+          <InlineList.Item label="Review">Li</InlineList.Item>
+        </InlineList.Group>
+        <InlineList.Status>Closed</InlineList.Status>
+        <InlineList.Time dateTime="2026-12-05">3 hours ago</InlineList.Time>
+      </InlineList>
+    </div>
   </MtoneProvider>,
 );

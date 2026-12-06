@@ -180,10 +180,30 @@ export const docSections = withCommonDemos(withPlaygrounds({
   DataTable: dataTableDocSections,
   DataList: dataListDocSections,
   InlineList: [{
-    id: "separators",
-    title: "文字与图标分隔符",
+    id: "composition",
+    title: "组合示例：事项元信息",
     Demo: () => <ComponentExample name="InlineList" />,
     source: componentDocs.find((doc) => doc.name === "InlineList")!.code,
+  }, {
+    id: "separators",
+    title: "文字与图标分隔符",
+    Demo: () => <ComponentExample name="InlineListSeparators" />,
+    source: `import { InlineList } from "@bixlab/mtone";
+import { ChevronRight } from "lucide-react";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return (
+    <div style={{ display: "grid", gap: 8, justifyItems: "start" }}>
+      <InlineList aria-label="斜线" separator={InlineList.separators.slash}>
+        <span>项目</span><span>文档</span><span>已归档</span>
+      </InlineList>
+      <InlineList aria-label="图标" separator={<ChevronRight />}>
+        <span>草稿</span>{null}<span>审核</span><span>发布</span>
+      </InlineList>
+    </div>
+  );
+}`,
   }],
   BlockEditor: blockEditorDocSections,
 }));

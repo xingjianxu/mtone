@@ -41,6 +41,23 @@ try {
       `Compact examples should stack in ${scenario}: ${JSON.stringify({ a, b })}`);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no page-level horizontal overflow");
   }
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto(server.resolvedUrls.local[0] + "#/components/InlineList?section=inline-list-parts");
+  const parts = page.locator("#inline-list-parts").locator("..");
+  await expect(parts.getByRole("link", { name: "查看源码", exact: true })).toBeVisible();
+  await expect(parts.locator("time")).toHaveAttribute("datetime", "2026-12-05");
+  await parts.locator("details summary").click();
+  await expect(parts.locator("details[open] code")).toContainText("InlineList.Group");
+  const metadata = page.getByRole("list", { name: "可调整宽度的元信息", exact: true });
+  const widthInput = page.getByLabel("容器宽度（px）", { exact: true });
+  await expect(metadata.getByRole("list", { name: "参与者", exact: true })).toBeVisible();
+  const roomy = (await metadata.boundingBox()).width;
+  await widthInput.fill("160");
+  await widthInput.press("Tab");
+  await expect.poll(async () => (await metadata.boundingBox()).width).toBeLessThan(roomy);
+  await page.getByRole("button", { name: "参与者成组", exact: true }).click();
+  await expect(metadata.getByRole("list", { name: "参与者", exact: true })).toHaveCount(0);
+  await expect(metadata.getByRole("link", { name: "xingjianxu" })).toBeVisible();
   assert.deepEqual(errors, []);
   console.log(`Common examples, copyable source, and responsive columns passed in ${engine}.`);
 } finally {

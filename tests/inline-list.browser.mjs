@@ -19,7 +19,7 @@ try {
   });
   const page = await browser.newPage();
   await page.goto(new URL("/tests/fixtures/inline-list.html", server.resolvedUrls.local[0]).href);
-  const meta = page.getByRole("list", { name: "Metadata" });
+  const meta = page.getByRole("list", { name: "Metadata", exact: true });
   await expect(meta.getByRole("listitem")).toHaveCount(3);
   await expect(meta.getByRole("img")).toHaveCount(0);
   const geometry = await meta.evaluate((element) => {
@@ -50,6 +50,40 @@ try {
   const rtl = page.getByRole("list", { name: "Right to left" });
   const rtlItems = await rtl.getByRole("listitem").all();
   expect((await rtlItems[0].boundingBox()).x).toBeGreaterThan((await rtlItems[1].boundingBox()).x);
+  const composed = page.getByRole("list", { name: "Grouped metadata", exact: true });
+  const width = page.getByTestId("group-width");
+  const positions = (list) => list.evaluate((node) => [...node.children].map((item) => ({
+    top: item.getBoundingClientRect().top,
+    right: item.getBoundingClientRect().right,
+    visibility: item.querySelector(":scope > .mt-inline-list-separator")
+      ? getComputedStyle(item.querySelector(":scope > .mt-inline-list-separator")).visibility
+      : null,
+  })));
+  const linesAreClean = async (list) => {
+    await expect.poll(async () => {
+      const layout = await positions(list);
+      return layout.slice(0, -1).every((item, i) => item.visibility ===
+        (Math.abs(item.top - layout[i + 1].top) <= 1 ? "visible" : "hidden"));
+    }).toBe(true);
+  };
+  const authors = page.getByRole("list", { name: "Authors", exact: true });
+  await linesAreClean(composed);
+  expect((await positions(composed)).map((item) => item.visibility)).toEqual(["visible", "visible", null]);
+  expect((await positions(authors))[0].visibility).toBe("visible");
+  const groupWidth = (await authors.boundingBox()).width;
+  await width.evaluate((el, width) => { el.style.width = width + "px"; }, Math.ceil(groupWidth) + 24);
+  await expect.poll(async () => (await positions(composed))[0].visibility).toBe("hidden");
+  await linesAreClean(composed);
+  expect((await positions(authors))[1].top).toBe((await positions(authors))[0].top);
+  expect((await positions(authors))[0].visibility).toBe("visible");
+  await width.evaluate((el) => { el.style.width = "80px"; });
+  await expect.poll(async () => (await positions(authors))[0].visibility).toBe("hidden");
+  await linesAreClean(composed);
+  const edges = (await positions(composed)).map((item) => item.right);
+  expect(Math.max(...edges)).toBeLessThanOrEqual((await width.boundingBox()).x + 80);
+  await width.evaluate((el) => { el.style.width = "520px"; });
+  await expect.poll(async () => (await positions(composed)).map((item) => item.visibility))
+    .toEqual(["visible", "visible", null]);
   console.log(`InlineList narrow wrapping, keyboard, and RTL passed (${name})`);
 } finally {
   await browser?.close();

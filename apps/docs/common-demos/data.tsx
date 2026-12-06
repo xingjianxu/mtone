@@ -160,6 +160,31 @@ function ListItemAction() {
 }
 // end-example
 
+// example:InlineListParts
+function InlineListParts() {
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      <InlineList aria-label="标签与值">
+        <InlineList.Item label="作者">张三</InlineList.Item>
+        <InlineList.Item leading={<CalendarDays />}>今天</InlineList.Item>
+      </InlineList>
+      <InlineList aria-label="可点击链接、状态与时间">
+        <InlineList.Link href="https://github.com/xingjianxu/mtone">查看源码</InlineList.Link>
+        <InlineList.Status tone="green">已通过</InlineList.Status>
+        <InlineList.Time dateTime="2026-12-05">12 月 5 日</InlineList.Time>
+      </InlineList>
+      <InlineList aria-label="独立配置组内分隔符">
+        <InlineList.Group separator={InlineList.separators.slash}>
+          <InlineList.Item label="作者">张三</InlineList.Item>
+          <InlineList.Item label="审核人">李四</InlineList.Item>
+        </InlineList.Group>
+        <InlineList.Status>已关闭</InlineList.Status>
+      </InlineList>
+    </div>
+  );
+}
+// end-example
+
 // example:InlineListWrapping
 function InlineListWrapping() {
   return (
@@ -553,6 +578,13 @@ export const dataCommonDemos: Record<string, readonly DocSection[]> = {
     },
   ],
   InlineList: [
+    {
+      id: "inline-list-parts",
+      title: "Item、Link、Status、Time 与 Group",
+      Demo: InlineListParts,
+      source: source("InlineListParts", "InlineList", 'import { CalendarDays } from "lucide-react";'),
+      compact: true,
+    },
     {
       id: "common-inline-list-wrap",
       title: "窄容器换行与无分隔符",

@@ -5027,37 +5027,38 @@ export default function Demo() {
   },
   {
     name: "InlineList",
-    description: "在一行内串联作者、状态、时间、链接等元信息。支持文字或图标分隔符，空项不占位。",
+    description: "紧凑展示作者、状态、时间等行内元信息。支持五个可组合子组件、文字或图标分隔符，普通文字与节点仍可混用。",
     importNames: ["InlineList"],
-    code: `import { InlineList, Link } from "@bixlab/mtone";
-import { ChevronRight } from "lucide-react";
+    code: `import { InlineList } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   return (
-    <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
-      <InlineList aria-label="默认中点">
-        <Link href="#issues">mtone #293</Link>
-        <span>作者：xingjianxu</span>
-        <time>3 小时前关闭</time>
-      </InlineList>
-      <InlineList aria-label="斜线" separator={InlineList.separators.slash}>
-        <span>项目</span><span>文档</span><span>已归档</span>
-      </InlineList>
-      <InlineList aria-label="图标" separator={<ChevronRight />}>
-        <span>草稿</span>{null}<span>审核</span><span>发布</span>
-      </InlineList>
-    </div>
+    <InlineList aria-label="事项元信息">
+      <InlineList.Group aria-label="参与者">
+        <InlineList.Item label="作者">
+          <InlineList.Link href="https://github.com/xingjianxu">xingjianxu</InlineList.Link>
+        </InlineList.Item>
+        <InlineList.Item label="审核人">李四</InlineList.Item>
+      </InlineList.Group>
+      <InlineList.Status>已关闭</InlineList.Status>
+      <InlineList.Time dateTime="2026-12-05T09:30:00+08:00">3 小时前</InlineList.Time>
+    </InlineList>
   );
 }`,
     props: [
-      { name: "children", type: "ReactNode", description: "逐项传入文本或行内元素；支持数组和 Fragment。跳过空值、布尔值及空白字符串，保留数字 0。" },
-      { name: "separator", type: "ReactNode", default: "·", description: "可直接传字符或图标，也可用 InlineList.separators.dot / bullet / slash / pipe / dash / none。传 null 不显示分隔符；图标仅作装饰，不可聚焦。" },
-      { name: "原生属性", type: 'ComponentPropsWithoutRef<"span">', description: "支持 className、style、aria-label 等；ref 指向外层 span。" },
+      { name: "children", type: "ReactNode", description: "支持文字、组件、数组和 Fragment。跳过空值、布尔值及空白字符串，保留数字 0。" },
+      { name: "separator", type: "ReactNode", default: "·", description: "支持字符、图标与 InlineList.separators.dot / bullet / slash / pipe / dash / none。传 null 不显示；分隔符不参与键盘焦点。" },
+      { name: "InlineList.Item", type: "InlineListItemProps", description: "children 是值；label 可选，labelSeparator 默认按 mtone locale 使用中文全角冒号或英文冒号加空格，可替换或用 null 隐藏。leading 是可选装饰图标，不接收焦点。" },
+      { name: "InlineList.Link", type: "InlineListLinkProps", description: "复用 Link 的 href、target、disabled、underline 等；默认仅在悬停或键盘聚焦时加下划线，可用 underline 覆盖。" },
+      { name: "InlineList.Status", type: "InlineListStatusProps", description: "紧凑圆点与状态文字；tone 可用 neutral（默认）、blue、green、orange、red、purple。" },
+      { name: "InlineList.Time", type: "InlineListTimeProps", description: "原生 time 语义。dateTime 提供机器可读的时间，children 决定显示文字；不会自动计算或刷新相对时间。" },
+      { name: "InlineList.Group", type: "InlineListGroupProps", description: "多个子项优先整体换行；如果这组比整行还宽，组内也可以换行。separator 默认继承父列表，可独立覆盖，null 隐藏组内分隔符。" },
+      { name: "原生属性 / ref", type: "原生元素属性", description: "各子组件支持 className 等原生属性，并转发对应元素的 ref。" },
     ],
     notes: [
-      "每个项目保留独立链接和操作；分隔符不读出、不参与键盘焦点。",
-      "空间不足时自动换行，分隔符随前一项移动，不移到下一行开头。",
+      "项内冒号与项间分隔符独立。每行只显示同一行内两项之间的分隔符。",
+      "链接、状态和时间既可直接作为列表项，也可作为 Item 的值；Group 不自带背景或边框。",
     ],
   },
   {

@@ -557,22 +557,26 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
       );
     case "InlineList":
       return (
-        <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
-          <M.InlineList aria-label="默认中点">
-            <M.Link href="#/components/DataList">mtone #293</M.Link>
-            <span>作者：xingjianxu</span>
-            <time>3 小时前关闭</time>
+        <M.InlineList aria-label="事项元信息">
+          <M.InlineList.Group aria-label="参与者">
+            <M.InlineList.Item label="作者">
+              <M.InlineList.Link href="https://github.com/xingjianxu">xingjianxu</M.InlineList.Link>
+            </M.InlineList.Item>
+            <M.InlineList.Item label="审核人">李四</M.InlineList.Item>
+          </M.InlineList.Group>
+          <M.InlineList.Status>已关闭</M.InlineList.Status>
+          <M.InlineList.Time dateTime="2026-12-05T09:30:00+08:00">3 小时前</M.InlineList.Time>
+        </M.InlineList>
+      );
+    case "InlineListSeparators":
+      return (
+        <div style={{ display: "grid", gap: 8, justifyItems: "start" }}>
+          <M.InlineList aria-label="斜线" separator={M.InlineList.separators.slash}>
+            <span>项目</span><span>文档</span><span>已归档</span>
           </M.InlineList>
-          {!compact && (
-            <>
-              <M.InlineList aria-label="斜线" separator={M.InlineList.separators.slash}>
-                <span>项目</span><span>文档</span><span>已归档</span>
-              </M.InlineList>
-              <M.InlineList aria-label="图标" separator={<ChevronRight />}>
-                <span>草稿</span>{null}<span>审核</span><span>发布</span>
-              </M.InlineList>
-            </>
-          )}
+          <M.InlineList aria-label="图标" separator={<ChevronRight />}>
+            <span>草稿</span>{null}<span>审核</span><span>发布</span>
+          </M.InlineList>
         </div>
       );
     case "DataList":

@@ -267,25 +267,49 @@ export const basicPlaygrounds = {
         ["dot", "中点"], ["bullet", "圆点"], ["slash", "斜线"],
         ["pipe", "竖线"], ["dash", "短横线"], ["arrow", "箭头图标"], ["none", "无"],
       ]),
+      width: n("容器宽度（px）", 360, 160, 560, false, 10),
+      grouped: f("参与者成组", true),
     },
-    ({ separator }) => (
-      <M.InlineList separator={separator === "arrow" ? <ArrowRight /> : M.InlineList.separators[separator]}>
-        <M.Link href="#/components/DataList">mtone #293</M.Link>
-        <span>作者：xingjianxu</span>
-        <time>3 小时前关闭</time>
-      </M.InlineList>
-    ),
+    ({ separator, width, grouped }) => {
+      const people = <>
+        <M.InlineList.Item label="作者">
+          <M.InlineList.Link href="https://github.com/xingjianxu">xingjianxu</M.InlineList.Link>
+        </M.InlineList.Item>
+        <M.InlineList.Item label="审核人">李四</M.InlineList.Item>
+      </>;
+      return (
+        <div style={{ width, maxWidth: "100%", padding: 8, border: "1px solid var(--mt-border)" }}>
+          <M.InlineList aria-label="可调整宽度的元信息"
+            separator={separator === "arrow" ? <ArrowRight /> : M.InlineList.separators[separator]}>
+            {grouped ? <M.InlineList.Group aria-label="参与者">{people}</M.InlineList.Group> : people}
+            <M.InlineList.Status>已关闭</M.InlineList.Status>
+            <M.InlineList.Time dateTime="2026-12-05T09:30:00+08:00">3 小时前</M.InlineList.Time>
+          </M.InlineList>
+        </div>
+      );
+    },
     {
-      code: ({ separator }) => {
+      code: ({ separator, width, grouped }) => {
         const attrs = separator === "dot" ? "" : separator === "arrow"
           ? " separator={<ArrowRight />}"
           : ` separator={InlineList.separators.${separator}}`;
-        return demoCode(["InlineList", "Link"], `return (
-  <InlineList${attrs}>
-    <Link href="#/components/DataList">mtone #293</Link>
-    <span>作者：xingjianxu</span>
-    <time>3 小时前关闭</time>
-  </InlineList>
+        const lines = [
+          '<InlineList.Item label="作者">',
+          '  <InlineList.Link href="https://github.com/xingjianxu">xingjianxu</InlineList.Link>',
+          '</InlineList.Item>',
+          '<InlineList.Item label="审核人">李四</InlineList.Item>',
+        ];
+        const people = grouped
+          ? ['<InlineList.Group aria-label="参与者">', ...lines.map((line) => "  " + line), "</InlineList.Group>"]
+          : lines;
+        return demoCode(["InlineList"], `return (
+  <div style={{ width: ${width}, maxWidth: "100%", padding: 8, border: "1px solid var(--mt-border)" }}>
+    <InlineList aria-label="可调整宽度的元信息"${attrs}>
+${people.map((line) => "      " + line).join("\n")}
+      <InlineList.Status>已关闭</InlineList.Status>
+      <InlineList.Time dateTime="2026-12-05T09:30:00+08:00">3 小时前</InlineList.Time>
+    </InlineList>
+  </div>
 );`, "@bixlab/mtone", separator === "arrow" ? 'import { ArrowRight } from "lucide-react";' : "");
       },
     },
