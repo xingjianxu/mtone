@@ -87,6 +87,17 @@ try {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(`http://127.0.0.1:${port}/#/components/DataTable`);
     await page.getByRole("heading", { level: 1, name: "DataTable", exact: true }).waitFor();
+    const paginationDemo = demoSection("compact-pagination");
+    const sampleTable = paginationDemo.locator(".mt-table-wrap");
+    const demoFrame = await paginationDemo.boundingBox();
+    const wideTable = await sampleTable.boundingBox();
+    assert(wideTable.width <= 740 && wideTable.x + wideTable.width <= demoFrame.x + demoFrame.width,
+      `pagination demo fits the available space at ${width}px`);
+    const narrowToggle = paginationDemo.getByRole("button", { name: "窄容器", exact: true });
+    await narrowToggle.click();
+    assert(Math.abs((await sampleTable.boundingBox()).width - 234) < 1,
+      `pagination demo retains the 234px example at ${width}px`);
+    await narrowToggle.click();
     const disclosure = page.locator(".component-outline .mt-toc-disclosure");
     const openOutline = async () => {
       if (width < 1111) {

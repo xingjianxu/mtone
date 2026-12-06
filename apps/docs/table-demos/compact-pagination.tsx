@@ -11,7 +11,7 @@ export default function CompactPagination() {
   const [narrow, setNarrow] = useState(false);
   const [size, setSize] = useState<PaginationSize>("md");
   return (
-    <div style={{ display: "grid", gap: 8, width: "100%", justifyItems: "start" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 8, width: "100%", justifyItems: "start" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         <Button toggle pressed={narrow} onPressedChange={setNarrow}>窄容器</Button>
         <Select label="分页尺寸" value={size}
