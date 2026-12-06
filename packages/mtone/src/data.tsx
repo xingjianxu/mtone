@@ -29,7 +29,7 @@ export function Pagination({
       aria-label={zh ? "分页" : "Pagination"}
       className={cn("mt-pagination", className)}
     >
-      <span>{zh ? `共 ${total} 条` : `${total} items`}</span>
+      <span className="mt-pagination-total">{zh ? `共 ${total} 条` : `${total} items`}</span>
       <PaginationControls
         count={count}
         current={current}

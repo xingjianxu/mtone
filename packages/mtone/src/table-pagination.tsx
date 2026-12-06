@@ -47,8 +47,10 @@ export function TablePaginationBar({
         className,
       )}
       style={{ ...config.style, ...style }}
+      data-page-size={config.showSizeChanger || undefined}
+      data-quick-jump={config.showQuickJumper || undefined}
     >
-      <span className="mt-pagination-total">
+      <span className="mt-pagination-total" data-custom={Boolean(config.showTotal) || undefined}>
         {config.showTotal
           ? config.showTotal(
               total,

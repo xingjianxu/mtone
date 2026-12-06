@@ -1,4 +1,6 @@
 /// <reference types="vite/client" />
+import CompactPagination from "./table-demos/compact-pagination";
+import compactPaginationSource from "./table-demos/compact-pagination.tsx?raw";
 import ToolbarTable from "./inline-demos/toolbar-table";
 import toolbarTableSource from "./inline-demos/toolbar-table.tsx?raw";
 import DataTableExample2 from "./table-demos/selection-menu";
@@ -636,6 +638,13 @@ function displayTableSource(source: string) {
 }
 
 export const dataTableDocSections = [
+  {
+    id: "compact-pagination",
+    title: "紧凑分页与窄容器",
+    note: "切换到 234px 可看到页码收敛。每页条数和跳页保持可用，不影响表格行高。",
+    Demo: CompactPagination,
+    source: displayTableSource(compactPaginationSource),
+  },
   {
     id: "toolbar",
     title: "工具栏与表格",

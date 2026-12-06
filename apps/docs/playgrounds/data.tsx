@@ -1261,13 +1261,22 @@ return <Accordion${jsxAttrs({ ...props, animated: undefined, showIndicator: unde
   ),
   Pagination: p(
     "Pagination",
-    { total: n("总条数", 84, 0, 200), pageSize: n("每页条数", 10, 1, 30) },
+    {
+      total: n("总条数", 120, 0, 200),
+      pageSize: n("每页条数", 10, 1, 30),
+      width: n("容器宽度（px）", 440, 120, 680, false, 10),
+    },
     (props) => <PagingPreview {...props} />,
     {
-      code: ({ total, pageSize }) =>
+      code: ({ total, pageSize, width }) =>
         demoCode(
           ["Pagination"],
-          `const [page, setPage] = useState(1);\nreturn <Pagination page={page} total={${total}} pageSize={${pageSize}} onPageChange={setPage} />;`,
+          `const [page, setPage] = useState(1);
+return (
+  <div style={{ width: ${width}, maxWidth: "100%", outline: "1px solid var(--mt-border)" }}>
+    <Pagination page={page} total={${total}} pageSize={${pageSize}} onPageChange={setPage} />
+  </div>
+);`,
           "@bixlab/mtone",
           'import { useState } from "react";',
         ),
@@ -1278,17 +1287,21 @@ return <Accordion${jsxAttrs({ ...props, animated: undefined, showIndicator: unde
 function PagingPreview({
   total,
   pageSize,
+  width,
 }: {
   total: number;
   pageSize: number;
+  width: number;
 }) {
   const [page, setPage] = useState(1);
   return (
-    <M.Pagination
-      total={total}
-      pageSize={pageSize}
-      page={Math.min(page, Math.max(1, Math.ceil(total / pageSize)))}
-      onPageChange={setPage}
-    />
+    <div style={{ width, maxWidth: "100%", outline: "1px solid var(--mt-border)" }}>
+      <M.Pagination
+        total={total}
+        pageSize={pageSize}
+        page={page}
+        onPageChange={setPage}
+      />
+    </div>
   );
 }

@@ -44,19 +44,16 @@ export function PaginationControls({
   ) => (renderItem ? renderItem(page, type, label) : label);
 
   return (
-    <>
+    <span className="mt-pagination-navigation">
       <Button
+        variant="ghost"
         aria-label={zh ? "上一页" : "Previous page"}
         disabled={disabled || current === 1}
         onClick={() => onPageChange(current - 1)}
       >
         {content(current - 1, "prev", "‹")}
       </Button>
-      {simple ? (
-        <span>
-          {current} / {count}
-        </span>
-      ) : (
+      {!simple && (
         <span className="mt-pagination-pages">
           {pages.map((page, index) => (
             <React.Fragment key={page}>
@@ -76,13 +73,17 @@ export function PaginationControls({
           ))}
         </span>
       )}
+      <span className={simple ? "mt-pagination-count" : "mt-pagination-count mt-pagination-count-responsive"} aria-live="polite" aria-atomic="true">
+        {current} / {count}
+      </span>
       <Button
+        variant="ghost"
         aria-label={zh ? "下一页" : "Next page"}
         disabled={disabled || current === count}
         onClick={() => onPageChange(current + 1)}
       >
         {content(current + 1, "next", "›")}
       </Button>
-    </>
+    </span>
   );
 }
