@@ -336,20 +336,15 @@ function SelectSearchable({ options, searchPlaceholder, clearable, showClearOpti
     if (!popup.open) setDraft("");
   }, [popup.open]);
   const wasOpen = React.useRef(popup.open);
-  const blurOnClose = React.useRef(false);
-  const clearingFromOption = React.useRef(false);
   React.useLayoutEffect(() => {
     const didClose = wasOpen.current && !popup.open;
     wasOpen.current = popup.open;
     if (!didClose) return;
 
-    const shouldBlur = blurOnClose.current;
-    blurOnClose.current = false;
     const field = input.current;
     if (field && field === field.ownerDocument.activeElement) {
       const caret = field.value.length;
       field.setSelectionRange(caret, caret);
-      if (shouldBlur) field.blur();
     }
   }, [popup.open]);
 
@@ -382,18 +377,14 @@ function SelectSearchable({ options, searchPlaceholder, clearable, showClearOpti
           details.cancel();
           return;
         }
-        clearingFromOption.current = next === data.clearValue;
-        if (clearingFromOption.current) {
+        if (next === data.clearValue) {
           if (selection.value !== null) selection.change(null);
         } else {
           selection.change(next);
         }
         setDraft("");
       }}
-      open={popup.open} onOpenChange={(open, details) => {
-        // Wait for the popup to actually close; a controlled parent may keep it open.
-        blurOnClose.current = !open && details.reason === "item-press" && !clearingFromOption.current;
-        clearingFromOption.current = false;
+      open={popup.open} onOpenChange={(open) => {
         if (!open) setDraft("");
         popup.change(open);
       }}>

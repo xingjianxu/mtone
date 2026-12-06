@@ -1146,11 +1146,11 @@ button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open]
 
 /* Bordered input surfaces: change color only, without an extra outer ring. */
 :is(.mt-input, .mt-select):not(:disabled):not([data-disabled]):is(:focus, [aria-expanded="true"]),
-:is(.mt-number-group, .mt-select-multiple):not(:has(input:disabled)):focus-within {
+:is(.mt-number-group, .mt-select-multiple, .mt-select-inline-search):not(:has(input:disabled)):focus-within {
   outline: none;
 }
 :is(.mt-input, .mt-select):not(:disabled):not([data-disabled]):not([aria-invalid="true"]):not([data-invalid]):is(:focus, [aria-expanded="true"]),
-:is(.mt-number-group, .mt-select-multiple):not(:has(input:disabled)):not([aria-invalid="true"]):not([data-invalid]):not(:has([aria-invalid="true"], [data-invalid])):focus-within {
+:is(.mt-number-group, .mt-select-multiple, .mt-select-inline-search):not(:has(input:disabled)):not([aria-invalid="true"]):not([data-invalid]):not(:has([aria-invalid="true"], [data-invalid])):focus-within {
   border-color: var(--mt-focus, #93b4dc);
 }
 .mt-number-group:has([aria-invalid="true"], [data-invalid]) { border-color: var(--mt-input-error, var(--mt-field-error-border, #c66660)); }
@@ -1160,7 +1160,7 @@ button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open]
     color: HighlightText;
   }
   :is(.mt-input, .mt-select):not(:disabled):not([data-disabled]):is(:focus, [aria-expanded="true"]),
-  :is(.mt-number-group, .mt-select-multiple):not(:has(input:disabled)):focus-within {
+  :is(.mt-number-group, .mt-select-multiple, .mt-select-inline-search):not(:has(input:disabled)):focus-within {
     outline: 1px solid Highlight;
     outline-offset: 1px;
   }

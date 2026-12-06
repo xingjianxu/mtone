@@ -229,7 +229,7 @@ try {
   await page.addStyleTag({ content: "input:focus-visible { outline: 1px solid rgb(147, 180, 220); outline-offset: 4px; }" });
   const idleFocusStyles = await inlineSurface.evaluate((node) => {
     const style = getComputedStyle(node);
-    return { border: style.borderInlineStart, background: style.backgroundColor };
+    return { background: style.backgroundColor };
   });
   await form.evaluate((node) => node.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -242,7 +242,9 @@ try {
   await expect(field).toBeFocused();
   await expect(field).toHaveValue("");
   await expect(field).toHaveAttribute("placeholder", "Search projects");
-  await expect(inlineSurface).toHaveCSS("border-inline-start", idleFocusStyles.border);
+  const focusColor = await inlineSurface.evaluate((node) => getComputedStyle(node).getPropertyValue("--mt-focus").trim());
+  const focusRgb = `rgb(${focusColor.slice(1).match(/../g).map((pair) => parseInt(pair, 16)).join(", ")})`;
+  await expect(inlineSurface).toHaveCSS("border-inline-start-color", focusRgb);
   await expect(inlineSurface).toHaveCSS("outline-style", "none");
   await expect(inlineSurface).not.toHaveCSS("background-color", idleFocusStyles.background);
   await expect(field).toHaveCSS("border-inline-start-width", "0px");
@@ -275,17 +277,34 @@ try {
     )).toBe(true);
   };
   await expectNoMarkedValue("Repository 0");
+  const expectIdleCommit = async (label, stored) => {
+    await expectNoMarkedValue(label);
+    await expect(field).toBeFocused();
+    await expect(field).toHaveCSS("caret-color", "rgba(0, 0, 0, 0)");
+    await expect(inlineSurface).toHaveCSS("border-inline-start-color", focusRgb);
+    assert.deepEqual(await selectionValue("project"), [stored]);
+    // Send a real page-level key: Locator.press could silently refocus an unfocused field.
+    await page.keyboard.press("ArrowDown");
+    await expect(options).toBeVisible();
+    await expect(options.getByRole("option", { name: "Repository 6", exact: true })).toBeAttached();
+    await expect(field).toHaveValue("");
+    await expect(field).not.toHaveCSS("caret-color", "rgba(0, 0, 0, 0)");
+    await expect.poll(() => field.evaluate((input) =>
+      input.ownerDocument.getElementById(input.getAttribute("aria-activedescendant"))?.textContent?.trim(),
+    )).toBe(label);
+    assert.deepEqual(await selectionValue("project"), [stored]);
+    await page.keyboard.press("Escape");
+    await expect(options).toBeHidden();
+  };
   await field.pressSequentially("Repository 3");
   await options.getByRole("option", { name: "Repository 3", exact: true }).click();
   await expect(options).toBeHidden();
-  await expectNoMarkedValue("Repository 3");
-  await expect(field).not.toBeFocused();
+  await expectIdleCommit("Repository 3", "repo-3");
   await field.pressSequentially("Repository 0");
   await expect(options.getByRole("option", { name: "Repository 0", exact: true })).toBeVisible();
   await field.press("Enter");
   await expect(options).toBeHidden();
-  await expectNoMarkedValue("Repository 0");
-  await expect(field).not.toBeFocused();
+  await expectIdleCommit("Repository 0", "repo-0");
   await field.pressSequentially("Repository 4");
   await expect(options.getByRole("option", { name: "Repository 4", exact: true })).toBeVisible();
   await outsideSelect.click();
@@ -299,11 +318,9 @@ try {
   await expect(options.getByRole("option", { name: "Default project" })).toBeVisible();
   await field.press("Enter");
   await expect(options).toBeHidden();
-  await expect(field).not.toBeFocused();
+  await expect(field).toBeFocused();
   const richLabel = form.locator(".mt-select-rich-label");
   await expect(richLabel).toHaveText("Default project");
-  await expect(richLabel).toHaveCSS("text-decoration-line", "none");
-  await field.focus();
   await expect(richLabel).toHaveCSS("text-decoration-line", "underline");
   assert.deepEqual(await selectionValue("project"), [""]);
   assert(await form.evaluate((node) => node.checkValidity()));
@@ -477,7 +494,7 @@ try {
   await filterField.pressSequentially("Repository 2");
   await filterField.press("Enter");
   await expect(filterField).toHaveValue("Repository 2");
-  await expect(filterField).not.toBeFocused();
+  await expect(filterField).toBeFocused();
   await page.goto("http://127.0.0.1:5187/tests/fixtures/select-layout.html?tags");
   const tagsForm = page.getByRole("form", { name: "Tags example" });
   const tags = tagsForm.getByRole("combobox", { name: "Topics" });

@@ -344,6 +344,8 @@
 }
 /* The nested editor must not acquire a second ring from consumer input rules. */
 .mt-select-inline-search .mt-select-inline-input:focus { outline: none; }
+/* Keep keyboard focus on the combobox while the closed field displays its value. */
+.mt-select-inline-input[aria-expanded="false"] { caret-color: transparent; }
 .mt-select-inline-input[data-rich-label] { opacity: 0; }
 .mt-select-rich-label {
   position: absolute;
