@@ -375,7 +375,8 @@
   cursor: pointer;
 }
 .mt-select-inline-search[data-disabled] .mt-select-inline-trigger { cursor: not-allowed; }
-.mt-select-inline-search:has(.mt-select-inline-input:focus) {
+/* Tint only the active editor, not the focused collapsed Select. */
+.mt-select-inline-search:has(.mt-select-inline-input[aria-expanded="true"]:focus) {
   background: var(--mt-hover, #f1f1ef);
 }
 @media (forced-colors: active) {

@@ -282,6 +282,7 @@ try {
     await expect(field).toBeFocused();
     await expect(field).toHaveCSS("caret-color", "rgba(0, 0, 0, 0)");
     await expect(inlineSurface).toHaveCSS("border-inline-start-color", focusRgb);
+    await expect(inlineSurface).toHaveCSS("background-color", idleFocusStyles.background);
     assert.deepEqual(await selectionValue("project"), [stored]);
     // Send a real page-level key: Locator.press could silently refocus an unfocused field.
     await page.keyboard.press("ArrowDown");
@@ -339,6 +340,20 @@ try {
   await form.getByRole("button", { name: "Reset selection" }).click();
   await expect(field).toHaveValue("Repository 0");
   assert.deepEqual(await selectionValue("projects"), ["", "locked"]);
+  // Dark mode must also restore its own theme background, not a fixed light color.
+  await form.evaluate((node) => node.setAttribute("data-mt-theme", "dark"));
+  const darkIdleBackground = await inlineSurface.evaluate((node) => getComputedStyle(node).backgroundColor);
+  assert.notEqual(darkIdleBackground, idleFocusStyles.background);
+  await field.click();
+  await expect(options).toBeVisible();
+  await expect(inlineSurface).not.toHaveCSS("background-color", darkIdleBackground);
+  await field.fill("Repository 2");
+  await expect(options.getByRole("option", { name: "Repository 2", exact: true })).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(options).toBeHidden();
+  await expectNoMarkedValue("Repository 2");
+  await expect(field).toBeFocused();
+  await expect(inlineSurface).toHaveCSS("background-color", darkIdleBackground);
   const slotURL = "http://127.0.0.1:5187/tests/fixtures/select-layout.html?clearSlot";
   const slotParts = (host, id) => {
     const wrapper = host.getByTestId(id);
