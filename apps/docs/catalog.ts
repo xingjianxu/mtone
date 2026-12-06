@@ -5115,7 +5115,7 @@ export default function Demo() {
       { name: "原生属性", type: "HTMLAttributes<HTMLElement>", description: "转发 section 根元素属性，例如 aria-label、className、style；行由 renderItem 提供。" },
     ],
     notes: [
-      "仅需基础列表、分组吸顶或虚拟滚动时请使用 List；需要结构化多列视图请使用 DataTable。",
+      "仅需原生无序或有序条目时使用 List；分组吸顶和虚拟滚动属于 DataList。需要结构化多列视图时使用 DataTable。",
       "可在 toolbar 插槽中自由组合 DataList.Selection、DataList.Search 与自定义筛选/批量操作按钮。",
       "窄容器会把 trailing 移到正文下方，不隐藏信息。按钮用 renderActions，独立的行详情用 expansion.renderDetail；现有自定义 renderItem 不受影响。",
       "本地模式下搜索与筛选先于分页并自动重置回第 1 页；远程模式下由应用管理当前页数据、总数、加载与错误状态。",

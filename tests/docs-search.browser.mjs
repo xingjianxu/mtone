@@ -212,13 +212,13 @@ try {
       assert(Math.abs(delta) <= 1, `${name} is centered in the sidebar; offset ${delta}px`);
     };
     const scrollTop = () => scrollport.evaluate((node) => node.scrollTop);
-    await openDirect("#/components/List?section=sorting", "List");
+    await openDirect("#/components/DataList?section=sorting", "DataList");
     await assertSectionAnchor(direct);
-    await assertCentered("List");
+    await assertCentered("DataList");
     await scrollport.evaluate((node) => { node.scrollTop = 0; });
     await direct.reload();
     await assertSectionAnchor(direct);
-    await assertCentered("List");
+    await assertCentered("DataList");
 
     const tree = scrollport.getByRole("link", { name: "Tree", exact: true });
     assert(Math.abs(await centerDelta(tree)) >= 80, "manual link starts away from the center");
@@ -282,7 +282,7 @@ try {
         };
       });
     });
-    await mobileDirect.goto(`${base}#/components/List?section=sorting`);
+    await mobileDirect.goto(`${base}#/components/DataList?section=sorting`);
     const mobileMenu = mobileDirect.getByRole("button", { name: "打开导航" });
     await expect(mobileMenu).toHaveAttribute("aria-expanded", "false");
     const outline = mobileDirect.locator(".component-outline details");
@@ -303,7 +303,7 @@ try {
     await assertSectionAnchor(mobileDirect);
     await mobileMenu.click();
     const activeList = mobileDirect.getByRole("navigation", { name: "文档导航" })
-      .getByRole("link", { name: "List", exact: true, current: "page" });
+      .getByRole("link", { name: "DataList", exact: true, current: "page" });
     await expect(activeList).toBeVisible();
     await expect.poll(async () => Math.abs(await centerDelta(activeList)), {
       message: "mobile sidebar centers the link for the deep-linked component",
