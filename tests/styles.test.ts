@@ -41,7 +41,7 @@ it('keeps shared focus tokens and allows the Input forced-colors fallback', () =
   }
   const css = readFileSync('packages/mtone/src/styles.css', 'utf8');
   expect(css).toContain('.mt-chip,');
-  expect(css).toContain(':is(.mt-number-group, .mt-select-multiple):not(:has(input:disabled)):focus-within');
+  expect(css).toContain(':is(.mt-number-group, .mt-select-multiple, .mt-select-inline-search):not(:has(input:disabled)):focus-within');
   expect(css).toContain('.mt-number-group .mt-number-input:focus-visible');
   expect(css).toContain('.mt-select-multiple .mt-combobox-input:focus-visible');
   const docs = readFileSync('apps/docs/site.css', 'utf8');
@@ -78,7 +78,7 @@ it('uses border color only for all bordered input focus surfaces', () => {
   const css = readFileSync('packages/mtone/src/styles.css', 'utf8');
   const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, selector]) =>
     selector.includes(':is(.mt-input, .mt-select)') &&
-    selector.includes(':is(.mt-number-group, .mt-select-multiple)') &&
+    selector.includes(':is(.mt-number-group, .mt-select-multiple, .mt-select-inline-search)') &&
     selector.includes(':focus-within')
   );
   const colorRule = rules.find(([, , declarations]) =>
