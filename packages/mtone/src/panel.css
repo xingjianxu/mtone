@@ -133,6 +133,9 @@
   max-inline-size: 100%;
   min-block-size: 0;
 }
+.mt-ide-panel[data-side-rail] > .mt-tab-panel {
+  padding-block: var(--mt-panel-body-padding, 8px);
+}
 @media (forced-colors: active) {
   .mt-ide-panel[data-side-rail] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab[aria-selected="true"] {
     outline: 1px solid Highlight;
