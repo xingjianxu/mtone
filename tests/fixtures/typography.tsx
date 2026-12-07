@@ -19,6 +19,7 @@ createRoot(document.getElementById("root")!).render(
         {long}
       </Typography.Text>
       <Typography.Paragraph editable>Editable text</Typography.Paragraph>
+      <Typography.Text data-testid="underline-text" underline>Underlined text</Typography.Text>{" "}
       <Typography.Link data-testid="danger-link" type="danger" href="#end">
         Next link
       </Typography.Link>
