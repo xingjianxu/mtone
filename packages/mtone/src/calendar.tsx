@@ -10,6 +10,7 @@ import {
   setMonth,
 } from "./calendar-model";
 export type CalendarMode = "month" | "year";
+export type CalendarRange = readonly [start: string, end: string];
 export type CalendarSelectInfo = {
   source: "date" | "month" | "year" | "customize";
 };
@@ -25,14 +26,10 @@ export type CalendarHeaderInfo = {
   onTypeChange: (mode: CalendarMode) => void;
 };
 export type CalendarSemanticSlot = "root" | "header" | "body" | "cell";
-export interface CalendarProps extends Omit<
+interface CalendarCommonProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onChange" | "onSelect" | "defaultValue"
 > {
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
-  onValueChange?: (value: string) => void;
   mode?: CalendarMode;
   defaultMode?: CalendarMode;
   /** Reveal the date grid when navigating, or switch ranges immediately. */
@@ -52,37 +49,84 @@ export interface CalendarProps extends Omit<
   classNames?: Partial<Record<CalendarSemanticSlot, string>>;
   styles?: Partial<Record<CalendarSemanticSlot, React.CSSProperties>>;
 }
-export function Calendar({
-  value,
-  defaultValue,
-  onChange,
-  onValueChange,
-  mode,
-  defaultMode = "month",
-  animation = "sweep",
-  onPanelChange,
-  onSelect,
-  validRange,
-  disabledDate,
-  disabled = false,
-  fullscreen = true,
-  showWeek = false,
-  locale,
-  weekStartsOn,
-  cellRender,
-  fullCellRender,
-  headerRender,
-  classNames,
-  styles,
-  className,
-  style,
-  ...props
-}: CalendarProps) {
+type CalendarSelection<T> = {
+  value?: T;
+  defaultValue?: T;
+  onChange?: (value: T) => void;
+  onValueChange?: (value: T) => void;
+};
+export type CalendarProps = CalendarCommonProps &
+  (
+    | ({
+        selectionMode?: "single";
+        defaultPanelDate?: never;
+      } & CalendarSelection<string>)
+    | ({
+        selectionMode: "range";
+        /** Initial visible date, independent of selection. */
+        defaultPanelDate?: string;
+      } & CalendarSelection<CalendarRange | null>)
+  );
+
+function validateRange(value: CalendarRange | null | undefined, prop: string) {
+  if (
+    value != null &&
+    (!Array.isArray(value) ||
+      value.length !== 2 ||
+      !parseCalendarDate(value[0]) ||
+      !parseCalendarDate(value[1]) ||
+      value[0] > value[1])
+  )
+    throw new RangeError(
+      `Calendar ${prop} must be null or an ordered pair of YYYY-MM-DD dates`,
+    );
+}
+
+export function Calendar(calendarProps: CalendarProps) {
+  const {
+    selectionMode,
+    value: _value,
+    defaultValue: _defaultValue,
+    onChange: _onChange,
+    onValueChange: _onValueChange,
+    defaultPanelDate,
+    mode,
+    defaultMode = "month",
+    animation = "sweep",
+    onPanelChange,
+    onSelect,
+    validRange,
+    disabledDate,
+    disabled = false,
+    fullscreen = true,
+    showWeek = false,
+    locale,
+    weekStartsOn,
+    cellRender,
+    fullCellRender,
+    headerRender,
+    classNames,
+    styles,
+    className,
+    style,
+    ...props
+  } = calendarProps;
+  const rangeMode = calendarProps.selectionMode === "range";
+  const value = rangeMode ? undefined : calendarProps.value;
+  const defaultValue = rangeMode ? undefined : calendarProps.defaultValue;
   const provider = useMtone();
   const zh = (locale ?? provider.locale) === "zh";
   const start = weekStartsOn ?? (zh ? 1 : 0);
   const now = new Date();
   const today = `${now.getFullYear().toString().padStart(4, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  if (rangeMode) {
+    validateRange(calendarProps.value, "value");
+    validateRange(calendarProps.defaultValue, "defaultValue");
+  }
+  if (defaultPanelDate !== undefined && !parseCalendarDate(defaultPanelDate))
+    throw new RangeError(
+      "Calendar defaultPanelDate must be a valid YYYY-MM-DD date",
+    );
   if (value !== undefined && !parseCalendarDate(value))
     throw new RangeError("Calendar value must be a valid YYYY-MM-DD date");
   if (defaultValue !== undefined && !parseCalendarDate(defaultValue))
@@ -107,17 +151,36 @@ export function Calendar({
           : v
       : v;
   const [local, setLocal] = React.useState(() => clamp(defaultValue ?? today));
-  const current = value ?? local;
+  const [localRange, setLocalRange] = React.useState<CalendarRange | null>(
+    () => (rangeMode ? (calendarProps.defaultValue ?? null) : null),
+  );
+  const range = rangeMode
+    ? calendarProps.value === undefined
+      ? localRange
+      : calendarProps.value
+    : null;
+  const [anchor, setAnchor] = React.useState<string | null>(null);
+  const [rangeBlocked, setRangeBlocked] = React.useState(false);
+  const current = rangeMode ? (range?.[0] ?? today) : (value ?? local);
   const [localMode, setLocalMode] = React.useState(defaultMode);
   const type = mode ?? localMode;
-  const [view, setView] = React.useState(() => clamp(current));
-  const [focus, setFocus] = React.useState(() => clamp(current));
+  const [view, setView] = React.useState(() =>
+    clamp(defaultPanelDate ?? current),
+  );
+  const [focus, setFocus] = React.useState(() =>
+    clamp(defaultPanelDate ?? current),
+  );
   const gridFocused = React.useRef(false);
   React.useEffect(() => {
     pending.current = gridFocused.current;
-    setView(clamp(current));
-    setFocus(clamp(current));
-  }, [current, validRange?.[0], validRange?.[1]]);
+    // Browse independently of a committed range or a newer controlled range.
+    setView((prev) => clamp(rangeMode ? prev : current));
+    setFocus((prev) => clamp(rangeMode ? prev : current));
+  }, [current, rangeMode, validRange?.[0], validRange?.[1]]);
+  React.useEffect(() => {
+    setAnchor(null);
+    setRangeBlocked(false);
+  }, [rangeMode, range?.[0], range?.[1]]);
   const root = React.useRef<HTMLDivElement>(null);
   const pending = React.useRef(false);
   React.useLayoutEffect(() => {
@@ -171,6 +234,45 @@ export function Calendar({
   ) => {
     if (!parseCalendarDate(v) || disabled) return;
     let next = clamp(v);
+    if (calendarProps.selectionMode === "range") {
+      if (source === "date") {
+        if (unavailable(v)) return;
+        if (anchor === null || unavailable(anchor)) {
+          setAnchor(v);
+          setRangeBlocked(false);
+        } else {
+          const interval: CalendarRange =
+            anchor <= v ? [anchor, v] : [v, anchor];
+          // Endpoints are already valid. Check interior days only when needed.
+          if (disabledDate) {
+            for (let day = interval[0]; day < interval[1];) {
+              day = addDays(day, 1);
+              if (day < interval[1] && disabledDate(day)) {
+                setRangeBlocked(true);
+                return;
+              }
+            }
+          }
+          setAnchor(null);
+          setRangeBlocked(false);
+          if (interval[0] !== range?.[0] || interval[1] !== range?.[1]) {
+            if (calendarProps.value === undefined) setLocalRange(interval);
+            calendarProps.onChange?.(interval);
+            calendarProps.onValueChange?.(interval);
+          }
+        }
+        onSelect?.(v, { source });
+      }
+      if (type !== nextMode && mode === undefined) setLocalMode(nextMode);
+      if (
+        next.slice(0, type === "month" ? 7 : 4) !== panel ||
+        nextMode !== type
+      )
+        onPanelChange?.(next, nextMode);
+      setView(next);
+      setFocus(next);
+      return;
+    }
     if (unavailable(next)) {
       if (source !== "month" && source !== "year") return;
       const candidate = monthCandidate(next);
@@ -179,8 +281,8 @@ export function Calendar({
     }
     if (value === undefined) setLocal(next);
     if (next !== current) {
-      onChange?.(next);
-      onValueChange?.(next);
+      calendarProps.onChange?.(next);
+      calendarProps.onValueChange?.(next);
     }
     onSelect?.(next, { source });
     if (
@@ -226,6 +328,12 @@ export function Calendar({
   const monthCandidate = (v: string) => {
     const d = parseCalendarDate(v);
     if (!d) return null;
+    if (rangeMode) {
+      // Year cells are navigational only; a wholly disabled month can still be viewed.
+      if (disabled) return null;
+      const next = clamp(v);
+      return next.slice(0, 7) === v.slice(0, 7) ? next : null;
+    }
     let candidate = setMonth(current, d.getUTCFullYear(), d.getUTCMonth());
     candidate = clamp(candidate);
     if (candidate.slice(0, 7) !== v.slice(0, 7)) return null;
@@ -250,11 +358,19 @@ export function Calendar({
     let next: string | undefined;
     const d = parseCalendarDate(v)!;
     const delta = type === "year" ? 3 : 7;
+    if (event.key === "Escape" && rangeMode && anchor !== null) {
+      event.preventDefault();
+      event.stopPropagation();
+      setAnchor(null);
+      setRangeBlocked(false);
+      return;
+    }
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       emit(
         type === "year" ? (monthCandidate(v) ?? v) : v,
         type === "year" ? "month" : "date",
+        rangeMode && type === "year" ? "month" : type,
       );
       return;
     }
@@ -314,14 +430,30 @@ export function Calendar({
     if (type === "month" ? unavailable(next) : !monthCandidate(next)) return;
     setFocus(next);
     setView(next);
+    if (rangeMode && next.slice(0, type === "month" ? 7 : 4) !== panel)
+      onPanelChange?.(next, type);
     pending.current = true;
   };
   const cell = (v: string) => {
     const d = parseCalendarDate(v);
     if (!d) return <td role="gridcell" key={v} />;
     const off = type === "month" ? unavailable(v) : !monthCandidate(v);
-    const selected =
-      type === "month" ? current === v : current.slice(0, 7) === v.slice(0, 7);
+    const rangeStart =
+      rangeMode && type === "month" && v === (anchor ?? range?.[0]);
+    const rangeEnd =
+      rangeMode && type === "month" && anchor === null && v === range?.[1];
+    const inRange =
+      rangeMode &&
+      type === "month" &&
+      anchor === null &&
+      range !== null &&
+      v >= range[0] &&
+      v <= range[1];
+    const selected = rangeMode
+      ? rangeStart || inRange
+      : type === "month"
+        ? current === v
+        : current.slice(0, 7) === v.slice(0, 7);
     const originNode = (
       <span className="mt-calendar-number">
         {type === "month" ? d.getUTCDate() : monthNames[d.getUTCMonth()]}
@@ -348,6 +480,9 @@ export function Calendar({
           aria-label={type === "month" ? v : v.slice(0, 7)}
           aria-current={v === today ? "date" : undefined}
           data-selected={selected || undefined}
+          data-range-start={rangeStart || undefined}
+          data-range-end={rangeEnd || undefined}
+          data-in-range={(inRange && !rangeStart && !rangeEnd) || undefined}
           data-outside={
             (type === "month" && d.getUTCMonth() !== month) || undefined
           }
@@ -357,6 +492,7 @@ export function Calendar({
             emit(
               type === "year" ? (monthCandidate(v) ?? v) : v,
               type === "year" ? "month" : "date",
+              rangeMode && type === "year" ? "month" : type,
             )
           }
         >
@@ -417,6 +553,7 @@ export function Calendar({
       )}
       style={{ ...styles?.root, ...style }}
       data-mode={type}
+      data-selection-mode={selectionMode}
     >
       <div
         className={cn("mt-calendar-header", classNames?.header)}
@@ -511,8 +648,28 @@ export function Calendar({
           </>
         )}
       </div>
+      {rangeMode && (
+        <div className="mt-calendar-range-status" role="status">
+          {rangeBlocked
+            ? zh
+              ? "范围内有不可选日期，请选择另一日期。"
+              : "This range includes unavailable dates. Choose another date."
+            : anchor
+              ? zh
+                ? `已选 ${anchor}，请选择另一端日期。`
+                : `${anchor} selected. Choose the other date.`
+              : range
+                ? zh
+                  ? `已选 ${range[0]} 至 ${range[1]}`
+                  : `Selected ${range[0]} to ${range[1]}`
+                : zh
+                  ? "请选择起止日期。"
+                  : "Choose two dates for the range."}
+        </div>
+      )}
       <table
         role="grid"
+        aria-multiselectable={rangeMode && type === "month" ? true : undefined}
         aria-label={
           zh
             ? `${year}年${type === "month" ? `${month + 1}月` : ""}`

@@ -1,9 +1,14 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { Calendar, MtoneProvider } from "../../packages/mtone/src";
+import {
+  Calendar,
+  MtoneProvider,
+  type CalendarRange,
+} from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
 function Fixture() {
   const [value, setValue] = React.useState("2024-02-15");
+  const [range, setRange] = React.useState<CalendarRange | null>(null);
   return (
     <MtoneProvider locale="en">
       <main style={{ maxWidth: 900, margin: "0 auto" }}>
@@ -55,6 +60,19 @@ function Fixture() {
             )}
             fullCellRender={(date) => <span>{date}</span>}
           />
+        </section>
+        <section data-testid="range" style={{ maxWidth: 380 }}>
+          <Calendar
+            selectionMode="range"
+            value={range}
+            onValueChange={setRange}
+            defaultPanelDate="2024-02-15"
+            validRange={["2024-02-01", "2024-04-30"]}
+            disabledDate={(date) => date === "2024-03-08"}
+            fullscreen={false}
+            animation="none"
+          />
+          <span data-testid="range-value">{range?.join(" to ") ?? "None"}</span>
         </section>
         <section data-testid="chinese">
           <Calendar fullscreen={false} locale="zh" defaultValue="2024-02-15" />

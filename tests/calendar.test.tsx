@@ -289,3 +289,143 @@ test("sweeps only between time ranges and replaces in-progress motion", () => {
     else delete (HTMLElement.prototype as Partial<HTMLElement>).animate;
   }
 });
+
+test("commits a reversed cross-month range only after picking both days", () => {
+  const change = vi.fn();
+  const valueChange = vi.fn();
+  const select = vi.fn();
+  render(
+    <Calendar
+      selectionMode="range"
+      defaultPanelDate="2024-03-15"
+      locale="en"
+      onChange={change}
+      onValueChange={valueChange}
+      onSelect={select}
+    />,
+  );
+  const pick = (name: string) =>
+    fireEvent.click(screen.getByRole("button", { name }));
+  expect(screen.getByRole("grid")).toHaveAttribute(
+    "aria-multiselectable",
+    "true",
+  );
+  pick("2024-03-04");
+  expect(select).toHaveBeenCalledWith("2024-03-04", { source: "date" });
+  expect(change).not.toHaveBeenCalled();
+  pick("Previous month");
+  expect(select).toHaveBeenCalledTimes(1);
+  expect(change).not.toHaveBeenCalled();
+  pick("2024-02-27");
+  expect(change).toHaveBeenCalledExactlyOnceWith(["2024-02-27", "2024-03-04"]);
+  expect(valueChange).toHaveBeenCalledExactlyOnceWith([
+    "2024-02-27",
+    "2024-03-04",
+  ]);
+  expect(screen.getByRole("button", { name: "2024-02-27" })).toHaveAttribute(
+    "data-range-start",
+  );
+  expect(screen.getByRole("button", { name: "2024-02-29" })).toHaveAttribute(
+    "data-in-range",
+  );
+  expect(screen.getByRole("button", { name: "2024-03-04" })).toHaveAttribute(
+    "data-range-end",
+  );
+  expect(screen.getAllByRole("gridcell", { selected: true })).toHaveLength(7);
+});
+
+test("blocks invalid ranges and can cancel a draft or select a single-day range", () => {
+  const change = vi.fn();
+  render(
+    <Calendar
+      selectionMode="range"
+      defaultPanelDate="2024-02-15"
+      locale="en"
+      validRange={["2024-02-10", "2024-02-25"]}
+      disabledDate={(d) => d === "2024-02-16"}
+      onChange={change}
+    />,
+  );
+  const day = (name: string) => screen.getByRole("button", { name });
+  expect(day("2024-02-09")).toBeDisabled();
+  expect(day("2024-02-16")).toBeDisabled();
+  fireEvent.keyDown(day("2024-02-14"), { key: "Enter" });
+  fireEvent.keyDown(day("2024-02-18"), { key: " " });
+  expect(change).not.toHaveBeenCalled();
+  expect(screen.getByRole("status")).toHaveTextContent(
+    "includes unavailable dates",
+  );
+  fireEvent.keyDown(day("2024-02-18"), { key: "Escape" });
+  expect(
+    screen.queryByRole("gridcell", { selected: true }),
+  ).not.toBeInTheDocument();
+  fireEvent.click(day("2024-02-19"));
+  fireEvent.click(day("2024-02-19"));
+  expect(change).toHaveBeenCalledExactlyOnceWith(["2024-02-19", "2024-02-19"]);
+  expect(day("2024-02-19")).toHaveAttribute("data-range-start");
+  expect(day("2024-02-19")).toHaveAttribute("data-range-end");
+});
+
+test("year view navigates without committing and a controlled value may decline or clear the range", () => {
+  const change = vi.fn();
+  const panel = vi.fn();
+  const renderRange = (value: readonly [string, string] | null) => (
+    <Calendar
+      selectionMode="range"
+      defaultMode="year"
+      locale="en"
+      defaultPanelDate="2024-02-01"
+      value={value}
+      onChange={change}
+      onPanelChange={panel}
+    />
+  );
+  const { rerender } = render(renderRange(["2024-02-23", "2024-02-25"]));
+  fireEvent.click(screen.getByRole("button", { name: "2024-02" }));
+  expect(panel).toHaveBeenCalledWith("2024-02-01", "month");
+  expect(change).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "2024-02-14" }));
+  fireEvent.click(screen.getByRole("button", { name: "2024-02-18" }));
+  expect(change).toHaveBeenCalledExactlyOnceWith(["2024-02-14", "2024-02-18"]);
+  expect(screen.getByRole("button", { name: "2024-02-23" })).toHaveAttribute(
+    "data-range-start",
+  );
+  expect(
+    screen.getByRole("button", { name: "2024-02-14" }),
+  ).not.toHaveAttribute("data-range-start");
+  rerender(renderRange(null));
+  expect(
+    screen.queryByRole("gridcell", { selected: true }),
+  ).not.toBeInTheDocument();
+  expect(screen.getByRole("grid", { name: "Feb 2024" })).toBeInTheDocument();
+});
+
+test("rejects invalid ISO range props", () => {
+  expect(() =>
+    render(
+      <Calendar selectionMode="range" value={["2024-02-20", "2024-02-10"]} />,
+    ),
+  ).toThrow(RangeError);
+  expect(() =>
+    render(
+      <Calendar
+        selectionMode="range"
+        defaultValue={["2024-02-30", "2024-03-01"]}
+      />,
+    ),
+  ).toThrow(RangeError);
+});
+
+test("keeps month navigation disabled when a range Calendar is disabled", () => {
+  render(
+    <Calendar
+      selectionMode="range"
+      defaultMode="year"
+      disabled
+      defaultPanelDate="2024-02-01"
+      locale="en"
+    />,
+  );
+  expect(screen.getByRole("button", { name: "2024-02" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Next year" })).toBeDisabled();
+});

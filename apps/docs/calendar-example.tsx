@@ -1,8 +1,17 @@
 import React, { useState } from "react";
-import { Button, Calendar, Text } from "../../packages/mtone/src";
+import {
+  Button,
+  Calendar,
+  Text,
+  type CalendarRange,
+} from "../../packages/mtone/src";
 
 export function CalendarExample({ compact = false }: { compact?: boolean }) {
   const [value, setValue] = useState("2026-11-16");
+  const [range, setRange] = useState<CalendarRange | null>([
+    "2026-11-16",
+    "2026-11-19",
+  ]);
   const events: Record<string, string> = {
     "2026-11-09": "设计评审",
     "2026-11-16": "版本计划",
@@ -33,6 +42,28 @@ export function CalendarExample({ compact = false }: { compact?: boolean }) {
       </section>
       {!compact && (
         <>
+          <section>
+            <h3>日期范围选择</h3>
+            <div style={{ maxWidth: 420 }}>
+              <Calendar
+                aria-label="安排起止日期"
+                selectionMode="range"
+                defaultPanelDate="2026-11-16"
+                value={range}
+                onValueChange={setRange}
+                fullscreen={false}
+                validRange={["2026-11-05", "2026-12-20"]}
+              />
+              <Button
+                size="sm"
+                disabled={range === null}
+                onClick={() => setRange(null)}
+              >
+                清空日期范围
+              </Button>
+            </div>
+            <p>点选两个日期（可跨月、逆序）；按 Esc 取消未完成的选择。</p>
+          </section>
           <section>
             <h3>范围限制与卡片模式</h3>
             <div style={{ maxWidth: 420 }}>
