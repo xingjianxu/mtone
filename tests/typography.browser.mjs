@@ -37,19 +37,51 @@ try {
         "color",
         "rgb(212, 76, 71)",
       );
-      const plainLink = page.getByTestId("danger-link");
-      await expect(plainLink).toHaveCSS("text-decoration-line", "none");
-      await plainLink.hover();
-      await expect(plainLink).toHaveCSS("text-decoration-line", "none");
-      // Move the pointer away before verifying each resting state.
-      await page.mouse.move(0, 0);
-      for (const style of ["solid", "dotted", "dashed", "double", "wavy"]) {
-        const link = page.getByTestId(`underline-${style}`);
-        await expect(link).toHaveCSS("text-decoration-line", "underline");
-        await expect(link).toHaveCSS("text-decoration-style", style);
-        await link.hover();
-        await expect(link).toHaveCSS("text-decoration-style", style);
+      const linkStyles = [
+        ["danger-link", "none"],
+        ...["solid", "dotted", "dashed", "double", "wavy"].map((style) => [
+          `underline-${style}`, style,
+        ]),
+        ["standalone-link", "dotted"],
+        ["disabled-link", "solid"],
+      ];
+      for (const theme of ["light", "dark"]) {
+        await page.locator(".mt-scope").evaluate((scope, mode) => {
+          scope.setAttribute("data-mt-theme", mode);
+        }, theme);
+        for (const [id, style] of linkStyles) {
+          await page.mouse.move(0, 0);
+          const link = page.getByTestId(id);
+          const resting = await link.evaluate((el) => {
+            const css = getComputedStyle(el);
+            return {
+              color: css.color,
+              background: css.backgroundColor,
+              lineColor: css.textDecorationColor,
+            };
+          });
+          await link.hover();
+          await expect(link).toHaveCSS("color", resting.color);
+          await expect(link).toHaveCSS("background-color", resting.background);
+          await expect(link).toHaveCSS(
+            "text-decoration-line",
+            style === "none" ? "none" : "underline",
+          );
+          if (style !== "none") {
+            await expect(link).toHaveCSS("text-decoration-style", style);
+            if (id === "disabled-link") {
+              await expect(link).toHaveCSS("text-decoration-color", resting.lineColor);
+            } else {
+              assert.notEqual(resting.lineColor, resting.color, `${theme}: ${id} resting underline`);
+              await expect(link).toHaveCSS("text-decoration-color", resting.color);
+            }
+          }
+        }
       }
+      await page.mouse.move(0, 0);
+      await page.locator(".mt-scope").evaluate((scope) => {
+        scope.setAttribute("data-mt-theme", "light");
+      });
       await page.keyboard.press("Tab");
       const focusedLink = page.getByTestId("underline-solid");
       await focusedLink.focus();

@@ -189,6 +189,7 @@ export function TypographyExample() {
           '<Typography.Link disabled>暂不可用</Typography.Link>',
         ].join("\n")}
       >
+        <p>悬停不改变文字色或背景；如果已设置下划线，只改变线条颜色。</p>
         <TypographyLinkDemo />
       </DemoSection>
       <DemoSection

@@ -1,13 +1,13 @@
 import * as React from "react";
 import { createRoot } from "react-dom/client";
 import { Quote } from "lucide-react";
-import { MtoneProvider, Typography } from "../../packages/mtone/src";
+import { Link, MtoneProvider, Typography } from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
 import "../../apps/docs/site.css";
 const long = "Typography 保持紧凑且清晰的文字层级。".repeat(20);
 createRoot(document.getElementById("root")!).render(
   <MtoneProvider>
-    <main style={{ padding: 24, width: 320 }}>
+    <main style={{ padding: 24, width: 320, "--docs-accent-link": "#537260" } as React.CSSProperties}>
       <Typography.Title level={2}>Typography</Typography.Title>
       <Typography.Paragraph
         data-testid="clamp"
@@ -30,7 +30,10 @@ createRoot(document.getElementById("root")!).render(
             </Typography.Link>{" "}
           </React.Fragment>
         ))}
-        <Typography.Link data-testid="disabled-link" disabled href="#end">
+        <Link data-testid="standalone-link" href="#end" type="warning" underline="dotted">
+          Standalone
+        </Link>{" "}
+        <Typography.Link data-testid="disabled-link" disabled href="#end" underline="solid">
           Disabled
         </Typography.Link>
       </p>

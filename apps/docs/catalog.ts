@@ -4936,7 +4936,7 @@ export default function Demo() {
       "name": "underline",
       "type": "'none' | 'solid' | 'dotted' | 'dashed' | 'double' | 'wavy'",
       "default": "none",
-      "description": "默认无下划线，悬停也不会自动出现。可选择实线、点线、虚线、双线或波浪线。正文中若链接和普通文字难以区分，建议显式开启下划线。"
+      "description": "默认无下划线，悬停也不会自动出现。可选择实线、点线、虚线、双线或波浪线。悬停时背景与字色保持不变，已启用的下划线随文字着色。正文中若链接和普通文字难以区分，建议显式开启下划线。"
     }
   ],
   "notes": [

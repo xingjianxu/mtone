@@ -185,7 +185,6 @@
   text-decoration-style: wavy;
 }
 .mt-typography-link:hover:not([aria-disabled]) {
-  background: var(--mt-hover, #f1f1ef);
   text-decoration-color: currentColor;
 }
 .mt-typography-link[aria-disabled] {

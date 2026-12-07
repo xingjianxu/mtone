@@ -32,7 +32,7 @@ a:focus-visible,
 input:focus-visible {
   outline: 1px solid var(--mt-focus, #93b4dc);
 }
-a:hover:not(:where(.mt-nav-item)) {
+a:hover:not(:where(.mt-nav-item, .mt-typography-link)) {
   color: var(--docs-accent-link);
 }
 .topbar {
