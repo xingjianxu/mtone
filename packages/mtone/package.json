@@ -1,6 +1,6 @@
 {
   "name": "@bixlab/mtone",
-  "version": "5.0.2",
+  "version": "5.1.0",
   "type": "module",
   "description": "Compact, ready-styled React components powered by Base UI",
   "files": [
