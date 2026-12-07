@@ -14,6 +14,21 @@ try {
  await expect(ordered).toHaveAttribute("start", "3");
  await expect(ordered).toHaveCSS("list-style-type", "decimal");
  await expect(page.getByRole("list", { name: "审核步骤", exact: true })).toHaveCSS("list-style-type", "upper-alpha");
+ for (const [list, gap] of [[ordered, 8], [page.getByRole("list", { name: "基础列表", exact: true }), 0]]) {
+   const spacing = await list.evaluate((el) => {
+     const { top, bottom } = el.getBoundingClientRect();
+     const items = [...el.children].map((item) => item.getBoundingClientRect());
+     return {
+       start: items[0].top - top,
+       gaps: items.slice(1).map((item, index) => item.top - items[index].bottom),
+       end: bottom - items.at(-1).bottom,
+     };
+   });
+   assert(Math.abs(spacing.start) < 0.5, "no gap before the first item");
+   assert(spacing.gaps.every((value) => Math.abs(value - gap) < 0.5), "gap between direct list items");
+   assert(Math.abs(spacing.end) < 0.5, "no gap after the last item");
+   await expect(list.locator(":scope > li").first()).toHaveCSS("display", "list-item");
+ }
  assert.equal(await page.locator(".mt-list-data").count(), 0);
  await page.goto('http://127.0.0.1:5223/#/components/DataList?section=virtual');
  const virtual=page.getByRole('list',{name:'虚拟列表',exact:true});

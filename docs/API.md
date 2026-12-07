@@ -435,7 +435,11 @@ See [TreeSelect examples and full API](https://xingjianxu.github.io/mtone/#/comp
 (including `start`, `reversed` and `type` for an ordered list) and DOM refs
 are forwarded. `ListItem` wraps a native `li` and supports its native
 `value` attribute. Put text, links, icons or other elements directly in the
-item. No data rendering, scrolling, sorting or loading state is added.
+item. Set `gap={8}` for an 8px block-axis space between adjacent direct items
+(`ListItem` or native `li`). CSS lengths and variables are also supported,
+for example `gap="0.5rem"`. The default is unchanged; the prop adds no space
+before the first item or after the last and does not set the gap of nested lists.
+No data rendering, scrolling, sorting or loading state is added.
 
 See [List examples and full API](https://xingjianxu.github.io/mtone/#/components/List).
 

@@ -617,6 +617,9 @@ ol.mt-native-list[data-mt-list-marker="upper-roman"] { list-style-type: upper-ro
   padding-inline-start: 1.5em;
 }
 .mt-native-list-item { display: list-item; }
+:where(.mt-native-list[data-mt-list-gap]) > :where(li + li) {
+  margin-block-start: max(0px, var(--_mt-native-list-gap));
+}
 
 .mt-list {
   padding: 0;
