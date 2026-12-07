@@ -29,10 +29,14 @@ try {
       label: Number(getComputedStyle(row.querySelector(".mt-nav-item-label")).fontWeight),
       row: Number(getComputedStyle(row).fontWeight),
       icon: Number(getComputedStyle(row.querySelector(".mt-nav-submenu-icon")).fontWeight),
+      labelColor: getComputedStyle(row.querySelector(".mt-nav-item-label")).color,
+      rowColor: getComputedStyle(row).color,
       height: row.getBoundingClientRect().height,
       marker: getComputedStyle(row, "::before").content,
     }));
     const activeTypography = await parentTypography();
+    assert.equal(activeTypography.label, 500);
+    assert.equal(activeTypography.labelColor, activeTypography.rowColor);
     assert(activeTypography.label > activeTypography.row);
     assert.deepEqual([activeTypography.icon, activeTypography.height, activeTypography.marker], [activeTypography.row, 32, "none"]);
     const paint = await current.evaluate((button) => {

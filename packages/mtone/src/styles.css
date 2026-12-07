@@ -1002,7 +1002,7 @@ a.mt-nav-item {
   flex: none;
 }
 .mt-nav-submenu-label-active {
-  font-weight: 600;
+  font-weight: 500;
 }
 .mt-nav-submenu-chevron {
   margin-inline-start: auto;
