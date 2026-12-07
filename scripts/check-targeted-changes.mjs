@@ -15,6 +15,7 @@ const crossBrowserFixtures = new Set([
   "tests/inline-list.browser.mjs",
   "tests/pagination.browser.mjs",
   "tests/list.browser.mjs",
+  "tests/nav-submenu.browser.mjs",
   "tests/sidebar-navigation.browser.mjs",
   "tests/theme-palette.browser.mjs",
 ]);
