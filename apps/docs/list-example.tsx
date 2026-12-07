@@ -10,10 +10,13 @@ export function ListExample({ compact = false }: { compact?: boolean }) {
         <ListItem><Icon icon={FileText} /> 项目归档</ListItem>
       </List>
       {!compact && (
-        <List as="ol" start={3} aria-label="有序步骤">
-          <ListItem>整理资料</ListItem>
-          <ListItem>提交审核</ListItem>
-        </List>
+        <div>
+          <div>有序列表 · 项间距 8px</div>
+          <List as="ol" start={3} gap={8} aria-label="有序步骤">
+            <ListItem>整理资料</ListItem>
+            <li>提交审核</li>
+          </List>
+        </div>
       )}
     </div>
   );

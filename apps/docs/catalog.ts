@@ -5009,7 +5009,7 @@ import "@bixlab/mtone/styles.css";
 
 export default function Demo() {
   return (
-    <List as="ol" start={3} aria-label="审核步骤">
+    <List as="ol" start={3} gap={8} aria-label="审核步骤">
       <ListItem>核对材料</ListItem>
       <ListItem>提交审核</ListItem>
     </List>
@@ -5017,6 +5017,7 @@ export default function Demo() {
 }`,
     props: [
       { name: "as", type: '"ul" | "ol"', default: "ul", description: "渲染原生无序列表或有序列表；ol 转发 start、reversed、type 等原生属性。" },
+      { name: "gap", type: "number | string", default: "不改变原生间距", description: "相邻直属条目的块轴间距。数字按 px，也支持 CSS 长度或变量；第一项前、最后一项后不加间距，不影响嵌套列表。" },
       { name: "children", type: "ReactNode", description: "直接传入 ListItem 或原生 li；条目可以包含文本、链接、组件或嵌套列表。" },
       { name: "原生属性 / ref", type: "原生 ul / ol 属性", description: "转发 className、style、ARIA 属性和对应元素的 DOM ref。" },
     ],

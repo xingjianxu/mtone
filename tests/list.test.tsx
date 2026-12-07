@@ -27,6 +27,32 @@ it("supports native ordered-list and list-item numbering", () => {
   expect(ref.current?.reversed).toBe(true);
   expect(item.current?.value).toBe(6);
 });
+it("sets a scoped item gap without forwarding the prop or changing list semantics", () => {
+  const { rerender } = render(
+    <List as="ol" aria-label="Outer" start={3} gap={8} style={{ color: "red" }}>
+      <ListItem>First</ListItem>
+      <li>Second
+        <List aria-label="Nested"><ListItem>Nested item</ListItem></List>
+      </li>
+    </List>,
+  );
+  const outer = screen.getByRole("list", { name: "Outer" });
+  expect(outer.tagName).toBe("OL");
+  expect(outer).toHaveAttribute("start", "3");
+  expect(outer).not.toHaveAttribute("gap");
+  expect(outer).toHaveAttribute("data-mt-list-gap");
+  expect(outer.style.getPropertyValue("--_mt-native-list-gap")).toBe("8px");
+  expect(outer.style.color).toBe("red");
+  expect(screen.getByRole("list", { name: "Nested" })).not.toHaveAttribute("data-mt-list-gap");
+  rerender(<List aria-label="Outer" gap="var(--custom-spacing)"><li>Only item</li></List>);
+  const ul = screen.getByRole("list", { name: "Outer" });
+  expect(ul.style.getPropertyValue("--_mt-native-list-gap")).toBe("var(--custom-spacing)");
+  rerender(<List aria-label="Outer" gap={0}><li>Only item</li></List>);
+  expect(ul.style.getPropertyValue("--_mt-native-list-gap")).toBe("0px");
+  rerender(<List aria-label="Outer"><li>Only item</li></List>);
+  expect(ul).not.toHaveAttribute("data-mt-list-gap");
+  expect(ul.style.getPropertyValue("--_mt-native-list-gap")).toBe("");
+});
 it("renders data content as semantic list items and groups non-contiguous keys", () => {
   render(
     <DataList
