@@ -2,7 +2,7 @@
   --_mt-collapse-radius: var(--mt-radius, 4px);
   --_mt-collapse-duration: 200ms;
   --_mt-collapse-fade-duration: 160ms;
-  --_mt-collapse-height: var(--mt-height, 32px);
+  --_mt-collapse-height: var(--mt-height, var(--mt-control-height-md, 32px));
   --_mt-collapse-inline: 12px;
   --_mt-collapse-body-padding: var(--mt-collapse-body-padding, 8px);
   min-inline-size: 0;

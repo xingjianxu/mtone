@@ -15,6 +15,10 @@ createRoot(document.getElementById('root')!).render(<><MtoneProvider locale="en"
 <AutoComplete options={options}/><TreeSelect items={[]}/><Cascader options={[]}/><TagToggleGroup options={options}/>
 <Input aria-label="Small input" controlSize="sm"/><Input aria-label="Large input" controlSize="lg"/>
 <Input.TextArea aria-label="Textarea"/>
+<section data-case="date-sizes">
+  <DatePicker size="sm" label="Small date"/>
+  <DatePicker size="lg" label="Large date"/>
+</section>
 <section data-case="tag-modes">
   <Tag data-testid="small-tag" size="sm" variant="outlined" color="#8a55a6">Small</Tag>
   <Tag data-testid="medium-tag" size="md" tone="processing">Medium</Tag>

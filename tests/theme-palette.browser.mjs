@@ -80,7 +80,7 @@ try {
       ${sizeSamples}
     </div>
     <div class="mt-scope" id="custom-geometry"
-      style="--mt-height: 34px; --mt-control-height-sm: 26px; --mt-control-height-lg: 40px; --mt-toolbar-padding-block: 11px; --mt-toolbar-padding-inline: 17px; --mt-toolbar-gap: 10px; --mt-page-layout-section-gap: 22px; --mt-option-row-gap: 5px">
+      style="--mt-control-height-md: 34px; --mt-control-height-sm: 26px; --mt-control-height-lg: 40px; --mt-toolbar-padding-block: 11px; --mt-toolbar-padding-inline: 17px; --mt-toolbar-gap: 10px; --mt-page-layout-section-gap: 22px; --mt-option-row-gap: 5px">
       <button class="mt-btn mt-size-sm">Compact button</button>
       <div class="mt-tabs" data-size="md"><div class="mt-tab-item"><button class="mt-tab">Standard tab</button></div></div>
       <div class="mt-input-wrap mt-input-size-lg"><input class="mt-input mt-input-control"></div>

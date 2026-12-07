@@ -157,10 +157,10 @@ function SemanticColorTable({
 }
 
 const geometry = [
-  ["--mt-height", "32px", "标准控件高度，例如 Button、Input、Tabs。"],
   ["--mt-control-height-xs", "24px", "紧凑 Input 的高度。"],
-  ["--mt-control-height-sm", "28px", "Button 与 Tabs 小尺寸。"],
-  ["--mt-control-height-lg", "36px", "Button、Input、Tabs 大尺寸。"],
+  ["--mt-control-height-sm", "28px", "Button、Tabs、DatePicker 等的小尺寸。"],
+  ["--mt-control-height-md", "32px", "标准控件高度，例如 Button、Input、Tabs、DatePicker。"],
+  ["--mt-control-height-lg", "36px", "Button、Input、Tabs、DatePicker 等的大尺寸。"],
   [
     "--mt-control-line-height",
     "20px",

@@ -12,11 +12,30 @@ try {for(const [name,engine,dpi] of [['chromium',chromium,1],['chromium-hidpi',c
    assert.equal(await page.locator('main '+selector).first().evaluate(el=>getComputedStyle(el).lineHeight),'20px',name+' '+selector+' text line height');
  }
  const scope=page.locator('main').locator('..');
- await scope.evaluate(el=>el.style.setProperty('--mt-height','28px'));
+ const sizeHeight = async (size) => (await page.locator(`[data-case="date-sizes"] .mt-date-picker[data-size="${size}"] .mt-date-field`).evaluate(measure)).height;
+ assert.equal(await sizeHeight('sm'),28,name+' default DatePicker sm');
+ assert.equal(await sizeHeight('lg'),36,name+' default DatePicker lg');
+ await scope.evaluate(el=> {
+   el.style.setProperty('--mt-control-height-md','28px');
+   el.style.setProperty('--mt-control-height-sm','27px');
+   el.style.setProperty('--mt-control-height-lg','40px');
+ });
  for(const selector of selectors){
    assert.equal((await page.locator(selector).first().evaluate(measure)).height,28,name+' '+selector+' accepts height token override');
  }
- await scope.evaluate(el=>el.style.removeProperty('--mt-height'));
+ assert.equal(await sizeHeight('sm'),27,name+' semantic DatePicker sm');
+ assert.equal(await sizeHeight('lg'),40,name+' semantic DatePicker lg');
+ await scope.evaluate(el=> {
+   el.style.setProperty('--mt-height','34px');
+   el.style.setProperty('--mt-height-sm','30px');
+   el.style.setProperty('--mt-height-lg','42px');
+ });
+ assert.equal((await page.locator('main > .mt-btn').evaluate(measure)).height,34,name+' legacy md override');
+ assert.equal(await sizeHeight('sm'),30,name+' legacy DatePicker sm override');
+ assert.equal(await sizeHeight('lg'),42,name+' legacy DatePicker lg override');
+ await scope.evaluate(el=> {
+   for(const token of ['--mt-height','--mt-height-sm','--mt-height-lg','--mt-control-height-md','--mt-control-height-sm','--mt-control-height-lg']) el.style.removeProperty(token);
+ });
  // Keyboard and pointer focus must not change geometry; popup behavior is covered separately.
  for(const label of ['Input','SearchInput','NumberInput']){const native=page.getByLabel(label,{exact:true});const el=label==='SearchInput'?page.locator('main > .mt-search'):native;const before=await el.evaluate(measure);await el.click();assert.deepEqual(await el.evaluate(measure),before);await page.getByRole('button',{name:'Before fields'}).focus();await page.keyboard.press('Tab');assert.equal((await page.getByLabel('Input',{exact:true}).evaluate(measure)).height,32);}
  for(const state of ['error','disabled']){for(const el of await page.locator(`[data-case="${state}"] :is(.mt-input:not(.mt-input-decorated > .mt-input),.mt-input-decorated,.mt-select,.mt-select-multiple,.mt-number-group)`).all())assert.equal((await el.evaluate(measure)).height,32,name+' '+state);}

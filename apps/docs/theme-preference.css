@@ -190,7 +190,7 @@
 .docs-theme-options.mt-segmented {
   flex: none;
   box-sizing: border-box;
-  block-size: var(--mt-height, 32px);
+  block-size: var(--mt-control-height-md, 32px);
   padding: 2px;
   gap: 1px;
   border: 1px solid var(--mt-border, #e9e9e7);

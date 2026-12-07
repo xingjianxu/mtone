@@ -1,15 +1,15 @@
 .mt-date-picker {
-  --_mt-date-height: var(--mt-height, 32px);
+  --_mt-date-height: var(--mt-height, var(--mt-control-height-md, 32px));
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
 .mt-date-picker[data-size="sm"] {
-  --_mt-date-height: var(--mt-height-sm, 28px);
+  --_mt-date-height: var(--mt-height-sm, var(--mt-control-height-sm, 28px));
 }
 .mt-date-picker[data-size="lg"] {
-  --_mt-date-height: var(--mt-height-lg, 36px);
+  --_mt-date-height: var(--mt-height-lg, var(--mt-control-height-lg, 36px));
 }
 .mt-date-picker .mt-date-field {
   box-sizing: border-box;

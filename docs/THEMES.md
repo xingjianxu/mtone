@@ -17,7 +17,7 @@ import { MtoneProvider, type MtoneThemePreset } from "@bixlab/mtone";
 const reading: MtoneThemePreset = {
   id: "reading",
   name: "Reading",
-  tokens: { "--mt-height": "36px", "--mt-radius": "6px", "--mt-option-row-gap": "4px" },
+  tokens: { "--mt-control-height-md": "36px", "--mt-radius": "6px", "--mt-option-row-gap": "4px" },
   light: { "--mt-selected-bg": "#e3eff8", "--mt-selected-text": "#244d6d" },
   dark: { "--mt-selected-bg": "#293d4e", "--mt-selected-text": "#cee5f7" },
 };
@@ -47,7 +47,7 @@ where their values match.
 | --- | --- |
 | Shared semantic palette | Yes: text, surfaces, borders, focus, navigation selection, form feedback, statuses, shadows and overlays. Stock values are defined by mode in `packages/mtone/src/theme.css`. See [COLOR-TOKENS.md](COLOR-TOKENS.md) for optional component-role overrides. |
 | Shared accent choices | Yes, but independent of semantic colors: the eight `--mt-accent-*` colors remain selectable hues. |
-| Shared control geometry | Yes: `--mt-height` (32px), `--mt-control-height-xs/sm/lg` (24/28/36px), `--mt-control-line-height` (20px), `--mt-radius` (4px), and `--mt-option-row-gap` (3px). The latter also reaches the BlockEditor suggestion list. |
+| Shared control geometry | Yes: `--mt-control-height-xs/sm/md/lg` (24/28/32/36px), `--mt-control-line-height` (20px), `--mt-radius` (4px), and `--mt-option-row-gap` (3px). The latter also reaches the BlockEditor suggestion list. |
 | Component body insets | Card, CheckCard and Collapse default to 8px (small: 6px). Panel and HoverCard have a single 8px body inset. Override the relevant `--mt-*-body-padding` or `--mt-*-body-padding-sm` token on a theme scope. These do not control headers, page layouts or large-size variants. |
 | Page content insets | `--mt-layout-content-padding-block` (12px) is the default block-axis padding for `AdminLayout.Content`, `AppLayout.Content` and the bordered `PageLayout` body. Set it on `:root`, a theme scope or a single layout. Horizontal insets do not change. An explicit `--mt-app-layout-content-padding` still overrides the AppLayout shorthand. Borderless PageLayout keeps its no-inset behavior; `bodyPadding` still only controls horizontal insets. |
 | Component size and layout | Keep local: Tree's measured row stride and indent, CSS breakpoints, explicit size props, artwork, avatar/icon dimensions, editor frame and pane constraints. Preserve each component’s own sizing roles rather than grouping identical numbers indiscriminately. The same numerical value does not make them one design role. |

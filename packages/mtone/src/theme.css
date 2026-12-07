@@ -22,6 +22,7 @@
    * Override a scale step for a whole scope; keep structural offsets local. */
   --mt-control-height-xs: 24px;
   --mt-control-height-sm: 28px;
+  --mt-control-height-md: 32px;
   --mt-control-height-lg: 36px;
   --mt-control-line-height: 20px;
   --mt-inline-height-sm: 18px;
@@ -46,9 +47,8 @@
   --_mt-original-option-row-gap: var(--mt-option-row-gap);
 }
 
-/* Original control geometry is the same in light and dark modes. */
+/* Legacy height variables are optional consumer overrides; see CONTROL-HEIGHTS.md. */
 .mt-scope {
-  --mt-height: 32px;
   --mt-radius: 4px;
 }
 

@@ -1,5 +1,5 @@
 .mt-tag-toggle-group {
-  --_mt-tag-toggle-height: var(--mt-height, 32px);
+  --_mt-tag-toggle-height: var(--mt-height, var(--mt-control-height-md, 32px));
   display: flex;
   align-items: flex-start;
   gap: 8px;

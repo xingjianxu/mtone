@@ -124,7 +124,7 @@ it("applies named theme presets, local overrides and explicit default reset to p
   const preset = {
     id: "sample",
     name: "Sample",
-    tokens: { "--mt-height": "36px", "--mt-radius": "6px" },
+    tokens: { "--mt-control-height-md": "36px", "--mt-radius": "6px" },
     light: { "--mt-nav-selected": "#deedfa" },
     dark: { "--mt-nav-selected": "#25384a" },
   };
@@ -139,7 +139,7 @@ it("applies named theme presets, local overrides and explicit default reset to p
   );
   const light = screen.getByTestId("sample-light");
   expect(light).toHaveAttribute("data-mt-theme-preset", "sample");
-  expect(light.style.getPropertyValue("--mt-height")).toBe("36px");
+  expect(light.style.getPropertyValue("--mt-control-height-md")).toBe("36px");
   expect(light.style.getPropertyValue("--mt-nav-selected")).toBe("#deedfa");
   expect(light.style.getPropertyValue("--mt-radius")).toBe("8px");
   expect(screen.getByTestId("sample-dark").style.getPropertyValue("--mt-nav-selected")).toBe("#25384a");

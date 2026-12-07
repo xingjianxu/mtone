@@ -155,8 +155,8 @@
   flex: 0 0 auto;
   border: 0;
   border-radius: var(--mt-radius, 4px);
-  inline-size: var(--mt-height, 32px);
-  block-size: var(--mt-height, 32px);
+  inline-size: var(--mt-height, var(--mt-control-height-md, 32px));
+  block-size: var(--mt-height, var(--mt-control-height-md, 32px));
   background: transparent;
   color: var(--mt-muted, #787774);
   cursor: pointer;

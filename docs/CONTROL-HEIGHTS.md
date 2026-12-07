@@ -39,8 +39,24 @@ Navigation row gaps, group headings and the collapsed sidebar controls are uncha
   square with no padding.
 - Focus, errors and disabled states do not increase outer dimensions. Keyboard
   focus and forced-colors indicators remain available.
-- `--mt-height` controls the shared baseline. Consult each component's declared
-  props before using className/style.
+- The shared scale is `--mt-control-height-sm/md/lg` (28/32/36px).
+  Set `--mt-control-height-md` for the default controls listed above. Components
+  opt into shared size steps where their APIs specify them; this does not change
+  the height of layout regions, table rows, or the pagination band.
+- Migrate existing custom properties as follows. Use the right column in new
+  styles, including when reading a custom property with `var()`.
+
+  | Deprecated override | Use instead |
+  | --- | --- |
+  | `--mt-height` | `--mt-control-height-md` |
+  | `--mt-height-sm` (DatePicker only) | `--mt-control-height-sm` |
+  | `--mt-height-lg` (DatePicker only) | `--mt-control-height-lg` |
+
+  A legacy override still applies to the same library controls if explicitly
+  set, and wins if both names are set for the same control. The old names
+  no longer declare defaults. The new `sm`/`lg` variables also control other
+  components that opt into the shared scale; set them on a DatePicker or its
+  nearest scope if only that picker should change.
 
 ## Verification
 

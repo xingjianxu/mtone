@@ -96,7 +96,7 @@
 .mt-btn {
   @apply mt:inline-flex mt:items-center mt:justify-center;
   gap: 6px;
-  --_mt-button-height: var(--mt-height, 32px);
+  --_mt-button-height: var(--mt-height, var(--mt-control-height-md, 32px));
   --_mt-button-icon-size: var(--mt-icon-size-md, 16px);
   --_mt-button-inline-padding: var(--mt-button-padding-inline, 9px);
   box-sizing: border-box;
@@ -343,7 +343,7 @@
   outline-offset: -1px;
 }
 .mt-input {
-  --_mt-input-height: var(--mt-input-height, var(--mt-height, 32px));
+  --_mt-input-height: var(--mt-input-height, var(--mt-height, var(--mt-control-height-md, 32px)));
   box-sizing: border-box;
   height: var(--_mt-input-height);
   background: var(--mt-bg, #fff);
@@ -448,7 +448,7 @@
   padding-inline: 8px;
 }
 .mt-tag[data-size-scale="control"] {
-  min-height: var(--mt-height, 32px);
+  min-height: var(--mt-height, var(--mt-control-height-md, 32px));
   line-height: var(--mt-control-line-height, 20px);
   padding: 0 8px;
 }
@@ -850,9 +850,9 @@ ol.mt-native-list[data-mt-list-marker="upper-roman"] { list-style-type: upper-ro
   line-height: 20px;
   text-align: start;
   border-radius: 6px;
-  padding: max(0px, calc((var(--mt-height, 32px) - 20px) / 2)) 8px;
+  padding: max(0px, calc((var(--mt-height, var(--mt-control-height-md, 32px)) - 20px) / 2)) 8px;
   cursor: pointer;
-  height: var(--mt-height, 32px);
+  height: var(--mt-height, var(--mt-control-height-md, 32px));
   flex-shrink: 0;
 }
 .mt-nav-item > svg { flex-shrink: 0; }

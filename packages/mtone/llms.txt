@@ -1206,7 +1206,7 @@ export default function Demo() {
 - onClick: MouseEventHandler. 点击回调。
 - children: ReactNode. 组件内容。
 - link 只改变外观，仍是原生 button。导航请使用带 href 的链接。
-- 默认高度 32px（可通过 --mt-height 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。
+- 默认高度 32px（可通过 --mt-control-height-md 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。
 - 直接传入且未指定尺寸的 Lucide 图标随 Button 的 sm / md / lg 使用 14 / 16 / 20px；可用 size、width/height 或样式覆盖。非 Lucide 自定义图标不套用此规则。
 - 开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode="icon" 图标切换表达状态。
 - loading 状态会显示加载图标并禁用点击；强调操作用 tone="accent"，危险操作用 tone="danger"。

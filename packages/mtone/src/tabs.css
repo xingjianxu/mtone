@@ -1,6 +1,6 @@
 .mt-tabs {
   --mt-tabs-gap: initial;
-  --_mt-tab-item-height: var(--mt-height, 32px);
+  --_mt-tab-item-height: var(--mt-height, var(--mt-control-height-md, 32px));
   --mt-tabs-indicator-color: initial;
   min-width: 0;
 }

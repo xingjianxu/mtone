@@ -10,6 +10,7 @@ const releaseBrowsers = ["chromium", "firefox", "webkit"];
 const crossBrowserFixtures = new Set([
   docsSearchBrowser,
   "tests/common-demos.browser.mjs",
+  "tests/control-height.browser.mjs",
   "tests/form-placeholder.browser.mjs",
   "tests/inline-list.browser.mjs",
   "tests/pagination.browser.mjs",

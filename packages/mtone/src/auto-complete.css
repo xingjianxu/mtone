@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  height: var(--mt-height, 32px);
+  height: var(--mt-height, var(--mt-control-height-md, 32px));
   min-width: 0;
   width: 100%;
   padding: 0 8px;

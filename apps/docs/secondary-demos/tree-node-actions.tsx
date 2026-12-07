@@ -48,7 +48,7 @@ const initialNodes: TreeItem[] = [
   },
 ];
 
-const compact = { "--mt-height": "24px" } as CSSProperties;
+const compact = { "--mt-control-height-md": "24px" } as CSSProperties;
 
 export default function Demo() {
   const [items, setItems] = useState(initialNodes);

@@ -9,7 +9,7 @@ const meadow: MtoneThemePreset = {
   id: "meadow",
   name: "苔绿",
   tokens: {
-    "--mt-height": "36px",
+    "--mt-control-height-md": "36px",
     "--mt-radius": "8px",
     "--mt-option-row-gap": "6px",
   },

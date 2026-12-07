@@ -120,8 +120,8 @@
   padding: 0;
   border: 1px solid var(--mt-border);
   border-radius: var(--mt-radius);
-  inline-size: var(--mt-height, 32px);
-  block-size: var(--mt-height, 32px);
+  inline-size: var(--mt-height, var(--mt-control-height-md, 32px));
+  block-size: var(--mt-height, var(--mt-control-height-md, 32px));
   background: var(--mt-bg, Canvas);
   color: var(--mt-fg, CanvasText);
   cursor: pointer;
@@ -216,9 +216,9 @@
 }
 .mt-carousel[data-placement="bottom"]:has(> .mt-carousel-toggle)
   > .mt-carousel-dots {
-  inset-inline-end: calc(var(--mt-height, 32px) + var(--mt-carousel-inset));
+  inset-inline-end: calc(var(--mt-height, var(--mt-control-height-md, 32px)) + var(--mt-carousel-inset));
   max-inline-size: calc(
-    100% - 2 * var(--mt-carousel-inset) - var(--mt-height, 32px)
+    100% - 2 * var(--mt-carousel-inset) - var(--mt-height, var(--mt-control-height-md, 32px))
   );
 }
 .mt-carousel[data-placement="top"] > .mt-carousel-dots,

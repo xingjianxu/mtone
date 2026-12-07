@@ -12,6 +12,8 @@ you meant to change, or use a fixed length in your application's own CSS.
 | Toolbar group and control gap | `--mt-toolbar-gap` | 8px |
 | Unframed PageLayout section/column gap | `--mt-page-layout-section-gap` | 16px |
 | Adjacent menu and navigation row spacing | `--mt-option-row-gap` | 3px |
+| Default control height (previously `--mt-height`) | `--mt-control-height-md` | 32px |
+| DatePicker small / large (previously `--mt-height-sm/lg`) | `--mt-control-height-sm/lg` | 28px / 36px |
 | Card content padding | `--mt-card-body-padding` / `--mt-card-body-padding-sm` | 8px / 6px |
 | BlockEditor toolbar track gap | `--mt-block-editor-toolbar-gap` | 2px |
 
@@ -249,7 +251,7 @@ const details = <Popover trigger={<Button>Details</Button>} content={<p>More det
 
 ## Sizing and composition
 
-- Default single-line controls, sidebar navigation and Tabs items use a 32px outer height with 20px single-line text. Multiline controls still grow. See [control heights](CONTROL-HEIGHTS.md) for scoped `--mt-height` overrides and exclusions.
+- Default single-line controls, sidebar navigation and Tabs items use a 32px outer height with 20px single-line text. Multiline controls still grow. See [control heights](CONTROL-HEIGHTS.md) for scoped `--mt-control-height-md` overrides and exclusions.
 - Buttons and ButtonGroup use `small` / `normal` / `large` (28 / 32 / 36px), and `sm` / `md` / `lg` still work. Buttons without an explicit size inherit their nearest ButtonGroup size.
 - A NavItem with trailing actions wraps the trigger and actions as siblings. Custom CSS expecting that item to be a direct child of a navigation group should account for the wrapper; items without actions retain their existing trigger structure.
 - With Tabs `indicatorColor`, `"coral"` now uses the theme token. Use `"#ff7f50"` to retain the standard CSS named color when migrating an existing value.

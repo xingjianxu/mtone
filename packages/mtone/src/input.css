@@ -13,7 +13,7 @@
   --mt-input-height: var(--mt-control-height-xs, 24px);
 }
 .mt-input-wrap.mt-input-size-md {
-  --mt-input-height: var(--mt-height, 32px);
+  --mt-input-height: var(--mt-height, var(--mt-control-height-md, 32px));
 }
 .mt-input-wrap.mt-input-size-lg {
   --mt-input-height: var(--mt-control-height-lg, 36px);

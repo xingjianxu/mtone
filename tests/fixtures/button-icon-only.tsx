@@ -48,7 +48,7 @@ createRoot(document.getElementById("root")!).render(
     <Alert title="Custom dismissal" closable={{ closeIcon: icon, "aria-label": "Custom close" }} />
     <Alert title="Text dismissal" closable={{ closeIcon: "Dismiss" }} />
     <Tag closable onClose={() => {}}>Project</Tag>
-    <div style={{ "--mt-height": "40px" } as React.CSSProperties}>
+    <div style={{ "--mt-control-height-md": "40px" } as React.CSSProperties}>
       <Button iconOnly aria-label="Themed icon">
         {icon}
       </Button>

@@ -69,7 +69,7 @@ test("theme guide consolidates role colors and documents shared geometry separat
   expect(screen.queryByRole("list", { name: "共享颜色预设" })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "局部主操作" })).toBeVisible();
   const geometry = within(screen.getByRole("table", { name: "尺寸与间距变量" }));
-  for (const token of ["--mt-height", "--mt-control-height-sm", "--mt-radius", "--mt-toolbar-padding-block", "--mt-option-row-gap"]) {
+  for (const token of ["--mt-control-height-md", "--mt-control-height-sm", "--mt-radius", "--mt-toolbar-padding-block", "--mt-option-row-gap"]) {
     expect(geometry.getByText(token)).toBeVisible();
   }
   for (const [size, height] of [["sm", "18px"], ["md", "20px"], ["lg", "24px"]]) {
@@ -86,12 +86,12 @@ test("switches only the demo's named design and mode", () => {
   const modeGroup = within(screen.getByRole("group", { name: "预览模式" }));
   expect(preview).toHaveAttribute("data-mt-theme-preset", "azure");
   fireEvent.click(presetGroup.getByRole("button", { name: "苔绿（自定义示例）" }));
-  expect(preview.style.getPropertyValue("--mt-height")).toBe("36px");
+  expect(preview.style.getPropertyValue("--mt-control-height-md")).toBe("36px");
   fireEvent.click(modeGroup.getByRole("button", { name: "深色" }));
   expect(preview.style.getPropertyValue("--mt-selected-bg")).toBe("#31463a");
   expect(document.documentElement.getAttribute("data-mt-theme-preset")).toBeNull();
   fireEvent.click(presetGroup.getByRole("button", { name: "原调（Original）" }));
   expect(preview).toHaveAttribute("data-mt-theme-preset", "original");
-  expect(preview.style.getPropertyValue("--mt-height")).toBe("");
+  expect(preview.style.getPropertyValue("--mt-control-height-md")).toBe("");
   expect(preview).toHaveAttribute("data-mt-theme", "dark");
 });
