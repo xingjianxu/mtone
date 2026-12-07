@@ -685,15 +685,30 @@ const [date, setDate] = useState("2026-11-16");
   validRange={["2026-11-05", "2026-12-20"]} />
 ```
 
-- `value` / `defaultValue`, `onChange` / `onValueChange`: controlled/uncontrolled date selection.
-- `mode` / `defaultMode`: `month` (dates) or `year` (months); selecting a month keeps year mode.
+```tsx
+const [range, setRange] = useState<CalendarRange | null>(null);
+<Calendar selectionMode="range" defaultPanelDate="2026-11-16"
+  value={range} onValueChange={setRange} />
+```
+
+- `selectionMode` defaults to `single`. With `range`, choose two dates to
+  commit an inclusive `CalendarRange` (ordered `[start, end]`); `null` is empty.
+  The endpoints may be picked in either order, across months, or on the same day.
+  A range cannot cross disabled dates. Escape cancels an unfinished selection.
+  `defaultPanelDate` sets the initial view in range mode without choosing a date.
+- `value` / `defaultValue`, `onChange` / `onValueChange`: controlled/uncontrolled selection.
+  In range mode the change callbacks fire only when a complete range changes;
+  `onSelect` emits each accepted date click, not navigation.
+- `mode` / `defaultMode`: `month` (dates) or `year` (months); selecting a month
+  keeps year mode in single selection and opens the chosen month in range selection.
+  Browsing does not change the committed range.
 - `onPanelChange(date, mode)` and `onSelect(date, { source })`: panel and selection notifications.
 - `validRange` is inclusive; `disabledDate(date)` blocks individual dates; `disabled` blocks interaction.
 - `fullscreen` defaults to true; false is compact card layout, not a browser full-screen operation.
 - `locale` is `zh` or `en`, defaulting to `MtoneProvider`; `weekStartsOn` overrides week start (Chinese Monday, English Sunday), `showWeek` displays the ISO week number of each row’s Thursday.
 - `cellRender(date, info)` appends content; `fullCellRender(date, info)` replaces the internal content while preserving the accessible cell button. Do not nest interactive controls inside either render result.
 - `headerRender({ value, type, onChange, onTypeChange })` replaces the default Select/Button header.
-- Exported types: `CalendarProps`, `CalendarMode`, `CalendarSelectInfo`, `CalendarCellInfo`, `CalendarHeaderInfo`, `CalendarSemanticSlot`.
+- Exported types: `CalendarProps`, `CalendarRange`, `CalendarMode`, `CalendarSelectInfo`, `CalendarCellInfo`, `CalendarHeaderInfo`, `CalendarSemanticSlot`.
 - Invalid `value` / `defaultValue` or an invalid/reversed `validRange` throws `RangeError`. Initial defaults are clamped to range. Custom-header changes clamp valid dates to range, then check `disabledDate`; malformed strings are ignored.
 - Both change callbacks run when supplied, only on actual value changes. Controlled callers must update `value` to accept a selection; refusing it preserves the selected date and panel, while keyboard focus navigation remains independent.
 - Default-header navigation uses the first enabled day in the target month when its corresponding date is disabled. If no day is available, the value does not change.
@@ -701,6 +716,6 @@ const [date, setDate] = useState("2026-11-16");
 - Direction keys, Home/End and Page Up/Down move focus; Shift + Page Up/Down moves by year. Enter/Space selects; Tab leaves the grid normally. Keyboard navigation skips disabled dates/months in its target direction, bounded to 366 probes; if no enabled cell is found, focus stays put.
 
 The supported API does not include Dayjs values or locale objects,
-legacy date/month render callbacks, lunar conversion, time/range selection or event drag-and-drop.
+legacy date/month render callbacks, lunar conversion, time selection or event drag-and-drop.
 Use render callbacks for calculated lunar labels or event text and show interactive details outside
 the calendar. No network request or data persistence is performed. Available starting in 0.4.0.

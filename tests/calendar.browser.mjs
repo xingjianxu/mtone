@@ -186,6 +186,45 @@ try {
       await page.screenshot({
         path: `artifacts/calendar-browser/${name}-mobile.png`,
       });
+      const range = page.getByTestId("range");
+      const rangeValue = page.getByTestId("range-value");
+      await expect(range.getByRole("grid")).toHaveAttribute(
+        "aria-multiselectable",
+        "true",
+      );
+      await day(range, "2024-02-28").press("Enter");
+      await expect(rangeValue).toHaveText("None");
+      await day(range, "2024-02-28").press("PageDown");
+      await expect(day(range, "2024-03-28")).toBeFocused();
+      await day(range, "2024-03-11").press("Space");
+      await expect(rangeValue).toHaveText("None");
+      await expect(range.getByRole("status")).toContainText(
+        "includes unavailable dates",
+      );
+      await day(range, "2024-03-04").press("Space");
+      await expect(rangeValue).toHaveText("2024-02-28 to 2024-03-04");
+      await expect(day(range, "2024-03-01")).toHaveAttribute("data-in-range");
+      await expect(day(range, "2024-03-04")).toHaveAttribute("data-range-end");
+      assert.notEqual(
+        await day(range, "2024-03-01").evaluate(
+          (el) => getComputedStyle(el).backgroundColor,
+        ),
+        await day(range, "2024-03-04").evaluate(
+          (el) => getComputedStyle(el).backgroundColor,
+        ),
+        "the endpoint is visually distinct from the range interior",
+      );
+      await range.getByRole("button", { name: "Previous month" }).click();
+      await expect(day(range, "2024-02-28")).toHaveAttribute(
+        "data-range-start",
+      );
+      await expect(rangeValue).toHaveText("2024-02-28 to 2024-03-04");
+      await day(range, "2024-02-26").click();
+      await day(range, "2024-02-26").press("Escape");
+      await expect(day(range, "2024-02-28")).toHaveAttribute(
+        "data-range-start",
+      );
+
       await page.emulateMedia({ forcedColors: "active" });
       await expect(day(card, "2024-02-17")).toBeVisible();
       await page.screenshot({

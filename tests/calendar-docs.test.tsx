@@ -27,3 +27,18 @@ test("provides date content, restricted card and custom header Calendar examples
     within(restricted).getByRole("button", { name: "2026-11-14" }),
   ).toBeDisabled();
 });
+
+test("exposes a live range example with controlled clear", () => {
+  render(<ComponentExample name="Calendar" />);
+  const calendar = within(screen.getByLabelText("安排起止日期"));
+  expect(calendar.getByRole("status")).toHaveTextContent(
+    "2026-11-16 至 2026-11-19",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "清空日期范围" }));
+  expect(calendar.getByRole("status")).toHaveTextContent("请选择起止日期");
+  fireEvent.click(calendar.getByRole("button", { name: "2026-11-24" }));
+  fireEvent.click(calendar.getByRole("button", { name: "2026-11-22" }));
+  expect(calendar.getByRole("status")).toHaveTextContent(
+    "2026-11-22 至 2026-11-24",
+  );
+});

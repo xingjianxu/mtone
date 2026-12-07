@@ -1733,22 +1733,33 @@ export default function Demo() {
 },
 {
   "name": "Calendar",
-  "description": "月历与年度概览视图，支持时间扫页、紧凑卡片模式、日期范围限制及自定义单元格。",
+  "description": "月历与年度概览视图，支持单选、日期范围选择、时间扫页、紧凑卡片模式及自定义单元格。",
   "importNames": [
     "Calendar"
   ],
   "code": "import { useState } from \"react\";\nimport { Calendar } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  const [value, setValue] = useState(\"2026-11-16\");\n  return <Calendar aria-label=\"项目日历\" value={value} onChange={setValue}\n    cellRender={(date, info) => info.type === \"date\" && date === \"2026-11-16\" ? \"版本计划\" : null} />;\n}",
   "props": [
     {
+      "name": "selectionMode",
+      "type": "\"single\" | \"range\"",
+      "description": "默认单选；范围模式点选两个日期，高亮起止和中间日期。月／年视图仍由 mode 控制。",
+      "default": "single"
+    },
+    {
       "name": "value / defaultValue",
+      "type": "string | CalendarRange | null（按 selectionMode 区分）",
+      "description": "受控值 / 非受控初始值。单选为 YYYY-MM-DD；范围为升序 [开始日期, 结束日期]，null 表示未选择。",
+      "default": "单选为当天；范围为 null"
+    },
+    {
+      "name": "defaultPanelDate",
       "type": "string",
-      "description": "受控日期 / 非受控初始日期；严格 YYYY-MM-DD，年份 0001–9999（不支持 0000）。",
-      "default": "当天"
+      "description": "范围模式初始展示日期，不会预选；省略时优先展示范围开始所在月，否则展示当天。"
     },
     {
       "name": "onChange / onValueChange",
-      "type": "(date: string) => void",
-      "description": "日期确实变化时触发；两者都提供时都会调用。onValueChange 提供本库惯用命名。"
+      "type": "(value: string | CalendarRange | null) => void（按 selectionMode 区分）",
+      "description": "选择变化时触发；范围模式只在完成两端选择时提交。两个回调都提供时都会调用。"
     },
     {
       "name": "mode / defaultMode",
@@ -1770,7 +1781,7 @@ export default function Demo() {
     {
       "name": "onSelect",
       "type": "(date: string, info: { source: \"date\" | \"month\" | \"year\" | \"customize\" }) => void",
-      "description": "选择事件及触发来源。"
+      "description": "选择事件及触发来源。范围模式只通知已接受的日期点选，翻月、翻年不触发。"
     },
     {
       "name": "validRange",
@@ -1837,7 +1848,7 @@ export default function Demo() {
     "所有日期值与回调均采用 YYYY-MM-DD 字符串（与 DatePicker 一致），不接受 Date 或 Dayjs 对象；无效日期或倒置 validRange 会抛出错误。",
     "支持方向键移动焦点、Home / End 跳转行首尾、PageUp / PageDown 切月、Shift + PageUp / PageDown 切年、Enter / 空格选择。",
     "cellRender 在日期数字后追加内容，fullCellRender 替换整个单元格内部；渲染内容中请勿嵌套按钮、链接或输入框。",
-    "仅负责单日期公历展示与选择，农历或日程数据可通过单元格渲染回调自行组合。",
+    "范围选择可跨月、逆序或同日起止，不能跨越不可选日期；Esc 取消未完成的选择。年视图中选月份只定位月视图，不提交范围。",
   ]
 },
 {
