@@ -52,6 +52,9 @@ try {
         for (const [id, style] of linkStyles) {
           await page.mouse.move(0, 0);
           const link = page.getByTestId(id);
+          if (style !== "none") {
+            await expect(link).toHaveCSS("text-underline-offset", "5px");
+          }
           const resting = await link.evaluate((el) => {
             const css = getComputedStyle(el);
             return {
@@ -69,6 +72,7 @@ try {
           );
           if (style !== "none") {
             await expect(link).toHaveCSS("text-decoration-style", style);
+            await expect(link).toHaveCSS("text-underline-offset", "5px");
             if (id === "disabled-link") {
               await expect(link).toHaveCSS("text-decoration-color", resting.lineColor);
             } else {
@@ -82,6 +86,8 @@ try {
       await page.locator(".mt-scope").evaluate((scope) => {
         scope.setAttribute("data-mt-theme", "light");
       });
+      await expect(page.getByTestId("underline-text").locator("u")).toHaveCSS("text-decoration-line", "underline");
+      await expect(page.getByTestId("underline-text").locator("u")).toHaveCSS("text-underline-offset", "auto");
       await page.keyboard.press("Tab");
       const focusedLink = page.getByTestId("underline-solid");
       await focusedLink.focus();
