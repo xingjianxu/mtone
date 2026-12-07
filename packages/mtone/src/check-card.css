@@ -1,5 +1,5 @@
 .mt-check-card {
-  --mt-check-card-padding: 12px;
+  --_mt-check-card-body-padding: var(--mt-check-card-body-padding, 8px);
   --mt-check-card-gap: 10px;
   position: relative;
   display: flex;
@@ -21,12 +21,12 @@
   border-color: transparent;
 }
 .mt-check-card[data-size="sm"] {
-  --mt-check-card-padding: 8px;
+  --_mt-check-card-body-padding: var(--mt-check-card-body-padding-sm, 6px);
   --mt-check-card-gap: 8px;
   font-size: 12px;
 }
 .mt-check-card[data-size="lg"] {
-  --mt-check-card-padding: 16px;
+  --_mt-check-card-body-padding: 16px;
   --mt-check-card-gap: 12px;
   font-size: 16px;
 }
@@ -84,7 +84,7 @@
   min-inline-size: 0;
   align-items: flex-start;
   gap: var(--mt-check-card-gap);
-  padding: var(--mt-check-card-padding);
+  padding: var(--mt-check-card-padding, var(--_mt-check-card-body-padding));
 }
 .mt-check-card-avatar {
   display: inline-flex;
@@ -112,7 +112,7 @@
   justify-content: flex-end;
   gap: 6px;
   min-inline-size: 0;
-  padding: 0 var(--mt-check-card-padding) var(--mt-check-card-padding);
+  padding: 0 var(--mt-check-card-padding, var(--_mt-check-card-body-padding)) var(--mt-check-card-padding, var(--_mt-check-card-body-padding));
 }
 .mt-check-card-indicator {
   display: inline-grid;

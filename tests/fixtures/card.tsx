@@ -1,4 +1,4 @@
-import React from 'react';import {createRoot} from 'react-dom/client';import {Card,Button,Avatar,MtoneProvider} from '../../packages/mtone/src';import '../../packages/mtone/dist/styles.css';
+import React from 'react';import {createRoot} from 'react-dom/client';import {Card,Button,Avatar,MtoneProvider,CheckCard,Collapse,Panel,HoverCard} from '../../packages/mtone/src';import '../../packages/mtone/dist/styles.css';
 function Demo(){const [loading,setLoading]=React.useState(false);const [tab,setTab]=React.useState('overview');const [count,setCount]=React.useState(0);return <><Card data-testid="standalone" title="Standalone" style={{width:300}}>Without provider</Card><MtoneProvider locale="en" tokens={{'--mt-bg':'#fafafa'}}><main style={{maxWidth:680,margin:'auto',display:'grid',gap:16}}>
 <Card data-testid="plain">Plain content</Card><Card data-testid="legacy" style={{padding:8}}>Legacy content</Card><Card data-testid="bare-grid"><><Card.Grid>One</Card.Grid><Card.Grid hoverable={false}>Two</Card.Grid></></Card>
 <div><Button onClick={()=>setLoading(x=>!x)}>Toggle loading</Button><span role="status">Actions {count}</span></div>
@@ -7,4 +7,25 @@ function Demo(){const [loading,setLoading]=React.useState(false);const [tab,setT
 <Card data-testid="grid" title="Collections">{['Design','Writing','Research','Planning'].map(x=><Card.Grid key={x}><Button>{x}</Button></Card.Grid>)}</Card>
 <Card data-testid="small-tab-grid" size="small" tabList={[{key:"grid",label:"Grid"}]}><Card.Grid>First grid</Card.Grid><Card.Grid>Second grid</Card.Grid></Card><Card data-testid="small" size="small" variant="borderless" type="inner" title="Small inner" extra={<span>Detail</span>}>Small content</Card>
 <Card data-testid="styled" title="Styled" classNames={{body:'custom-card-body'}} styles={({props})=>({body:{padding:props.size==='small'?8:11}})}>Custom section styling</Card>
+<section>
+  <Card data-testid="small-collapsible" title="Collapsible" size="small" collapsible>Foldable content</Card>
+  <CheckCard data-testid="check-md" title="Normal check card" />
+  <CheckCard data-testid="check-sm" title="Small check card" size="sm" />
+  <CheckCard data-testid="check-lg" title="Large check card" size="lg" />
+  <Collapse data-testid="collapse-md" items={[{value:"item",label:"Normal section",content:"Normal content"}]} defaultValue={["item"]} />
+  <Collapse data-testid="collapse-sm" size="sm" items={[{value:"item",label:"Small section",content:"Small content"}]} defaultValue={["item"]} />
+  <Collapse data-testid="collapse-lg" size="lg" items={[{value:"item",label:"Large section",content:"Large content"}]} defaultValue={["item"]} />
+  <Panel data-testid="top-panel" items={[{value:"tab",label:"Top panel",content:"Top tab content"}]} />
+  <Panel data-testid="side-panel" tabPlacement="left" size="sm" items={[{value:"tab",label:"Side panel",content:"Side tab content"}]} />
+  <HoverCard trigger={<a href="#preview">Preview card</a>} content="Preview card content" openDelay={0} />
+  <MtoneProvider tokens={{"--mt-card-body-padding":"18px","--mt-card-body-padding-sm":"13px","--mt-check-card-body-padding-sm":"9px","--mt-collapse-body-padding":"11px","--mt-panel-body-padding":"14px","--mt-hover-card-body-padding":"15px"}}>
+    <Card data-testid="theme-plain">Scoped card</Card>
+    <Card data-testid="theme-small" size="small">Scoped small card</Card>
+    <Card data-testid="theme-local" tokens={{bodyPadding:7}}>Locally overridden card</Card>
+    <CheckCard data-testid="theme-check" title="Scoped check card" size="sm" />
+    <Collapse data-testid="theme-collapse" items={[{value:"item",label:"Scoped section",content:"Scoped content"}]} defaultValue={["item"]} />
+    <Panel data-testid="theme-panel" items={[{value:"tab",label:"Scoped panel",content:"Scoped tab content"}]} />
+    <HoverCard trigger={<a href="#scoped-preview">Scoped preview card</a>} content="Scoped preview card content" openDelay={0} />
+  </MtoneProvider>
+</section>
 </main></MtoneProvider></>;}createRoot(document.getElementById('root')!).render(<Demo/>);

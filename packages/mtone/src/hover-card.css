@@ -5,7 +5,7 @@
   overflow: visible;
 }
 .mt-hover-card-content {
-  padding: 12px;
+  padding: var(--mt-hover-card-body-padding, 8px);
   max-width: min(var(--available-width), calc(100vw - 16px));
   max-height: min(320px, var(--available-height, 320px));
   box-sizing: border-box;

@@ -14,7 +14,7 @@ import '@bixlab/mtone/styles.css';
 
 ## Compatibility and migration
 
-A Card with only `children` keeps the original medium appearance: 16px body
+A Card with only `children` uses the medium appearance: 8px body
 padding, a 1px border and 6px radius by default. Existing `className`, `style`,
 ARIA attributes and applicable div events still apply to its root. With no new
 structural Card props, the original direct-child DOM and root padding behavior
@@ -156,8 +156,8 @@ can also be set through `MtoneProvider` tokens for inherited application themes.
 
 | CardTokens key | CSS variable | Default |
 | --- | --- | --- |
-| bodyPadding | --mt-card-body-padding | 16px |
-| bodyPaddingSM | --mt-card-body-padding-sm | 12px |
+| bodyPadding | --mt-card-body-padding | 8px |
+| bodyPaddingSM | --mt-card-body-padding-sm | 6px |
 | headerPadding | --mt-card-header-padding | 16px |
 | headerPaddingSM | --mt-card-header-padding-sm | 12px |
 | headerHeight | --mt-card-header-height | 42px minimum |

@@ -46,7 +46,7 @@
   min-inline-size: 0;
   min-block-size: 0;
   overflow: auto;
-  padding: 10px 12px;
+  padding: var(--mt-panel-body-padding, 8px);
 }
 
 .mt-ide-panel[data-panel-tab-placement="bottom"] > .mt-tab-bar {
@@ -132,9 +132,6 @@
   flex-direction: column;
   max-inline-size: 100%;
   min-block-size: 0;
-}
-.mt-ide-panel[data-side-rail] > .mt-tab-panel {
-  padding-block: 10px;
 }
 @media (forced-colors: active) {
   .mt-ide-panel[data-side-rail] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab[aria-selected="true"] {

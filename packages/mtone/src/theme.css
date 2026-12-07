@@ -31,6 +31,16 @@
   /* Block-axis inset for page-level main content, independent of headers. */
   --mt-layout-content-padding-block: 12px;
 
+  /* Content insets for cards and panels (not their headers or controls). */
+  --mt-card-body-padding: 8px;
+  --mt-card-body-padding-sm: 6px;
+  --mt-check-card-body-padding: 8px;
+  --mt-check-card-body-padding-sm: 6px;
+  --mt-panel-body-padding: 8px;
+  --mt-collapse-body-padding: 8px;
+  --mt-collapse-body-padding-sm: 6px;
+  --mt-hover-card-body-padding: 8px;
+
   /* Vertical space between adjacent compact interactive rows. */
   --mt-option-row-gap: 3px;
   --_mt-original-option-row-gap: var(--mt-option-row-gap);

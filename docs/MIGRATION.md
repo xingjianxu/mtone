@@ -12,7 +12,7 @@ you meant to change, or use a fixed length in your application's own CSS.
 | Toolbar group and control gap | `--mt-toolbar-gap` | 8px |
 | Unframed PageLayout section/column gap | `--mt-page-layout-section-gap` | 16px |
 | Adjacent menu and navigation row spacing | `--mt-option-row-gap` | 3px |
-| Card content padding | `--mt-card-body-padding` | 16px |
+| Card content padding | `--mt-card-body-padding` / `--mt-card-body-padding-sm` | 8px / 6px |
 | BlockEditor toolbar track gap | `--mt-block-editor-toolbar-gap` | 2px |
 
 Set the override on an application theme scope or the specific component.

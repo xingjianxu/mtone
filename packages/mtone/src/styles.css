@@ -600,7 +600,7 @@ a.mt-tag-content:focus-visible,
   vertical-align: -0.125em;
 }
 .mt-card {
-  padding: var(--mt-card-body-padding, 16px);
+  padding: var(--mt-card-body-padding, 8px);
   border: 1px solid var(--mt-border, #e9e9e7);
   border-radius: var(--mt-card-border-radius, 6px);
   background: var(--mt-bg, #fff);
