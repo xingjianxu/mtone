@@ -731,9 +731,9 @@ function SelectMultiple({ mode, options, clearable, emptyContent, renderOption, 
           } : undefined}
           aria-invalid={invalid} aria-describedby={describedBy} aria-labelledby={labelledBy}
           aria-busy={busy} aria-label={label} aria-required={required || undefined}
-          placeholder={placeholder ?? (tags
-            ? (locale === "zh" ? "搜索或创建标签…" : "Search or create tags…")
-            : (locale === "zh" ? "搜索…" : "Search…"))}
+          placeholder={tags
+            ? (placeholder ?? (locale === "zh" ? "搜索或创建标签…" : "Search or create tags…"))
+            : selection.value.length === 0 ? (placeholder ?? (locale === "zh" ? "搜索…" : "Search…")) : undefined}
           className="mt-combobox-input" />
         <span className="mt-select-action-slot">
           {clearable && !disabled && locked.length < selection.value.length && (

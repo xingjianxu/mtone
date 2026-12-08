@@ -35,6 +35,46 @@ test("unifies multiple mode without stringifying rich labels or removing disable
   expect(screen.getByText("Default workspace")).toBeVisible();
 });
 
+test("multiple Select hides its placeholder with selections and restores it after removing or clearing them", async () => {
+  const user = userEvent.setup();
+  render(<MtoneProvider locale="en">
+    <button type="button">Outside</button>
+    <Select mode="multiple" label="Project members" placeholder="Choose members" clearable options={grouped} />
+  </MtoneProvider>);
+  const input = screen.getByRole("combobox", { name: "Project members" });
+  expect(input).toHaveAttribute("placeholder", "Choose members");
+
+  await user.type(input, "vault");
+  await user.click(await screen.findByRole("option", { name: "Vault" }));
+  expect(input).not.toHaveAttribute("placeholder");
+
+  await user.type(input, "desk");
+  await user.click(await screen.findByRole("option", { name: "Help desk" }));
+  expect(screen.getByRole("button", { name: "Remove Help desk" })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Outside" }));
+  await user.click(screen.getByRole("button", { name: "Remove Vault" }));
+  expect(input).not.toHaveAttribute("placeholder");
+  await user.click(screen.getByRole("button", { name: "Remove Help desk" }));
+  expect(input).toHaveAttribute("placeholder", "Choose members");
+
+  await user.type(input, "vault");
+  await user.click(await screen.findByRole("option", { name: "Vault" }));
+  await user.click(screen.getByRole("button", { name: "Outside" }));
+  await user.click(screen.getByRole("button", { name: "Clear selection" }));
+  expect(input).toHaveAttribute("placeholder", "Choose members");
+});
+
+test("multiple Select also hides its localized default placeholder for a controlled selection", () => {
+  const renderSelect = (value: string[]) => <MtoneProvider locale="zh">
+    <Select mode="multiple" label="成员" value={value} options={grouped} />
+  </MtoneProvider>;
+  const { rerender } = render(renderSelect(["vault"]));
+  const input = screen.getByRole("combobox", { name: "成员" });
+  expect(input).not.toHaveAttribute("placeholder");
+  rerender(renderSelect([]));
+  expect(input).toHaveAttribute("placeholder", "搜索…");
+});
+
 test.each(["multiple", "tags"] as const)("%s labels render a decorative X in the accessible remove button", async (mode) => {
   const user = userEvent.setup();
   const changed = vi.fn();

@@ -69,6 +69,23 @@ try {
         await expect(list.getByRole('option',{name:'Two',exact:true})).toHaveAttribute('aria-selected','true');
         await page.keyboard.press('Escape'); await expect(list).toBeHidden();
       }
+      for (const theme of ['light','dark']) {
+        await page.goto(`http://127.0.0.1:5198/tests/fixtures/select-focus.html?theme=${theme}`);
+        const field = page.getByRole('combobox', { name: 'Multiple Select', exact: true });
+        const placeholderShown = () => field.evaluate(input => input.matches(':placeholder-shown'));
+        await expect.poll(placeholderShown).toBe(false);
+        await page.getByRole('button', { name: 'Show options' }).click();
+        await page.getByRole('option', { name: 'Two', exact: true }).click();
+        await page.getByLabel('Reference input').click();
+        await expect(page.getByRole('button', { name: 'Remove Two', exact: true })).toBeVisible();
+        await expect(field).not.toHaveAttribute('placeholder', /.+/);
+        await page.getByRole('button', { name: 'Remove One', exact: true }).click();
+        await expect.poll(placeholderShown).toBe(false);
+        await page.getByRole('button', { name: 'Remove Two', exact: true }).click();
+        await expect(field).toHaveAttribute('placeholder', 'Search…');
+        await expect.poll(placeholderShown).toBe(true);
+      }
+      console.log(`${name}: Multiselect placeholder is hidden with selections and restored when empty`);
       assert.deepEqual(errors,[]); console.log(`${name}: Single/multiple Select background-only highlight, pointer/keyboard/selection, disabled and light/dark passed; forced colors verified where supported`);
     } finally { await browser.close(); }
   }
