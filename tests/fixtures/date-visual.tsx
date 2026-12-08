@@ -7,6 +7,33 @@ import "../../packages/mtone/dist/styles.css";
 const precisions = ["date", "week", "month", "quarter", "year", "datetime"] as const;
 const modes = ["single", "range", "multiple"] as const;
 
+function DateForm() {
+  const [submitted, setSubmitted] = React.useState("not submitted");
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSubmitted(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
+      }}
+    >
+      <button type="submit">Save visits</button>
+      <DatePicker
+        label="Visit time"
+        name="visit"
+        precision="datetime"
+        defaultValue="2000-01-01T09:00"
+      />
+      <DatePicker
+        mode="range"
+        label="Visit window"
+        name="window"
+        defaultValue={["2000-01-21", "2000-01-25"]}
+      />
+      <output aria-label="Submitted dates">{submitted}</output>
+    </form>
+  );
+}
+
 createRoot(document.getElementById("root")!).render(
   <MtoneProvider>
     <div id="capture" style={{ width: 280, padding: 8, background: "white" }}>
@@ -35,5 +62,6 @@ createRoot(document.getElementById("root")!).render(
         }),
       )}
     </div>
+    <DateForm />
   </MtoneProvider>,
 );

@@ -63,6 +63,17 @@ describe("Targeted CI selection", () => {
     });
   });
 
+  it.each(["calendar", "date-picker"])(
+    "runs all three engines when %s browser acceptance tests change",
+    (name) => {
+      const path = `tests/${name}.browser.mjs`;
+      const plan = makePlan([path], [path]);
+      expect(browserRuns(plan)).toEqual(
+        ["chromium", "firefox", "webkit"].map((browser) => ({ path, browser })),
+      );
+    },
+  );
+
   it("checks both layouts and Splitter when the shared sidebar resize integration changes", () => {
     const layoutTests = [
       "tests/admin-layout.test.tsx", "tests/page-layout.test.tsx",

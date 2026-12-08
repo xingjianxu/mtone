@@ -215,7 +215,6 @@ export function DatePicker(props: DatePickerProps) {
     setActive(startOf(d, precision));
     setDraft(selected);
     setRangeDraft([selected[0] ?? "", selected[1] ?? ""]);
-    setRangeEdits([null, null]);
     setRangeTimes([
       selected[0]?.slice(11) || "00:00",
       selected[1]?.slice(11) || "00:00",
@@ -227,7 +226,6 @@ export function DatePicker(props: DatePickerProps) {
   const requestOpen = (next: boolean, endpoint = rangeEndpoint) => {
     if (next && (disabled || readOnly)) return;
     if (next && !open) resetPanel(endpoint);
-    if (!next && isRange) setRangeEdits([null, null]);
     setOpen(next);
   };
   const openMulti = (trigger?: Element) => {
@@ -312,23 +310,59 @@ export function DatePicker(props: DatePickerProps) {
     setRangeEndpoint(endpoint);
     setHover(undefined);
   };
+  const rangeValueOk = (
+    endpoint: RangeEndpoint,
+    value: string,
+    fields: RangeDraft,
+  ) => {
+    if (!value) return true;
+    const pair = updateEndpoint(fields, endpoint, value);
+    if (!dateOk(value, endpoint === 1 ? pair[0] || undefined : undefined))
+      return false;
+    if (!pair.every(Boolean)) return true;
+    const ordered = [...pair].sort();
+    return ordered.every((v, index) =>
+      dateOk(v, index ? ordered[0] : undefined),
+    );
+  };
+  const parseField = (text: string) => {
+    if (!text.trim()) return "";
+    return parse ? parse(text) || null : parsePickerText(text, precision);
+  };
+  const rangeTextInvalid = ([0, 1] as const).map((endpoint) => {
+    const text = rangeEdits[endpoint];
+    if (text === null) return false;
+    const value = parseField(text);
+    return value === null || !rangeValueOk(endpoint, value, rangeDraft);
+  });
+  const parsedSingle = editing === null ? "" : parseField(editing);
+  const singleTextInvalid =
+    parsedSingle === null || (!!parsedSingle && !dateOk(parsedSingle));
+  const invalidMessage = t("此日期不可选", "This date is unavailable");
+  const showError =
+    !disabled &&
+    !readOnly &&
+    invalid &&
+    (singleTextInvalid || rangeTextInvalid.some(Boolean));
+
+  // Validate the visible inputs, not the hidden fields that serialize values.
+  React.useLayoutEffect(() => {
+    const message = (invalidText: boolean) =>
+      !disabled && !readOnly && invalidText ? invalidMessage : "";
+    inputRef.current?.setCustomValidity(message(singleTextInvalid));
+    startRef.current?.setCustomValidity(message(rangeTextInvalid[0]));
+    endRef.current?.setCustomValidity(message(rangeTextInvalid[1]));
+  });
+
   const updateRange = (
     endpoint: RangeEndpoint,
     value: string,
     advance: boolean,
     submit: boolean,
   ) => {
+    if (!rangeValueOk(endpoint, value, rangeDraft)) return false;
     const pair = updateEndpoint(rangeDraft, endpoint, value);
     const ordered = [...pair].sort() as RangeDraft;
-    if (
-      value &&
-      (!dateOk(value, endpoint === 1 ? pair[0] || undefined : undefined) ||
-        (pair.every(Boolean) &&
-          !ordered.every((v, index) =>
-            dateOk(v, index ? ordered[0] : undefined),
-          )))
-    )
-      return false;
     const result =
       pair.every(Boolean) && (endpoint === 1 || !advance) ? ordered : pair;
     setRangeDraft(result);
@@ -349,17 +383,16 @@ export function DatePicker(props: DatePickerProps) {
       submit &&
       !confirm &&
       result.every(Boolean) &&
+      !rangeTextInvalid[endpoint ? 0 : 1] &&
       (endpoint === 1 || !advance) &&
       emit(ordered)
     )
       setOpen(false);
     return true;
   };
-  const parseEndpoint = (text: string) =>
-    text.trim() ? (parse ? parse(text) : parsePickerText(text, precision)) : "";
   const pendingRange = rangeEdits
     .map((text, endpoint) =>
-      text === null ? rangeDraft[endpoint] : parseEndpoint(text),
+      text === null ? rangeDraft[endpoint] : parseField(text),
     )
     .filter((value): value is string => !!value)
     .sort();
@@ -371,7 +404,7 @@ export function DatePicker(props: DatePickerProps) {
   const commitRangeText = (endpoint: RangeEndpoint, advance: boolean) => {
     const text = rangeEdits[endpoint];
     if (text === null || advancingRange.current) return;
-    const value = parseEndpoint(text);
+    const value = parseField(text);
     if (
       value === null ||
       !updateRange(endpoint, value, advance && !!value, true)
@@ -379,7 +412,7 @@ export function DatePicker(props: DatePickerProps) {
       setInvalid(true);
       return;
     }
-    setInvalid(false);
+    setInvalid(rangeTextInvalid[endpoint ? 0 : 1]);
     if (value && advance) {
       setActive(value.slice(0, 10));
       if (endpoint === 0) setView(clamp(value.slice(0, 10)));
@@ -397,7 +430,7 @@ export function DatePicker(props: DatePickerProps) {
     const v = candidateValue(d);
     if (isRange) {
       if (updateRange(rangeEndpoint, v, true, true)) {
-        setInvalid(false);
+        setInvalid(rangeTextInvalid[rangeEndpoint ? 0 : 1]);
         setActive(d);
         setHover(undefined);
       }
@@ -553,15 +586,19 @@ export function DatePicker(props: DatePickerProps) {
   };
   const cssVars = cn("mt-date-picker", className);
   const validateText = (text: string) => {
-    if (text.trim() === "") return emit("");
-    const p = parse ? parse(text) : parsePickerText(text, precision);
-    return !!p && emit(p);
+    const value = parseField(text);
+    return value !== null && emit(value);
+  };
+  const cancelRangeText = () => {
+    if (!isRange) return;
+    setRangeEdits([null, null]);
+    setInvalid(false);
   };
   return (
     <div
       className={cssVars}
       data-size={size}
-      data-status={invalid ? "error" : status}
+      data-status={showError ? "error" : status}
     >
       {name && (
         <input
@@ -592,6 +629,7 @@ export function DatePicker(props: DatePickerProps) {
             details.cancel();
             return;
           }
+          if (!next && details.reason === "escape-key") cancelRangeText();
           requestOpen(next);
         }}
         modal={false}
@@ -638,8 +676,13 @@ export function DatePicker(props: DatePickerProps) {
                   disabled={disabled}
                   readOnly={readOnly}
                   aria-label={inputLabel}
-                  aria-invalid={invalid || status === "error" || undefined}
-                  aria-describedby={invalid ? noteId : undefined}
+                  aria-invalid={
+                    (showError && singleTextInvalid) || status === "error" || undefined
+                  }
+                  aria-describedby={
+                    showError && singleTextInvalid ? noteId : undefined
+                  }
+                  onInvalid={() => setInvalid(true)}
                   value={editing ?? shown}
                   placeholder={
                     placeholder ??
@@ -656,7 +699,8 @@ export function DatePicker(props: DatePickerProps) {
                     const next = event.target.value;
                     setEditing(next);
                     setInvalid(false);
-                    if (next.length >= 4) validateText(next);
+                    if (parse || next.length >= 4 || !next.trim())
+                      validateText(next);
                   }}
                   onBlur={(event) => {
                     if (editing !== null && !validateText(event.target.value))
@@ -690,6 +734,8 @@ export function DatePicker(props: DatePickerProps) {
                         if (event.key === "Enter") {
                           event.preventDefault();
                           commitRangeText(endpoint, true);
+                        } else if (event.key === "Escape" && !liveOpen) {
+                          cancelRangeText();
                         } else if (
                           event.key === "ArrowDown" &&
                           !disabled &&
@@ -715,12 +761,12 @@ export function DatePicker(props: DatePickerProps) {
                           readOnly={readOnly}
                           aria-label={inputLabel + " · " + endpointName}
                           aria-invalid={
-                            (invalid && rangeEndpoint === endpoint) ||
+                            (showError && rangeTextInvalid[endpoint]) ||
                             status === "error" ||
                             undefined
                           }
                           aria-describedby={
-                            invalid && rangeEndpoint === endpoint
+                            showError && rangeTextInvalid[endpoint]
                               ? noteId
                               : undefined
                           }
@@ -733,6 +779,7 @@ export function DatePicker(props: DatePickerProps) {
                             (field ? display(field) : "")
                           }
                           placeholder={placeholder ?? endpointName}
+                          onInvalid={() => setInvalid(true)}
                           onFocus={() => changeEndpoint(endpoint)}
                           onClick={() => {
                             changeEndpoint(endpoint);
@@ -744,7 +791,6 @@ export function DatePicker(props: DatePickerProps) {
                             setRangeEdits((edits) =>
                               updateEndpoint(edits, endpoint, text),
                             );
-                            setInvalid(false);
                           }}
                           onBlur={() => commitRangeText(endpoint, false)}
                         />
@@ -970,7 +1016,10 @@ export function DatePicker(props: DatePickerProps) {
                   disabled: isRange
                     ? !canApplyRange
                     : mode === "single" && !draft.length,
-                  cancel: () => setOpen(false),
+                  cancel: () => {
+                    cancelRangeText();
+                    setOpen(false);
+                  },
                   apply: () => {
                     if (emit(nextValue(isRange ? pendingRange : values)))
                       setOpen(false);
@@ -980,9 +1029,9 @@ export function DatePicker(props: DatePickerProps) {
           }
         />
       </Popover.Root>
-      {invalid && (
+      {showError && (
         <span id={noteId} role="alert" className="mt-error">
-          {t("此日期不可选", "This date is unavailable")}
+          {invalidMessage}
         </span>
       )}
     </div>

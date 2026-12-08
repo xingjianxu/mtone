@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { DatePicker, MtoneProvider } from "../packages/mtone/src";
 import {
@@ -308,4 +308,79 @@ it("removes a date chip or clears all without opening the calendar", () => {
   fireEvent.click(screen.getByRole("button", { name: "Clear date" }));
   expect(change).toHaveBeenLastCalledWith([]);
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+it("blocks native submission for invalid single text and submits only corrected or cleared values", () => {
+  const submit = vi.fn();
+  const change = vi.fn();
+  const { container } = render(
+    <form onSubmit={(event) => {
+      event.preventDefault();
+      submit(new FormData(event.currentTarget).get("visit"));
+    }}>
+      <DatePicker
+        label="Visit"
+        name="visit"
+        precision="datetime"
+        defaultValue="2000-01-01T09:00"
+        onValueChange={change}
+      />
+      <input aria-label="Required reference" required defaultValue="ref" />
+      <button>Save</button>
+    </form>,
+  );
+  const form = container.querySelector("form")!;
+  const input = screen.getByRole<HTMLInputElement>("combobox", { name: "Visit" });
+  fireEvent.change(input, { target: { value: "2000-01-01 25:00" } });
+  expect(input.validity.customError).toBe(true);
+  act(() => form.requestSubmit());
+  expect(submit).not.toHaveBeenCalled();
+  expect(change).not.toHaveBeenCalled();
+  expect(input).toHaveAttribute("aria-invalid", "true");
+  fireEvent.blur(input);
+  expect(new FormData(form).get("visit")).toBe("2000-01-01T09:00");
+  fireEvent.click(screen.getByRole("button", { name: "Save" }));
+  expect(submit).not.toHaveBeenCalled();
+
+  fireEvent.change(input, { target: { value: "2000-01-01 12:30" } });
+  expect(input.validity.customError).toBe(false);
+  act(() => form.requestSubmit());
+  expect(submit).toHaveBeenLastCalledWith("2000-01-01T12:30");
+
+  fireEvent.change(input, { target: { value: "" } });
+  act(() => form.requestSubmit());
+  expect(submit).toHaveBeenLastCalledWith("");
+  fireEvent.change(screen.getByLabelText("Required reference"), { target: { value: "" } });
+  act(() => form.requestSubmit());
+  expect(submit).toHaveBeenCalledTimes(2);
+});
+
+it("marks only the invalid range endpoint and clears its native error after correction", () => {
+  const { container } = render(
+    <form>
+      <MtoneProvider locale="en">
+        <DatePicker
+          mode="range"
+          label="Window"
+          name="window"
+          defaultValue={["2000-01-21", "2000-01-25"]}
+        />
+      </MtoneProvider>
+    </form>,
+  );
+  const form = container.querySelector("form")!;
+  const start = screen.getByRole<HTMLInputElement>("combobox", { name: "Window · Start date" });
+  const end = screen.getByRole<HTMLInputElement>("combobox", { name: "Window · End date" });
+  fireEvent.change(end, { target: { value: "2000-02-31" } });
+  fireEvent.blur(end);
+  fireEvent.focus(start);
+  expect(start.validity.customError).toBe(false);
+  expect(end.validity.customError).toBe(true);
+  expect(end).toHaveAttribute("aria-invalid", "true");
+  act(() => expect(form.checkValidity()).toBe(false));
+
+  fireEvent.change(end, { target: { value: "2000-02-25" } });
+  fireEvent.blur(end);
+  expect(form.checkValidity()).toBe(true);
+  expect(new FormData(form).get("window")).toBe(JSON.stringify(["2000-01-21", "2000-02-25"]));
 });

@@ -42,3 +42,21 @@ test("exposes a live range example with controlled clear", () => {
     "2026-11-22 至 2026-11-24",
   );
 });
+
+test("shows how to clear a calendar filter independently of its panel", () => {
+  render(<ComponentExample name="Calendar" />);
+  const calendar = within(screen.getByLabelText("按日期筛选日程"));
+  expect(
+    calendar.getByRole("button", { name: "2026-11-16" }),
+  ).toHaveAccessibleDescription("日程：版本计划");
+  const grid = calendar.getByRole("grid");
+  fireEvent.click(calendar.getByRole("button", { name: "下一月" }));
+  expect(grid).toHaveAccessibleName("2026年12月");
+  expect(screen.getByText("筛选日期：2026-11-16")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "清空日期筛选" }));
+  expect(screen.getByText("未筛选日期")).toBeVisible();
+  expect(grid).toHaveAccessibleName("2026年12月");
+  expect(calendar.queryAllByRole("gridcell", { selected: true })).toHaveLength(
+    0,
+  );
+});

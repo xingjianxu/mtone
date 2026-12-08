@@ -429,3 +429,121 @@ test("keeps month navigation disabled when a range Calendar is disabled", () => 
   expect(screen.getByRole("button", { name: "2024-02" })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Next year" })).toBeDisabled();
 });
+
+test("independent single selection can be empty and survives panel browsing", () => {
+  const change = vi.fn();
+  const panelChange = vi.fn();
+  const select = vi.fn();
+  render(
+    <Calendar
+      independentSelection
+      defaultPanelDate="2024-02-15"
+      locale="en"
+      onChange={change}
+      onSelect={select}
+      onPanelChange={panelChange}
+    />,
+  );
+  expect(screen.queryAllByRole("gridcell", { selected: true })).toHaveLength(0);
+  fireEvent.click(screen.getByRole("button", { name: "2024-02-16" }));
+  expect(change).toHaveBeenCalledOnce();
+  expect(change).toHaveBeenCalledWith("2024-02-16");
+  expect(select).toHaveBeenCalledWith("2024-02-16", { source: "date" });
+  expect(screen.getByRole("gridcell", { selected: true })).toHaveTextContent(
+    "16",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+  expect(panelChange).toHaveBeenCalledWith("2024-03-16", "month");
+  expect(screen.getByRole("button", { name: "2024-03-15" })).toBeVisible();
+  expect(screen.queryAllByRole("gridcell", { selected: true })).toHaveLength(0);
+  expect(change).toHaveBeenCalledOnce();
+  expect(select).toHaveBeenCalledOnce();
+  fireEvent.click(screen.getByRole("button", { name: "Previous month" }));
+  expect(screen.getByRole("gridcell", { selected: true })).toHaveTextContent(
+    "16",
+  );
+});
+
+test("independent Calendar supports controlled panel date and clearing selection", () => {
+  const change = vi.fn();
+  const panelChange = vi.fn();
+  const props = {
+    independentSelection: true,
+    locale: "en",
+    onChange: change,
+    onPanelChange: panelChange,
+  } as const;
+  const { rerender } = render(
+    <Calendar {...props} value="2024-02-16" panelDate="2024-02-15" />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+  expect(panelChange).toHaveBeenCalledWith("2024-03-15", "month");
+  expect(change).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "2024-02-15" })).toBeVisible();
+  expect(screen.queryByRole("button", { name: "2024-03-15" })).toBeNull();
+  rerender(<Calendar {...props} value="2024-02-16" panelDate="2024-03-15" />);
+  expect(screen.getByRole("button", { name: "2024-03-15" })).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "2024-03-15" }));
+  expect(change).toHaveBeenCalledWith("2024-03-15");
+  rerender(<Calendar {...props} value="2024-03-15" panelDate="2024-03-15" />);
+  expect(screen.getByRole("gridcell", { selected: true })).toHaveTextContent(
+    "15",
+  );
+  rerender(<Calendar {...props} value={null} panelDate="2024-03-15" />);
+  expect(screen.queryAllByRole("gridcell", { selected: true })).toHaveLength(0);
+  expect(screen.getByRole("button", { name: "2024-03-15" })).toBeVisible();
+});
+
+test("Calendar describes days accessibly without changing their date names", () => {
+  const seed = {
+    defaultValue: "2024-02-15",
+    getDateDescription: (date: string) =>
+      date === "2024-02-15" ? "2 meetings" : undefined,
+  };
+  const { rerender } = render(
+    <>
+      <Calendar {...seed} />
+      <Calendar {...seed} />
+    </>,
+  );
+  const described = screen.getAllByRole("button", { name: "2024-02-15" });
+  expect(described).toHaveLength(2);
+  expect(described[0]).toHaveAccessibleDescription("2 meetings");
+  expect(described[1]).toHaveAccessibleDescription("2 meetings");
+  expect(described[0].getAttribute("aria-describedby")).not.toBe(
+    described[1].getAttribute("aria-describedby"),
+  );
+  for (const empty of screen.getAllByRole("button", { name: "2024-02-16" }))
+    expect(empty).not.toHaveAttribute("aria-describedby");
+  rerender(<Calendar {...seed} mode="year" />);
+  expect(screen.getByRole("button", { name: "2024-02" })).not.toHaveAttribute(
+    "aria-describedby",
+  );
+});
+
+test("independent keyboard browsing and year drilldown do not select dates", () => {
+  const change = vi.fn();
+  const panelChange = vi.fn();
+  render(
+    <Calendar
+      independentSelection
+      defaultValue={null}
+      defaultPanelDate="2024-02-29"
+      defaultMode="year"
+      locale="en"
+      onChange={change}
+      onPanelChange={panelChange}
+    />,
+  );
+  const feb = screen.getByRole("button", { name: "2024-02" });
+  feb.focus();
+  fireEvent.keyDown(feb, { key: "Enter" });
+  const last = screen.getByRole("button", { name: "2024-02-29" });
+  expect(last).toHaveFocus();
+  fireEvent.keyDown(last, { key: "ArrowRight" });
+  expect(screen.getByRole("button", { name: "2024-03-01" })).toHaveFocus();
+  expect(panelChange).toHaveBeenLastCalledWith("2024-03-01", "month");
+  expect(change).not.toHaveBeenCalled();
+  fireEvent.keyDown(document.activeElement!, { key: "Enter" });
+  expect(change).toHaveBeenCalledWith("2024-03-01");
+});

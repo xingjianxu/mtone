@@ -142,6 +142,33 @@ try {
           .getByTestId("chinese")
           .getByRole("button", { name: "下一月", exact: true }),
       ).toBeVisible();
+      const independent = page.getByTestId("independent");
+      const filterValue = independent.getByTestId("calendar-filter");
+      const filterDay = day(independent, "2024-02-15");
+      await expect(filterDay).toHaveAccessibleDescription("2 meetings");
+      await filterDay.focus();
+      await filterDay.press("PageDown");
+      const marchDay = day(independent, "2024-03-15");
+      await expect(marchDay).toBeFocused();
+      await expect(filterValue).toHaveText("2024-02-15");
+      await marchDay.press("Enter");
+      await expect(filterValue).toHaveText("2024-03-15");
+      const clearFilter = independent.getByRole("button", {
+        name: "Clear date filter",
+      });
+      await clearFilter.focus();
+      await clearFilter.press("Enter");
+      await expect(clearFilter).toBeFocused();
+      await expect(independent.getByRole("grid")).toHaveAccessibleName(
+        "Mar 2024",
+      );
+      await expect(
+        independent.getByRole("gridcell", { selected: true }),
+      ).toHaveCount(0);
+      await expect(
+        independent.locator("button.mt-calendar-day[tabindex='0']"),
+      ).toHaveCount(1);
+      await expect(filterValue).toHaveText("None");
       await basic.scrollIntoViewIfNeeded();
       await page.screenshot({
         path: `artifacts/calendar-browser/${name}-desktop.png`,

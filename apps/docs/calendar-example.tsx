@@ -8,6 +8,8 @@ import {
 
 export function CalendarExample({ compact = false }: { compact?: boolean }) {
   const [value, setValue] = useState("2026-11-16");
+  const [selectedDate, setSelectedDate] = useState<string | null>("2026-11-16");
+  const [panelDate, setPanelDate] = useState("2026-11-16");
   const [range, setRange] = useState<CalendarRange | null>([
     "2026-11-16",
     "2026-11-19",
@@ -42,6 +44,34 @@ export function CalendarExample({ compact = false }: { compact?: boolean }) {
       </section>
       {!compact && (
         <>
+          <section>
+            <h3>独立选择与日期筛选</h3>
+            <Calendar
+              aria-label="按日期筛选日程"
+              independentSelection
+              value={selectedDate}
+              panelDate={panelDate}
+              onValueChange={setSelectedDate}
+              onPanelChange={setPanelDate}
+              cellRender={(date, info) =>
+                info.type === "date" ? events[date] : null
+              }
+              getDateDescription={(date) =>
+                events[date] ? `日程：${events[date]}` : undefined
+              }
+            />
+            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <Button size="sm" onClick={() => setSelectedDate(null)}>
+                清空日期筛选
+              </Button>
+              <Text muted role="status">
+                {selectedDate ? `筛选日期：${selectedDate}` : "未筛选日期"}
+              </Text>
+            </div>
+            <p>
+              翻月或翻年不会改变筛选；清空后保留当前视图。读屏可读取当天日程说明。
+            </p>
+          </section>
           <section>
             <h3>日期范围选择</h3>
             <div style={{ maxWidth: 420 }}>

@@ -8,6 +8,8 @@ import {
 import "../../packages/mtone/dist/styles.css";
 function Fixture() {
   const [value, setValue] = React.useState("2024-02-15");
+  const [filter, setFilter] = React.useState<string | null>("2024-02-15");
+  const [panelDate, setPanelDate] = React.useState("2024-02-15");
   const [range, setRange] = React.useState<CalendarRange | null>(null);
   return (
     <MtoneProvider locale="en">
@@ -73,6 +75,23 @@ function Fixture() {
             animation="none"
           />
           <span data-testid="range-value">{range?.join(" to ") ?? "None"}</span>
+        </section>
+        <section data-testid="independent">
+          <Calendar
+            independentSelection
+            value={filter}
+            onValueChange={setFilter}
+            panelDate={panelDate}
+            onPanelChange={setPanelDate}
+            getDateDescription={(date) =>
+              date === "2024-02-15" ? "2 meetings" : undefined
+            }
+            animation="none"
+          />
+          <button type="button" onClick={() => setFilter(null)}>
+            Clear date filter
+          </button>
+          <output data-testid="calendar-filter">{filter ?? "None"}</output>
         </section>
         <section data-testid="chinese">
           <Calendar fullscreen={false} locale="zh" defaultValue="2024-02-15" />

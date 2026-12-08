@@ -312,6 +312,38 @@ try {
       await expect(chips.locator(".mt-chip")).toHaveCount(0);
       await expect(reminders).toBeHidden();
 
+      const visit = page.getByRole("combobox", { name: "Visit time", exact: true });
+      const rangeVisitEnd = page.getByRole("combobox", { name: "Visit window · 结束日期", exact: true });
+      const submitVisits = page.getByRole("button", { name: "Save visits" });
+      const result = page.getByLabel("Submitted dates", { exact: true });
+      await visit.fill("2000-01-01 25:00");
+      await visit.press("Enter");
+      await expect(visit).toHaveAttribute("aria-invalid", "true");
+      await expect(result).toHaveText("not submitted");
+      await submitVisits.click();
+      await expect(result).toHaveText("not submitted");
+      await expect(visit).toBeFocused();
+
+      await visit.fill("2000-01-01 12:30");
+      await submitVisits.click();
+      await expect(result).toContainText('"visit":"2000-01-01T12:30"');
+      await visit.fill("");
+      await submitVisits.click();
+      await expect(result).toContainText('"visit":""');
+
+      const previousResult = await result.textContent();
+      await rangeVisitEnd.fill("2000-02-31");
+      // The open calendar may overlap the submit button; use keyboard submission.
+      await submitVisits.press("Enter");
+      await expect(result).toHaveText(previousResult);
+      await expect(rangeVisitEnd).toHaveValue("2000-02-31");
+      await expect(rangeVisitEnd).toHaveAttribute("aria-invalid", "true");
+      await expect(rangeVisitEnd).toBeFocused();
+      await rangeVisitEnd.fill("2000-02-25");
+      await rangeVisitEnd.press("Tab");
+      await submitVisits.press("Enter");
+      await expect(result).toContainText("2000-02-25");
+
       // Neither side of this anchor alone is tall enough, but the viewport is.
       await page.setViewportSize({ width: mobile ? 390 : 900, height: 640 });
       await page

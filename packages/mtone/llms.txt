@@ -741,13 +741,15 @@ export default function Demo() {
 - [Calendar](https://xingjianxu.github.io/mtone/#/components/Calendar): 月历与年度概览视图，支持单选、日期范围选择、时间扫页、紧凑卡片模式及自定义单元格。
 - Import: Calendar from @bixlab/mtone
 - selectionMode: "single" | "range" (default: single). 默认单选；范围模式点选两个日期，高亮起止和中间日期。月／年视图仍由 mode 控制。
-- value / defaultValue: string | CalendarRange | null（按 selectionMode 区分） (default: 单选为当天；范围为 null). 受控值 / 非受控初始值。单选为 YYYY-MM-DD；范围为升序 [开始日期, 结束日期]，null 表示未选择。
-- defaultPanelDate: string. 范围模式初始展示日期，不会预选；省略时优先展示范围开始所在月，否则展示当天。
-- onChange / onValueChange: (value: string | CalendarRange | null) => void（按 selectionMode 区分）. 选择变化时触发；范围模式只在完成两端选择时提交。两个回调都提供时都会调用。
+- value / defaultValue: string | CalendarRange | null（按选择模式区分） (default: 普通单选为当天；范围和独立单选为 null). 受控值 / 非受控初始值。单选为 YYYY-MM-DD；范围为升序 [开始日期, 结束日期]；范围或独立单选用 null 清空。
+- independentSelection: boolean（仅单选） (default: false). 打开后，翻月、翻年与年视图进入月份只改变面板；只有点选日期才更新当前选择。
+- panelDate: string. 独立单选的受控面板日期（YYYY-MM-DD）。用 onPanelChange 接收导航，value 与 panelDate 可分别控制。
+- defaultPanelDate: string. 范围或独立单选的初始面板日期，不会预选。省略时优先展示已选日期或范围起点所在月，否则展示当天。
+- onChange / onValueChange: (value: string | CalendarRange | null) => void（按选择模式区分）. 选择变化时触发；范围模式只在完成两端选择时提交。两个回调都提供时都会调用。
 - mode / defaultMode: "month" | "year" (default: month). 受控面板模式 / 非受控初始面板模式。
 - animation: "sweep" | "none" (default: sweep). 切换显示月份或年份时，仅网格沿时间方向揭开。设为 none 可立即切换；视图粒度切换和同一范围内的日期选择不触发。
-- onPanelChange: (date: string, mode: CalendarMode) => void. 头部导航、跨面板选择或模式切换时触发；键盘仅移动焦点不触发选择。
-- onSelect: (date: string, info: { source: "date" | "month" | "year" | "customize" }) => void. 选择事件及触发来源。范围模式只通知已接受的日期点选，翻月、翻年不触发。
+- onPanelChange: (date: string, mode: CalendarMode) => void. 头部导航、跨面板选择或模式切换时触发；独立单选和范围模式的键盘跨月／跨年导航也会通知面板变化，但不会提交选择。
+- onSelect: (date: string, info: { source: "date" | "month" | "year" | "customize" }) => void. 选择事件及触发来源。范围模式及独立单选只通知已接受的日期点选，翻月、翻年不触发。
 - validRange: readonly [string, string]. 包含首尾日期的可选范围。
 - disabledDate: (date: string) => boolean. 返回 true 的日期不可选择，绘制禁用状态。
 - disabled: boolean (default: false). 禁用日历交互。
@@ -755,6 +757,7 @@ export default function Demo() {
 - showWeek: boolean (default: false). 月视图显示每一行周四所属的 ISO 周编号，与 weekStartsOn 独立。
 - locale: "zh" | "en" (default: MtoneProvider locale). 覆盖 Provider 的中英文文案。
 - weekStartsOn: 0 | 1 | 2 | 3 | 4 | 5 | 6. 每周起始日，0 为周日。中文默认 1（周一），英文默认 0（周日）。
+- getDateDescription: (date: string) => string | null | undefined. 为月视图的日期按钮添加读屏描述（如日程摘要），保留日期名称。返回空值不添加描述。
 - cellRender / fullCellRender: (date: string, info: CalendarCellInfo) => React.ReactNode. 追加内容 / 替换内部内容；info 包含 type、originNode、today。
 - headerRender: (info: CalendarHeaderInfo) => React.ReactNode. 自定义头部，参数包含 value、type、onChange(date)、onTypeChange(mode)。
 - classNames / styles: Partial<Record<CalendarSemanticSlot, string>> / Partial<Record<CalendarSemanticSlot, React.CSSProperties>>. 语义部位 root、header、body、cell 的样式覆盖。
@@ -1690,6 +1693,7 @@ export default function Demo() {
 - clearable / disabled / readOnly: boolean. 清除按钮默认启用；禁用继承 Fieldset，只读不提交变更。
 - size / status / placement: "sm" | "md" | "lg" / "error" | "warning" / "top" | "bottom". 默认中号 32px，支持校验色和浮层方向。
 - 默认外框高 32px。普通单面板默认宽 352px，范围双面板和日期时间面板按内容加宽；窄屏自动收缩。高度随内容展开，只有视口放不下时才滚动。
+- 单选和范围端点的无效手输会阻止原生表单提交，提交时会聚焦到有误的输入框；改正或清除后恢复提交。仅设置 status 不会改变原生校验。
 - 日期为 YYYY-MM-DD。周、月、季度和年使用该周期的开始日期（周从周一开始）。日期时间使用 YYYY-MM-DDTHH:mm，不做时区转换。
 - 单选点击输入框打开日历，仍可直接键入日期；按 ↓ 可进入日历，Esc 关闭。有日期且可清除时，右侧图标悬停或键盘聚焦显示清除按钮，触屏直接显示清除图标。
 - 三种模式使用同一套日历布局：周面板显示周号和七天，按整周选择；选项行之间留有少量间距，范围高亮在同一行内连续。日期时间的时分在宽屏位于日历右侧，窄屏移到下方；取消和确定置于时分栏底部。可用方向键、Home/End、PageUp/PageDown 浏览，Enter/空格选择。

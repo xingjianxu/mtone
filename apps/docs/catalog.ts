@@ -1747,18 +1747,29 @@ export default function Demo() {
     },
     {
       "name": "value / defaultValue",
-      "type": "string | CalendarRange | null（按 selectionMode 区分）",
-      "description": "受控值 / 非受控初始值。单选为 YYYY-MM-DD；范围为升序 [开始日期, 结束日期]，null 表示未选择。",
-      "default": "单选为当天；范围为 null"
+      "type": "string | CalendarRange | null（按选择模式区分）",
+      "description": "受控值 / 非受控初始值。单选为 YYYY-MM-DD；范围为升序 [开始日期, 结束日期]；范围或独立单选用 null 清空。",
+      "default": "普通单选为当天；范围和独立单选为 null"
+    },
+    {
+      "name": "independentSelection",
+      "type": "boolean（仅单选）",
+      "description": "打开后，翻月、翻年与年视图进入月份只改变面板；只有点选日期才更新当前选择。",
+      "default": "false"
+    },
+    {
+      "name": "panelDate",
+      "type": "string",
+      "description": "独立单选的受控面板日期（YYYY-MM-DD）。用 onPanelChange 接收导航，value 与 panelDate 可分别控制。"
     },
     {
       "name": "defaultPanelDate",
       "type": "string",
-      "description": "范围模式初始展示日期，不会预选；省略时优先展示范围开始所在月，否则展示当天。"
+      "description": "范围或独立单选的初始面板日期，不会预选。省略时优先展示已选日期或范围起点所在月，否则展示当天。"
     },
     {
       "name": "onChange / onValueChange",
-      "type": "(value: string | CalendarRange | null) => void（按 selectionMode 区分）",
+      "type": "(value: string | CalendarRange | null) => void（按选择模式区分）",
       "description": "选择变化时触发；范围模式只在完成两端选择时提交。两个回调都提供时都会调用。"
     },
     {
@@ -1776,12 +1787,12 @@ export default function Demo() {
     {
       "name": "onPanelChange",
       "type": "(date: string, mode: CalendarMode) => void",
-      "description": "头部导航、跨面板选择或模式切换时触发；键盘仅移动焦点不触发选择。"
+      "description": "头部导航、跨面板选择或模式切换时触发；独立单选和范围模式的键盘跨月／跨年导航也会通知面板变化，但不会提交选择。"
     },
     {
       "name": "onSelect",
       "type": "(date: string, info: { source: \"date\" | \"month\" | \"year\" | \"customize\" }) => void",
-      "description": "选择事件及触发来源。范围模式只通知已接受的日期点选，翻月、翻年不触发。"
+      "description": "选择事件及触发来源。范围模式及独立单选只通知已接受的日期点选，翻月、翻年不触发。"
     },
     {
       "name": "validRange",
@@ -1821,6 +1832,11 @@ export default function Demo() {
       "name": "weekStartsOn",
       "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
       "description": "每周起始日，0 为周日。中文默认 1（周一），英文默认 0（周日）。"
+    },
+    {
+      "name": "getDateDescription",
+      "type": "(date: string) => string | null | undefined",
+      "description": "为月视图的日期按钮添加读屏描述（如日程摘要），保留日期名称。返回空值不添加描述。"
     },
     {
       "name": "cellRender / fullCellRender",
@@ -3469,6 +3485,7 @@ export default function Demo() {
     ],
     notes: [
       "默认外框高 32px。普通单面板默认宽 352px，范围双面板和日期时间面板按内容加宽；窄屏自动收缩。高度随内容展开，只有视口放不下时才滚动。",
+      "单选和范围端点的无效手输会阻止原生表单提交，提交时会聚焦到有误的输入框；改正或清除后恢复提交。仅设置 status 不会改变原生校验。",
       "日期为 YYYY-MM-DD。周、月、季度和年使用该周期的开始日期（周从周一开始）。日期时间使用 YYYY-MM-DDTHH:mm，不做时区转换。",
       "单选点击输入框打开日历，仍可直接键入日期；按 ↓ 可进入日历，Esc 关闭。有日期且可清除时，右侧图标悬停或键盘聚焦显示清除按钮，触屏直接显示清除图标。",
       "三种模式使用同一套日历布局：周面板显示周号和七天，按整周选择；选项行之间留有少量间距，范围高亮在同一行内连续。日期时间的时分在宽屏位于日历右侧，窄屏移到下方；取消和确定置于时分栏底部。可用方向键、Home/End、PageUp/PageDown 浏览，Enter/空格选择。",
