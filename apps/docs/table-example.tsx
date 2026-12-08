@@ -701,6 +701,7 @@ export const dataTableDocSections = [
       {
         id: "expand",
         title: "展开详情",
+        note: "默认展开后可手动收起；始终展开不显示展开列。第三行没有详情。",
         Demo: DataTableExample8,
         source: displayTableSource(tableSource8),
       },

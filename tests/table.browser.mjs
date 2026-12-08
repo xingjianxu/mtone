@@ -392,6 +392,15 @@ try {
       await expect(
         expanded.getByText("Details for Person 0"),
       ).not.toBeVisible();
+      for (const virtual of [false, true]) {
+        const permanent = page.getByTestId(`always-expanded-${virtual}`);
+        await expect(permanent.getByText("Notes for Person 0")).toBeVisible();
+        await expect(permanent.getByText("Notes for Person 1")).toBeVisible();
+        await expect(permanent.getByText("Notes for Person 2")).toHaveCount(0);
+        await expect(permanent.locator(".mt-table-row-expand-icon-cell, button.mt-table-expand")).toHaveCount(0);
+        await permanent.getByText("Person 0", { exact: true }).click();
+        await expect(permanent.getByText("Notes for Person 0")).toBeVisible();
+      }
       const merged = page.getByTestId("merged");
       await expect(
         merged.getByRole("columnheader", { name: "Details", exact: true }),

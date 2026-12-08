@@ -229,6 +229,7 @@ export type DataTableProps<T> = Omit<
   | "classNames"
   | "styles"
   | "emptyText"
+  | "expandable"
 > & {
   data?: T[];
   dataSource?: T[];
@@ -274,8 +275,12 @@ export type DataTableProps<T> = Omit<
   };
   virtual?: boolean;
   virtualItemHeight?: number;
+  expandable?: DataTableExpandableConfig<T>;
   classNames?:
     DataTableClassNames | ((info: { props: DataTableProps<T> }) => DataTableClassNames);
   styles?: DataTableStyles | ((info: { props: DataTableProps<T> }) => DataTableStyles);
 };
-export type DataTableExpandableConfig<T> = ExpandableConfig<T>;
+export type DataTableExpandableConfig<T> = ExpandableConfig<T> & {
+  /** Always show eligible detail rows without expansion controls. Requires expandedRowRender. */
+  alwaysExpandRows?: boolean;
+};

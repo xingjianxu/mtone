@@ -1,5 +1,5 @@
-import React from "react";
-import { DataTable } from "../../../packages/mtone/src";
+import { useState } from "react";
+import { DataTable, RadioGroup } from "../../../packages/mtone/src";
 import type { DataTableColumn } from "../../../packages/mtone/src";
 
 type Row = {
@@ -7,7 +7,6 @@ type Row = {
   title: string;
   category: string;
   score: number;
-  children?: Row[];
 };
 const initial: Row[] = Array.from({ length: 18 }, (_, i) => ({
   key: i + 1,
@@ -21,21 +20,41 @@ const basic: DataTableColumn<Row>[] = [
   { key: "score", title: "完成度", dataIndex: "score", width: 120 },
 ];
 export default function Demo() {
+  const [mode, setMode] = useState<"collapsed" | "expanded" | "always">(
+    "collapsed",
+  );
+
   return (
-    <DataTable
-      dataSource={initial.slice(0, 3)}
-      columns={basic}
-      expandable={{
-        showExpandAll: true,
-        rowExpandable: (row) => row.key !== 3,
-        expandedRowRender: (row) => (
-          <DataTable
-            dataSource={[{ ...row, title: `${row.title} · 子记录` }]}
-            columns={basic}
-            size="small"
-          />
-        ),
-      }}
-    />
+    <div style={{ display: "grid", gap: 8 }}>
+      <RadioGroup
+        label="详情显示"
+        variant="segmented"
+        value={mode}
+        onValueChange={(value) => setMode(value as typeof mode)}
+        options={[
+          { value: "collapsed", label: "默认收起" },
+          { value: "expanded", label: "默认展开" },
+          { value: "always", label: "始终展开" },
+        ]}
+      />
+      <DataTable
+        key={mode}
+        dataSource={initial.slice(0, 3)}
+        columns={basic}
+        expandable={{
+          defaultExpandAllRows: mode === "expanded",
+          alwaysExpandRows: mode === "always",
+          showExpandAll: true,
+          rowExpandable: (row) => row.key !== 3,
+          expandedRowRender: (row) => (
+            <DataTable
+              dataSource={[{ ...row, title: `${row.title} · 子记录` }]}
+              columns={basic}
+              size="small"
+            />
+          ),
+        }}
+      />
+    </div>
   );
 }

@@ -215,6 +215,23 @@ function Demo() {
             }}
           />
         </section>
+        {([false, true] as const).map((virtual) => (
+          <section key={String(virtual)} data-testid={`always-expanded-${virtual}`}>
+            <DataTable
+              virtual={virtual}
+              scroll={virtual ? { x: 600, y: 220 } : undefined}
+              dataSource={rows.slice(0, 3)}
+              columns={[DataTable.EXPAND_COLUMN, ...columns]}
+              expandable={{
+                alwaysExpandRows: true,
+                showExpandAll: true,
+                expandRowByClick: true,
+                expandedRowRender: (r) => <p>Notes for {r.name}</p>,
+                rowExpandable: (r) => r.key !== 2,
+              }}
+            />
+          </section>
+        ))}
         <section data-testid="merged">
           <h2>Grouped headers and merged cells</h2>
           <DataTable

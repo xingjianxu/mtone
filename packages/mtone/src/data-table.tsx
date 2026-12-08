@@ -299,6 +299,7 @@ function DataTableInner<T>(
   const zh = useMtone().locale === "zh";
   const width = useResponsive();
   const source = dataSource ?? data ?? [];
+  const alwaysExpandRows = !!(expandable?.alwaysExpandRows && expandable.expandedRowRender);
   const rawColumns = React.useMemo(
     () => columnsProp ?? jsxColumns<T>(children),
     [columnsProp, children],
@@ -306,7 +307,8 @@ function DataTableInner<T>(
   const columns = React.useMemo(() => {
     const walk = (cols: DataTableColumn<T>[]): DataTableColumn<T>[] =>
       cols.flatMap((c) => {
-        if (c === EXPAND_COLUMN || c === SELECTION_COLUMN) return [c];
+        if (c === EXPAND_COLUMN) return alwaysExpandRows ? [] : [c];
+        if (c === SELECTION_COLUMN) return [c];
         const merged = { ...shared, ...c };
         if (
           width !== null &&
@@ -323,7 +325,7 @@ function DataTableInner<T>(
         return [merged];
       });
     return walk(rawColumns);
-  }, [rawColumns, shared, width]);
+  }, [rawColumns, shared, width, alwaysExpandRows]);
   const leaves = flattenColumns(columns);
   const indexed = leaves.map((c, i) => ({ c, key: getColumnKey(c, i) }));
   const [sortState, setSortState] = React.useState<SortState[]>(() =>
@@ -679,14 +681,29 @@ function DataTableInner<T>(
   const treeExpandColumnIndex = renderedLeaves
     .filter((column) => column !== EXPAND_COLUMN)
     .findIndex((column) => column !== selection.column);
-  const resolvedExpandable = !expandable?.expandedRowRender
+  const resolvedExpandable = alwaysExpandRows
     ? {
         ...expandable,
-        indentSize: expandable?.indentSize ?? 15,
-        expandIconColumnIndex:
-          expandable?.expandIconColumnIndex ?? treeExpandColumnIndex,
+        // Derive keys from the rendered page so filtering, paging and data
+        // refreshes don't leave newly visible rows collapsed.
+        expandedRowKeys: pageData.flatMap((record, index) => {
+          if (expandable?.rowExpandable?.(record) === false) return [];
+          const key = typeof rowKey === "function" ? rowKey(record, index) : getKey(record);
+          return [key];
+        }),
+        showExpandColumn: false,
+        showExpandAll: false,
+        expandRowByClick: false,
+        expandedRowOffset: undefined,
       }
-    : expandable;
+    : !expandable?.expandedRowRender
+      ? {
+          ...expandable,
+          indentSize: expandable?.indentSize ?? 15,
+          expandIconColumnIndex:
+            expandable?.expandIconColumnIndex ?? treeExpandColumnIndex,
+        }
+      : expandable;
   const resolvedClasses =
     typeof classNames === "function"
       ? classNames({ props })

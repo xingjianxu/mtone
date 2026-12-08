@@ -5297,7 +5297,7 @@ export default function Demo() {
         name: "expandable",
         type: "DataTableExpandableConfig<T>",
         description:
-          "树字段、默认/受控展开键、expandedRowRender、展开图标、行点击展开、showExpandAll、forceRender、展开回调。详情中可嵌套 DataTable。树形展开箭头默认置于首个可见数据列，选择列保持表头与各行复选框对齐；子节点默认每层缩进 15px，可用 indentSize 调整；expandIconColumnIndex 可覆盖箭头位置。",
+          "树字段、默认/受控展开键、expandedRowRender、展开图标、行点击展开、showExpandAll、forceRender、展开回调。defaultExpandAllRows 在初次渲染时展开已有详情，仍可收起；defaultExpandedRowKeys 可指定初始展开项。alwaysExpandRows 配合 expandedRowRender 始终显示符合 rowExpandable 的详情，翻页或更新数据后同样生效，不显示展开列，也不响应展开键或点击行切换。详情中可嵌套 DataTable。树形展开箭头默认置于首个可见数据列，选择列保持表头与各行复选框对齐；子节点默认每层缩进 15px，可用 indentSize 调整；expandIconColumnIndex 可覆盖箭头位置。",
       },
       {
         name: "pagination",

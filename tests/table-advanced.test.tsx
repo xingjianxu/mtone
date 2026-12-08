@@ -110,6 +110,77 @@ test("expandable rows with expand-all, summary, title and footer", () => {
   fireEvent.click(screen.getAllByRole("button", { name: "Expand row" })[0]);
   expect(screen.getByText("Bob details")).toBeTruthy();
 });
+test("always expands eligible detail rows without expansion controls on every page", () => {
+  const onExpand = vi.fn();
+  const onRowClick = vi.fn();
+  const tableRows = rows.map(({ key, ...row }) => ({ ...row, id: `row-${key}` }));
+  const { rerender } = render(
+    <DataTable
+      dataSource={tableRows}
+      rowKey={(row) => row.id}
+      columns={[DataTable.EXPAND_COLUMN, { title: "Name", dataIndex: "name" }]}
+      pagination={{ defaultPageSize: 1 }}
+      onRow={() => ({ onClick: onRowClick })}
+      expandable={{
+        alwaysExpandRows: true,
+        expandedRowKeys: [],
+        showExpandAll: true,
+        expandRowByClick: true,
+        onExpand,
+        rowExpandable: (row) => row.age >= 20,
+        expandedRowRender: (row) => <p>Details: {row.name}</p>,
+      }}
+    />,
+  );
+
+  expect(screen.getByText("Details: Bob")).toBeVisible();
+  expect(screen.getAllByRole("columnheader")).toHaveLength(1);
+  expect(screen.queryByRole("button", { name: /expand|collapse/i })).toBeNull();
+  fireEvent.click(screen.getByText("Bob"));
+  expect(onRowClick).toHaveBeenCalledOnce();
+  expect(onExpand).not.toHaveBeenCalled();
+  expect(screen.getByText("Details: Bob")).toBeVisible();
+
+  fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+  expect(screen.getByText("Details: Ann")).toBeVisible();
+  expect(screen.queryByText("Details: Bob")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+  expect(screen.getByText("Cat")).toBeVisible();
+  expect(screen.queryByText("Details: Cat")).toBeNull();
+
+  rerender(
+    <MtoneProvider locale="en">
+      <DataTable
+        dataSource={[{ id: "new", name: "New", age: 40 }]}
+        rowKey="id"
+        columns={[{ title: "Name", dataIndex: "name" }]}
+        expandable={{
+          alwaysExpandRows: true,
+          expandedRowRender: (row) => <p>Details: {row.name}</p>,
+        }}
+      />
+    </MtoneProvider>,
+  );
+  expect(screen.getByText("Details: New")).toBeVisible();
+});
+
+test("default expansion remains collapsible", () => {
+  render(
+    <DataTable
+      dataSource={rows}
+      columns={[{ title: "Name", dataIndex: "name" }]}
+      expandable={{
+        defaultExpandAllRows: true,
+        expandedRowRender: (row) => <p>Details: {row.name}</p>,
+      }}
+    />,
+  );
+  expect(screen.getByText("Details: Bob")).toBeVisible();
+  const row = within(screen.getByText("Bob").closest("tr")!);
+  fireEvent.click(row.getByRole("button", { name: "Collapse row" }));
+  expect(screen.getByText("Details: Bob")).not.toBeVisible();
+});
+
 test("row/cell event overrides, merged cells and semantic styling", () => {
   const click = vi.fn();
   const { container } = render(
