@@ -44,14 +44,19 @@ export default function RemoteDataListDemo() {
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    void loadPage(query, signal)
-      .then((data) => {
-        if (!signal.aborted) setResult({ query, data });
-      })
-      .catch(() => {
-        if (!signal.aborted) setFailure(query);
-      });
-    return () => controller.abort();
+    const timer = setTimeout(() => {
+      void loadPage(query, signal)
+        .then((data) => {
+          if (!signal.aborted) setResult({ query, data });
+        })
+        .catch(() => {
+          if (!signal.aborted) setFailure(query);
+        });
+    }, 300);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query]);
 
   const current = result?.query === query ? result.data : undefined;

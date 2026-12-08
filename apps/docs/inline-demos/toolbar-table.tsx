@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Download, Plus } from "lucide-react";
-import { Button, Input, Popover, Status, DataTable, Toolbar, type DataTableToolbarVariant } from "../../../packages/mtone/src";
+import { Button, Popover, Status, DataTable, Toolbar, type DataTableToolbarVariant } from "../../../packages/mtone/src";
 
 const initialProjects = [
   { id: 1, name: "组件文档整理", owner: "林杉", status: "进行中", updated: "11月22日" },
@@ -14,14 +14,12 @@ export default function Demo() {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState(statuses[0]);
   const [toolbarVariant, setToolbarVariant] = useState<DataTableToolbarVariant>("separated");
-  const shown = projects.filter((project) =>
-    project.name.includes(query.trim()) && (status === statuses[0] || project.status === status),
-  );
+  const byStatus = projects.filter((project) => status === statuses[0] || project.status === status);
 
   function exportProjects() {
     const file = document.createElement("a");
     file.href = "data:text/csv;charset=utf-8," + encodeURIComponent(
-      ["项目名称,负责人,状态,更新时间", ...shown.map(({ name, owner, status, updated }) => [name, owner, status, updated].join(","))].join("\n"),
+      ["项目名称,负责人,状态,更新时间", ...byStatus.filter((project) => project.name.includes(query.trim())).map(({ name, owner, status, updated }) => [name, owner, status, updated].join(","))].join("\n"),
     );
     file.download = "projects.csv";
     file.click();
@@ -45,11 +43,12 @@ export default function Demo() {
       </div>
       <DataTable
         toolbarVariant={toolbarVariant}
+        search={{ value: query, onChange: setQuery, match: (project, keyword) => project.name.includes(keyword) }}
         style={{ width: "100%", minWidth: 0 }}
         toolbar={
           <Toolbar
             aria-label="项目表格操作"
-            search={<Input.Search aria-label="搜索项目" placeholder="搜索项目" value={query} onChange={(event) => setQuery(event.target.value)} />}
+            search={<DataTable.Search label="搜索项目" placeholder="搜索项目" />}
             start={<Popover.Menu trigger={status === statuses[0] ? "状态" : status} items={statuses.map((key) => ({ key, label: key }))} onSelect={setStatus} />}
             end={<>
               <Button variant={toolbarVariant === "separated" ? "ghost" : undefined} leftSection={<Download size={16} aria-hidden="true" />} onClick={exportProjects}>导出</Button>
@@ -60,7 +59,7 @@ export default function Demo() {
         rowKey="id"
         rowSelection={{}}
         pagination={false}
-        dataSource={shown}
+        dataSource={byStatus}
         columns={[
           { title: "项目名称", dataIndex: "name" },
           { title: "负责人", dataIndex: "owner" },

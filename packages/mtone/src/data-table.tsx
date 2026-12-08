@@ -21,11 +21,13 @@ import {
 import { cn, useMtone } from "./basic";
 import { Tooltip } from "./interactive";
 import { DataTableToolbarContext, hasToolbarContent } from "./toolbar-slot";
+import { ToolbarSearchField, useToolbarSearch, type ToolbarSearchBinding } from "./toolbar-search";
 import type {
   DataTableProps,
   DataTableColumn,
   DataTableFilters,
   DataTableState,
+  DataTableSearchProps,
   DataTablePagination,
   DataTableSortResult,
   DataTableColumnTitleProps,
@@ -40,6 +42,11 @@ import { TableFilter } from "./table-filter";
 import { useTableSelection } from "./table-selection";
 import { TablePaginationBar } from "./table-pagination";
 export * from "./table-types";
+const TableSearchContext = React.createContext<ToolbarSearchBinding | undefined>(undefined);
+function TableSearch(props: DataTableSearchProps) {
+  const binding = React.useContext(TableSearchContext);
+  return <ToolbarSearchField {...props} binding={binding} kind="table" />;
+}
 const SELECTION_COLUMN = Object.freeze({ key: "__mt_selection_column" });
 function Column<T>(_props: DataTableColumn<T>) {
   return null;
@@ -269,6 +276,7 @@ function DataTableInner<T>(
     onTableChange,
     pagination = false,
     toolbar,
+    search,
     toolbarVariant = "separated",
     rowSelection,
     selectable,
@@ -380,6 +388,19 @@ function DataTableInner<T>(
     [rowKey],
   );
   const childrenName = expandable?.childrenColumnName ?? "children";
+  const { value: query, binding: searchBinding } = useToolbarSearch(search, (nextQuery) => {
+    setPage(1);
+    if (pagination && requestedPage !== 1) {
+      pagination.onChange?.(1, pageSize);
+      pagination.onPageChange?.(1);
+    }
+    emit("filter", { page: 1, query: nextQuery });
+  });
+  const matchQuery = (value: string) => {
+    const match = search?.match;
+    const trimmed = value.trim();
+    return match && trimmed && !manual ? (row: T) => match(row, trimmed) : undefined;
+  };
   const processed = processTableData(
     source,
     columns,
@@ -388,6 +409,7 @@ function DataTableInner<T>(
     activeText,
     manual,
     childrenName,
+    matchQuery(query),
   );
   const pageSize = Math.max(
     1,
@@ -425,6 +447,7 @@ function DataTableInner<T>(
       sorts?: SortState[];
       filters?: DataTableFilters;
       text?: Record<string, string>;
+      query?: string;
       page?: number;
       pageSize?: number;
     } = {},
@@ -435,7 +458,9 @@ function DataTableInner<T>(
       current = next.page ?? page,
       size = next.pageSize ?? pageSize;
     const first = sorts[0];
+    const nextQuery = next.query ?? query;
     const state: DataTableState = {
+      ...(search ? { query: nextQuery } : {}),
       sort: first
         ? {
             key: first.key,
@@ -447,42 +472,45 @@ function DataTableInner<T>(
       pageSize: size,
     };
     onChange?.(state);
-    const result: DataTableSortResult<T>[] = sorts.map((s) => {
-      const c = indexed.find((x) => x.key === s.key)?.c;
-      return {
-        column: c,
-        columnKey: c?.key ?? s.key,
-        field: c?.dataIndex,
-        order: s.order,
-      };
-    });
-    const isMultiple =
-      sorts.length > 1 ||
-      indexed.some(
-        ({ c }) =>
-          typeof c.sorter === "object" && c.sorter.multiple !== undefined,
+    if (onTableChange) {
+      const result: DataTableSortResult<T>[] = sorts.map((s) => {
+        const c = indexed.find((x) => x.key === s.key)?.c;
+        return {
+          column: c,
+          columnKey: c?.key ?? s.key,
+          field: c?.dataIndex,
+          order: s.order,
+        };
+      });
+      const isMultiple =
+        sorts.length > 1 ||
+        indexed.some(
+          ({ c }) =>
+            typeof c.sorter === "object" && c.sorter.multiple !== undefined,
+        );
+      const nextData = processTableData(
+        source,
+        columns,
+        sorts,
+        filters,
+        text,
+        manual,
+        childrenName,
+        matchQuery(nextQuery),
       );
-    const nextData = processTableData(
-      source,
-      columns,
-      sorts,
-      filters,
-      text,
-      manual,
-      childrenName,
-    );
-    onTableChange?.(
-      {
-        ...(pagination || {}),
-        current,
-        page: current,
-        pageSize: size,
-        total: manual ? total : nextData.length,
-      },
-      filters,
-      isMultiple ? result : (result[0] ?? {}),
-      { currentDataSource: nextData, action },
-    );
+      onTableChange(
+        {
+          ...(pagination || {}),
+          current,
+          page: current,
+          pageSize: size,
+          total: manual ? total : nextData.length,
+        },
+        filters,
+        isMultiple ? result : (result[0] ?? {}),
+        { currentDataSource: nextData, action },
+      );
+    }
     if (scroll?.scrollToFirstRowOnChange !== false)
       tableRef.current?.scrollTo({ top: 0 });
   };
@@ -860,7 +888,7 @@ function DataTableInner<T>(
       {hasToolbarContent(toolbar) && (
         <div className="mt-table-toolbar">
           <DataTableToolbarContext.Provider value={toolbarVariant === "separated"}>
-            {toolbar}
+            <TableSearchContext.Provider value={searchBinding}>{toolbar}</TableSearchContext.Provider>
           </DataTableToolbarContext.Provider>
         </div>
       )}
@@ -894,6 +922,7 @@ export const DataTable = Object.assign(
   ) => React.ReactElement,
   {
     Column,
+    Search: TableSearch,
     ColumnGroup,
     Summary,
     EXPAND_COLUMN,

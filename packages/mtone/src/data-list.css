@@ -24,22 +24,6 @@
   border-start-start-radius: inherit;
   border-start-end-radius: inherit;
 }
-/* An explicit Toolbar can put both helpers in its start slot to retain
- * selection-first tab order. Give only the connected search a full narrow row. */
-.mt-data-list-toolbar > .mt-toolbar > .mt-toolbar-layout > .mt-toolbar-start:has(> .mt-data-list-search) {
-  flex: 1 1 22rem;
-}
-.mt-data-list-toolbar > .mt-toolbar > .mt-toolbar-layout > .mt-toolbar-start > .mt-data-list-search {
-  flex: 1 1 10rem;
-  min-inline-size: 0;
-  max-inline-size: 20rem;
-}
-@container mt-toolbar (max-width: 28rem) {
-  .mt-data-list-toolbar > .mt-toolbar > .mt-toolbar-layout > .mt-toolbar-start > .mt-data-list-search {
-    flex-basis: 100%;
-    max-inline-size: none;
-  }
-}
 .mt-data-list-count {
   font-size: 12px;
   color: var(--mt-muted, #787774);

@@ -12,6 +12,22 @@
   background: var(--mt-bg, #fff);
   /* Do not clip sticky headers: the page or configured container owns scrolling. */
 }
+/* An explicit Toolbar can put both helpers in its start slot to retain
+ * selection-first tab order. Give only the connected search a full narrow row. */
+:is(.mt-data-list-toolbar, .mt-table-toolbar) > .mt-toolbar > .mt-toolbar-layout > .mt-toolbar-start:has(> :is(.mt-data-list-search, .mt-data-table-search)) {
+  flex: 1 1 22rem;
+}
+:is(.mt-data-list-toolbar, .mt-table-toolbar) > .mt-toolbar > .mt-toolbar-layout > .mt-toolbar-start > :is(.mt-data-list-search, .mt-data-table-search) {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  max-inline-size: 20rem;
+}
+@container mt-toolbar (max-width: 28rem) {
+  :is(.mt-data-list-toolbar, .mt-table-toolbar) > .mt-toolbar > .mt-toolbar-layout > .mt-toolbar-start > :is(.mt-data-list-search, .mt-data-table-search) {
+    flex-basis: 100%;
+    max-inline-size: none;
+  }
+}
 .mt-table-toolbar {
   min-inline-size: 0;
   border-block-end: 1px solid var(--mt-border, #e9e9e7);

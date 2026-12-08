@@ -3,6 +3,8 @@ import CompactPagination from "./table-demos/compact-pagination";
 import compactPaginationSource from "./table-demos/compact-pagination.tsx?raw";
 import ToolbarTable from "./inline-demos/toolbar-table";
 import toolbarTableSource from "./inline-demos/toolbar-table.tsx?raw";
+import RemoteTableSearch from "./table-demos/remote-search";
+import remoteTableSearchSource from "./table-demos/remote-search.tsx?raw";
 import DataTableExample2 from "./table-demos/selection-menu";
 import tableSource2 from "./table-demos/selection-menu.tsx?raw";
 import DataTableExample3 from "./table-demos/radio";
@@ -648,9 +650,16 @@ export const dataTableDocSections = [
   {
     id: "toolbar",
     title: "工具栏与表格",
-    note: "切换分层与经典风格可对比工具栏和表头层次。风格切换不清空关键词或状态筛选；这些状态仍由应用控制。",
+    note: "使用 DataTable.Search 连接 search.match，输入即时过滤。切换两种工具栏风格不会清空关键词或独立的状态筛选。",
     Demo: ToolbarTable,
     source: displayTableSource(toolbarTableSource),
+  },
+  {
+    id: "remote-search",
+    title: "工具栏远程实时查询",
+    note: "manual 模式不在本地过滤。输入立即回显，应用将关键词和第 1 页写入同一份状态，300ms 后查询，并在条件改变时取消旧请求。",
+    Demo: RemoteTableSearch,
+    source: displayTableSource(remoteTableSearchSource),
   },
   {
     id: "row-selection",

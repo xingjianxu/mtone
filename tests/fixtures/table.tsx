@@ -2,6 +2,8 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { DataTable, Button, MtoneProvider } from "../../packages/mtone/src";
 import type { DataTableColumn, DataTableRef } from "../../packages/mtone/src";
+import ToolbarTable from "../../apps/docs/inline-demos/toolbar-table";
+import RemoteTableSearch from "../../apps/docs/table-demos/remote-search";
 import { DataTableExample } from "../../apps/docs/table-example";
 import "../../packages/mtone/dist/styles.css";
 type Row = {
@@ -328,6 +330,8 @@ function Demo() {
             </section>
           )),
         )}
+        <section data-testid="toolbar-query"><ToolbarTable /></section>
+        <section data-testid="remote-toolbar-query"><RemoteTableSearch /></section>
         <section data-testid="composition">
           <h2>Editing and drag demos</h2>
           <DataTableExample />

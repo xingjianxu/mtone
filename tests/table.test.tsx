@@ -46,3 +46,59 @@ test("native styling variants are opt-in and advanced APIs belong only to DataTa
   expectTypeOf<DataTableProps<{ key: string }>["columns"]>().toEqualTypeOf<DataTableColumn<{ key: string }>[] | undefined>();
   expectTypeOf<DataTableSortOrder>().toEqualTypeOf<"ascend" | "descend" | null>();
 });
+
+test("DataTable toolbar search filters before pagination, composes with column filters and clears to page one", () => {
+  const rows = [{ id: 1, name: "Alan", group: "red" }, { id: 2, name: "Alba", group: "blue" }, { id: 3, name: "Alice", group: "red" }, { id: 4, name: "Bob", group: "red" }];
+  const onChange = vi.fn();
+  const onTableChange = vi.fn();
+  render(<DataTable data={rows} rowKey="id"
+    columns={[{ dataIndex: "name", title: "Name", sortable: true }, { dataIndex: "group", title: "Group" }]}
+    filters={{ group: "red" }} sort={{ key: "name", direction: "desc" }}
+    pagination={{ pageSize: 1, defaultCurrent: 3 }}
+    search={{ match: (row, query) => row.name.toLowerCase().includes(query.toLowerCase()) }}
+    toolbar={<DataTable.Search label="Query table" />} onChange={onChange} onTableChange={onTableChange}
+  />);
+  expect(screen.getByRole("cell", { name: "Alan" })).toBeVisible();
+  fireEvent.change(screen.getByLabelText("Query table"), { target: { value: "  Al " } });
+  expect(screen.getByRole("cell", { name: "Alice" })).toBeVisible();
+  expect(screen.queryByRole("cell", { name: "Alba" })).toBeNull();
+  expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ page: 1, query: "  Al " }));
+  expect(onTableChange.mock.lastCall?.[3]).toEqual({ action: "filter", currentDataSource: [rows[2], rows[0]] });
+  fireEvent.change(screen.getByLabelText("Query table"), { target: { value: "" } });
+  expect(screen.getByRole("cell", { name: "Bob" })).toBeVisible();
+  expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ page: 1, query: "" }));
+});
+
+test("manual DataTable search leaves supplied rows alone and reports controlled query with page one", () => {
+  const match = vi.fn(() => false);
+  const change = vi.fn();
+  const page = vi.fn();
+  const state = vi.fn();
+  const rows = [{ id: 1, name: "Server result" }];
+  render(<DataTable data={rows} rowKey="id" columns={[{ dataIndex: "name", title: "Name" }]} manual
+    pagination={{ current: 3, pageSize: 1, total: 5, onPageChange: page }}
+    search={{ value: "old", onChange: change, match }}
+    toolbar={<DataTable.Search label="Remote query" />} onChange={state}
+  />);
+  const input = screen.getByLabelText("Remote query");
+  fireEvent.change(input, { target: { value: "new" } });
+  expect(input).toHaveValue("old");
+  expect(change).toHaveBeenCalledExactlyOnceWith("new");
+  expect(page).toHaveBeenCalledExactlyOnceWith(1);
+  expect(state).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ query: "new", page: 1 }));
+  expect(match).not.toHaveBeenCalled();
+  expect(screen.getByRole("cell", { name: "Server result" })).toBeVisible();
+});
+
+test("DataTable matches nested descendants without removing their ancestor", () => {
+  type Row = { id: string; name: string; children?: Row[] };
+  const rows: Row[] = [{ id: "p", name: "Parent", children: [{ id: "c", name: "Child match" }, { id: "s", name: "Sibling" }] }];
+  render(<DataTable data={rows} rowKey="id" columns={[{ dataIndex: "name" }]}
+    search={{ defaultValue: "match", match: (row, query) => row.name.includes(query) }}
+    expandable={{ defaultExpandAllRows: true }} toolbar={<DataTable.Search label="Tree query" />}
+  />);
+  expect(screen.getByLabelText("Tree query")).toHaveValue("match");
+  expect(screen.getByRole("cell", { name: /Parent/ })).toBeVisible();
+  expect(screen.getByRole("cell", { name: "Child match" })).toBeVisible();
+  expect(screen.queryByRole("cell", { name: "Sibling" })).toBeNull();
+});

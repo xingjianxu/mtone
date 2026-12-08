@@ -26,6 +26,7 @@ export function processTableData<T>(
   textFilters: Record<string, string>,
   manual: boolean,
   childrenName = "children",
+  match?: (row: T) => boolean,
 ): T[] {
   if (manual) return data;
   const leaves = flattenColumns(columns);
@@ -58,11 +59,11 @@ export function processTableData<T>(
           );
         }),
       )
-      .map((row) => {
+      .flatMap((row) => {
         const children = (row as any)?.[childrenName];
-        return Array.isArray(children)
-          ? { ...row, [childrenName]: walk(children) }
-          : row;
+        const matchedChildren = Array.isArray(children) ? walk(children) : undefined;
+        if (match && !matchedChildren?.length && !match(row)) return [];
+        return [matchedChildren ? { ...row, [childrenName]: matchedChildren } : row];
       })
       .sort((a, b) => {
         for (const { c, order } of active) {

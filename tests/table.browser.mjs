@@ -518,6 +518,32 @@ try {
         .getByRole("button", { name: "下移 组件规范 1", exact: true })
         .click();
       await expect(editableRows.nth(1)).toHaveAttribute("data-row-key", "1");
+      const localToolbar = page.getByTestId("toolbar-query");
+      const localQuery = localToolbar.getByRole("textbox", { name: "搜索项目" });
+      await localQuery.fill("界面");
+      await expect(localToolbar.getByRole("cell", { name: "界面规范更新" })).toBeVisible();
+      await expect(localToolbar.getByRole("cell", { name: "组件文档整理" })).toHaveCount(0);
+      await localToolbar.getByRole("button", { name: "经典风格" }).click();
+      await expect(localQuery).toHaveValue("界面");
+      await localToolbar.getByRole("button", { name: /清除内容|Clear input/ }).click();
+      await expect(localQuery).toBeFocused();
+      await expect(localToolbar.getByRole("cell", { name: "组件文档整理" })).toBeVisible();
+
+      const remoteToolbar = page.getByTestId("remote-toolbar-query");
+      const remoteQuery = remoteToolbar.getByRole("textbox", { name: "搜索远程表格" });
+      await expect(remoteToolbar.getByRole("cell", { name: "设计文档 1" })).toBeVisible();
+      await remoteToolbar.getByRole("button", { name: /下一页|Next page/i }).click();
+      await expect(remoteToolbar.getByRole("cell", { name: "工程笔记 4" })).toBeVisible();
+      await remoteQuery.fill("设计");
+      await expect(remoteQuery).toHaveValue("设计");
+      await remoteQuery.fill("工程");
+      await expect(remoteQuery).toHaveValue("工程");
+      await expect(remoteToolbar.getByRole("cell", { name: "工程笔记 2" })).toBeVisible();
+      await expect(remoteToolbar.getByRole("cell", { name: /设计文档/ })).toHaveCount(0);
+      await remoteToolbar.getByRole("button", { name: /清除内容|Clear input/ }).click();
+      await expect(remoteToolbar.getByRole("cell", { name: "设计文档 1" })).toBeVisible();
+      console.log(`${name}: local toolbar query and debounced remote query passed`);
+
       for (const width of [720, 360]) {
         await page.setViewportSize({ width, height: 1000 });
         await expect(

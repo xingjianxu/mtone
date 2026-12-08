@@ -42,7 +42,7 @@ export const dataListDocSections = [
   {
     id: "remote-data",
     title: "服务端分页与异步加载",
-    note: "由应用管理查询参数、页码、总数、加载和错误状态，快速切换条件时自动忽略过期请求。",
+    note: "输入立即回显，查询和页码由应用一起更新；300ms 防抖后请求，切换条件时取消旧请求。",
     Demo: RemoteDataListDemo,
     source: packageSource(remoteSource),
   },

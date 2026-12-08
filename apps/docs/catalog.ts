@@ -5125,7 +5125,7 @@ export default function Demo() {
       { name: "getLabel", type: "(item: T) => string", description: "为条目选择和展开按钮提供可读名称；省略时使用键的字符串。" },
       { name: "renderItem", type: "(item: T, index: number) => ReactNode", description: "必填。仅返回行内容；index 是从 0 开始的当前页索引，不要返回 li 或 ListItem。" },
       { name: "DataList.Item", type: "DataListItemProps", description: "可在 renderItem 中直接返回；leading 放头像或图标，title / description 放标题和说明，meta 放辅助信息，trailing 放状态或数值，children 放附加内容。均接收 ReactNode，不会生成额外的 li。" },
-      { name: "search", type: "{ value?, defaultValue?, onChange?, match? }", description: "配置查询状态和本地匹配，不自动渲染控件。match(item, query) 接收去掉首尾空白的查询；省略 match 不自动筛选。" },
+      { name: "search", type: "DataListSearch<T>（与 DataTable 共用 ToolbarSearch<T>）", description: "配置查询状态和本地匹配，不自动渲染控件。match(item, query) 接收去掉首尾空白的查询；省略 match 不自动筛选。" },
       { name: "DataList.Search", type: "DataListSearchProps（label?: string；placeholder?: string）", description: "放在当前列表的 toolbar 内，连接 search 配置。默认可访问名称为“搜索列表”，占位符为“搜索…”，随语言设置变化。" },
       { name: "filter", type: "(item: T) => boolean", description: "额外的本地筛选条件；筛选控件放在 Toolbar 插槽中。远程模式只呈现应用提供的结果。" },
       { name: "toolbar", type: "ReactNode", description: "可选的头部内容，例如 <Toolbar background=\"gray\" search={...} start={...} end={...} />。工具栏与列表、分页共享外框；不传时不渲染工具栏。" },
@@ -5339,7 +5339,17 @@ export default function Demo() {
       {
         name: "toolbar",
         type: "ReactNode",
-        description: "可选的表格工具栏，与表头共用外框、中间保留细分隔线。应用仍负责搜索、过滤和操作状态。",
+        description: "可选的表格工具栏，与表头共用外框、中间保留细分隔线。可放入 DataTable.Search，也可自由组合筛选与操作。",
+      },
+      {
+        name: "search",
+        type: "DataTableSearch<T>（与 DataList 共用 ToolbarSearch<T>）",
+        description: "使用 value / defaultValue 控制初始或当前关键词，onChange 即时收到原始输入。非 manual 时，match(record, keyword) 收到去掉首尾空白的关键词，与列筛选叠加后再分页；不传 match 不自动筛选。工具栏输入或清空回到第 1 页，受控页码由应用更新；manual 由应用防抖、取消旧请求并请求新页。",
+      },
+      {
+        name: "DataTable.Search",
+        type: "DataTableSearchProps（label?: string；placeholder?: string）",
+        description: "放入工具栏并连接 search，默认名称为“搜索表格”。清空也会即时查询。配置 search 时，DataTable 的 onChange 状态额外包含 query，可作为远程请求的统一入口；避免同时在多个回调中发请求。",
       },
       {
         name: "toolbarVariant",

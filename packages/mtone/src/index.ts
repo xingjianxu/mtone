@@ -73,6 +73,7 @@ export * from "./tree-select";
 export * from "./tag-select";
 
 export * from "./data-list";
+export type { ToolbarSearch, ToolbarSearchProps } from "./toolbar-search";
 export * from "./card-group";
 export * from "./questionnaire";
 export * from "./ai-chat";

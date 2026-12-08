@@ -1,3 +1,4 @@
+import type { ToolbarSearch, ToolbarSearchProps } from "./toolbar-search";
 import type { ControlSize } from "./size";
 import type { PaginationSize } from "./data";
 import type * as React from "react";
@@ -11,7 +12,11 @@ export type DataTableRef = Reference;
 export type DataTableSortOrder = "ascend" | "descend" | null;
 export type DataTableFilterValue = React.Key | boolean;
 export type DataTableFilters = Record<string, DataTableFilterValue[] | null>;
+export type DataTableSearch<T> = ToolbarSearch<T>;
+export type DataTableSearchProps = ToolbarSearchProps;
 export type DataTableState = {
+  /** Raw toolbar query, present only with search enabled. */
+  query?: string;
   sort?: { key: string; direction: "asc" | "desc" } | null;
   filters: Record<string, string>;
   page: number;
@@ -261,6 +266,8 @@ export type DataTableProps<T> = Omit<
   pagination?: false | DataTablePagination;
   /** Toolbar inside the table frame, before top pagination and rows. */
   toolbar?: React.ReactNode;
+  /** Connects DataTable.Search; manual tables skip match. */
+  search?: DataTableSearch<T>;
   /** Separated by default. Classic preserves the original gray toolbar. */
   toolbarVariant?: DataTableToolbarVariant;
   empty?: React.ReactNode;

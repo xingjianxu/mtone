@@ -110,6 +110,7 @@ const aliases = {
   "table-selection": ["table"],
   "table-types": ["table"],
   theme: ["theme-palette", "theme-docs", "color-theme"],
+  "toolbar-search": ["table", "data-list"],
   "toolbar-slot": ["table", "data-list", "toolbar"],
   "tree-model": ["tree"],
   "tree-drag-visual": ["tree"],

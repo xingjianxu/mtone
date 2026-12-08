@@ -2,21 +2,15 @@ import * as React from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { Button, cn, useMtone } from "./basic";
 import { Pagination, type PaginationSize } from "./data";
-import { Input } from "./input";
 import { Checkbox } from "./interactive";
 import { DataListSortHandle, DataListViewport, type DataListHandle } from "./data-list-viewport";
 export type { DataListHandle, DataListScrollTarget, DataListSortHandleProps } from "./data-list-viewport";
 import { hasToolbarContent } from "./toolbar-slot";
+import { ToolbarSearchField, useToolbarSearch, type ToolbarSearch, type ToolbarSearchBinding, type ToolbarSearchProps } from "./toolbar-search";
 
 export type DataListKey = string | number;
 
-export interface DataListSearch<T> {
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
-  /** Client-side matcher. Remote lists ignore it. */
-  match?: (item: T, query: string) => boolean;
-}
+export interface DataListSearch<T> extends ToolbarSearch<T> {}
 export interface DataListLocalPagination {
   size?: PaginationSize;
   mode?: "local";
@@ -57,10 +51,7 @@ export interface DataListBatchContext {
   selectedKeys: readonly DataListKey[];
   clearSelection: () => void;
 }
-export interface DataListSearchProps {
-  label?: string;
-  placeholder?: string;
-}
+export interface DataListSearchProps extends ToolbarSearchProps {}
 export interface DataListSelectionProps {
   children?: (context: DataListBatchContext) => React.ReactNode;
 }
@@ -152,7 +143,7 @@ export interface DataListProps<T> extends Omit<
 }
 
 type ToolbarContext = {
-  search?: { value: string; onChange: (value: string) => void };
+  search?: ToolbarSearchBinding;
   selection?: DataListBatchContext & {
     all: boolean;
     partial: boolean;
@@ -162,20 +153,9 @@ type ToolbarContext = {
 };
 const DataListToolbarContext = React.createContext<ToolbarContext | null>(null);
 
-function DataListSearchField({ label, placeholder }: DataListSearchProps) {
-  const zh = useMtone().locale === "zh";
-  const search = React.useContext(DataListToolbarContext)?.search;
-  if (!search) return null;
-  return (
-    <Input.Search
-      wrapperClassName="mt-data-list-search"
-      aria-label={label ?? (zh ? "搜索列表" : "Search list")}
-      placeholder={placeholder ?? (zh ? "搜索…" : "Search…")}
-      value={search.value}
-      onChange={(event) => search.onChange(event.currentTarget.value)}
-      allowClear
-    />
-  );
+function DataListSearchField(props: DataListSearchProps) {
+  const binding = React.useContext(DataListToolbarContext)?.search;
+  return <ToolbarSearchField {...props} binding={binding} kind="list" />;
 }
 
 function DataListSelectionControl({ children }: DataListSelectionProps) {
@@ -323,9 +303,6 @@ function DataListRoot<T>({
 }: DataListProps<T>) {
   const zh = useMtone().locale === "zh";
   const remote = pagination?.mode === "remote";
-  const [localQuery, setLocalQuery] = React.useState(
-    search?.defaultValue ?? "",
-  );
   const [localPage, setLocalPage] = React.useState(
     integer(
       pagination?.mode === "remote" ? undefined : pagination?.defaultPage,
@@ -343,7 +320,7 @@ function DataListRoot<T>({
     () => new Map<DataListKey, boolean>(),
   );
 
-  const query = search?.value ?? localQuery;
+  const { value: query, binding: searchBinding } = useToolbarSearch(search, () => changePage(1));
   const trimmedQuery = query.trim();
   const selected = new Set(selection?.selectedKeys ?? localSelected);
   const detailAlways = expansion?.display === "always";
@@ -418,12 +395,6 @@ function DataListRoot<T>({
     if (!remote && pagination.page === undefined) setLocalPage(next);
     pagination.onPageChange?.(next);
   };
-  const changeQuery = (next: string) => {
-    if (!search || next === query) return;
-    if (search.value === undefined) setLocalQuery(next);
-    search.onChange?.(next);
-    changePage(1);
-  };
   const changeSelection = (next: DataListKey[]) => {
     if (!selection) return;
     if (selection.selectedKeys === undefined) setLocalSelected(next);
@@ -435,7 +406,7 @@ function DataListRoot<T>({
 
   const toolbarContext: ToolbarContext | null = hasToolbarContent(toolbar)
     ? {
-        search: search ? { value: query, onChange: changeQuery } : undefined,
+        search: searchBinding,
         selection: selection
           ? {
               all,
