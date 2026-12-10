@@ -13,7 +13,7 @@ try {
     ["firefox", firefox],
     ["webkit", webkit],
   ]) {
-    if (process.env.BROWSER && process.env.BROWSER !== name) continue;
+    // Keep all three engines even when targeted CI supplies BROWSER=chromium.
     const browser = await engine.launch({
       headless: true,
       executablePath:
