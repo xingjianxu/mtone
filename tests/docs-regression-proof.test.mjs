@@ -53,10 +53,14 @@ function setup({
   jobs = [fullJob],
   tree = targetTree,
   expectedBaseSha = baseSha,
+  omitRunsWithStatusFilter = false,
 } = {}) {
   const request = vi.fn(async (resource, query) => {
-    if (resource === path)
+    if (resource === path) {
+      if (omitRunsWithStatusFilter && query.status === "success")
+        return { workflow_runs: [] };
       return { workflow_runs: query.head_sha ? direct : recent };
+    }
     if (resource === jobPath)
       return {
         jobs: jobs.map((job) => ({
@@ -102,6 +106,36 @@ describe("Pages pre-merge regression proof", () => {
       [jobPath, expect.anything()],
     ]);
   });
+
+  it.each([targetSha, testedSha])(
+    "finds verified run %s even when the Actions success filter omits it",
+    async (headSha) => {
+      const candidate = {
+        ...run,
+        head_sha: headSha,
+        head_branch: branch(baseSha, headSha),
+      };
+      const results = [
+        { ...candidate, id: 202, status: "in_progress", conclusion: null },
+        { ...candidate, id: 203, conclusion: "failure" },
+        candidate,
+      ];
+      const exact = headSha === targetSha;
+      const { lookup, request } = setup({
+        direct: exact ? results : [],
+        recent: exact ? [] : results,
+        omitRunsWithStatusFilter: true,
+      });
+      await expect(lookup()).resolves.toEqual({
+        runId: run.id,
+        runAttempt: run.run_attempt,
+        testedSha: headSha,
+      });
+      expect(
+        request.mock.calls.filter(([resource]) => resource.includes("/jobs")),
+      ).toEqual([[jobPath, { per_page: 100 }]]);
+    },
+  );
 
   it.each([`@${run.head_branch}`, `@refs/heads/${run.head_branch}`])(
     "accepts the GitHub API path suffix %s only for the candidate ref",

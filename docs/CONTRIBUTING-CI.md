@@ -38,7 +38,7 @@ node scripts/merge-verified.mjs --expect-master <已核对的远端-master-SHA> 
 
 ## Pages 与重试
 
-正常推送从 GitHub 事件取合并前的 `master` 基线，并与候选的基线和完整 Git 树匹配。使用同仓库 Documentation 的已完成成功 **Targeted validation**，而不是只看工作流总状态。通过后只构建该事件提交，并上传本次构建产物，不下载候选产物或重复跑测试。部署前确认目标仍是当前 `master`；部署成功后核对线上 `llms.txt` 与目标提交。
+正常推送从 GitHub 事件取合并前的 `master` 基线，并与候选的基线和完整 Git 树匹配。使用同仓库 Documentation 的已完成成功 **Targeted validation**，而不是只看工作流总状态。 GitHub 的服务端成功筛选可能漏掉记录，因此获取候选记录后，仍由验证脚本逐条确认工作流与实际作业均已完成且成功。通过后只构建该事件提交，并上传本次构建产物，不下载候选产物或重复跑测试。部署前确认目标仍是当前 `master`；部署成功后核对线上 `llms.txt` 与目标提交。
 
 需要重试时，在 Actions 里重跑**原先相同 SHA 对应的 `master` 推送运行**（也可用 `gh run rerun <run-id>`）；新建手动运行不会发布 Pages，因此无法以别的基线替代原推送的 `before`。如果从未产生原始推送运行，不要补填任意基线或手动上传；先核实触发权限和记录，确有必要则由获授权的整合者基于当前 `master` 验证并推进新的候选。首次启用时，新策略候选本身应包含新版工作流，并在推进 `master` 前先获得这个候选的验证结果。旧版作业不替代新版有基线绑定的验证。
 

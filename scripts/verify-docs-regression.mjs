@@ -137,7 +137,9 @@ export async function findRegressionProof({
 
   const inspected = new Set();
   const trees = new Map();
-  const query = { status: "success", per_page: 100 };
+  // GitHub's status=success list filter can omit completed successful runs.
+  // Use the returned run fields in inspect() to enforce success instead.
+  const query = { per_page: 100 };
   async function inspect(runs) {
     for (const run of runs) {
       if (
@@ -189,7 +191,7 @@ export async function findRegressionProof({
   if (exactProof) return exactProof;
 
   // Merge/squash/rebase can change commit IDs. Bound fallback to recent
-  // successful runs; the exact-SHA path is independent of this history window.
+  // runs; the exact-SHA path is independent of this history window.
   const recentRuns = arrayField(
     await request(runsPath, query),
     "workflow_runs",
