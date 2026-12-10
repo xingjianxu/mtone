@@ -57,6 +57,8 @@ import KbdButton from "./secondary-demos/kbd-button";
 import KbdButtonSource from "./secondary-demos/kbd-button.tsx?raw";
 import KbdTooltip from "./secondary-demos/kbd-tooltip";
 import KbdTooltipSource from "./secondary-demos/kbd-tooltip.tsx?raw";
+import HoverCardUsage from "./secondary-demos/hover-card-usage";
+import HoverCardUsageSource from "./secondary-demos/hover-card-usage.tsx?raw";
 import KbdInput from "./secondary-demos/kbd-input";
 import KbdInputSource from "./secondary-demos/kbd-input.tsx?raw";
 import KbdRtl from "./secondary-demos/kbd-rtl";
@@ -296,6 +298,15 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     { id: "unavailable", title: "500 · 服务不可用", Demo: ResultUnavailable, source: standaloneSource(ResultUnavailableSource), compact: true },
     { id: "error", title: "失败与详细原因", Demo: ResultError, source: standaloneSource(ResultErrorSource), compact: true },
     { id: "custom", title: "自定义图标和语义样式", Demo: ResultCustom, source: standaloneSource(ResultCustomSource), compact: true },
+  ],
+  HoverCard: [
+    {
+      id: "keyboard-links",
+      title: "键盘访问卡内链接",
+      note: "聚焦「作者预览」，用 Tab 和 Shift+Tab 浏览链接，按 Escape 关闭并回到触发按钮。",
+      Demo: HoverCardUsage,
+      source: standaloneSource(HoverCardUsageSource),
+    },
   ],
   Kbd: [
     { id: "group", title: "组合键与连续按键", Demo: KbdGroup, source: standaloneSource(KbdGroupSource), compact: true },

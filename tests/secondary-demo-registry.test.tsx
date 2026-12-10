@@ -55,3 +55,13 @@ test("Rate exposes dedicated demos for each major rating capability", () => {
   expect(sections.find(({ id }) => id === "copywriting")?.source).toContain("RateTooltip");
   expect(sections.find(({ id }) => id === "clear")?.source).toContain("allowClear={false}");
 });
+
+test("HoverCard exposes the keyboard-links demo with two supplemental links", () => {
+  const section = secondaryDocSections.HoverCard?.find(
+    ({ id }) => id === "keyboard-links",
+  );
+  expect(section?.source ?? "").toContain('href="#/components/Button"');
+  expect(section?.source ?? "").toContain('href="#/components/Popover"');
+  const Demo = section?.Demo;
+  expect(Demo && renderToStaticMarkup(<Demo />)).toContain("作者预览");
+});

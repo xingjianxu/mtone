@@ -353,7 +353,7 @@ export default function Demo() {
 - 请传入可聚焦的 trigger 元素，并确保卡片中的信息不是完成核心任务的唯一入口。
 
 ```tsx
-<HoverCard trigger={<Button>作者</Button>} title="mtone" withArrow content="简约紧凑的 React 组件库" />
+<HoverCard trigger={<Button>作者</Button>} title="mtone" withArrow content={<a href="/author">作者资料</a>} />
 ```
 
 ### Cascader

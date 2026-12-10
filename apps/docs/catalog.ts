@@ -566,7 +566,7 @@ export default function Demo() {
     name: "HoverCard",
     description: "悬停或键盘聚焦触发元素时展示的富内容预览卡片。预览浮层淡入淡出。",
     importNames: ["HoverCard", "Button"],
-    code: '<HoverCard trigger={<Button>作者</Button>} title="mtone" withArrow content="简约紧凑的 React 组件库" />',
+    code: '<HoverCard trigger={<Button>作者</Button>} title="mtone" withArrow content={<a href="/author">作者资料</a>} />',
     props: [
       { name: "trigger", type: "ReactElement", description: "必填，可聚焦触发元素；自定义组件需要传递 ref 和事件属性" },
       { name: "content / title", type: "ReactNode", description: "卡片内容（content 必填）和可选标题" },
