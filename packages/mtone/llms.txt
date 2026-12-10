@@ -347,6 +347,8 @@ export default function Demo() {
 - width: CSSProperties[width] (default: 280). 卡片宽度，受可用视口宽度限制，不强制匹配触发宽度
 - withArrow / disabled: boolean (default: false). 显示箭头 / 禁用预览但保留触发元素原本行为
 - 内置悬停安全区域与开闭延迟，鼠标移入卡片时保持显示；按 Escape 或点击外部关闭，且不会自动抢占焦点。
+- 预览打开时，Tab 从触发项进入第一个可聚焦的卡内元素，离开最后一项后继续页面顺序；从第一项按 Shift+Tab 回到触发项。卡片关闭或没有可聚焦内容时不增加 Tab 停留点。
+- 从卡内按 Escape 关闭并返回触发项；子浮层优先处理自己的键盘操作。
 - 适合补充信息预览，不适合放置表单或关键操作（需要交互确认请使用 Popover）。
 - 请传入可聚焦的 trigger 元素，并确保卡片中的信息不是完成核心任务的唯一入口。
 

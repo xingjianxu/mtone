@@ -361,3 +361,16 @@ targeting those releases; the current source uses `Tag` again.
 - Replace `<FilterChip onRemove={remove}>…</FilterChip>` or `<Tag variant="filter" …>` with `<Tag closable onClose={remove}>…</Tag>`. Keep applied conditions in application state. Closing a Tag hides it unless the callback calls `event.preventDefault()`.
 - Replace `FilterBar` with a regular flex container (`display: flex`, `align-items: center`, `flex-wrap: wrap`, `gap: 8px`). Neither old component name remains exported. See the [Tag filter example](https://xingjianxu.github.io/mtone/#/components/Tag?section=filter).
 - For local styling, use `className` or the Tag slots. Use `TagToggleGroup` when users select from visible options.
+
+## HoverCard keyboard focus for supplemental links
+
+Once your mtone version includes [#327](https://github.com/xingjianxu/mtone/issues/327),
+the component handles Tab and Escape for an open preview. If you added the
+LabTrack `PersonProfileCard` workaround:
+
+- Remove the two focus-only refs (`nameLink` and `directionLink`), their `ref`
+  attributes, the two focus-bridging `onKeyDown` handlers, and the unused
+  `useRef` import. Keep handlers that perform other work.
+- Keep the `trigger`, `content`, link destinations, and profile and avatar logic.
+- Verify the plain links in both directions, Escape returning to the trigger,
+  and normal page navigation when no supplemental link is rendered.

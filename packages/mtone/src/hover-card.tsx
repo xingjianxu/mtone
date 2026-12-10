@@ -1,5 +1,6 @@
 import React from "react";
 import { PreviewCard } from "@base-ui/react/preview-card";
+import { tabbable } from "tabbable";
 import { MtoneScope } from "./basic";
 import { FloatingOwnerContext, isWithinFloatingOwner } from "./floating-owner";
 import {
@@ -27,6 +28,26 @@ export interface HoverCardProps {
   disabled?: boolean;
 }
 
+function isTabNavigation(event: React.KeyboardEvent) {
+  return (
+    event.key === "Tab" &&
+    !event.defaultPrevented &&
+    !event.altKey &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.nativeEvent.isComposing
+  );
+}
+
+function focusElement(
+  element: HTMLElement | SVGElement | null,
+  preventScroll = true,
+) {
+  if (!element?.isConnected) return false;
+  element.focus({ preventScroll });
+  return element.ownerDocument.activeElement === element;
+}
+
 /** Supplemental rich preview. Essential actions and forms belong in Popover. */
 export function HoverCard({
   trigger,
@@ -48,6 +69,7 @@ export function HoverCard({
   const ancestors = React.useContext(FloatingOwnerContext);
   const owners = React.useMemo(() => [...ancestors, owner], [ancestors, owner]);
   const triggerRef = React.useRef<HTMLAnchorElement>(null);
+  const popupRef = React.useRef<HTMLDivElement>(null);
   const blurTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
   React.useEffect(
     () => () => clearTimeout(blurTimer.current),
@@ -62,10 +84,40 @@ export function HoverCard({
     if (open === undefined) setInternalOpen(next);
     onOpenChange?.(next);
   };
+  const isOpen = !disabled && (open ?? internalOpen);
+  const onTriggerKeyDown = (event: React.KeyboardEvent) => {
+    if (!isOpen || !isTabNavigation(event) || event.shiftKey) return;
+    const popup = popupRef.current;
+    if (popup && focusElement(tabbable(popup)[0] ?? null, false))
+      event.preventDefault();
+  };
+  const onPopupKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!isOpen || !isTabNavigation(event)) return;
+    const popup = event.currentTarget;
+    const active = popup.ownerDocument.activeElement;
+    // React events cross portal boundaries. Only bridge focus in this popup;
+    // a nested overlay gets to manage its own keys first.
+    if (active?.closest(".mt-hover-card") !== popup) return;
+
+    const stops = tabbable(popup);
+    if (event.shiftKey) {
+      if (active === stops[0] && focusElement(triggerRef.current))
+        event.preventDefault();
+    } else if (active === stops.at(-1) && focusElement(triggerRef.current)) {
+      // Resume the browser's Tab from the trigger's DOM location, not the
+      // body-end portal. Mask this subtree for that native Tab, including
+      // when the trigger is the final stop on the page.
+      popup.inert = true;
+      setTimeout(() => {
+        popup.inert = false;
+      }, 0);
+    }
+  };
+
   return (
     <FloatingOwnerContext.Provider value={owners}>
       <PreviewCard.Root
-        open={!disabled && (open ?? internalOpen)}
+        open={isOpen}
         onOpenChange={(next, details) => {
           if (
             !next &&
@@ -78,6 +130,22 @@ export function HoverCard({
             details.cancel();
             return;
           }
+          if (!next && details.reason === "escape-key") {
+            const triggerElement = triggerRef.current;
+            const doc = triggerElement?.ownerDocument;
+            if (doc && isWithinFloatingOwner(doc.activeElement, owner)) {
+              // Let Base UI finish dismissing (and suppress reopening on
+              // restored focus). Do not pull focus back from another target.
+              queueMicrotask(() => {
+                if (
+                  doc.activeElement === doc.body ||
+                  isWithinFloatingOwner(doc.activeElement, owner)
+                ) {
+                  focusElement(triggerElement);
+                }
+              });
+            }
+          }
           changeOpen(next);
         }}
       >
@@ -86,6 +154,7 @@ export function HoverCard({
           render={trigger}
           delay={openDelay}
           closeDelay={closeDelay}
+          onKeyDown={onTriggerKeyDown}
         />
         <PreviewCard.Portal>
           <MtoneScope
@@ -98,7 +167,9 @@ export function HoverCard({
                   // Closing a child portal can briefly leave focus on body
                   // before its trigger is restored. Real outside focus or
                   // pointer dismissals still close the preview.
-                  active && active !== doc.body && active !== triggerRef.current &&
+                  active &&
+                  active !== doc.body &&
+                  active !== triggerRef.current &&
                   !isWithinFloatingOwner(active, owner)
                 )
                   changeOpen(false);
@@ -109,6 +180,8 @@ export function HoverCard({
               {...floatingHintPositioner({ side, align, offset: sideOffset })}
             >
               <PreviewCard.Popup
+                ref={popupRef}
+                onKeyDown={onPopupKeyDown}
                 className="mt-popup mt-popover mt-hover-card"
                 style={{ width }}
               >

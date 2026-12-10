@@ -10,10 +10,13 @@ export default function Demo() {
         content={
           <>
             <p style={{ margin: "0 0 8px" }}>
-              简约、紧凑的 React
-              组件库。将鼠标移入卡片后，可以继续阅读或使用链接。
+              卡片打开后，可将鼠标移入，也可用 Tab 浏览卡内链接。按 Escape
+              返回触发按钮。
             </p>
-            <a href="#/components/Button">浏览 Button 文档</a>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <a href="#/components/Button">Button 文档</a>
+              <a href="#/components/Popover">Popover 文档</a>
+            </div>
           </>
         }
       />
