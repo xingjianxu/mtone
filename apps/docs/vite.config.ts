@@ -5,12 +5,15 @@ import { highlightCode } from "../../packages/mtone/src/typography-highlight";
 import { source as syntaxExample } from "./typography-code-sample";
 import { componentDocs } from "./catalog";
 import { componentDocHref } from "./component-navigation";
-import { componentLlmsPath, formatComponentLlms, globalLlmsPath } from "./llms-reference";
+import { componentLlmsPath, formatComponentLlms, rootLlmsPaths } from "./llms-reference";
 import packageInfo from "../../packages/mtone/package.json";
 const syntaxSamplePath = fileURLToPath(new URL("./typography-code-sample.ts", import.meta.url));
 
 const docsSite = "https://xingjianxu.github.io/mtone/";
-const fullReference = new URL("../../packages/mtone/llms.txt", import.meta.url);
+const rootReferences = new Map<string, URL>(rootLlmsPaths.map((filename) => [
+  filename,
+  new URL(`../../packages/mtone/${filename}`, import.meta.url),
+]));
 const componentReferences = new Map(componentDocs.map((doc) => [
   componentLlmsPath(doc.name),
   formatComponentLlms(doc, docsSite + componentDocHref(doc.name), packageInfo.version),
@@ -36,16 +39,17 @@ export default defineConfig({
         const pathname = req.url?.split("?", 1)[0];
         if (!pathname?.startsWith(server.config.base) || (req.method !== "GET" && req.method !== "HEAD")) return next();
         const filename = pathname.slice(server.config.base.length);
-        const reference = filename === globalLlmsPath
-          ? readFileSync(fullReference, "utf8")
-          : componentReferences.get(filename);
+        const rootReference = rootReferences.get(filename);
+        const reference = rootReference ? readFileSync(rootReference) : componentReferences.get(filename);
         if (reference === undefined) return next();
         res.setHeader("Content-Type", "text/plain; charset=utf-8");
         res.end(req.method === "HEAD" ? undefined : reference);
       });
     },
     generateBundle() {
-      this.emitFile({ type: "asset", fileName: globalLlmsPath, source: readFileSync(fullReference, "utf8") });
+      for (const [fileName, reference] of rootReferences) {
+        this.emitFile({ type: "asset", fileName, source: readFileSync(reference) });
+      }
       for (const [fileName, source] of componentReferences) {
         this.emitFile({ type: "asset", fileName, source });
       }

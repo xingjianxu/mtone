@@ -1,21 +1,27 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import ts from "typescript";
 const root = new URL("../", import.meta.url);
+const args = process.argv.slice(2);
+const checkBuilt = args.length === 1 && args[0] === "--check-built";
+if (args.length && !checkBuilt) {
+  throw new Error("Usage: node scripts/generate-llms.mjs [--check-built]");
+}
 const pkg = JSON.parse(readFileSync(new URL("packages/mtone/package.json", root), "utf8"));
 async function loadDocsSource(path) {
   const source = readFileSync(new URL(path, root), "utf8");
   const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
   return import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
 }
-const { componentDocs, familyDocHref } = await loadDocsSource("apps/docs/catalog.ts");
-const { componentLlmsLines } = await loadDocsSource("apps/docs/llms-reference.ts");
+const { componentDocs, componentDocGroups, familyDocHref } = await loadDocsSource("apps/docs/catalog.ts");
+const { componentLlmsLines, componentLlmsPath, fullLlmsPath, globalLlmsPath } = await loadDocsSource("apps/docs/llms-reference.ts");
 const site = "https://xingjianxu.github.io/mtone/";
+const versionNotice = "This file describes this package checkout, not necessarily the latest published npm release. Package version: " + pkg.version + ".";
 const lines = [
 "# mtone",
 "",
 "> Ready-styled React UI library built on Base UI, Tailwind CSS and Lucide icons. Install one package, not individual copied components.",
 "",
-"This file describes this package checkout, not necessarily the latest published npm release. Package version: " + pkg.version + ". Prefer the llms.txt and dist/index.d.ts bundled with your installed version over the live website, which follows master.",
+versionNotice + " Prefer the llms-full.txt and dist/index.d.ts bundled with your installed version over the live website, which follows master.",
 "",
 "## Setup",
 "",
@@ -55,13 +61,63 @@ const lines = [
 "- [Component gallery](" + site + "#/gallery): independent component examples",
 "- [Application showcase](" + site + "showcase.html): interactive in-memory demo, not a backend",
 "- [Source repository](https://github.com/xingjianxu/mtone): current code and migration notes",
+"- [Migration guide](https://github.com/xingjianxu/mtone/blob/master/docs/MIGRATION.md): version-specific changes",
 "",
 "## Components",
 ""
 ];
 for (const doc of componentDocs) {
-  lines.push("### " + doc.name,
-    ...componentLlmsLines(doc, site + (familyDocHref(doc.name) ?? "#/components/" + doc.name)));
+  const [blank, docLink, ...details] = componentLlmsLines(doc, site + (familyDocHref(doc.name) ?? "#/components/" + doc.name));
+  lines.push("### " + doc.name, blank, docLink,
+    `- [${doc.name} plain-text reference](${site}${componentLlmsPath(doc.name)})`,
+    ...details);
 }
-writeFileSync(new URL("packages/mtone/llms.txt", root), lines.join("\n"));
-console.log("Generated llms.txt for " + componentDocs.length + " documented exports");
+const index = [
+  "# mtone",
+  "",
+  "> Compact, ready-styled React components powered by Base UI, Tailwind CSS and Lucide.",
+  "",
+  versionNotice,
+  "For your installed version, read `@bixlab/mtone/llms-full.txt` and `dist/index.d.ts`. The links below point to the live website, which follows master.",
+  "",
+  "## Start here",
+  "",
+  `- [Complete AI reference](${site}${fullLlmsPath}): setup, usage rules, public props and examples`,
+  `- [Getting started](${site}#/start): install and import mtone`,
+  `- [Design language](${site}#/design-language): visual rules and exceptions`,
+  `- [Theme and styling](${site}#/theme): semantic tokens and scoped overrides`,
+  `- [Component gallery](${site}#/gallery): browse all components`,
+  "- [Migration guide](https://github.com/xingjianxu/mtone/blob/master/docs/MIGRATION.md): version-specific changes",
+  "",
+  "## Common component references",
+  "",
+  "The complete reference links to each component's plain-text file.",
+  "",
+];
+const commonComponents = new Set([
+  "Button", "Typography", "AdminLayout", "PageLayout", "Toolbar", "Tabs",
+  "Input", "Select", "Form", "BlockEditor", "Card", "DataList", "DataTable", "Tree",
+  "Menu", "Dialog", "HoverCard", "Alert", "ToastProvider", "AiChat", "AiMessage",
+  "AiPromptInput", "MtoneProvider", "MtoneScope",
+]);
+for (const { label, members } of componentDocGroups) {
+  const links = members.filter(({ name }) => commonComponents.has(name))
+    .map(({ name }) => `- [${name}](${site}${componentLlmsPath(name)})`);
+  if (links.length) index.push(`### ${label}`, "", ...links, "");
+}
+
+for (const [filename, text] of [[globalLlmsPath, index.join("\n")], [fullLlmsPath, lines.join("\n")]]) {
+  const source = new URL(`packages/mtone/${filename}`, root);
+  if (!checkBuilt) {
+    writeFileSync(source, text);
+    continue;
+  }
+  const expected = Buffer.from(text);
+  if (!expected.equals(readFileSync(source))) {
+    throw new Error(`packages/mtone/${filename} differs from the generated reference`);
+  }
+  if (!expected.equals(readFileSync(new URL(`dist/docs/${filename}`, root)))) {
+    throw new Error(`dist/docs/${filename} differs from packages/mtone/${filename}`);
+  }
+}
+console.log(`${checkBuilt ? "Verified" : "Generated"} llms.txt and llms-full.txt for ${componentDocs.length} documented exports`);

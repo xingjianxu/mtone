@@ -222,7 +222,7 @@ export function makePlan(changes, testFiles) {
     }
 
     if (
-      path === "packages/mtone/llms.txt" ||
+      /^packages\/mtone\/llms(?:-full)?\.txt$/.test(path) ||
       path === "scripts/generate-llms.mjs"
     ) {
       build({ typecheck: false });

@@ -95,9 +95,10 @@ describe("Targeted CI selection", () => {
     });
   });
 
-  it("validates generated reference separately from prose", () => {
-    const plan = makePlan(["packages/mtone/llms.txt"], tests);
+  it.each(["llms.txt", "llms-full.txt"])("validates %s separately from prose", (file) => {
+    const plan = makePlan([`packages/mtone/${file}`], tests);
     expect(plan).toMatchObject({
+      unmatched: [],
       docsBuild: true,
       unit: ["tests/llms.test.ts"],
       browser: [],

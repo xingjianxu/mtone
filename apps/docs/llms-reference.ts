@@ -1,6 +1,8 @@
 import type { ComponentDoc } from "./catalog";
 
 export const globalLlmsPath = "llms.txt";
+export const fullLlmsPath = "llms-full.txt";
+export const rootLlmsPaths = [globalLlmsPath, fullLlmsPath] as const;
 export const componentLlmsPath = (name: string) => `components/${name}/llms.txt`;
 
 /** Used for both the packaged reference and separate documentation-site files. */

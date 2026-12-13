@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.4.0
+
+- Clarify mtone's text hierarchy with `--mt-fg-secondary` and `--mt-fg-disabled`; retain the warm primary foreground, scope overrides, and separate placeholder/status roles.
+- Improve keyboard and functional icon contrast without changing control dimensions. Refine selected data and navigation cues, table and list toolbars, Card transitions between headers and tabs, Toast elevation, and secondary AI content.
+- DataTable uses 15 rows when pagination is enabled without an explicit size, and bottom pagination is outside the table frame. HoverCard restores logical keyboard traversal into interactive previews.
+- Add the [Design Language guide](https://xingjianxu.github.io/mtone/#/design-language). The compact `llms.txt` is the entry point; the full reference moves to `llms-full.txt`. Both files ship and are exported by `@bixlab/mtone`.
+
+### BlockEditor 2.0.2 (separate package)
+
+- Refine secondary metadata in attachments, audio and editor menus without changing the document format, code font, reading border, or focus/interaction contracts.
+
 ## 5.0.1
 
 - Align InlineList text by its baseline when an item contains superscript or other raised text. Preserve separators on the same line and hide them at actual line ends.

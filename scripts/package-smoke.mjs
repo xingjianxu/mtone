@@ -9,6 +9,7 @@ const root = resolve(import.meta.dirname, "..");
 // A floating @types/react range can resolve a just-published, unavailable tarball.
 const lock = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
 const csstypeVersion = lock.packages["node_modules/csstype"].version;
+const referenceFiles = ["llms.txt", "llms-full.txt"];
 assert.match(csstypeVersion, /^\d+\.\d+\.\d+$/);
 const dir = mkdtempSync(join(tmpdir(), "mtone-consumer-"));
 const npm = (args, cwd = root) =>
@@ -38,7 +39,7 @@ try {
     "dist/reset.css",
     "README.md",
     "LICENSE",
-    "llms.txt",
+    ...referenceFiles,
   ]) {
     assert(
       pack.files.some((f) => f.path === path),
@@ -47,7 +48,7 @@ try {
   }
   assert(
     pack.files.every((f) =>
-      /^(dist\/|package.json$|README.md$|llms.txt$|LICENSE)/.test(f.path),
+      /^(?:dist\/|package\.json$|README\.md$|LICENSE$)/.test(f.path) || referenceFiles.includes(f.path),
     ),
     "Unexpected tarball contents",
   );
@@ -74,11 +75,12 @@ try {
     JSON.parse(readFileSync(join(dir, "node_modules/csstype/package.json"), "utf8")).version,
     csstypeVersion,
   );
-  assert.equal(
-    readFileSync(join(dir, "node_modules/@bixlab/mtone/llms.txt"), "utf8"),
-    readFileSync(join(root, "packages/mtone/llms.txt"), "utf8"),
-  );
   const installed = join(dir, "node_modules/@bixlab/mtone");
+  for (const file of referenceFiles) {
+    const actual = readFileSync(join(installed, file));
+    const expected = readFileSync(join(root, "packages/mtone", file));
+    assert(actual.equals(expected), `Installed ${file} differs from the generated reference`);
+  }
   const declarations = readFileSync(join(installed, "dist/index.d.ts"), "utf8");
   assert.match(readFileSync(join(installed, "dist/styles.css"), "utf8"), /\.mt-scroll-layout-content\b/, "Missing the packaged scrollport stylesheet");
   assert.doesNotMatch(declarations, /\bMultiSelect(?:Props)?\b/, "Removed Select aliases must not appear in the public declarations");
@@ -115,6 +117,9 @@ try {
 import { renderToStaticMarkup } from 'react-dom/server';
 import { moveTreeItem, MtoneProvider, MtoneScope, Input, ShortcutsProvider, ShortcutScope, useShortcut, formatShortcut, TreeSelect, TagToggleGroup, List, ListItem, Progress, LoadingOverlay, HoverCard, Menubar, Popover, Typography, Text, Title, Paragraph, Link, Menu, Transfer, Cascader, CascaderPanel, AutoComplete, Divider, Tabs, TableOfContents, Image, ImageGroup, ImagePreview, Tree, Affix, Result, Button, Container, ScrollLayout, PageLayout, AdminLayout, Dialog, AiTask, ToastProvider, Select, Spotlight, Tooltip, TooltipProvider, Form, DataList, Toolbar, Card, CardGroup, SplitterLayout, Table, DataTable, Calendar, Timeline, Rate, Avatar, AvatarGroup, Popconfirm, MentionInput, getMentions, Questionnaire, NavSubmenu, NavItem } from '@bixlab/mtone';
 import assert from 'node:assert/strict';
+for (const file of ${JSON.stringify(referenceFiles)}) {
+  assert.equal(import.meta.resolve('@bixlab/mtone/' + file), new URL('./node_modules/@bixlab/mtone/' + file, import.meta.url).href);
+}
 assert(!Object.hasOwn(await import('@bixlab/mtone'), 'IconButton'));
 assert.equal(formatShortcut('Mod+K', 'other'), 'Ctrl+K');
 assert.match(renderToStaticMarkup(createElement(TooltipProvider, { delay: 60 },

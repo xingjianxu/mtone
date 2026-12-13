@@ -27,7 +27,7 @@ import { secondaryDocSections } from "./secondary-demo-registry";
 import { inlineDocSections } from "./inline-demo-registry";
 import { aiDocSections } from "./ai-demos";
 import { componentDocHref, nestedComponentDoc } from "./component-navigation";
-import { componentLlmsPath, globalLlmsPath } from "./llms-reference";
+import { componentLlmsPath, fullLlmsPath, globalLlmsPath } from "./llms-reference";
 import { ShowcasePage } from "./showcase-page";
 import { ThemeSelect, useThemePreference } from "./theme-preference";
 import { ThemePlayground } from "./theme-playground";
@@ -82,6 +82,7 @@ const sidebarGroups = componentDocGroups.map(({ label, members }) => ({
 }));
 export { componentDocHref };
 const llmsHref = import.meta.env.BASE_URL + globalLlmsPath;
+const llmsFullHref = import.meta.env.BASE_URL + fullLlmsPath;
 
 function CopyControl({ name, copy }: { name: string; copy: () => Promise<void> }) {
   const [status, setStatus] = useState("");
@@ -372,12 +373,14 @@ function Start() {
       <section id="ai-coding">
         <h2>配合 AI 编程</h2>
         <p>
-          <a href={llmsHref} target="_blank" rel="noopener noreferrer">查看 llms.txt</a>
-          ，将其作为上下文提供给 AI 编程工具，其中汇总了安装方式、组件导出、常用属性与示例。
+          <a href={llmsHref} target="_blank" rel="noopener noreferrer">查看 llms.txt 索引</a>
+          ，按组件查阅参考，或将
+          <a href={llmsFullHref} target="_blank" rel="noopener noreferrer">完整参考 llms-full.txt</a>
+          提供给 AI 编程工具。其中汇总了安装方式、组件导出、常用属性与示例。
         </p>
-        <CodeBlock code={'先读取 node_modules/@bixlab/mtone/llms.txt 和 dist/index.d.ts。使用已安装版本的 mtone 组件实现一个设置页，导入 styles.css，复用组件，不猜测其他 UI 库的 API。最后执行类型检查并验证键盘交互。'} />
+        <CodeBlock code={'先读取 node_modules/@bixlab/mtone/llms-full.txt 和 dist/index.d.ts。旧版本若没有 llms-full.txt，请读取该版本的 llms.txt。使用已安装版本的 mtone 组件实现一个设置页，导入 styles.css，复用组件，不猜测其他 UI 库的 API。最后执行类型检查并验证键盘交互。'} />
         <p>
-          自 0.6.0 起，npm 包已内置 <code>node_modules/@bixlab/mtone/llms.txt</code>。由于文档站跟随仓库最新主分支，使用 AI 辅助开发时请优先读取已安装包内的 <code>llms.txt</code> 和 <code>dist/index.d.ts</code>。
+          文档站跟随仓库最新主分支，可能比 npm 版本更新。请优先读取已安装包内的 <code>llms-full.txt</code> 和 <code>dist/index.d.ts</code>；没有 <code>llms-full.txt</code> 的旧版本可查看包内的 <code>llms.txt</code>。
         </p>
       </section>
       <section>

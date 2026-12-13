@@ -6,9 +6,10 @@ Import all components by name from `@bixlab/mtone` and import `@bixlab/mtone/sty
 
 This guide describes the repository's current `master` API, not a promise that every
 feature is present in the latest published npm package. The live documentation also
-follows `master`. Check the `index.d.ts` and `llms.txt` bundled with your installed
-`@bixlab/mtone` version before using newer features. Merging code or updating the
-website does not publish a new npm version.
+follows `master`. Check `dist/index.d.ts` and `llms-full.txt` bundled with your
+installed `@bixlab/mtone` version before using newer features. In releases that
+only ship `llms.txt`, that file serves as the complete reference. Merging code
+or updating the website does not publish a new npm version.
 
 ## AI interface components
 

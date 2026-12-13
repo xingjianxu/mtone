@@ -26,6 +26,14 @@ BlockEditor 2.0 also accepts mtone 4.x as a peer. Upgrade both together.
 
 # Unreleased
 
+## Complete AI coding reference moved to `llms-full.txt`
+
+The package and documentation site still expose `llms.txt`, now as a short
+index. Tools that read the old file for component APIs, examples, and usage
+rules should use `@bixlab/mtone/llms-full.txt` (or the installed file of the
+same name) instead. Older releases that do not ship `llms-full.txt` still use
+`llms.txt` as their complete reference.
+
 ## Breaking: List is now a native list
 
 `List` / `ListItem` only wrap `ul` or `ol` / `li`. Remove the old data mode
