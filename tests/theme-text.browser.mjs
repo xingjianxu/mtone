@@ -63,7 +63,9 @@ try {
         if (role !== "fg-disabled") expect(contrast, `${mode} ${surface} ${role}`).toBeGreaterThanOrEqual(4.5);
         summary.add(`${mode} ${surface} ${role}: ${contrast.toFixed(2)}:1`);
       }
-      await expect(element.locator('[data-color-role="fg-disabled"]')).toBeDisabled();
+      const disabled = element.locator('[data-color-role="fg-disabled"]');
+      await expect(disabled).toBeDisabled();
+      await expect(disabled).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     }
     const selected = scoped.getByRole("button", { name: "Selected label" });
     await expect(selected).toHaveAttribute("aria-pressed", "true");

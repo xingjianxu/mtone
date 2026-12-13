@@ -25,22 +25,28 @@ export default function Demo() {
   }
 
   return (
-    <div style={{ width: "100%", minWidth: 0, border: "1px solid var(--mt-border)", borderRadius: 8 }}>
+    <div style={{ display: "grid", gap: 8, width: "100%", minWidth: 0 }}>
       <Toolbar
         aria-label="资料列表操作"
+        background="white"
         search={<Input.Search aria-label="搜索资料" placeholder="搜索资料" value={query} onChange={(event) => setQuery(event.target.value)} />}
-        start={<Popover.Menu trigger={category === categories[0] ? "分类" : category} items={categories.map((key) => ({ key, label: key }))} onSelect={setCategory} />}
+        start={<>
+          <Popover.Menu trigger={category === categories[0] ? "分类" : category} items={categories.map((key) => ({ key, label: key }))} onSelect={setCategory} />
+          <Text muted role="status" style={{ fontVariantNumeric: "tabular-nums" }}>{shown.length} 项</Text>
+        </>}
         end={<>
           <ButtonGroup connected aria-label="资料视图">
             <Button iconOnly toggle pressed={!grid} aria-label="列表视图" onClick={() => setGrid(false)}><ListIcon size={16} aria-hidden="true" /></Button>
             <Button iconOnly toggle pressed={grid} aria-label="卡片视图" onClick={() => setGrid(true)}><LayoutGrid size={16} aria-hidden="true" /></Button>
           </ButtonGroup>
-          <Button variant="solid" leftSection={<Plus size={16} aria-hidden="true" />} onClick={addDocument}>添加资料</Button>
+          <Button variant="solid" tone="accent" leftSection={<Plus size={16} aria-hidden="true" />} onClick={addDocument}>添加资料</Button>
         </>}
       />
       {grid ? (
         <div style={{ display: "grid", gap: 8, padding: 12, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 130px), 1fr))" }}>
-          {shown.map((item) => <Card key={item.id} title={item.name}>{item.kind}</Card>)}
+          {shown.length > 0
+            ? shown.map((item) => <Card key={item.id} title={item.name}>{item.kind}</Card>)
+            : <Text muted>暂无数据</Text>}
         </div>
       ) : (
         <DataList

@@ -51,6 +51,7 @@ try {
   const rtlItems = await rtl.getByRole("listitem").all();
   expect((await rtlItems[0].boundingBox()).x).toBeGreaterThan((await rtlItems[1].boundingBox()).x);
   const composed = page.getByRole("list", { name: "Grouped metadata", exact: true });
+  await expect(composed.locator('time[datetime="2026-12-05"]')).toHaveCSS("font-variant-numeric", "tabular-nums");
   const width = page.getByTestId("group-width");
   const positions = (list) => list.evaluate((node) => [...node.children].map((item) => ({
     top: item.getBoundingClientRect().top,

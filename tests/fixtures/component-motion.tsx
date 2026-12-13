@@ -66,7 +66,10 @@ function Fixture() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  <MtoneProvider locale="en">
+  <MtoneProvider
+    locale="en"
+    theme={new URLSearchParams(window.location.search).has("dark") ? "dark" : "light"}
+  >
     <ToastProvider>
       <Fixture />
     </ToastProvider>

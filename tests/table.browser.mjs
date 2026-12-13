@@ -251,12 +251,20 @@ try {
         controls.getByRole("checkbox", { name: "Select row 0", exact: true }),
       ).toBeChecked();
       const filter = controls.getByRole("button", { name: "Filter City" });
+      const filterIcon = filter.locator("svg");
+      await expect(filterIcon).toHaveAttribute("fill", "none");
+      // Header labels must keep resolving the existing local theme override.
+      const header = controls.getByRole("columnheader", { name: /City/ });
+      await header.evaluate((el) => el.style.setProperty("--mt-muted", "#305162"));
+      await expect(header).toHaveCSS("color", "rgb(48, 81, 98)");
+      await header.evaluate((el) => el.style.removeProperty("--mt-muted"));
       await filter.click();
       await page
         .getByRole("searchbox", { name: "Search filters" })
         .fill("Paris");
       await page.getByRole("checkbox", { name: "Paris", exact: true }).check();
       await page.getByRole("button", { name: "OK", exact: true }).click();
+      await expect(filterIcon).toHaveAttribute("fill", "currentColor");
       await expect(controls.getByText("Person 0", { exact: true })).toHaveCount(
         0,
       );
@@ -265,6 +273,7 @@ try {
       ).toBeVisible();
       await filter.click();
       await page.getByRole("button", { name: "Reset", exact: true }).click();
+      await expect(filterIcon).toHaveAttribute("fill", "none");
       await page.keyboard.press("Escape");
       await expect(filter).toBeFocused();
       await expect(

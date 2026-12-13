@@ -594,7 +594,12 @@
   font-size: inherit;
   min-inline-size: var(--_mt-pagination-height);
 }
-.mt-pagination-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mt-pagination-total:not([data-custom]),
+.mt-pagination-pages .mt-btn,
+.mt-pagination-count {
+  font-variant-numeric: tabular-nums;
+}
+.mt-pagination-count { white-space: nowrap; }
 .mt-pagination-pages:focus-within { display: flex; }
 .mt-pagination-count-responsive { display: var(--_mt-pagination-count-display, none); }
 .mt-pagination-pages:focus-within + .mt-pagination-count-responsive { display: none; }

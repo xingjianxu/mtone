@@ -61,7 +61,8 @@
   color: var(--mt-fg, #37352f);
   border: 1px solid var(--mt-border, #e9e9e7);
   border-radius: 8px;
-  box-shadow: 0 6px 24px var(--mt-toast-shadow, #0000001f);
+  /* Transient feedback uses the light floating-surface elevation. */
+  box-shadow: 0 4px 16px var(--mt-toast-shadow, #0000001f);
   font-size: 14px;
 }
 .mt-toast-content {

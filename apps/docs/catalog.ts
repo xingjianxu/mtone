@@ -2400,6 +2400,7 @@ export default function Demo() {
     notes: [
       "基于自身容器宽度自适应排布（而非仅依赖视口宽度），start 与 end 自动适配 RTL 方向。",
       "嵌入 DataTable 时，未指定 background 和 controlStyle 的 Toolbar 随 toolbarVariant 切换；显式外观、独立 Toolbar 和 DataList 不受影响。",
+      "只有列表时，可使用 DataList 的 toolbar 槽共用外框；工具栏同时控制列表与卡片视图时可独立放置，保留焦点且不再为列表叠一层外框。",
     ],
   },
   {
@@ -4656,6 +4657,7 @@ export default function Demo() {
     ],
     "notes": [
       "开启 collapsible 后，收起卡片仍保留标题栏与 extra 操作，正文区域隐藏但不卸载以保留内部表单状态。",
+      "标题栏直接接标签栏时，默认只保留标签栏下方的分隔线；卡片外框不变，仍可通过 styles.header 自定义。",
       "Card.Grid 用于单张卡片内部划分网格；多张独立卡片的响应式排列请使用 CardGroup。Card.Meta 与 Card.Grid 均为静态子组件。",
       "需要原生悬浮提示时请使用 htmlTitle（title 用于渲染可见标题栏）；交互入口请使用卡片内的按钮或链接，避免把整张卡片 div 当作按钮。",
     ]
@@ -5298,7 +5300,7 @@ export default function Demo() {
         name: "columns[].filters / onFilter",
         type: "DataTableFilterItem[] / (value, record) => boolean",
         description:
-          "菜单或树形筛选项及本地匹配逻辑。支持 filterSearch、filterMultiple、filteredValue、defaultFilteredValue、filterResetToDefaultFilteredValue、filterOnClose。",
+          "菜单或树形筛选项及本地匹配逻辑。默认漏斗图标在筛选生效后填实，不仅靠颜色区分；自定义 filterIcon 不受影响。支持 filterSearch、filterMultiple、filteredValue、defaultFilteredValue、filterResetToDefaultFilteredValue、filterOnClose。",
       },
       {
         name: "columns[].filterDropdown",
@@ -6371,6 +6373,7 @@ export default function Demo() {
     notes: [
       "须在 ToastProvider 子树内调用 useToast()，建议将 ToastProvider 放在 MtoneProvider 内部以继承主题。",
       "所有位置共享同一通知队列与 limit 上限；center 与 center-top 仍为非模态提示，不会阻断页面操作。",
+      "提示采用轻浮层阴影，不使用模态遮罩；仍可用 --mt-toast-shadow 覆盖阴影颜色。",
       "设 timeout: 0 的常驻通知请提供关闭或操作按钮；不要仅依赖颜色表达状态。",
     ],
   },

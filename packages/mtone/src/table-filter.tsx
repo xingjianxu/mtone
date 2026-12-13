@@ -266,7 +266,7 @@ export function TableFilter<T>({
     typeof column.filterIcon === "function"
       ? column.filterIcon(active)
       : (column.filterIcon ?? (
-          <Filter size={13} strokeWidth={1.5} aria-hidden="true" />
+          <Filter size={13} strokeWidth={1.5} fill={active ? "currentColor" : "none"} aria-hidden="true" />
         ));
   const customProps: DataTableFilterDropdownProps = {
     prefixCls: "mt-table-filter",

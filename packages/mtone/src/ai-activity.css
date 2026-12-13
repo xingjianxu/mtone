@@ -28,6 +28,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
+  font-weight: 500;
   text-align: start;
   cursor: pointer;
 }
@@ -40,6 +41,7 @@
 }
 .mt-ai-activity-chevron {
   flex-shrink: 0;
+  color: var(--mt-fg-secondary, var(--mt-accent-neutral, #62605b));
   transition: transform 120ms ease;
 }
 .mt-ai-activity-trigger[aria-expanded="true"] .mt-ai-activity-chevron {
@@ -53,10 +55,8 @@
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
-  color: var(--mt-muted, #787774);
+  color: var(--mt-fg-secondary, var(--mt-accent-neutral, #62605b));
   font-size: 11px;
-}
-.mt-ai-activity-status {
   max-width: 50%;
 }
 .mt-ai-activity-status > span {
@@ -66,10 +66,10 @@
   flex-shrink: 0;
 }
 .mt-ai-activity-status[data-status="error"] {
-  color: var(--mt-danger, #d44c47);
+  color: var(--mt-danger, var(--mt-error-strong, #b42318));
 }
 .mt-ai-activity-status[data-status="completed"] {
-  color: var(--mt-success, #448361);
+  color: var(--mt-alert-success-fg, #466b4c);
 }
 .mt-ai-activity-status[data-status="running"] svg {
   animation: mt-ai-activity-spin 1.2s linear infinite;
@@ -106,7 +106,7 @@
 }
 .mt-ai-activity-description,
 .mt-ai-activity-empty {
-  color: var(--mt-muted, #787774);
+  color: var(--mt-fg-secondary, var(--mt-accent-neutral, #62605b));
   font-size: 12px;
   margin: 0;
 }
@@ -115,7 +115,7 @@
 }
 .mt-ai-activity-group-label {
   font-size: 11px;
-  color: var(--mt-muted, #787774);
+  color: var(--mt-fg-secondary, var(--mt-accent-neutral, #62605b));
   margin-block-end: 4px;
 }
 .mt-ai-activity-text {
@@ -139,7 +139,7 @@
   gap: 8px;
   align-items: center;
   font-size: 11px;
-  color: var(--mt-muted, #787774);
+  color: var(--mt-fg-secondary, var(--mt-accent-neutral, #62605b));
 }
 .mt-ai-activity-progress progress {
   flex: 1;

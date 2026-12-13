@@ -16,7 +16,9 @@ function TextRoles() {
       <Typography.Text data-color-role="fg">正文 Primary</Typography.Text>{" "}
       <span data-color-role="fg-secondary" style={{ color: "var(--mt-fg-secondary)" }}>说明 Secondary</span>{" "}
       <span data-color-role="muted" style={{ color: "var(--mt-muted)" }}>昨天 Metadata</span>{" "}
-      <button disabled data-color-role="fg-disabled" style={{ color: "var(--mt-fg-disabled)" }}>禁用 Disabled</button>
+      <button disabled data-color-role="fg-disabled" style={{ color: "var(--mt-fg-disabled)", background: "transparent" }}>
+        禁用 Disabled
+      </button>
     </div>
   );
 }

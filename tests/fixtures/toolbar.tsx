@@ -4,6 +4,7 @@ import { Button, ButtonGroup, Input, MtoneProvider, Select, Toolbar } from "../.
 import "../../packages/mtone/dist/styles.css";
 import NarrowDemo from "../../apps/docs/inline-demos/toolbar-narrow";
 import WideDemo from "../../apps/docs/inline-demos/toolbar-table";
+import ListDemo from "../../apps/docs/inline-demos/toolbar-list";
 
 function Example({ name, width, theme, dir, background, flexRow }: {
   name: string;
@@ -62,6 +63,11 @@ function ControlStyleExamples() {
 }
 
 createRoot(document.getElementById("root")!).render(
+  new URLSearchParams(location.search).has("list") ? (
+    <MtoneProvider locale="zh" theme="system">
+      <div data-testid="list-demo" style={{ width: 320, maxWidth: "100%" }}><ListDemo /></div>
+    </MtoneProvider>
+  ) :
   new URLSearchParams(location.search).has("control-style") ? <ControlStyleExamples /> :
   new URLSearchParams(location.search).has("framed") ? (
     <MtoneProvider>

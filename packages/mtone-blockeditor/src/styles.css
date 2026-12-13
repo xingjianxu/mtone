@@ -479,7 +479,10 @@
   background: var(--mt-hover);
   text-decoration: none;
 }
-.mt-block-editor-media[data-kind="file"] > a > svg { flex: none; }
+.mt-block-editor-media[data-kind="file"] > a > svg {
+  flex: none;
+  color: var(--mt-fg-secondary, var(--mt-accent-neutral, #62605b));
+}
 .mt-block-editor-media[data-kind="file"] > a > span {
   min-inline-size: 0;
   overflow: hidden;
@@ -532,7 +535,7 @@
   display: flex;
   justify-content: space-between;
   gap: 3px;
-  color: var(--mt-muted);
+  color: var(--mt-fg-secondary, var(--mt-accent-neutral, #62605b));
   font-size: 11px;
   line-height: 16px;
   font-variant-numeric: tabular-nums;

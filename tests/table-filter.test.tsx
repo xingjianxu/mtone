@@ -29,6 +29,22 @@ function draw(extra: Partial<TableFilterProps<{ status: string }>> = {}) {
   );
   return { ...result, onChange };
 }
+test("the built-in filter icon is filled only when a filter is applied", () => {
+  const props = { column, columnKey: "status", onChange: vi.fn(), zh: false };
+  const { rerender } = render(<TableFilter {...props} value={null} />);
+  const filter = () => screen.getByRole("button", { name: "Filter Status" });
+  expect(filter().querySelector("svg")).toHaveAttribute("fill", "none");
+
+  rerender(<TableFilter {...props} value={["open"]} />);
+  expect(filter().querySelector("svg")).toHaveAttribute("fill", "currentColor");
+
+  rerender(<TableFilter {...props} column={{ ...column, filtered: false }} value={["open"]} />);
+  expect(filter().querySelector("svg")).toHaveAttribute("fill", "none");
+
+  rerender(<TableFilter {...props} column={{ ...column, filterIcon: <span>Custom</span> }} value={["open"]} />);
+  expect(within(filter()).getByText("Custom")).toBeInTheDocument();
+});
+
 test("filter menu defers multi selection until confirm and returns original value types", async () => {
   const user = userEvent.setup();
   const { onChange } = draw({

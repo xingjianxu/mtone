@@ -27,7 +27,7 @@ try {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.stack ?? error.message));
     await page.goto(
-      "http://127.0.0.1:5302/tests/fixtures/component-motion.html",
+      `http://127.0.0.1:5302/tests/fixtures/component-motion.html${reduced ? "?dark" : ""}`,
     );
     const button = (name) => page.getByRole("button", { name, exact: true });
     const ms = (selector, pseudo) =>
@@ -63,6 +63,12 @@ try {
     await expect(page.getByText("Reasoning body")).toBeVisible();
     assert.equal((await ms(".mt-ai-activity-panel")) > 0, !reduced);
 
+    const shadowShape = (surface) =>
+      surface.evaluate((node) =>
+        getComputedStyle(node).boxShadow.replace(/^rgba?\([^)]*\)\s*/, ""),
+      );
+    let popoverShadow;
+    let modalShadow;
     for (const [trigger, popup, animated] of [
       ["Open dialog", ".mt-modal-dialog", true],
       ["Open popover", ".mt-floating-popup:not(.mt-popover-unstyled)", true],
@@ -74,7 +80,11 @@ try {
           ? page.getByRole("combobox", { name: "Color" })
           : button(trigger);
       await open.click();
-      await expect(page.locator(popup)).toBeVisible();
+      const surface = page.locator(popup);
+      await expect(surface).toBeVisible();
+      if (trigger === "Open popover") popoverShadow = await shadowShape(surface);
+      if (trigger === "Open dialog") modalShadow = await shadowShape(surface);
+      if (trigger === "Open unstyled") await expect(surface).toHaveCSS("box-shadow", "none");
       await expect
         .poll(async () => (await ms(popup)) > 0, { message: trigger })
         .toBe(animated && !reduced);
@@ -85,7 +95,15 @@ try {
 
     await button("Show toast").click();
     await expect(page.getByText("Saved")).toBeVisible();
+    const toast = page.locator(".mt-toast");
     assert.equal((await ms(".mt-toast")) > 0, !reduced);
+    assert.equal(await shadowShape(toast), popoverShadow, "Toast should use the light floating elevation");
+    assert.notEqual(await shadowShape(toast), modalShadow, "Toast remains below modal elevation");
+    await toast.locator("xpath=ancestor::*[contains(@class, 'mt-scope')][1]").evaluate((scope) =>
+      scope.style.setProperty("--mt-toast-shadow", "rgb(12, 34, 56)"),
+    );
+    await expect(toast).toHaveCSS("box-shadow", /^rgb\(12, 34, 56\) /);
+    await expect(page.locator(".mt-backdrop")).toHaveCount(0);
     await button("Toggle loading").click();
     const overlay = page.locator(".mt-loading-overlay");
     await expect(overlay).toBeVisible();

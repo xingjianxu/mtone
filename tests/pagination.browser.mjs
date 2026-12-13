@@ -19,6 +19,9 @@ try {
     nodes.filter((node) => node.getClientRects().length).map((node) => node.getBoundingClientRect().height),
   );
   await expect(nav(standalone).getByRole("button", { name: "Page 4", exact: true })).toBeVisible();
+  await expect(nav(standalone).getByRole("button", { name: "Page 4", exact: true })).toHaveCSS("font-variant-numeric", "tabular-nums");
+  for (const host of [standalone, table, list])
+    await expect(nav(host).locator(".mt-pagination-total")).toHaveCSS("font-variant-numeric", "tabular-nums");
   const selector = page.getByRole("combobox", { name: "Fixture size", exact: true });
   await expect(table.getByRole("row")).toHaveCount(16); // Header plus 15 records.
   await expect(nav(table).getByRole("combobox", { name: "Page size" })).toContainText("15 / page");

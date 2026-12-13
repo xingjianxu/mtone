@@ -1048,7 +1048,10 @@ button.mt-breadcrumb-content { cursor: pointer; }
 button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open], .mt-breadcrumb a:hover {
   color: var(--mt-fg, #37352f); background: var(--mt-hover, #f1f1ef); text-decoration: none;
 }
-.mt-breadcrumb-content[aria-current="page"] { color: var(--mt-fg, #37352f); }
+.mt-breadcrumb-content[aria-current="page"] {
+  color: var(--mt-fg, #37352f);
+  font-weight: 500;
+}
 .mt-breadcrumb-content[aria-disabled="true"] { opacity: .5; }
 .mt-breadcrumb-icon, .mt-breadcrumb-separator { display: inline-flex; align-items: center; flex-shrink: 0; }
 .mt-breadcrumb-icon > svg { width: 14px; height: 14px; }

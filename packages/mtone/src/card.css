@@ -41,6 +41,14 @@
   border-start-start-radius: inherit;
   border-start-end-radius: inherit;
 }
+/* Titles and an immediately following tab bar share one header region.
+   Keep the border's footprint; Tabs still draws the line above its content. */
+.mt-card-header:where(
+  :has(+ .mt-card-tabs-layout),
+  :has(+ .mt-card-collapse-content > .mt-card-tabs-layout:first-child)
+) {
+  border-bottom-color: transparent;
+}
 .mt-card-title {
   min-width: 0;
   flex: 1;

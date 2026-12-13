@@ -74,6 +74,40 @@ try {
     await toolbar.getByRole("button", { name: "Create" }).click();
     await expect(page.getByLabel(`${name} result`)).toHaveText("Create");
   }
+  url.searchParams.set("list", "");
+  await page.goto(url.href);
+  const listDemo = page.getByTestId("list-demo");
+  const listToolbar = listDemo.getByRole("group", { name: "资料列表操作" });
+  const dataList = listDemo.getByRole("region", { name: "资料", exact: true });
+  const add = listToolbar.getByRole("button", { name: "添加资料" });
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    await expect(dataList).toHaveCSS("border-top-width", "1px");
+    await expect(dataList.locator("..")).toHaveCSS("border-top-width", "0px");
+    await expect(add).toHaveAttribute("data-tone", "accent");
+    assert.notEqual(await add.evaluate(node => getComputedStyle(node).backgroundColor),
+      await listToolbar.evaluate(node => getComputedStyle(node).backgroundColor));
+    assert(await listDemo.evaluate(node => node.scrollWidth <= node.clientWidth));
+  }
+  const resultCount = listToolbar.getByRole("status");
+  await expect(resultCount).toHaveText("3 项");
+  const listSearch = listToolbar.getByRole("textbox", { name: "搜索资料" });
+  await listSearch.fill("清单");
+  await expect(resultCount).toHaveText("1 项");
+  await expect(dataList.getByText("交互验收清单", { exact: true })).toBeVisible();
+  await expect(dataList.getByText("发布记录", { exact: true })).toHaveCount(0);
+  await listSearch.fill("");
+  const gridSwitch = listToolbar.getByRole("button", { name: "卡片视图" });
+  await gridSwitch.press("Enter");
+  await expect(gridSwitch).toBeFocused();
+  await expect(gridSwitch).toHaveAttribute("aria-pressed", "true");
+  await expect(dataList).toHaveCount(0);
+  await add.click();
+  await expect(resultCount).toHaveText("4 项");
+  await expect(listDemo.getByText("未命名资料", { exact: true })).toBeVisible();
+  await page.emulateMedia({ colorScheme: "light" });
+  url.searchParams.delete("list");
+
   url.searchParams.set("framed", "");
   await page.goto(url.href);
   for (const [size, name] of [["wide", "项目表格操作"], ["narrow", "窄容器项目操作"]]) {

@@ -214,6 +214,24 @@
     background: Highlight;
   }
 }
+/* Leave the leading edge for hierarchy guides and the drag handle; the
+ * trailing mark does not change row geometry or replace keyboard focus. */
+.mt-tree-item[aria-selected="true"]:where(:not(
+  [data-tree-drag-source], .mt-tree-drag-preview, .mt-tree-drop-0, .mt-tree-drop--1, .mt-tree-drop-1
+))::after {
+  content: "";
+  position: absolute;
+  inset-block: 5px;
+  inset-inline-end: 2px;
+  inline-size: 2px;
+  border-radius: 999px;
+  background: var(--mt-indicator, #5378aa);
+  pointer-events: none;
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
 .mt-tree-load-error {
   margin-inline-start: 6px;
   font-size: 11px;

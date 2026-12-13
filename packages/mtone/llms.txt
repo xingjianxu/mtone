@@ -1102,6 +1102,7 @@ export default function Demo() {
 - 原生属性 / ref: div 原生属性（不含 children）/ HTMLDivElement. 支持 className、style、ref 和可访问名称；有 aria-label 或 aria-labelledby 时默认作为 group。内容通过三个插槽传入。
 - 基于自身容器宽度自适应排布（而非仅依赖视口宽度），start 与 end 自动适配 RTL 方向。
 - 嵌入 DataTable 时，未指定 background 和 controlStyle 的 Toolbar 随 toolbarVariant 切换；显式外观、独立 Toolbar 和 DataList 不受影响。
+- 只有列表时，可使用 DataList 的 toolbar 槽共用外框；工具栏同时控制列表与卡片视图时可独立放置，保留焦点且不再为列表叠一层外框。
 
 ```tsx
 import { Button, Input, Toolbar } from "@bixlab/mtone";
@@ -2419,6 +2420,7 @@ export default function Demo() {
 - Card.Grid: hoverable?: boolean + HTMLAttributes<HTMLDivElement>. 卡片网格项，hoverable 默认 true；作为 Card 的直接子元素使用以启用响应式网格布局。
 - 原生属性: Omit<HTMLAttributes<HTMLDivElement>, "title">. 支持根节点 className、style、aria-* 与适用 DOM 事件。title 已改为可见标题；原生提示使用 htmlTitle。
 - 开启 collapsible 后，收起卡片仍保留标题栏与 extra 操作，正文区域隐藏但不卸载以保留内部表单状态。
+- 标题栏直接接标签栏时，默认只保留标签栏下方的分隔线；卡片外框不变，仍可通过 styles.header 自定义。
 - Card.Grid 用于单张卡片内部划分网格；多张独立卡片的响应式排列请使用 CardGroup。Card.Meta 与 Card.Grid 均为静态子组件。
 - 需要原生悬浮提示时请使用 htmlTitle（title 用于渲染可见标题栏）；交互入口请使用卡片内的按钮或链接，避免把整张卡片 div 当作按钮。
 
@@ -2834,7 +2836,7 @@ export default function Demo() {
 - columns[].sorter / sortOrder: boolean | compare | {compare?, multiple?} / ascend | descend | null. 本地比较、多列优先级或远程排序；defaultSortOrder、sortDirections、sortIcon 可配置。sorter=true 仅报告排序意图；使用 manual 管理服务端数据。
 - sortDirections / showSorterTooltip: ('ascend' | 'descend')[] / boolean | {title?: ReactNode, target?: 'full-header' | 'sorter-icon'} (default: ['ascend','descend'] / true). 排序方向循环与下一步提示；单列配置优先。title 支持富文本，target 控制整块排序按钮或仅图标触发提示。
 - rowClassName / rowHoverable / onScroll: string | ((record, index, indent) => string) / boolean / UIEventHandler (default: — / true / —). 行样式、悬停反馈与滚动事件；虚拟模式 onScroll 仅报告垂直滚动。direction 支持 ltr/rtl。
-- columns[].filters / onFilter: DataTableFilterItem[] / (value, record) => boolean. 菜单或树形筛选项及本地匹配逻辑。支持 filterSearch、filterMultiple、filteredValue、defaultFilteredValue、filterResetToDefaultFilteredValue、filterOnClose。
+- columns[].filters / onFilter: DataTableFilterItem[] / (value, record) => boolean. 菜单或树形筛选项及本地匹配逻辑。默认漏斗图标在筛选生效后填实，不仅靠颜色区分；自定义 filterIcon 不受影响。支持 filterSearch、filterMultiple、filteredValue、defaultFilteredValue、filterResetToDefaultFilteredValue、filterOnClose。
 - columns[].filterDropdown: ReactNode | (props: DataTableFilterDropdownProps) => ReactNode. 自定义筛选面板，使用 selectedKeys、setSelectedKeys、confirm、clearFilters、close 管理草稿；filterDropdownProps 支持 open/onOpenChange/className/style。
 - rowSelection: DataTableRowSelection<T>. checkbox/radio、受控/默认选择、禁选、树关联、跨页保留、自定义选择菜单与渲染、选择回调；checkStrictly=false 开启父子关联。表头批量操作使用 Popover.Menu，而非保存字段值的 Select；支持重复执行命令、键盘导航与 Escape 关闭。标准 checkbox 和 radio 列默认保持约 32px；有批量操作菜单时为约 56px，表头和各行对齐。更宽的自定义表头或单元格可用 columnWidth 指定宽度。
 - expandable: DataTableExpandableConfig<T>. 树字段、默认/受控展开键、expandedRowRender、展开图标、行点击展开、showExpandAll、forceRender、展开回调。defaultExpandAllRows 在初次渲染时展开已有详情，仍可收起；defaultExpandedRowKeys 可指定初始展开项。alwaysExpandRows 配合 expandedRowRender 始终显示符合 rowExpandable 的详情，翻页或更新数据后同样生效，不显示展开列，也不响应展开键或点击行切换。详情中可嵌套 DataTable。树形展开箭头默认置于首个可见数据列，选择列保持表头与各行复选框对齐；子节点默认每层缩进 15px，可用 indentSize 调整；expandIconColumnIndex 可覆盖箭头位置。
@@ -3540,6 +3542,7 @@ export default function Demo() {
 - useToast().promise(promise, options): Promise<Value>. 保留异步通知 API，以 loading、success、error 配置各阶段；支持标题正文与预设选项。
 - 须在 ToastProvider 子树内调用 useToast()，建议将 ToastProvider 放在 MtoneProvider 内部以继承主题。
 - 所有位置共享同一通知队列与 limit 上限；center 与 center-top 仍为非模态提示，不会阻断页面操作。
+- 提示采用轻浮层阴影，不使用模态遮罩；仍可用 --mt-toast-shadow 覆盖阴影颜色。
 - 设 timeout: 0 的常驻通知请提供关闭或操作按钮；不要仅依赖颜色表达状态。
 
 ```tsx

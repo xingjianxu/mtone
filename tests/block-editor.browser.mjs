@@ -781,6 +781,8 @@ try {
       background: style.backgroundColor,
       display: style.display,
       name: node.querySelector("span")?.textContent,
+      nameInk: getComputedStyle(node.querySelector("span")).color,
+      iconInk: getComputedStyle(node.querySelector("svg")).color,
     };
   });
   assert(
@@ -791,6 +793,7 @@ try {
   assert.notEqual(fileRow.background, "rgba(0, 0, 0, 0)");
   assert.equal(fileRow.display, "flex");
   assert.equal(fileRow.name, "发布清单.txt");
+  assert.notEqual(fileRow.nameInk, fileRow.iconInk, "the filename leads the decorative glyph");
   assert.equal(await media.locator("figcaption").count(), 0);
   const fileFigure = media.locator('figure[data-kind="file"]').first();
   await sampleFile.hover();

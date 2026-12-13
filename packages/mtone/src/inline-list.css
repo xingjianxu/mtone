@@ -53,6 +53,7 @@
 }
 .mt-inline-list-label,
 .mt-inline-list-time { color: var(--mt-muted, #787774); }
+.mt-inline-list-time { font-variant-numeric: tabular-nums; }
 .mt-inline-list-label { flex: none; max-inline-size: 60%; }
 .mt-inline-list-label { white-space: pre-wrap; }
 .mt-inline-list-value { min-inline-size: 0; overflow-wrap: anywhere; }

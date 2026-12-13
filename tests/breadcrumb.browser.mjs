@@ -6,7 +6,7 @@ await server.listen();
 try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['webkit',webkit]]) {
  const selectedBrowser = process.env.BREADCRUMB_BROWSER || process.env.BROWSER;
  if(selectedBrowser && selectedBrowser!==name) continue;
- const browser=await engine.launch({headless:true});
+ const browser=await engine.launch({headless:true, executablePath: name === "chromium" ? process.env.CHROMIUM_PATH : undefined});
  try {const page=await browser.newPage();
  await page.goto('http://127.0.0.1:5209/tests/fixtures/breadcrumb.html');
  const trigger=page.getByRole('button',{name:'Projects',exact:true});
@@ -31,7 +31,10 @@ try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['web
  await page.keyboard.press('Tab');
  await expect(link).toBeFocused();
  await expect(link).toHaveCSS('outline-style','solid');
- await expect(page.locator('[aria-current="page"]').filter({hasText:/^Current$/})).toHaveCount(1);
+ const currentCrumb = page.locator('[aria-current="page"]').filter({hasText:/^Current$/});
+ await expect(currentCrumb).toHaveCount(1);
+ assert(Number(await currentCrumb.evaluate(el => getComputedStyle(el).fontWeight)) >
+   Number(await link.evaluate(el => getComputedStyle(el).fontWeight)), 'current crumb has non-color emphasis');
  await link.click(); assert.equal(new URL(page.url()).hash,'#projects'); await expect(openMenu).toHaveCount(0);
  const icon=page.getByRole('link',{name:'Home'}).locator('svg'); const ib=await icon.boundingBox(), lb=await page.getByRole('link',{name:'Home'}).boundingBox(); assert(Math.abs((ib.y+ib.height/2)-(lb.y+lb.height/2))<1);
  await page.setViewportSize({width:320,height:600}); assert(await page.evaluate(()=>document.documentElement.scrollWidth<=320));

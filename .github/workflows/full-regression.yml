@@ -29,6 +29,8 @@ jobs:
       # Keep independent checks running after a failure without treating it as success.
       - run: node tests/block-editor.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+      - run: node tests/block-editor-content.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/ai-elements.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: Color theme browser regressions

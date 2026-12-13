@@ -136,7 +136,8 @@ export const inlineDocSections: Readonly<
     },
     {
       id: "list",
-      title: "嵌入列表顶部",
+      title: "列表和卡片视图",
+      note: "工具栏跨视图保留；添加是主操作，筛选、数量和视图切换各自独立。列表沿用自己的外框。",
       Demo: ToolbarList,
       source: source(ToolbarListSource),
     },

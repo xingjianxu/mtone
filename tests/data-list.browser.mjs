@@ -40,6 +40,7 @@ try {
       });
       const toolbar = header.locator(":scope > .mt-toolbar");
       await expect(toolbar).toHaveCount(1);
+      await expect(toolbar.getByText("0 selected", { exact: true })).toHaveCSS("font-variant-numeric", "tabular-nums");
       await expect(toolbar).toHaveAttribute("data-background", "gray");
       const leading = header.locator(".mt-toolbar-start");
       const searchSlot = leading.locator(":scope > .mt-search");

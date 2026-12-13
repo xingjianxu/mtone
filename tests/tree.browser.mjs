@@ -62,6 +62,29 @@ try {
         }), "Compact actions fit the 24px minimum row height");
       const selected = checked.getByRole("treeitem", { selected: true });
       await expect(selected).toHaveCount(2);
+      const selectedMark = (row) => row.evaluate((node) => {
+        const style = getComputedStyle(node, "::after");
+        return { content: style.content, width: style.inlineSize, color: style.backgroundColor };
+      });
+      const idleTreeRow = checked.getByRole("treeitem", { name: "Last", exact: true });
+      assert.equal((await selectedMark(idleTreeRow)).content, "none");
+      assert.equal((await selectedMark(selected.first())).width, "2px");
+      assert.notEqual((await selectedMark(selected.first())).color, "rgba(0, 0, 0, 0)");
+      if (name === "chromium") {
+        await page.emulateMedia({ forcedColors: "active" });
+        await idleTreeRow.focus();
+        await page.keyboard.press("Enter");
+        await expect(idleTreeRow).toHaveAttribute("aria-selected", "true");
+        assert.equal((await selectedMark(idleTreeRow)).width, "2px");
+        assert.notEqual((await selectedMark(idleTreeRow)).color, "rgba(0, 0, 0, 0)");
+        // Arrow navigation moves focus without moving the selection mark.
+        await page.keyboard.press("ArrowUp");
+        await expect(checked.getByRole("treeitem", { name: "Beta", exact: true })).toBeFocused();
+        assert.equal((await selectedMark(idleTreeRow)).width, "2px");
+        await idleTreeRow.press("Enter");
+        await expect(idleTreeRow).toHaveAttribute("aria-selected", "false");
+        await page.emulateMedia({ forcedColors: "none" });
+      }
       const visual = await selected.evaluateAll(([first, second]) => {
         const a = first.getBoundingClientRect(), b = second.getBoundingClientRect();
         const guideA = first.querySelector(".mt-tree-guide-direct");
