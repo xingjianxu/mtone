@@ -1,0 +1,78 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Blockquote, Card, Dialog, Input, Link, MtoneProvider, MtoneScope,
+  Tag, Typography, mtoneOriginalTheme, type Tokens,
+} from "../../packages/mtone/src";
+import "../../packages/mtone/dist/styles.css";
+
+if (new URLSearchParams(location.search).has("reset")) {
+  await import("../../packages/mtone/dist/reset.css");
+}
+
+function TextRoles() {
+  return (
+    <div>
+      <Typography.Text data-color-role="fg">正文 Primary</Typography.Text>{" "}
+      <span data-color-role="fg-secondary" style={{ color: "var(--mt-fg-secondary)" }}>说明 Secondary</span>{" "}
+      <span data-color-role="muted" style={{ color: "var(--mt-muted)" }}>昨天 Metadata</span>{" "}
+      <button disabled data-color-role="fg-disabled" style={{ color: "var(--mt-fg-disabled)" }}>禁用 Disabled</button>
+    </div>
+  );
+}
+
+const localTokens: Tokens = {
+  "--mt-fg": "#182736",
+  "--mt-fg-secondary": "#304050",
+  "--mt-muted": "#485868",
+  "--mt-fg-disabled": "#607080",
+  "--mt-text": "#364656",
+  "--mt-placeholder-color": "#526272",
+  "--mt-error-text": "#972724",
+};
+
+function Surfaces() {
+  return (
+    <>
+      <Card data-surface="card"><TextRoles /></Card>
+      <Blockquote data-surface="subtle"><TextRoles /></Blockquote>
+      <Tag.Checkable checked data-surface="selected">Selected label</Tag.Checkable>
+      <Input aria-label="Input sample" placeholder="Hint" />
+      <Link href="#content">Enabled link</Link>
+    </>
+  );
+}
+
+function PortalSample({ custom = false }: { custom?: boolean }) {
+  const [open, setOpen] = React.useState(false);
+  const label = custom ? "Custom" : "Stock";
+  return (
+    <MtoneProvider theme="system" tokens={custom ? localTokens : undefined}>
+      <div data-theme-case={label.toLowerCase()}>
+        <button onClick={() => setOpen(true)}>Open {label} dialog</button>
+        <Dialog title={`${label} dialog`} open={open} onOpenChange={setOpen} description="Muted description">
+          <TextRoles />
+          {custom && (
+            <>
+              <Typography.Text type="secondary">Legacy muted</Typography.Text>
+              <Typography.Text type="danger">Legacy error color</Typography.Text>
+              <Input aria-label="Custom input" placeholder="Custom hint" />
+            </>
+          )}
+        </Dialog>
+      </div>
+    </MtoneProvider>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(
+  <>
+    <MtoneProvider theme="system">
+      <main data-theme-case="system"><Surfaces /></main>
+      <MtoneScope theme="light" data-theme-case="nested-light"><Surfaces /></MtoneScope>
+      <MtoneScope theme="dark" themePreset={mtoneOriginalTheme} data-theme-case="nested-dark"><Surfaces /></MtoneScope>
+    </MtoneProvider>
+    <PortalSample />
+    <PortalSample custom />
+  </>,
+);

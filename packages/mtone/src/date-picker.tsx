@@ -719,7 +719,7 @@ export function DatePicker(props: DatePickerProps) {
                     {endpoint === 1 && (
                       <ArrowRight
                         size={14}
-                        className="mt-date-range-arrow mt-control-icon"
+                        className="mt-date-range-arrow"
                         aria-hidden="true"
                       />
                     )}

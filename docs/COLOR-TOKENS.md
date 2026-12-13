@@ -8,10 +8,30 @@ mtone distinguishes **an explicit choice of hue** from **the purpose of a compon
 | --- | --- |
 | Shared accents | The eight `MtoneAccent` keys and `--mt-accent-*` stay hue-named. Examples: Tabs and Tooltip opt in to preset colors. Passing a CSS color or palette key is still supported where documented. |
 | Named color variants | Tag tones and Timeline color keys remain named palette choices. Buttons use independent appearance and tone props; use `variant="solid" tone="accent"` for the filled accent treatment. Tag's blue/green/orange/red/purple paint pairs are choices, not Alert or validation states. The accent Button fill uses action-role keys. |
-| Shared UI roles | Text uses `--mt-fg`. Use `--mt-hover` for generic surface hover and `--mt-option-hover-bg` for option rows, which fall back to general hover. `--mt-selected-bg` and `--mt-selected-text` unify navigation and choice selection. The Original preset retains neutral navigation as its default when neither shared role is overridden. Toggle colors, the legacy Upload drag surface and focus stay distinct. |
+| Shared UI roles | Use the scoped text roles below for text. Use `--mt-hover` for generic surface hover and `--mt-option-hover-bg` for option rows, which fall back to general hover. `--mt-selected-bg` and `--mt-selected-text` unify navigation and choice selection. The Original preset retains neutral navigation as its default when neither shared role is overridden. Toggle colors, the legacy Upload drag surface and focus stay distinct. |
 | Feedback and focus | Use `--mt-field-warning-border` and `--mt-field-error-border` for field validation, `--mt-status-success-icon` and `--mt-status-error-icon` for feedback icons, and `--mt-status-error-text` for failure messages. They do not replace Alert surfaces, destructive controls or `--mt-focus`. Forced-color system names such as `Highlight` and `CanvasText` are retained. |
 | Component-owned effects | Image preview is deliberately dark independent of page theme; dialog backdrop, marked text, shadows, progress paints, and AI status colors preserve the original values and have separate roles. Transparent/currentColor, CSS fallback literals, brand/media artwork, Shiki syntax-theme output, and user-provided paint are not alternate theme palettes. |
 | Documentation | The site shell has its own `--docs-*` roles in `theme-preference.css`. The Gallery uses package variables where it renders package components. Custom demo color/gradient arguments and embedded SVG artwork are deliberate examples rather than library defaults. |
+
+## Text hierarchy
+
+| Role | Variable | Light | Dark | Use |
+| --- | --- | --- | --- | --- |
+| Primary | `--mt-fg` | `#37352f` | `#eeece8` | Body text, headings, values and key data |
+| Secondary | `--mt-fg-secondary` | `#57554f` | `#bab6af` | Headers, labels and supporting descriptions |
+| Muted | `--mt-muted` | `#6b6a67` | `#a6a29b` | Dates, counts and low-emphasis metadata |
+| Disabled | `--mt-fg-disabled` | `#96938d` | `#75716b` | Text on genuinely inactive controls only |
+
+The new secondary and disabled roles are available to opt into in application CSS. They do not remap existing components: for example, Typography's existing `type="secondary"` still honors `--mt-muted`. The muted role has new defaults inside themed scopes; existing unscoped component fallbacks remain unchanged. An older component-specific variable, such as `--mt-text` on Dialog, still takes precedence where the component already accepts it. Link, placeholder, selected and feedback colors keep their existing roles.
+
+Consume the roles in a themed scope and override them there. Use `MtoneProvider`'s `tokens` for overrides that also need to reach a portal. Outside a scope, provide a paint-site fallback appropriate to the host:
+
+```css
+.details-label { color: var(--mt-fg-secondary, #57554f); }
+.details-action:disabled { color: var(--mt-fg-disabled, #96938d); }
+```
+
+On the stock Card and Blockquote backgrounds, the three readable roles meet 4.5:1 in both modes without alpha reduction. Check the actual foreground and background again when using a custom or translucent surface. For a selectable or branded surface use its matching foreground, and don't use disabled ink for active controls or necessary instructions.
 
 ## Role-specific overrides
 

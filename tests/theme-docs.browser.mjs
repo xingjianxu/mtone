@@ -158,7 +158,7 @@ try {
   await expect(semantic.getByRole("columnheader", { name: "浅色" })).toBeVisible({ timeout: 3000 });
   await expect(semantic.getByRole("columnheader", { name: "深色" })).toBeVisible();
   const semanticRows = semantic.locator("tbody tr");
-  await expect(semanticRows).toHaveCount(21);
+  await expect(semanticRows).toHaveCount(23);
   for (const row of await semanticRows.all()) {
     const colors = await row.locator(".semantic-swatch").evaluateAll((samples) =>
       samples.map((sample) => {
@@ -177,12 +177,16 @@ try {
   }
 
   for (const [token, light, dark] of [
+    ["--mt-fg", "#37352F", "#EEECE8"],
+    ["--mt-fg-secondary", "#57554F", "#BAB6AF"],
+    ["--mt-muted", "#6B6A67", "#A6A29B"],
+    ["--mt-fg-disabled", "#96938D", "#75716B"],
     ["--mt-selected-bg", "#E9F2FF", "#24384F"],
     ["--mt-placeholder-color", "#696863", "#AEAAA4"],
     ["--mt-selected-text", "#2561AD", "#BCD9FF"],
     ["--mt-toggle-on-bg", "#2561AD", "#4D87CC"],
-    ["--mt-control-icon", "#BFBFBF", "#BFBFBF"],
-    ["--mt-control-icon-hover", "#8C8C8C", "#8C8C8C"],
+    ["--mt-control-icon", "#8A8A8A", "#8A8A8A"],
+    ["--mt-control-icon-hover", "#7C7C7C", "#7C7C7C"],
   ]) {
     const row = semantic.getByRole("row").filter({ has: page.getByRole("cell", { name: token, exact: true }) });
     await expect(row.getByRole("cell").nth(2)).toHaveText(light);

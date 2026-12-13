@@ -9,7 +9,9 @@ type ColorRole = readonly [label: string, token: string, fallback?: string];
 
 const semanticColors = [
   ["正文", "--mt-fg"],
-  ["次要文字", "--mt-muted"],
+  ["次要文字", "--mt-fg-secondary"],
+  ["弱文字与辅助信息", "--mt-muted"],
+  ["禁用文字", "--mt-fg-disabled"],
   ["输入占位提示", "--mt-placeholder-color"],
   ["控件附属图标", "--mt-control-icon"],
   ["控件附属图标交互态", "--mt-control-icon-hover"],
@@ -212,6 +214,11 @@ export function ThemeTokens() {
           按界面用途而非色值选用变量，修改选中背景不会连带影响键盘焦点或信息提示。
         </p>
         <SemanticColorTable label="常用语义颜色" rows={semanticColors} />
+        <p>
+          自定义界面可用 <code>--mt-fg</code> 显示正文和关键值，<code>--mt-fg-secondary</code> 显示表头、标签与说明，
+          <code>--mt-muted</code> 显示时间、计数等辅助信息。<code>--mt-fg-disabled</code> 只用于真正禁用的控件。
+          两个新增变量不会改写组件原先的覆盖关系；链接、选中与状态文字仍用各自的颜色。
+        </p>
         <p>
           <code>--mt-placeholder-color</code> 仅用于输入框或选择控件的占位提示，不改变已输入或已选中的值。
           自定义时，建议与控件底色保持至少 4.5:1 的对比度。

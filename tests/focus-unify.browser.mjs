@@ -12,14 +12,15 @@ try {for(const [name,engine] of Object.entries({chromium,firefox,webkit})) {
  assert.equal(blue,'rgb(147, 180, 220)');await expect(input).toHaveCSS('outline-style','none');
  for(const control of [page.getByRole('button',{name:'Button',exact:true}),page.getByRole('checkbox',{name:'Check'}),page.getByRole('slider',{name:'Rating'}),page.getByRole('link',{name:'Link'})]) {
   const before=await control.boundingBox();await control.focus();
-  await expect(control).toHaveCSS('outline-width','1px');await expect(control).toHaveCSS('outline-color',blue);await expect(control).toHaveCSS('outline-offset','-1px');
+  await expect(control).toHaveCSS('outline-width','1px');
+  if(await control.getAttribute('class').then(value=>value.includes('mt-btn')))await expect(control).not.toHaveCSS('outline-color',blue);else await expect(control).toHaveCSS('outline-color',blue);await expect(control).toHaveCSS('outline-offset','-1px');
   assert.deepEqual(await control.boundingBox(),before);await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');await expect(control).toBeFocused();
  }
  const error=page.getByRole('textbox',{name:'Error'});await error.focus();await expect(error).toHaveCSS('border-top-color','rgb(198, 102, 96)');
  const select=page.getByRole('combobox',{name:'Select'});await select.focus();await select.press('ArrowDown');
  const option=page.getByRole('option').first();await expect(option).toHaveCSS('outline-style','none');await page.keyboard.press('Escape');
  const cascader=page.locator('.mt-cascader-trigger');await cascader.focus();
- await expect(page.locator('.mt-cascader')).toHaveCSS('border-top-color',blue);await expect(cascader).toHaveCSS('outline-style','none');
+ await expect(page.locator('.mt-cascader')).not.toHaveCSS('border-top-color',blue);await expect(cascader).toHaveCSS('outline-style','none');
  await expect(page.getByRole('button',{name:'Disabled'})).toBeDisabled();
  await page.emulateMedia({forcedColors:'active'});await input.focus();await expect(input).toHaveCSS('outline-style','solid');
  await cascader.focus();await expect(page.locator('.mt-cascader')).toHaveCSS('outline-style','solid');

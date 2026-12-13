@@ -15,8 +15,8 @@
 
 :where(:root) {
   /* Shared control affordances. Themes may override these on any scope. */
-  --mt-control-icon: #bfbfbf;
-  --mt-control-icon-hover: #8c8c8c;
+  --mt-control-icon: #8a8a8a;
+  --mt-control-icon-hover: #7c7c7c;
 
   /* Shared geometry: defaults are stable in both themes and modes.
    * Override a scale step for a whole scope; keep structural offsets local. */
@@ -77,11 +77,13 @@
  * for a nested light scope. Literal tokens keep opt-in scopes isolated. */
 :is(.mt-scope, [data-mt-theme], [data-mt-theme-preset]) {
   --mt-fg: #37352f;
+  --mt-fg-secondary: #57554f;
+  --mt-muted: #6b6a67;
+  --mt-fg-disabled: #96938d;
   --mt-bg: #fff;
   --mt-primary: #37352f;
   --mt-on-primary: white;
   --mt-hover: #f1f1ef;
-  --mt-muted: #787774;
   --mt-placeholder-color: #696863;
   --mt-border: #e9e9e7;
   --mt-subtle: #f7f7f5;
@@ -163,11 +165,13 @@
   --_mt-palette-button-strength: 100%;
   --_mt-palette-button-on-fill: #20201f;
   --mt-fg: #eeece8;
+  --mt-fg-secondary: #bab6af;
+  --mt-muted: #a6a29b;
+  --mt-fg-disabled: #75716b;
   --mt-bg: #20201f;
   --mt-primary: #eeece8;
   --mt-on-primary: #20201f;
   --mt-hover: #30302e;
-  --mt-muted: #aeaaa4;
   --mt-placeholder-color: #aeaaa4;
   --mt-border: #3d3c39;
   --mt-subtle: #262624;
@@ -248,11 +252,13 @@
     --_mt-palette-button-strength: 100%;
     --_mt-palette-button-on-fill: #20201f;
     --mt-fg: #eeece8;
+    --mt-fg-secondary: #bab6af;
+    --mt-muted: #a6a29b;
+    --mt-fg-disabled: #75716b;
     --mt-bg: #20201f;
     --mt-primary: #eeece8;
     --mt-on-primary: #20201f;
     --mt-hover: #30302e;
-    --mt-muted: #aeaaa4;
     --mt-placeholder-color: #aeaaa4;
     --mt-border: #3d3c39;
     --mt-subtle: #262624;

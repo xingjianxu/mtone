@@ -6,6 +6,8 @@ import postcss from "postcss";
 const project = fileURLToPath(new URL("../../", import.meta.url));
 const entries = ["packages/mtone/src", "packages/mtone-blockeditor/src"];
 // Migration-only inputs are kept out of the active token reference.
+// Public stock roles can be used directly by apps even when no component reads them.
+const appThemeRoles = new Set(["--mt-fg-secondary", "--mt-fg-disabled"]);
 const deprecatedHeightAliases = new Set(["--mt-height", "--mt-height-sm", "--mt-height-lg"]);
 const scaleNames = /^(--mt-accent-(?!neutral$)[a-z]+)$/;
 
@@ -74,6 +76,7 @@ export function buildThemeTokenReference(root = project) {
           if (context) labels.add(context);
           set.set(value, labels);
           declared.set(d.prop, set);
+          if (shared && appThemeRoles.has(d.prop)) record(d.prop);
         }
 
         // For the aggregate sheet, keep the nearest component selector instead

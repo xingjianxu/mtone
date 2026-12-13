@@ -62,7 +62,7 @@ function ReferenceTable({ name, rows }: { name: string; rows: readonly ThemeToke
                 ))}
               </td>
               <td>
-                {scopes.length ? [...new Set(scopes.map(scopeName))].join("、") : "共享主题；用于其他语义变量的回退"}
+                {scopes.length ? [...new Set(scopes.map(scopeName))].join("、") : "共享主题"}
                 {properties.length > 0 && <small>{properties.join("、")}</small>}
               </td>
             </tr>

@@ -1,0 +1,39 @@
+/* Resolve at the painted control so nested --mt-focus overrides remain the
+ * source hue. Only this form pilot opts into the stronger keyboard edge. */
+@media (forced-colors: none) {
+  :where(
+    .mt-btn, button.mt-select, .mt-tree-select, .mt-cascader,
+    .mt-input-action, .mt-input-search-button, .mt-number-step,
+    .mt-select-clear, .mt-select-popup-custom-clear, .mt-combobox-trigger,
+    .mt-chip, .mt-chip-remove,
+    .mt-date-action, .mt-date-chip-label, .mt-date-chip-add,
+    .mt-auto-complete-clear, .mt-tree-select-clear, .mt-cascader-clear
+  ) {
+    --_mt-form-keyboard-ink: color-mix(in srgb, var(--mt-focus, #93b4dc) 64%, #093055);
+  }
+
+  /* Change only the paint of the existing 1px inset outline. */
+  :is(
+    .mt-btn, .mt-input-action, .mt-input-search-button, .mt-number-step,
+    .mt-select-clear, .mt-select-popup-custom-clear, .mt-combobox-trigger,
+    .mt-chip, .mt-chip-remove,
+    .mt-date-action, .mt-date-chip-label, .mt-date-chip-add,
+    .mt-auto-complete-clear, .mt-tree-select-clear, .mt-cascader-clear
+  ):not(:disabled):not([data-disabled]):not([aria-disabled="true"]):focus-visible {
+    outline-color: var(--mt-focus-keyboard, var(--_mt-form-keyboard-ink));
+  }
+
+  /* A filled action's own foreground already contrasts with its fill. */
+  .mt-btn:is(.mt-btn-solid, [data-toggle-mode="background"][aria-pressed="true"]):not(:disabled):not([data-disabled]):not([aria-disabled="true"]):focus-visible {
+    outline-color: var(--mt-focus-keyboard, currentColor);
+  }
+
+  /* Only button-backed fields distinguish Tab from click through :focus-visible.
+   * Text inputs match it on click, so they keep the established focus border. */
+  button.mt-select:not(:disabled):not([data-disabled], [aria-disabled="true"]):not([aria-invalid="true"]):not([data-invalid]):focus-visible,
+  :is(.mt-tree-select, .mt-cascader):not([data-disabled], [data-status="error"], [data-status="warning"]):has(
+    > :is(.mt-tree-select-trigger, .mt-cascader-trigger):focus-visible
+  ) {
+    border-color: var(--mt-focus-keyboard, var(--_mt-form-keyboard-ink));
+  }
+}

@@ -1,20 +1,21 @@
 # Focus 样式
 
-## 带边框的输入表面
+## 表单边框
 
-Input、Input.Search、Input.TextArea、Select、Input.Number、DatePicker、DataTable 筛选输入及 Spotlight 中复用的 Input，聚焦只改变现有边框颜色为 `#93B4DC`，不修改边框宽度、尺寸或 padding，不显示额外外部蓝圈。
+Input、Input.Search、Input.TextArea、可输入搜索的 Select、Input.Number、AutoComplete、DatePicker、DataTable 筛选输入及 Spotlight 中复用的 Input，仍使用 `--mt-focus`（默认浅色 `#93B4DC`、深色 `#86B5ED`）改变现有边框颜色。浏览器在鼠标点入文本框时同样匹配 `:focus-visible`，因此可输入控件的键盘和鼠标外框保持一致。
 
-- 原生/单个输入使用 `:focus`，鼠标与键盘一致。
-- Select 多选或标签模式（`.mt-select-multiple`）与 Input.Number 用 `:focus-within` 覆盖子输入、下拉按钮、步进按钮、标签移除等获得焦点的情形。
-- 错误态保留红色边框；禁用控件不激活聚焦样式。
-- forced-colors 下恢复 `Highlight` 系统轮廓，不靠浅蓝色区分焦点。
+普通 Select、使用内置触发器的浮层搜索 Select、TreeSelect 和 Cascader 的按钮触发器保留鼠标浅蓝边框。通过键盘聚焦时，只加深现有的 1px 边框，不加外环，不改宽度、高度或 padding。Select 选项高亮仍只改背景，不把选中或悬停误画成焦点。
 
-## 保留独立键盘提示的例外
+- 复合控件用 `:focus-within` 保留父级边框，同时用子控件轮廓标出实际焦点。
+- 错误与警告保留对应边框；禁用控件不激活聚焦样式。
+- 显式无边框 Input 保留无外框及原有底线提示。forced-colors 下保留系统 `Highlight` 轮廓。
 
-按钮、链接、checkbox、radio、switch、slider thumb、分页、树、表格选择框、上传文件选择、菜单/选项、分段控件、Tab 及弹层关闭按钮继续使用 `--mt-focus`（默认 `#5378AA`）轮廓，不应用输入外框规则。
+## 键盘轮廓和必要图标
 
-Select 多选或标签模式的下拉按钮、标签与移除按钮，以及 Input.Number 步进按钮继续保留自身键盘焦点提示，用来区分复合字段内具体正在操作的对象；只有输入容器外圈被移除。被裁剪容器内的步进按钮使用内轮廓。
+Button 和表单内的清除、日历操作、步进、移除或展开等独立动作保留原有 1px 内轮廓，只调整键盘颜色。实色 Button 默认用按钮前景色作为轮廓，避免轮廓和填充色混在一起。链接、复选框、单选框、Switch、Slider、分页、树、Tab 等其他控件的规则不变（若使用共享 Button 则随 Button 规则）。
 
-`--mt-primary` 不参与焦点配色。`--mt-focus` 控制上述非输入控件的键盘指示，不改变本次固定的 `#93B4DC` 输入边框。
+在作用域内设置 `--mt-focus` 仍会直接改变输入/指针边框颜色；新键盘色默认以它为基色加深，或在实色 Button 上取按钮前景。需要准确指定试点控件的键盘色时，使用 `--mt-focus-keyboard`。两者不改变控件尺寸，不替代错误态和系统强制颜色。
 
-浏览器回归 `tests/field-focus.browser.mjs` 比较鼠标/键盘状态与原始 bounding box、全部四边 border-width、padding，并检查复合子控件、错误/禁用状态及 forced-colors 回退。
+仅内置功能图标及清除圆点采用 `--mt-control-icon`（`#8A8A8A`）和 `--mt-control-icon-hover`（`#7C7C7C`）。自定义图标、选中和状态图标不变；日期范围之间的静态分隔箭头也维持原有颜色。作用域覆盖仍按原变量生效。
+
+`tests/field-polish.browser.mjs` 验证明暗主题下的键盘与鼠标、1px 内轮廓、功能图标对比度、24px 控件与长文本、局部覆盖和 forced-colors；`tests/field-focus.browser.mjs` 继续核对复合字段、错误/禁用及几何不变。

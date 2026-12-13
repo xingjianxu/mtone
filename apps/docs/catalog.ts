@@ -6433,7 +6433,7 @@ export default function Demo() {
         name: "tokens",
         type: "Tokens",
         description:
-          "CSS 自定义属性与 CSSProperties，常用 --mt-fg、--mt-bg、--mt-primary。",
+          "CSS 自定义属性与 CSSProperties。可设置 --mt-fg、--mt-fg-secondary、--mt-muted、--mt-fg-disabled 等文字角色；新增的次要文字和禁用文字变量由自定义 CSS 显式读取。",
       },
       {
         name: "alert",

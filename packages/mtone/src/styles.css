@@ -1299,3 +1299,5 @@ button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open]
 @media (forced-colors: active) {
   .mt-border-beam { display: none; }
 }
+
+@import "./control-focus.css";

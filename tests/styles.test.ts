@@ -212,8 +212,8 @@ it('paints hover feedback on the circular field clear mark rather than the Input
   const input = readFileSync('packages/mtone/src/input.css', 'utf8');
   expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*width:\s*12px;[^}]*height:\s*12px;/);
   const theme = readFileSync('packages/mtone/src/theme.css', 'utf8');
-  expect(theme).toContain('--mt-control-icon: #bfbfbf;');
-  expect(theme).toContain('--mt-control-icon-hover: #8c8c8c;');
+  expect(theme).toContain('--mt-control-icon: #8a8a8a;');
+  expect(theme).toContain('--mt-control-icon-hover: #7c7c7c;');
   expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*background-color:\s*var\(--mt-control-icon\)/);
   expect(mark).toMatch(/button:is\(:hover, :focus-visible\):not\(:disabled\)\s*>\s*\.mt-clear-mark\s*\{[^}]*background-color:\s*var\(--mt-control-icon-hover\)/);
   expect(mark).toMatch(/\.mt-clear-mark\s*\{[^}]*transition:\s*background-color 120ms ease-out;/);

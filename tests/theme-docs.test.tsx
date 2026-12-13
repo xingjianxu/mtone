@@ -98,3 +98,23 @@ test("the theme reference lists semantic spacing and searches component scopes",
     expect(within(screen.getByRole("region", { name: "语义变量索引" })).getByRole("status")).toHaveTextContent(/^显示 0 \/ /);
   }
 });
+
+test("the theme reference exposes all text roles, including app-only roles", async () => {
+  const { ThemeTokens } = await import("../apps/docs/theme-tokens");
+  render(<ThemeTokens />);
+  const common = within(screen.getByRole("table", { name: "常用语义颜色" }));
+  const input = screen.getByRole("searchbox", { name: "搜索语义变量" });
+  for (const [key, light, dark] of [
+    ["--mt-fg", "#37352f", "#eeece8"],
+    ["--mt-fg-secondary", "#57554f", "#bab6af"],
+    ["--mt-muted", "#6b6a67", "#a6a29b"],
+    ["--mt-fg-disabled", "#96938d", "#75716b"],
+  ]) {
+    expect(common.getByRole("cell", { name: key })).toBeInTheDocument();
+    fireEvent.change(input, { target: { value: key } });
+    const index = within(screen.getByRole("table", { name: "共享颜色与其他" }));
+    const row = index.getByRole("cell", { name: key }).closest("tr");
+    expect(row).toHaveTextContent(light);
+    expect(row).toHaveTextContent(dark);
+  }
+});

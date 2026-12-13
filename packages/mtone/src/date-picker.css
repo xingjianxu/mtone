@@ -205,7 +205,7 @@
     border-block-end: 2px solid Highlight;
   }
 }
-.mt-date-range-arrow { align-self: center; }
+.mt-date-range-arrow { align-self: center; color: #bfbfbf; }
 .mt-date-calendars { display: flex; gap: 16px; min-width: 0; }
 .mt-date-calendar { flex: 1 1 0; min-width: 0; }
 .mt-date-navigation-actions { display: flex; align-items: center; }

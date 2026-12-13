@@ -64,6 +64,10 @@ jobs:
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/field-focus.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+      - run: node tests/field-polish.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+      - run: node tests/theme-text.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/focus-unify.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/css-reset.browser.mjs

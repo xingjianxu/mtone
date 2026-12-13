@@ -113,12 +113,12 @@ try {
   const affordance = page.locator("#control-icons .mt-control-icon");
   const clear = page.getByRole("button", { name: "Clear", exact: true });
   const mark = clear.locator(".mt-clear-mark");
-  await expect(affordance).toHaveCSS("color", "rgb(191, 191, 191)");
-  await expect(mark).toHaveCSS("background-color", "rgb(191, 191, 191)");
+  await expect(affordance).toHaveCSS("color", "rgb(138, 138, 138)");
+  await expect(mark).toHaveCSS("background-color", "rgb(138, 138, 138)");
   await affordance.hover();
-  await expect(affordance).toHaveCSS("color", "rgb(140, 140, 140)");
+  await expect(affordance).toHaveCSS("color", "rgb(124, 124, 124)");
   await clear.focus();
-  await expect(mark).toHaveCSS("background-color", "rgb(140, 140, 140)");
+  await expect(mark).toHaveCSS("background-color", "rgb(124, 124, 124)");
   await expect(mark).toHaveCSS("color", "rgb(255, 255, 255)");
   await expect(page.locator("#custom-control-icons .mt-control-icon"))
     .toHaveCSS("color", "rgb(222, 244, 86)");
