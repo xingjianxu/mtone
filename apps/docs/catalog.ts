@@ -5322,7 +5322,7 @@ export default function Demo() {
         name: "pagination",
         type: "false | DataTablePagination",
         description:
-          "支持 page/current、默认页、页容量、total、showSizeChanger、showQuickJumper、hideOnSinglePage、simple、disabled、showTotal、itemRender、placement/position 和变化回调。每页条数选择器使用本库 Select，支持键盘选择、Escape 取消与禁用状态，切换条数后回到第一页。通过 size 选择 sm / md / lg（默认 md），仅改变分页栏，不改变数据行高；窄容器收敛页码，不隐藏已启用的每页条数或跳页控件。",
+          "支持 page/current、默认页、页容量、total、showSizeChanger、showQuickJumper、hideOnSinglePage、simple、disabled、showTotal、itemRender、placement/position 和变化回调。底部分页位于表格外框之外，顶部分页仍在框内。每页条数选择器使用本库 Select，支持键盘选择、Escape 取消与禁用状态，切换条数后回到第一页。通过 size 选择 sm / md / lg（默认 md），仅改变分页栏，不改变数据行高；窄容器收敛页码，不隐藏已启用的每页条数或跳页控件。",
         default: "false",
       },
       {

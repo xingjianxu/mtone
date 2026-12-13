@@ -331,14 +331,19 @@ test("renders one toolbar inside the table frame before top pagination and keeps
   );
 
   const wrapper = container.querySelector(".mt-table-wrap")!;
-  const [slot, topPagination, body, bottomPagination] = Array.from(wrapper.children);
+  const [topPagination, bottomPagination] = screen.getAllByRole("navigation", { name: "Pagination" });
+  const frame = screen.getByRole("table").closest(".mt-table-frame");
+  expect(frame).toContainElement(topPagination);
+  expect(frame).not.toContainElement(bottomPagination);
+  expect(frame?.nextElementSibling).toBe(bottomPagination);
+  expect(bottomPagination.parentElement).toBe(wrapper);
+  const [slot, , body] = Array.from(frame!.children);
   expect(wrapper).toHaveClass("mt-table-bordered");
   expect(wrapper.querySelectorAll(".mt-table-toolbar")).toHaveLength(1);
   expect(slot).toHaveClass("mt-table-toolbar");
   expect(slot).toContainElement(screen.getByRole("group", { name: "Table tools" }));
-  expect(topPagination).toBe(screen.getAllByRole("navigation", { name: "Pagination" })[0]);
+  expect(frame?.children[1]).toBe(topPagination);
   expect(body).toHaveClass("mt-table-container");
-  expect(bottomPagination).toBe(screen.getAllByRole("navigation", { name: "Pagination" })[1]);
 
   fireEvent.click(within(slot as HTMLElement).getByRole("button", { name: "Refresh" }));
   expect(action).toHaveBeenCalledOnce();
@@ -358,7 +363,9 @@ test("does not insert a toolbar or change the pagination order without a rendere
   const assertNoToolbar = () => {
     const wrapper = container.querySelector(".mt-table-wrap")!;
     expect(wrapper.querySelector(".mt-table-toolbar")).toBeNull();
-    expect(wrapper.firstElementChild).toBe(screen.getByRole("navigation", { name: "Pagination" }));
+    expect(wrapper.querySelector(".mt-table-frame")?.firstElementChild).toBe(
+      screen.getByRole("navigation", { name: "Pagination" }),
+    );
   };
   assertNoToolbar();
   for (const toolbar of [false, [], " ", <>{false}{null}</>]) {

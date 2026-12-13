@@ -885,32 +885,34 @@ function DataTableInner<T>(
       style={{ ...style, ...resolvedStyles.root }}
       aria-busy={spinning || undefined}
     >
-      {hasToolbarContent(toolbar) && (
-        <div className="mt-table-toolbar">
-          <DataTableToolbarContext.Provider value={toolbarVariant === "separated"}>
-            <TableSearchContext.Provider value={searchBinding}>{toolbar}</TableSearchContext.Provider>
-          </DataTableToolbarContext.Provider>
-        </div>
-      )}
-      {paginationNodes("top")}
-      <div className="mt-table-container">
-        {virtual ? (
-          <VirtualEngine
-            {...rcProps}
-            scroll={{
-              x: virtualScrollWidth,
-              y: typeof scroll?.y === "number" ? scroll.y : 400,
-            }}
-            listItemHeight={virtualItemHeight}
-          />
-        ) : (
-          <Engine {...rcProps} />
-        )}
-        {showLoading && (
-          <div className="mt-table-loading" role="status">
-            {loadingContent ?? (zh ? "加载中…" : "Loading…")}
+      <div className="mt-table-frame">
+        {hasToolbarContent(toolbar) && (
+          <div className="mt-table-toolbar">
+            <DataTableToolbarContext.Provider value={toolbarVariant === "separated"}>
+              <TableSearchContext.Provider value={searchBinding}>{toolbar}</TableSearchContext.Provider>
+            </DataTableToolbarContext.Provider>
           </div>
         )}
+        {paginationNodes("top")}
+        <div className="mt-table-container">
+          {virtual ? (
+            <VirtualEngine
+              {...rcProps}
+              scroll={{
+                x: virtualScrollWidth,
+                y: typeof scroll?.y === "number" ? scroll.y : 400,
+              }}
+              listItemHeight={virtualItemHeight}
+            />
+          ) : (
+            <Engine {...rcProps} />
+          )}
+          {showLoading && (
+            <div className="mt-table-loading" role="status">
+              {loadingContent ?? (zh ? "加载中…" : "Loading…")}
+            </div>
+          )}
+        </div>
       </div>
       {paginationNodes("bottom")}
     </div>

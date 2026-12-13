@@ -98,7 +98,7 @@ try {
       const status = node.querySelector(".mt-toolbar-start button");
       const primary = node.querySelector(".mt-toolbar-end .mt-btn-solid");
       const secondary = node.querySelector(".mt-toolbar-end .mt-btn-ghost");
-      return { isDataTableSlot: seam.matches(".mt-table-toolbar") && frame.matches(".mt-table-wrap"),
+      return { isDataTableSlot: seam.matches(".mt-table-toolbar") && frame.matches(".mt-table-frame"),
         frame: edges(frame), toolbar: edges(node), divider: edges(seam), table: edges(table), overflow,
         outerRadius, toolbarRadius, seam: toolbarBox.bottom - tableBox.top,
         colors: [color(node), color(table.querySelector("thead th")), color(table.querySelector("tbody tr[data-row-key] td")), color(frame)],

@@ -36,7 +36,8 @@ try {
     expect((await nav(table).boundingBox()).height).toBe(band);
     expect((await nav(list).boundingBox()).height).toBe(band);
     await expect(nav(standalone)).toHaveCSS("border-top-width", "0px");
-    await expect(nav(table)).toHaveCSS("border-top-width", "1px");
+    await expect(nav(table)).toHaveCSS("border-top-width", "0px");
+    await expect(nav(table)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(nav(list)).toHaveCSS("border-top-width", "1px");
     if (attr === "md") expect(Math.abs(band - tableRowHeight)).toBeLessThan(1);
     expect(await size(standalone, ".mt-btn")).toEqual(Array(9).fill(control));
@@ -82,11 +83,27 @@ try {
   await expect(nav(list).getByRole("button", { name: "Next page" })).toBeDisabled();
   await expect(list.getByText("Record 70", { exact: true })).toBeVisible();
 
+  const assertFrame = async () => {
+    const frame = table.locator(".mt-table-frame");
+    await expect(frame.getByRole("table")).toBeVisible();
+    await expect(frame.getByRole("navigation")).toHaveCount(0);
+    for (const side of ["top", "right", "bottom", "left"])
+      await expect(frame).toHaveCSS(`border-${side}-width`, "1px");
+    await expect(frame).toHaveCSS("overflow", "visible");
+    const outer = await frame.boundingBox();
+    const bar = await nav(table).boundingBox();
+    expect(bar.y).toBeGreaterThanOrEqual(outer.y + outer.height - 1);
+    expect(bar.x).toBeCloseTo(outer.x, 1);
+    expect(bar.width).toBeCloseTo(outer.width, 1);
+  };
+  await assertFrame();
+
   // Every optional table control stays operable when the bar needs two lines.
   await table.evaluate((el) => { el.style.width = "234px"; });
   await expect(nav(table).getByText("4 / 7", { exact: true })).toBeVisible();
   expect((await nav(table).boundingBox()).height).toBeGreaterThan(37);
   await fit(table);
+  await assertFrame();
   expect((await table.getByRole("row").nth(1).boundingBox()).height).toBe(tableRowHeight);
   const jumper = nav(table).getByRole("textbox", { name: "Go to page", exact: true });
   await jumper.fill("7");
@@ -98,7 +115,7 @@ try {
 
   await standalone.evaluate((el) => { el.style.setProperty("--mt-pagination-control-height", "28px"); });
   expect((await nav(standalone).boundingBox()).height).toBeCloseTo(33, 2);
-  console.log(`Pagination 31/37/45px bands and included dividers, table controls, narrow DataList, resize focus, and theming passed (${name})`);
+  console.log(`Pagination 31/37/45px bands, borderless DataTable pagination, table controls, narrow DataList, resize focus, and theming passed (${name})`);
 } finally {
   await browser?.close();
   await server.close();

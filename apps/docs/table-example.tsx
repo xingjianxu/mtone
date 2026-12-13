@@ -643,7 +643,7 @@ export const dataTableDocSections = [
   {
     id: "compact-pagination",
     title: "紧凑分页与窄容器",
-    note: "切换 sm / md / lg 对比单行 31 / 37 / 45px 栏高（含分隔线），再切换到 234px 观察页码收敛。每页条数和跳页保持可用，不影响表格行高。",
+    note: "底部分页位于表格外框之外。切换 sm / md / lg 对比单行 31 / 37 / 45px 栏高，再切换到 234px 观察页码收敛。每页条数和跳页保持可用，不影响表格行高。",
     Demo: CompactPagination,
     source: displayTableSource(compactPaginationSource),
   },
