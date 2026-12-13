@@ -50,6 +50,7 @@ const lines = [
 "",
 "- [Getting started](" + site + "#/start): installation and AI usage",
 "- [Theme and styling](" + site + "#/theme): color modes and tokens",
+"- [Design language](" + site + "#/design-language): text roles, action hierarchy, focus and surfaces",
 "- [Shared color presets](" + site + "#/theme/color-presets): hue presets and scoped palette overrides",
 "- [Component gallery](" + site + "#/gallery): independent component examples",
 "- [Application showcase](" + site + "showcase.html): interactive in-memory demo, not a backend",

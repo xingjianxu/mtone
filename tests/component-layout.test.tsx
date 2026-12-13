@@ -271,3 +271,16 @@ test("DataTable pilot removes only the demo's extra frame", () => {
   const regular = document.getElementById("selection-menu")!.closest("section")!;
   expect(regular.querySelector(":scope > .component-demo-card")).not.toHaveAttribute("data-demo-surface", "plain");
 });
+
+test("design language sections are deep-linked and keyboard focusable", () => {
+  const hash = "#/design-language?section=color";
+  expect(parseRoute(hash)).toEqual({ kind: "design-language", section: "color" });
+  window.location.hash = hash;
+  render(<DocsApp />);
+  expect(screen.getByRole("heading", { name: "配色与对比", level: 2 })).toHaveFocus();
+  expect(screen.getByRole("navigation", { name: "设计语言目录" })).toBeVisible();
+  expect(screen.getAllByText("--mt-fg-secondary", { exact: true })).toHaveLength(2);
+  const scoped = document.querySelector(".design-language-component-index")!;
+  expect(scoped.querySelectorAll("a")).toHaveLength(componentDocs.length);
+  expect(scoped.querySelector('a[href="#/components/DataTable"]')?.parentElement).toHaveTextContent("本轮有调整");
+});

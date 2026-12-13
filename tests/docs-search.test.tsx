@@ -15,7 +15,7 @@ test("topbar Spotlight replaces sidebar search and retains every searchable comp
   expect(container.querySelector(".docs-sidebar input")).toBeNull();
   fireEvent.click(topbar.getByRole("button", { name: "搜索组件" }));
   const input = await screen.findByRole("combobox");
-  expect(screen.getAllByRole("option")).toHaveLength(componentDocs.length);
+  expect(screen.getAllByRole("option")).toHaveLength(componentDocs.length + 1);
   for (const query of ["button", "表单输入", "布局", "zzzzzz"]) {
     fireEvent.change(input, { target: { value: query } });
     expect(screen.queryAllByRole("option")).toHaveLength(searchDocs(query).length);
@@ -106,4 +106,17 @@ test("Spotlight still locates PropertyItem inside PropertyList instead of openin
   fireEvent.keyDown(input, { key: "Enter" });
   await waitFor(() => expect(window.location.hash).toBe("#/components/PropertyList?section=property-item"));
   expect(await screen.findByRole("heading", { name: "PropertyItem", level: 2 })).toBeVisible();
+});
+
+test("finds the independent design-language page from navigation and keyboard search", async () => {
+  render(<DocsApp />);
+  const nav = screen.getByRole("navigation", { name: "文档导航" });
+  expect(within(nav).getByRole("link", { name: "设计语言" })).toHaveAttribute("href", "#/design-language");
+  fireEvent.click(screen.getByRole("button", { name: "搜索组件" }));
+  const input = await screen.findByRole("combobox");
+  fireEvent.change(input, { target: { value: "文字层级" } });
+  expect(screen.getByRole("option", { name: /设计语言/ })).toBeVisible();
+  fireEvent.keyDown(input, { key: "Enter" });
+  await waitFor(() => expect(window.location.hash).toBe("#/design-language"));
+  expect(await screen.findByRole("heading", { name: "设计语言", level: 1 })).toBeVisible();
 });

@@ -227,10 +227,15 @@ try {
     await currentLink("Tree").waitFor();
     assert.equal(await scrollTop(), before, "manual sidebar navigation does not recenter it");
 
+    // Use a tall sidebar here: the design-language navigation item adds a row
+    // above Button, so a shorter viewport can center Button without clamping.
+    await direct.setViewportSize({ width: 1280, height: 900 });
     await openDirect("#/components/Button", "Button");
+    assert(await centerDelta(currentLink("Button")) < -1, "centering Button would go above the sidebar");
     assert.equal(await scrollTop(), 0, "the first component clamps to the top");
     assert.equal(await direct.evaluate(() => scrollY), 0);
     assert(await direct.evaluate(() => document.activeElement === document.body));
+    await direct.setViewportSize({ width: 1280, height: 740 });
     const searchComponent = async (name) => {
       await direct.getByRole("button", { name: "搜索组件", exact: true }).click();
       const search = direct.getByRole("dialog").getByRole("combobox");
@@ -395,7 +400,26 @@ try {
   } finally {
     await radiosPage.close();
   }
-  console.log("Docs navigation, Sidebar sections, Spotlight and RadioGroup layout checks passed");
+  const guide = await browser.newPage({ viewport: { width: 390, height: 740 } });
+  try {
+    await guide.goto(`${base}#/design-language?section=color`);
+    await expect(guide.getByRole("heading", { name: "设计语言", level: 1 })).toBeVisible();
+    await expect(guide.getByRole("heading", { name: "配色与对比", level: 2 })).toBeFocused();
+    assert(await guide.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await guide.getByRole("navigation", { name: "设计语言目录" }).getByRole("link", { name: "交互状态与动效" }).click();
+    await expect(guide.getByRole("heading", { name: "交互状态与动效", level: 2 })).toBeFocused();
+    await guide.goto(`${base}#/start`);
+    await guide.getByRole("button", { name: "搜索组件", exact: true }).click();
+    const query = guide.getByRole("combobox");
+    await query.fill("文字层级");
+    await expect(guide.getByRole("option", { name: /设计语言/ })).toBeVisible();
+    await query.press("Enter");
+    await guide.waitForURL(url => url.hash === "#/design-language");
+    await expect(guide.getByRole("heading", { name: "设计语言", level: 1 })).toBeVisible();
+  } finally {
+    await guide.close();
+  }
+  console.log("Docs navigation, Design Language, Sidebar sections, Spotlight and RadioGroup layout checks passed");
 } finally {
   await browser?.close();
   await server.close();

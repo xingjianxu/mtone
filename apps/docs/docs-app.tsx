@@ -35,8 +35,10 @@ import { CodeBlock } from "./code-block";
 import { DemoPanel } from "./demo-panel";
 import { ColorPresets, colorPresetsHeading, colorPresetsHref } from "./color-presets";
 import { ThemeTokens } from "./theme-tokens";
+import { DesignLanguage, designLanguageHref, designLanguageSections } from "./design-language";
 export type Route =
   | { kind: "gallery" | "showcase" | "start" | "theme" | "color-presets" | "not-found" }
+  | { kind: "design-language"; section?: string }
   | { kind: "component"; name: string; section?: string };
 export function parseRoute(hash: string): Route {
   if (hash === "#/components/PageLayout?section=topbar")
@@ -56,6 +58,10 @@ export function parseRoute(hash: string): Route {
   if (hash === "#/start") return { kind: "start" };
   if (hash === colorPresetsHref) return { kind: "color-presets" };
   if (hash === "#/theme") return { kind: "theme" };
+  if (hash === designLanguageHref) return { kind: "design-language" };
+  const designSection = hash.match(/^#\/design-language\?section=([a-z]+)$/)?.[1];
+  if (designSection && designLanguageSections.some(([id]) => id === designSection))
+    return { kind: "design-language", section: designSection };
   const m = hash.match(/^#\/components\/([A-Za-z]+)(?:\?section=([A-Za-z][A-Za-z0-9-]*))?$/);
   return m && componentDocs.some((d) => d.name === m[1] && !d.sidebarSection)
     ? { kind: "component", name: m[1], ...(m[2] ? { section: m[2] } : {}) }
@@ -438,7 +444,7 @@ function Theme() {
       <section>
         <h2>样式边界与无障碍</h2>
         <ul className="notes">
-          <li>不导出全局 CSS Reset，不会影响宿主页面已有的标题与正文排版。</li>
+          <li>组件样式不默认引入全局 CSS Reset；需要时由应用显式导入 <code>@bixlab/mtone/reset.css</code>。</li>
           <li>优先通过 <code>tokens</code> 或语义 CSS 变量定制样式，避免依赖不稳定的内部类名覆盖。</li>
           <li>控件高度请用 <code>--mt-control-height-sm/md/lg</code>。旧的 <code>--mt-height</code> 和 DatePicker 的 <code>--mt-height-sm/lg</code> 仅保留显式覆盖兼容；新样式请迁移到语义名称。</li>
           <li>页面主体上下默认各 12px。设置 <code>--mt-layout-content-padding-block</code> 可调整 AdminLayout.Content、AppLayout.Content 默认样式与有边框 PageLayout 的正文；左右边距不受影响。</li>
@@ -487,18 +493,21 @@ function DocsBody() {
       setRoute(nextRoute);
       setMobile(false);
       setQuery("");
-      if (nextRoute.kind !== "component" || !nextRoute.section) window.scrollTo?.(0, 0);
+      if (!("section" in nextRoute) || !nextRoute.section) window.scrollTo?.(0, 0);
     };
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
   useEffect(() => {
-    document.title = `${route.kind === "component" ? route.name : route.kind === "gallery" ? "组件总览" : route.kind === "showcase" ? "应用示例" : route.kind === "start" ? "快速开始" : route.kind === "theme" ? "主题与样式" : route.kind === "color-presets" ? "颜色预设" : "页面未找到"} · mtone`;
+    document.title = `${route.kind === "component" ? route.name : route.kind === "gallery" ? "组件总览" : route.kind === "showcase" ? "应用示例" : route.kind === "start" ? "快速开始" : route.kind === "theme" ? "主题与样式" : route.kind === "design-language" ? "设计语言" : route.kind === "color-presets" ? "颜色预设" : "页面未找到"} · mtone`;
   }, [route]);
   useEffect(() => {
     if (route.kind === "component" && route.section) {
       if (route.name === "Typography" && isTypographySection(route.section)) focusTypographySection(route.section);
       else focusDocSection(route.section);
+    } else if (route.kind === "design-language") {
+      if (route.section) focusDocSection(`design-language-${route.section}`);
+      else document.getElementById("design-language-title")?.focus({ preventScroll: true });
     } else if (route.kind === "color-presets") {
       document.getElementById(colorPresetsHeading)?.focus({ preventScroll: true });
     }
@@ -530,8 +539,14 @@ function DocsBody() {
               title="搜索组件"
               placeholder="按名称、分类或描述搜索组件…"
               nothingFound="没有匹配的组件，试试其他关键词。"
-              limit={componentDocs.length}
-              actions={groups.flatMap((group) =>
+              limit={componentDocs.length + 1}
+              actions={[{
+                id: "design-language",
+                label: "设计语言",
+                description: "文字层级、语义颜色、组件边界与可访问性。",
+                group: "文档",
+                onSelect: () => { window.location.hash = designLanguageHref; },
+              }, ...groups.flatMap((group) =>
                 componentDocs.filter((item) => item.category === group).map((item) => ({
                   id: item.name,
                   label: item.name,
@@ -549,7 +564,7 @@ function DocsBody() {
                     window.location.hash = href;
                   },
                 })),
-              )}
+              )]}
               filter={(value, action) =>
                 `${action.label} ${action.group} ${action.description}`.toLowerCase().includes(value.trim().toLowerCase())
               }
@@ -627,6 +642,7 @@ function DocsBody() {
                 >
                   主题与样式
                 </M.NavItem>
+                <M.NavItem href={designLanguageHref} active={route.kind === "design-language"}>设计语言</M.NavItem>
                 <M.NavItem href={colorPresetsHref} active={route.kind === "color-presets"}>
                   颜色预设
                 </M.NavItem>
@@ -721,6 +737,8 @@ function DocsBody() {
               <Start />
             ) : route.kind === "theme" ? (
               <Theme />
+            ) : route.kind === "design-language" ? (
+              <DesignLanguage />
             ) : route.kind === "color-presets" ? (
               <ColorPresets />
             ) : (

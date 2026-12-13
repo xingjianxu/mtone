@@ -1,0 +1,72 @@
+.design-language {
+  max-inline-size: 56rem;
+}
+.design-language > section {
+  margin-block: 28px;
+}
+.design-language h2[tabindex="-1"] {
+  scroll-margin-top: 88px;
+}
+.design-language-index,
+.design-language-example {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.design-language-example > .mt-input-wrap {
+  inline-size: min(14rem, 100%);
+}
+.design-language-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+}
+.design-language-color-sample {
+  color: var(--mt-fg);
+  background: var(--mt-bg);
+  border: 1px solid var(--mt-border);
+  border-radius: var(--mt-radius, 4px);
+  padding: 12px;
+}
+.design-language-color-sample dl {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+.design-language-color-sample dd {
+  margin: 0;
+  color: var(--mt-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.design-language-main {
+  color: var(--mt-fg);
+  font-weight: 600;
+}
+.design-language-secondary {
+  color: var(--mt-fg-secondary, var(--mt-fg));
+  font-size: 13px;
+  font-weight: 500;
+}
+.design-language-muted {
+  color: var(--mt-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.design-language-index-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 12px 16px;
+  padding-inline-start: 0;
+  list-style: none;
+}
+.design-language-index-groups ul {
+  margin-block: 6px 0;
+  padding-inline-start: 16px;
+}
+.design-language-index-groups span {
+  color: var(--mt-muted);
+  font-size: 12px;
+}

@@ -100,7 +100,7 @@ describe("documentation taxonomy", () => {
       "AiFileTree", "AiStackTrace", "AiTerminal", "AiTestResults",
     ]);
     const expectedLinks = [
-      ["快速开始", "组件总览", "应用示例", "主题与样式", "颜色预设", "llms.txt"],
+      ["快速开始", "组件总览", "应用示例", "主题与样式", "设计语言", "颜色预设", "llms.txt"],
       ...categories.map((category) =>
         expected[category].filter((name) => !sectionOnly.has(name)),
       ),
