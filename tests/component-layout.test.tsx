@@ -259,3 +259,15 @@ test.each([
   expect(stage.querySelector(".component-demo-source")).toBeNull();
   expect(card.querySelectorAll(":scope > details.component-demo-source")).toHaveLength(1);
 });
+
+test("DataTable pilot removes only the demo's extra frame", () => {
+  window.location.hash = "#/components/DataTable?section=compact-pagination";
+  render(<DocsApp />);
+  const section = document.getElementById("compact-pagination")!.closest("section")!;
+  const panel = section.querySelector(":scope > .component-demo-card")!;
+  expect(panel).toHaveAttribute("data-demo-surface", "plain");
+  expect(panel.querySelector(".mt-table-frame")).toBeInTheDocument();
+  expect(panel.querySelector(":scope > details.component-demo-source")).toBeInTheDocument();
+  const regular = document.getElementById("selection-menu")!.closest("section")!;
+  expect(regular.querySelector(":scope > .component-demo-card")).not.toHaveAttribute("data-demo-surface", "plain");
+});

@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import type { DocSection } from "./doc-section";
 import CompactPagination from "./table-demos/compact-pagination";
 import compactPaginationSource from "./table-demos/compact-pagination.tsx?raw";
 import ToolbarTable from "./inline-demos/toolbar-table";
@@ -639,11 +640,12 @@ function displayTableSource(source: string) {
   return source.replaceAll("../../../packages/mtone/src", "@bixlab/mtone");
 }
 
-export const dataTableDocSections = [
+export const dataTableDocSections: readonly DocSection[] = [
   {
     id: "compact-pagination",
     title: "紧凑分页与窄容器",
     note: "底部分页位于表格外框之外。切换 sm / md / lg 对比单行 31 / 37 / 45px 栏高，再切换到 234px 观察页码收敛。每页条数和跳页保持可用，不影响表格行高。",
+    panelSurface: "plain",
     Demo: CompactPagination,
     source: displayTableSource(compactPaginationSource),
   },
@@ -651,6 +653,7 @@ export const dataTableDocSections = [
     id: "toolbar",
     title: "工具栏与表格",
     note: "使用 DataTable.Search 连接 search.match，输入即时过滤。切换两种工具栏风格不会清空关键词或独立的状态筛选。",
+    panelSurface: "plain",
     Demo: ToolbarTable,
     source: displayTableSource(toolbarTableSource),
   },

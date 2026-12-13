@@ -670,6 +670,7 @@ section:not(:where(.example-stage *)) > p {
 .component-doc-section > .component-doc-pair { row-gap: 22px; }
 .component-doc-section :is(h3, h4):not(:where(.example-stage *)) { margin: 0 0 8px; }
 .component-demo-card { border: 1px solid var(--docs-border); border-radius: 7px; min-width: 0; }
+.component-demo-card[data-demo-surface="plain"] { border: 0; border-radius: 0; }
 .component-demo-stage { margin: 0; display: block; border: 0; border-radius: 0; background: transparent; padding: 16px; min-width: 0; min-height: 0; overflow: visible; }
 .component-demo-source { border-top: 1px solid var(--docs-border); }
 .component-demo-source > summary {

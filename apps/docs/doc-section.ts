@@ -1,3 +1,4 @@
+import type { DemoPanelSurface } from "./demo-panel";
 import type { ComponentType } from "react";
 
 export interface OutlineEntry {
@@ -13,6 +14,8 @@ export interface DocSection extends OutlineEntry {
   playground?: boolean;
   /** The interactive demo renders its own DemoPanel so its live code stays in sync. */
   ownsPanel?: boolean;
+  /** Skip a second frame if this example already carries its own boundary. */
+  panelSurface?: DemoPanelSurface;
   source?: string;
   note?: string;
   relatedLink?: { href: string; label: string };

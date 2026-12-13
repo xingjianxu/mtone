@@ -142,7 +142,7 @@ function DocDemo({ item, level, owner }: { item: DocSection; level: number; owne
     {item.note && <p>{item.note}</p>}
     {item.relatedLink && <p>另见：<a className="docs-inline-link" href={item.relatedLink.href}>{item.relatedLink.label}</a>。</p>}
     {item.Demo && (item.ownsPanel ? <item.Demo /> : (
-      <DemoPanel variant={item.playground ? "playground" : "standard"} code={item.source}>
+      <DemoPanel variant={item.playground ? "playground" : "standard"} surface={item.panelSurface} code={item.source}>
         <item.Demo />
       </DemoPanel>
     ))}

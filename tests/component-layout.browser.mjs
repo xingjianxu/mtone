@@ -89,6 +89,12 @@ try {
     await page.getByRole("heading", { level: 1, name: "DataTable", exact: true }).waitFor();
     const paginationDemo = demoSection("compact-pagination");
     const sampleTable = paginationDemo.locator(".mt-table-wrap");
+    const panel = paginationDemo.locator(":scope > .component-demo-card");
+    const tableFrame = sampleTable.locator(".mt-table-frame");
+    await expect(panel).toHaveCSS("border-top-width", "0px");
+    await expect(tableFrame).toHaveCSS("border-top-width", "1px");
+    await expect(tableFrame).toHaveCSS("border-bottom-width", "1px");
+    await expect(paginationDemo.locator(":scope > .component-demo-card > details.component-demo-source")).toHaveCount(1);
     const demoFrame = await paginationDemo.boundingBox();
     const wideTable = await sampleTable.boundingBox();
     assert(wideTable.width <= 740 && wideTable.x + wideTable.width <= demoFrame.x + demoFrame.width,
