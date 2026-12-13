@@ -20,6 +20,8 @@ try {
   );
   await expect(nav(standalone).getByRole("button", { name: "Page 4", exact: true })).toBeVisible();
   const selector = page.getByRole("combobox", { name: "Fixture size", exact: true });
+  await expect(table.getByRole("row")).toHaveCount(16); // Header plus 15 records.
+  await expect(nav(table).getByRole("combobox", { name: "Page size" })).toContainText("15 / page");
   const tableRowHeight = (await table.getByRole("row").nth(1).boundingBox()).height;
   const presets = [
     { value: "", attr: "md", control: 32, band: 37 },
@@ -41,7 +43,7 @@ try {
     await expect(nav(list)).toHaveCSS("border-top-width", "1px");
     if (attr === "md") expect(Math.abs(band - tableRowHeight)).toBeLessThan(1);
     expect(await size(standalone, ".mt-btn")).toEqual(Array(9).fill(control));
-    expect(await size(table, ".mt-btn, .mt-table-page-size, .mt-table-quick-jump input")).toEqual(Array(12).fill(control));
+    expect(await size(table, ".mt-btn, .mt-table-page-size, .mt-table-quick-jump input")).toEqual(Array(10).fill(control));
     expect((await table.getByRole("row").nth(1).boundingBox()).height).toBe(tableRowHeight);
   }
 
@@ -100,13 +102,13 @@ try {
 
   // Every optional table control stays operable when the bar needs two lines.
   await table.evaluate((el) => { el.style.width = "234px"; });
-  await expect(nav(table).getByText("4 / 7", { exact: true })).toBeVisible();
+  await expect(nav(table).getByText("4 / 5", { exact: true })).toBeVisible();
   expect((await nav(table).boundingBox()).height).toBeGreaterThan(37);
   await fit(table);
   await assertFrame();
   expect((await table.getByRole("row").nth(1).boundingBox()).height).toBe(tableRowHeight);
   const jumper = nav(table).getByRole("textbox", { name: "Go to page", exact: true });
-  await jumper.fill("7");
+  await jumper.fill("5");
   await jumper.press("Enter");
   await expect(table.getByText("Record 70", { exact: true })).toBeVisible();
   await nav(table).getByRole("combobox", { name: "Page size" }).click();

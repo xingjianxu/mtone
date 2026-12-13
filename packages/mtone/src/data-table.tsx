@@ -40,7 +40,7 @@ import {
 } from "./table-model";
 import { TableFilter } from "./table-filter";
 import { useTableSelection } from "./table-selection";
-import { TablePaginationBar } from "./table-pagination";
+import { DEFAULT_TABLE_PAGE_SIZE, TablePaginationBar } from "./table-pagination";
 export * from "./table-types";
 const TableSearchContext = React.createContext<ToolbarSearchBinding | undefined>(undefined);
 function TableSearch(props: DataTableSearchProps) {
@@ -358,7 +358,9 @@ function DataTableInner<T>(
       : 1,
   );
   const [sizeState, setSize] = React.useState(
-    pagination ? (pagination.defaultPageSize ?? pagination.pageSize ?? 10) : 10,
+    pagination
+      ? (pagination.defaultPageSize ?? pagination.pageSize ?? DEFAULT_TABLE_PAGE_SIZE)
+      : DEFAULT_TABLE_PAGE_SIZE,
   );
   const controlledSortColumns = indexed.filter(
     ({ c }) => c.sortOrder !== undefined,
@@ -411,10 +413,9 @@ function DataTableInner<T>(
     childrenName,
     matchQuery(query),
   );
-  const pageSize = Math.max(
-    1,
-    Number(pagination ? (pagination.pageSize ?? sizeState) : 10) || 10,
-  );
+  const pageSize = pagination
+    ? Math.max(1, Number(pagination.pageSize ?? sizeState) || DEFAULT_TABLE_PAGE_SIZE)
+    : 10;
   const total =
     manual && pagination
       ? (pagination.total ?? processed.length)

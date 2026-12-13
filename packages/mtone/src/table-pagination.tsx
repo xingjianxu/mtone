@@ -3,6 +3,10 @@ import { Button, cn } from "./basic";
 import { Select } from "./interactive";
 import { PaginationControls } from "./pagination-controls";
 import type { DataTablePagination } from "./table-types";
+
+export const DEFAULT_TABLE_PAGE_SIZE = 15;
+const DEFAULT_PAGE_SIZE_OPTIONS = [10, DEFAULT_TABLE_PAGE_SIZE, 20, 50, 100];
+
 export function TablePaginationBar({
   config,
   total,
@@ -89,7 +93,7 @@ export function TablePaginationBar({
           }}
           options={[
             ...new Set([
-              ...(config.pageSizeOptions ?? [10, 20, 50, 100]).map(Number),
+              ...(config.pageSizeOptions ?? DEFAULT_PAGE_SIZE_OPTIONS).map(Number),
               pageSize,
             ]),
           ]

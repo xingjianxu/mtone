@@ -27,7 +27,7 @@ function Fixture() {
       </section>
       <section data-testid="table" style={{ width: 740 }}>
         <DataTable dataSource={rows} columns={[{ key: "name", dataIndex: "name", title: "Name" }]}
-          pagination={{ size, defaultCurrent: 4, defaultPageSize: 10, showSizeChanger: true, showQuickJumper: true }} />
+          pagination={{ size, defaultCurrent: 4, showSizeChanger: true, showQuickJumper: true }} />
       </section>
       <section data-testid="list" style={{ width: 740 }}>
         <DataList items={rows} getKey={(row) => row.key}

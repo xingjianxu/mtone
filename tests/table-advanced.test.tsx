@@ -58,6 +58,35 @@ test("modern sorting calls distinct callback while preserving legacy state callb
   });
   expect(modern.mock.calls[0][3].currentDataSource[0].age).toBe(10);
 });
+test("defaults to 15 rows and keeps 15 available after changing the page size", async () => {
+  const dataSource = Array.from({ length: 32 }, (_, i) => ({
+    key: i + 1,
+    name: `Record ${i + 1}`,
+  }));
+  render(
+    <DataTable
+      dataSource={dataSource}
+      columns={[{ title: "Name", dataIndex: "name" }]}
+      pagination={{ showSizeChanger: true }}
+    />,
+  );
+  const table = within(screen.getByRole("table"));
+  const size = screen.getByRole("combobox", { name: "Page size" });
+  expect(table.getAllByRole("row")).toHaveLength(16); // Header plus 15 records.
+  expect(table.getByText("Record 15", { exact: true })).toBeVisible();
+  expect(table.queryByText("Record 16", { exact: true })).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+  expect(table.getByText("Record 16", { exact: true })).toBeVisible();
+  expect(table.queryByText("Record 15", { exact: true })).toBeNull();
+  await userEvent.click(size);
+  await userEvent.click(await screen.findByRole("option", { name: "20 / page" }));
+  expect(table.getAllByRole("row")).toHaveLength(21);
+  await userEvent.click(size);
+  await userEvent.click(await screen.findByRole("option", { name: "15 / page" }));
+  expect(table.getAllByRole("row")).toHaveLength(16);
+  expect(table.getByText("Record 1", { exact: true })).toBeVisible();
+});
 test("pagination defaults, size changer and remote data preserve table state", async () => {
   const change = vi.fn();
   render(
