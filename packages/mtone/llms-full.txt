@@ -2016,7 +2016,7 @@ export default function Demo() {
 - onClick: MouseEventHandler. 由应用执行导航。
 - children: ReactNode. 组件内容。
 - 原生属性: ButtonHTMLAttributes | AnchorHTMLAttributes. 支持对应元素的 className、style 与适用的 DOM 属性；以 TypeScript 定义为准。
-- 当前页采用主题选中态底色（--mt-selected-bg）与起始侧指示竖标，默认行高 32px，长标题单行省略并保留完整可访问名称。
+- 当前页采用主题选中态底色（--mt-nav-selected，默认取 --mt-selected-bg）与起始侧指示竖标。悬停当前项或其尾部操作时，整行保留选中底色；未选中项仍显示普通悬停底色。默认行高 32px，长标题单行省略并保留完整可访问名称。
 - 传入 href 渲染为原生链接，否则为按钮；尾部 actions 按钮独立于导航点击，并在 Sidebar 图标窄栏中自动隐藏。
 
 ```tsx

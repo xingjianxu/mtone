@@ -863,7 +863,7 @@ ol.mt-native-list[data-mt-list-marker="upper-roman"] { list-style-type: upper-ro
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.mt-nav-item:hover:not(:disabled):not([aria-disabled="true"]) {
+.mt-nav-item:hover:not(:disabled):not([aria-disabled="true"]):where(:not(.mt-active)) {
   background: var(--mt-nav-hover, var(--mt-option-hover-bg, var(--mt-hover, #f1f1ef)));
 }
 .mt-nav-item.mt-active {
@@ -907,7 +907,7 @@ a.mt-nav-item {
   min-inline-size: 0;
   border-radius: 6px;
 }
-.mt-nav-item-row:hover:has(> .mt-nav-item:not(:disabled):not([aria-disabled="true"])) {
+.mt-nav-item-row:hover:where(:not([data-active="true"])):has(> .mt-nav-item:not(:disabled):not([aria-disabled="true"])) {
   background: var(--mt-nav-hover, var(--mt-option-hover-bg, var(--mt-hover, #f1f1ef)));
 }
 .mt-nav-item-row[data-active="true"] {

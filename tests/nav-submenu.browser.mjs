@@ -297,6 +297,47 @@ try {
     await expect(popup).toBeVisible();
     await actionsPage.close();
   }
+  // Exercise the two elements that paint a navigation row: the control itself
+  // and, when there are independent actions, the enclosing row.
+  const hoverPage = await browser.newPage({ reducedMotion: "reduce" });
+  const hoverCases = [];
+  for (const scenario of [
+    { query: "?dark", name: "Email", control: "button", inactive: "Overview" },
+    { query: "?actions", name: "A very long folder name for documents", control: "link", inactive: "After", actions: true },
+  ]) {
+    await hoverPage.goto(`http://127.0.0.1:5286/tests/fixtures/nav-submenu.html${scenario.query}`);
+    const selected = hoverPage.getByRole(scenario.control, { name: scenario.name, exact: true });
+    const outside = hoverPage.getByRole("button", { name: "Outside", exact: true });
+    if (!scenario.actions) await selected.click();
+    await expect(selected).toHaveAttribute("aria-current", "page");
+    await outside.hover();
+    const painted = scenario.actions ? selected.locator("..") : selected;
+    const background = (locator) => locator.evaluate((element) => getComputedStyle(element).backgroundColor);
+    const before = await background(painted);
+    assert.notEqual(before, "rgba(0, 0, 0, 0)", `${scenario.name} must have a visible selected background`);
+    await selected.hover();
+    hoverCases.push({ case: scenario.name, before, hover: await background(painted) });
+    if (scenario.actions) {
+      await hoverPage.getByRole("button", { name: "Edit", exact: true }).hover();
+      hoverCases.push({ case: "selected row action", before, hover: await background(painted) });
+    }
+    const inactive = hoverPage.getByRole("button", { name: scenario.inactive, exact: true });
+    const inactivePaint = scenario.actions ? inactive.locator("..") : inactive;
+    await inactive.hover();
+    const expectedHover = await inactivePaint.evaluate((element) => {
+      const probe = document.createElement("span");
+      probe.style.backgroundColor = "var(--mt-nav-hover, var(--mt-option-hover-bg, var(--mt-hover, #f1f1ef)))";
+      element.append(probe);
+      const color = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return color;
+    });
+    await expect(inactivePaint).toHaveCSS("background-color", expectedHover);
+    assert.notEqual(expectedHover, before, "hover and selection must be distinct in the fixture");
+  }
+  assert.deepEqual(hoverCases, hoverCases.map(({ case: name, before }) => ({ case: name, before, hover: before })),
+    "selected NavItems must retain their theme background while hovered, including when hovering a row action");
+  await hoverPage.close();
   console.log("NavSubmenu inline/rail behavior, positioning, focus, touch, and selected marker passed");
 } finally {
   await browser?.close();
