@@ -288,7 +288,10 @@ export function FileManager({
     "root",
     ...path.map((x) => keyFor(x.id)),
   ]);
-  const [width, setWidth] = React.useState<number | null>(null);
+  const [layout, setLayout] = React.useState<"compact" | "medium" | "wide">(
+    "wide",
+  );
+  const resolvedRequested = React.useRef(requested === folderId);
   const [treeOpen, setTreeOpen] = React.useState(false);
   const [previewId, setPreview] = React.useState<string | null>(null);
   const [dialog, setDialog] = React.useState<DialogState | null>(null);
@@ -298,36 +301,62 @@ export function FileManager({
   const [notice, setNotice] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const running = React.useRef(false);
-  const compact = width !== null && width < 680;
-  const previewInDrawer = width !== null && width < 1000;
+  const compact = layout === "compact";
+  const previewInDrawer = layout !== "wide";
 
   React.useEffect(() => {
     const target = element.current;
     if (!target) return;
-    const measure = (w: number) => {
-      if (w > 0) setWidth(w);
+    let frame: number | undefined;
+    let observed: "compact" | "medium" | "wide" = "wide";
+    const measure = (width: number, defer: boolean) => {
+      if (width <= 0) return;
+      const next = width < 680 ? "compact" : width < 1000 ? "medium" : "wide";
+      if (next === observed) return;
+      observed = next;
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      if (defer) {
+        // Layout changes can resize the observed host; stay out of this delivery cycle.
+        frame = requestAnimationFrame(() => {
+          frame = undefined;
+          setLayout(next);
+        });
+      } else {
+        setLayout(next);
+      }
     };
-    const onResize = () => measure(target.getBoundingClientRect().width);
+    const onResize = () => measure(target.getBoundingClientRect().width, false);
     onResize();
     if (typeof ResizeObserver === "undefined") {
       window.addEventListener("resize", onResize);
       return () => window.removeEventListener("resize", onResize);
     }
     const observer = new ResizeObserver(([entry]) => {
-      if (entry) measure(entry.contentRect.width);
+      if (entry) measure(entry.contentRect.width, true);
     });
     observer.observe(target);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (frame !== undefined) cancelAnimationFrame(frame);
+    };
   }, []);
   React.useEffect(() => {
-    if (requested !== folderId) {
-      setFolder(folderId);
-      setQuery("");
-      select(new Set());
-      setPreview(null);
-      onFolderChange?.(folderId);
+    if (requested === folderId) {
+      if (!resolvedRequested.current) {
+        resolvedRequested.current = true;
+        const keys = (index.route(requested) ?? []).map((x) => keyFor(x.id));
+        setExpanded((old) => [...new Set([...old, "root", ...keys])]);
+      }
+      return;
     }
-  }, [requested, folderId, onFolderChange]);
+    // An initial destination may become available only after the caller loads data.
+    if (!resolvedRequested.current) return;
+    setFolder(null);
+    setQuery("");
+    select(new Set());
+    setPreview(null);
+    onFolderChange?.(null);
+  }, [requested, folderId, index, onFolderChange]);
   React.useEffect(() => {
     if (!compact) setTreeOpen(false);
   }, [compact]);
@@ -399,8 +428,9 @@ export function FileManager({
     setExpanded((old) => [
       ...new Set([...old, "root", ...route.map((x) => keyFor(x.id))]),
     ]);
-    if (next === folderId) return;
+    resolvedRequested.current = true;
     setFolder(next);
+    if (next === folderId) return;
     setQuery("");
     select(new Set());
     setPreview(null);

@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import {
@@ -100,4 +100,74 @@ test("does not offer orphaned or circular directories as navigation targets", ()
   expect(screen.queryByText("Cycle")).toBeNull();
   expect(screen.queryByText("Orphan")).toBeNull();
   expect(screen.getByText("Cover.png")).toBeVisible();
+});
+
+test("defers a responsive layout change until after ResizeObserver delivery", () => {
+  const callbacks = new Map<Element, ResizeObserverCallback>();
+  const raf = vi
+    .spyOn(window, "requestAnimationFrame")
+    .mockImplementation(() => 1);
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(private callback: ResizeObserverCallback) {}
+      observe(target: Element) {
+        callbacks.set(target, this.callback);
+      }
+      unobserve(target: Element) {
+        callbacks.delete(target);
+      }
+      disconnect() {}
+    },
+  );
+  try {
+    const { container } = render(<Manager />);
+    const root = container.querySelector(".mt-file-manager")!;
+    const resize = callbacks.get(root)!;
+    act(() =>
+      resize(
+        [{ target: root, contentRect: { width: 390 } } as ResizeObserverEntry],
+        {} as ResizeObserver,
+      ),
+    );
+    expect(root).not.toHaveAttribute("data-compact");
+    const flush = raf.mock.calls.at(-1)?.[0];
+    expect(flush).toBeTypeOf("function");
+    act(() => flush?.(1));
+    expect(root).toHaveAttribute("data-compact");
+  } finally {
+    raf.mockRestore();
+    vi.unstubAllGlobals();
+  }
+});
+
+test("resolves an initial folder when entries arrive, then falls back when that folder is removed", () => {
+  const onFolderChange = vi.fn();
+  const { rerender } = render(
+    <Manager
+      entries={[]}
+      defaultFolderId="a"
+      onFolderChange={onFolderChange}
+    />,
+  );
+  expect(onFolderChange).not.toHaveBeenCalled();
+  rerender(
+    <Manager
+      entries={entries}
+      defaultFolderId="a"
+      onFolderChange={onFolderChange}
+    />,
+  );
+  expect(screen.getByText("Budget.csv")).toBeVisible();
+  expect(screen.queryByText("Cover.png")).toBeNull();
+  expect(onFolderChange).not.toHaveBeenCalled();
+  rerender(
+    <Manager
+      entries={[entries[2]]}
+      defaultFolderId="a"
+      onFolderChange={onFolderChange}
+    />,
+  );
+  expect(screen.getByText("Cover.png")).toBeVisible();
+  expect(onFolderChange).toHaveBeenCalledExactlyOnceWith(null);
 });
