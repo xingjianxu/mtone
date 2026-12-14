@@ -112,6 +112,7 @@
   min-block-size: 220px;
   min-inline-size: 0;
 }
+.mt-file-manager-splitter-host,
 .mt-file-manager-splitter,
 .mt-file-manager-content {
   flex: 1 1 0;
@@ -275,4 +276,17 @@
 }
 .mt-file-manager[data-compact] .mt-toolbar-end button > span {
   display: none;
+}
+
+/* Hide the desktop splitter in CSS before a narrow ResizeObserver delivery.
+ * Otherwise the resize engine may rebalance an already too-narrow two-pane layout. */
+.mt-file-manager {
+  box-sizing: border-box;
+  inline-size: 100%;
+  container: mt-file-manager / inline-size;
+}
+@container mt-file-manager (width < 680px) {
+  .mt-file-manager-splitter-host {
+    display: none;
+  }
 }

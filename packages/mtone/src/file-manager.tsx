@@ -924,21 +924,23 @@ export function FileManager({
         {compact ? (
           content
         ) : (
-          <SplitterLayout
-            className="mt-file-manager-splitter"
-            separatorVariant="quiet"
-          >
-            <SplitterLayout.Panel
-              label={t.folders}
-              defaultSize={200}
-              min={140}
-              max={320}
-              groupResizeBehavior="preserve-pixel-size"
+          <div className="mt-file-manager-splitter-host">
+            <SplitterLayout
+              className="mt-file-manager-splitter"
+              separatorVariant="quiet"
             >
-              <div className="mt-file-manager-tree">{folderTree}</div>
-            </SplitterLayout.Panel>
-            <SplitterLayout.Panel>{content}</SplitterLayout.Panel>
-          </SplitterLayout>
+              <SplitterLayout.Panel
+                label={t.folders}
+                defaultSize={200}
+                min={140}
+                max={320}
+                groupResizeBehavior="preserve-pixel-size"
+              >
+                <div className="mt-file-manager-tree">{folderTree}</div>
+              </SplitterLayout.Panel>
+              <SplitterLayout.Panel>{content}</SplitterLayout.Panel>
+            </SplitterLayout>
+          </div>
         )}
         {preview && !previewInDrawer && (
           <aside className="mt-file-manager-preview" aria-label={t.preview}>
