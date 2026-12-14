@@ -142,7 +142,7 @@ function ActiveNav({
         divider={divider}
         actions={
           hasAction && (
-            <M.Button size="sm" iconOnly aria-label="添加分组项">
+            <M.Button size="sm" variant="ghost" iconOnly aria-label="添加分组项">
               <Plus size={14} />
             </M.Button>
           )

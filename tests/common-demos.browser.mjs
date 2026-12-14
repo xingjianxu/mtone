@@ -58,6 +58,12 @@ try {
   await page.getByRole("button", { name: "参与者成组", exact: true }).click();
   await expect(metadata.getByRole("list", { name: "参与者", exact: true })).toHaveCount(0);
   await expect(metadata.getByRole("link", { name: "xingjianxu" })).toBeVisible();
+  await page.goto(server.resolvedUrls.local[0] + "#/components/NavGroup?section=interactive");
+  const navGroupPlayground = page.locator("#interactive").locator("..");
+  const addGroupItem = navGroupPlayground.getByRole("button", { name: "添加分组项", exact: true });
+  await expect(addGroupItem).toBeVisible();
+  await expect(addGroupItem).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+
   assert.deepEqual(errors, []);
   console.log(`Common examples, copyable source, and responsive columns passed in ${engine}.`);
 } finally {
