@@ -1,3 +1,4 @@
+import { FileManagerExample } from "./file-manager-example";
 import TopbarExample from "./inline-demos/topbar-usage";
 import AppLayoutExample from "./inline-demos/app-layout-usage";
 import NavGroupExample from "./inline-demos/nav-group-usage";
@@ -579,6 +580,8 @@ function ExampleBody({ name, compact }: { name: string; compact: boolean }) {
           </M.InlineList>
         </div>
       );
+    case "FileManager":
+      return <FileManagerExample compact={compact} />;
     case "DataList":
       return compact ? (
         <M.DataList

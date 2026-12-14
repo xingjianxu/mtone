@@ -186,6 +186,13 @@ export const docSections = withCommonDemos(withPlaygrounds({
   Button: buttonDocSections,
   DataTable: dataTableDocSections,
   DataList: dataListDocSections,
+  FileManager: [{
+    id: "file-manager-workspace",
+    title: "浏览、预览与文件操作",
+    note: "尝试切换视图、模拟上传或启用窄容器。选择文件名以 retry- 开头的文件，可体验逐文件重试。",
+    Demo: () => <ComponentExample name="FileManager" />,
+    source: componentDocs.find((doc) => doc.name === "FileManager")!.code,
+  }],
   List: [{
     id: "native-list",
     title: "原生无序与有序列表",

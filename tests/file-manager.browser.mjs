@@ -1,0 +1,123 @@
+import assert from "node:assert/strict";
+import { createServer } from "vite";
+import { chromium, expect, firefox, webkit } from "@playwright/test";
+
+const engine = process.env.BROWSER || "chromium";
+const server = await createServer({
+  root: "apps/docs",
+  server: { host: "127.0.0.1", port: 0 },
+  logLevel: "error",
+});
+await server.listen();
+let browser;
+try {
+  browser = await { chromium, firefox, webkit }[engine].launch({
+    ...(engine === "chromium" && process.env.CHROMIUM_PATH
+      ? { executablePath: process.env.CHROMIUM_PATH }
+      : {}),
+  });
+  const page = await browser.newPage({
+    viewport: { width: 1640, height: 1000 },
+  });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(
+    server.resolvedUrls.local[0] +
+      "#/components/FileManager?section=file-manager-workspace",
+  );
+  const manager = page
+    .locator("#file-manager-workspace")
+    .locator("..")
+    .locator(".mt-file-manager");
+  await expect(manager.getByRole("table")).toBeVisible();
+  await expect(manager.getByRole("tree")).toBeVisible();
+  await expect(manager.getByRole("separator")).toBeVisible();
+  await manager.getByRole("searchbox").fill("预算");
+  await expect(
+    manager.getByRole("button", { name: "预算表.xlsx", exact: true }),
+  ).toBeVisible();
+  await expect(
+    manager.getByRole("button", { name: "项目计划.pdf", exact: true }),
+  ).toHaveCount(0);
+  await manager.getByRole("searchbox").fill("");
+  await manager
+    .getByRole("button", { name: "操作: 预算表.xlsx", exact: true })
+    .click();
+  await page.getByRole("menuitem", { name: "重命名", exact: true }).click();
+  const rename = page.getByRole("dialog", { name: "重命名", exact: true });
+  await rename
+    .getByRole("textbox", { name: "名称", exact: true })
+    .fill("新版预算.xlsx");
+  await rename.getByRole("button", { name: "保存", exact: true }).click();
+  await expect(
+    manager.getByRole("button", { name: "新版预算.xlsx", exact: true }),
+  ).toBeVisible();
+  await manager.getByRole("button", { name: "网格视图" }).click();
+  await expect(manager.getByRole("table")).toHaveCount(0);
+  await manager
+    .getByRole("button", { name: "封面.png", exact: true })
+    .press("Enter");
+  await expect(page.getByRole("img", { name: "示例封面" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("img", { name: "示例封面" })).toBeHidden();
+  await expect(
+    manager.getByRole("button", { name: "封面.png", exact: true }),
+  ).toBeFocused();
+
+  await manager
+    .getByRole("checkbox", { name: "选择 设计稿", exact: true })
+    .check();
+  await manager.getByRole("button", { name: "移动", exact: true }).click();
+  const move = page.getByRole("dialog", { name: "移动", exact: true });
+  await expect(
+    move.getByRole("option", { name: "设计稿", exact: true }),
+  ).toHaveCount(0);
+  await move.getByRole("combobox").selectOption({ label: "需求文档" });
+  await move.getByRole("button", { name: "移动", exact: true }).click();
+  await expect(move).toBeHidden();
+  await expect(
+    manager.getByRole("button", { name: "设计稿", exact: true }),
+  ).toHaveCount(0);
+
+  await page.getByRole("button", { name: "窄容器演示", exact: true }).click();
+  await expect(manager).toHaveAttribute("data-compact", "");
+  await manager.getByRole("button", { name: "列表视图" }).click();
+  await manager
+    .getByRole("button", { name: "目录", exact: true })
+    .press("Enter");
+  const folders = page.getByRole("dialog", { name: "目录", exact: true });
+  await expect(folders.getByRole("tree")).toBeVisible();
+  await folders.getByText("需求文档", { exact: true }).click();
+  await expect(folders).toBeHidden();
+  await expect(
+    manager.getByRole("button", { name: "设计稿", exact: true }),
+  ).toBeVisible();
+  await manager.getByRole("button", { name: "上传", exact: true }).click();
+  const upload = page.getByRole("dialog", { name: "上传", exact: true });
+  await upload.getByLabel("选择文件").setInputFiles({
+    name: "retry-demo.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("dummy"),
+  });
+  await expect(upload.getByRole("progressbar")).toBeVisible();
+  await expect(upload.getByText("模拟上传失败，可重试")).toBeVisible();
+  await upload.getByRole("button", { name: "重试", exact: true }).click();
+  await expect(upload.getByText("上传成功")).toBeVisible();
+  await upload.getByRole("button", { name: "关闭", exact: true }).click();
+  await expect(upload).toBeHidden();
+  await expect(
+    manager.getByText("retry-demo.txt", { exact: true }),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(manager).toHaveAttribute("data-compact", "");
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    )
+    .toBe(true);
+  assert.deepEqual(errors, []);
+  console.log(`FileManager docs regression passed on ${engine}`);
+} finally {
+  await browser?.close();
+  await server.close();
+}

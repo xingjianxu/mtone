@@ -92,3 +92,5 @@ export * from "./hover-marquee";
 
 export { ActionBar } from "./action-bar";
 export type { ActionBarProps, ActionBarPlacement, ActionBarPositionWithin, ActionBarWidth, ActionBarOffset, ActionBarPart, ActionBarMotion, ActionBarTransition } from "./action-bar";
+
+export * from "./file-manager";

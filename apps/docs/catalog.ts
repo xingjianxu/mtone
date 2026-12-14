@@ -33,7 +33,7 @@ const taxonomy = {
   "数据展示": [
     "Card", "CardGroup", "PropertyList", "PropertyItem",
     "List", "ListItem", "InlineList", "DataList", "DocumentList", "DocumentCard",
-    "Table", "DataTable", "Tree",
+    "Table", "DataTable", "Tree", "FileManager",
     "Timeline", "Calendar",
     "Carousel", "Image", "ImageGroup", "ImagePreview", "BorderBeam", "Watermark", "Avatar", "AvatarGroup", "Badge", "Tag",
   ],
@@ -5091,6 +5091,33 @@ export default function Demo() {
     notes: [
       "项内冒号与项间分隔符独立。同排文字按基线对齐，支持原生上标；分隔符只显示在同一行的相邻项之间。",
       "链接、状态和时间既可直接作为列表项，也可作为 Item 的值；Group 不自带背景或边框。",
+    ],
+  },
+  {
+    name: "FileManager",
+    description: "可嵌入业务页面的文件管理器。默认目录树与列表，支持网格、按需预览及调用方提供的文件操作。",
+    importNames: ["FileManager"],
+    code: `import { FileManager, type FileManagerEntry } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+const entries: FileManagerEntry[] = [
+  { id: "docs", parentId: null, kind: "folder", name: "项目资料" },
+  { id: "plan", parentId: "docs", kind: "file", name: "项目计划.pdf", size: 1024 },
+];
+
+export default function Demo() {
+  return <FileManager entries={entries} rootLabel="文件" defaultFolderId="docs" />;
+}`,
+    notes: ["组件不管理真实文件系统。没有提供操作回调时，不暴露对应操作；上传关闭会取消未完成的任务。"],
+    props: [
+      { name: "entries", type: "readonly FileManagerEntry[]", description: "调用方维护完整的已知条目。每条有唯一 id、parentId、kind 和 name；根目录的子项 parentId 为 null。可附加 size（字节）、updatedAt（ISO 时间戳）和 mimeType。" },
+      { name: "rootLabel / defaultFolderId / defaultView", type: "string / string | null / 'list' | 'grid'", description: "根目录名称、初始目录和初始视图；默认根目录以及列表。宿主宽度低于 680px 时使用单列和目录抽屉。" },
+      { name: "onFolderChange / onViewChange", type: "(folderId: string | null) => void / (view: FileManagerView) => void", description: "通知目录和视图变化。搜索只匹配当前目录内的文件名，切换目录或搜索会清除选择。" },
+      { name: "renderPreview / renderThumbnail", type: "(entry: FileManagerEntry) => ReactNode", description: "由调用方提供预览和缩略图，不自动访问文件地址。预览按需打开，容器不足 1000px 时使用抽屉。" },
+      { name: "onCreateFolder / onRename", type: "(name, parentId) / (entry, name) => void | Promise<unknown>", description: "提供创建或重命名动作。操作成功后由调用方更新 entries。" },
+      { name: "onMove / onDelete / onDownload", type: "(entries, parentId) / (entries) / (entries) => void | Promise<unknown>", description: "提供移动、删除或下载。仅在相应回调可用时显示操作。删除需确认；移动不能将目录移到自身或其子目录。" },
+      { name: "onUpload / uploadAccept / uploadMaxSize", type: "(file: File, context: UploadContext & { parentId: string | null }) => Promise<unknown> / string / number", description: "逐文件上传并反馈进度；可重试传输失败，关闭上传窗口会取消未完成任务。文件类型、字节上限和存储由调用方决定。" },
+      { name: "can / canMoveTo", type: "(action, entry) => boolean / (parentId, entries) => boolean", description: "控制动作是否可用和可选移动目标。创建与上传传入当前文件夹（根为 null）。服务端仍须独立验证权限和文件限制。" },
     ],
   },
   {

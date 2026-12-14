@@ -720,3 +720,12 @@ The supported API does not include Dayjs values or locale objects,
 legacy date/month render callbacks, lunar conversion, time selection or event drag-and-drop.
 Use render callbacks for calculated lunar labels or event text and show interactive details outside
 the calendar. No network request or data persistence is performed. Available starting in 0.4.0.
+
+
+## FileManager
+
+提供嵌入式目录浏览和文件操作。传入扁平的 `entries: FileManagerEntry[]`，根目录下的 `parentId` 为 `null`。默认使用目录树和列表；切换网格不丢失当前选择。查询仅匹配当前目录的名称，切换目录或修改查询会清除选择。容器较窄时将目录和预览放入抽屉。
+
+只读使用无需提供操作回调。可按需连接 `onCreateFolder`、`onRename`、`onMove`、`onDownload`、`onDelete` 和 `onUpload`。回调完成后由应用更新条目，不内置文件存储、权限或网络请求。服务端仍需验证目录、权限与文件大小及类型。上传对话框关闭会取消未完成上传，适配器通过 `signal` 响应取消。通过 `renderPreview` 和 `renderThumbnail` 自定义文件内容。
+
+示例：[FileManager 文档](https://xingjianxu.github.io/mtone/#/components/FileManager)。
