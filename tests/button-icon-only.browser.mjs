@@ -79,12 +79,21 @@ try {
     assert.deepEqual(await icons(size + " legacy"), [square(pixels)], size + " legacy icon");
     assert.deepEqual(await icons(size + " sections"), [square(pixels), square(pixels)], size + " sections");
     assert.deepEqual(await icons(size + " child"), [square(pixels)], size + " direct child");
+    assert.deepEqual(await icons(size + " mtone legacy"), [square(pixels)], size + " mtone legacy icon");
+    assert.deepEqual(await icons(size + " mtone sections"), [square(pixels), square(pixels)], size + " mtone sections");
+    assert.deepEqual(await icons(size + " mtone child"), [square(pixels)], size + " mtone direct icon-only child");
   }
   for (const [name, sizes] of [
     ["Explicit sizes", [24, 11]],
     ["Explicit child", [24]],
     ["Explicit dimensions", [24]],
     ["Mtone Icon", [14]],
+    ["Explicit mtone sizes", [16, 19]],
+    ["Nested mtone icon", [16]],
+    ["Body mtone icon", [16]],
+    ["Grouped mtone icon", [20]],
+    ["Toolbar mtone icon", [14]],
+    ["Themed mtone icon", [17]],
     ["Custom SVG", [24]],
     ["Nested SVG", [24]],
     ["Grouped", [20]],
@@ -95,6 +104,13 @@ try {
   ]) {
     assert.deepEqual(await icons(name), sizes.map(square), name);
   }
+  assert.deepEqual(
+    await page.getByRole("img", { name: "Standalone mtone icon" }).evaluate((svg) => {
+      const style = getComputedStyle(svg);
+      return [style.width, style.height];
+    }),
+    square(16),
+  );
   console.log(
     `${engine}: named icon-only squares, Alert close and compact Tag close; RTL section geometry and size-aware direct Lucide icons`,
   );

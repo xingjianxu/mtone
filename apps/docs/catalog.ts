@@ -2655,7 +2655,7 @@ export default function Demo() {
     notes: [
       "link 只改变外观，仍是原生 button。导航请使用带 href 的链接。",
       "默认高度 32px（可通过 --mt-control-height-md 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。",
-      "直接传入且未指定尺寸的 Lucide 图标随 Button 的 sm / md / lg 使用 14 / 16 / 20px；可用 size、width/height 或样式覆盖。非 Lucide 自定义图标不套用此规则。",
+      "直接传给图标槽（icon、leftSection、rightSection）或作为 iconOnly 按钮直属子元素的 mtone Icon、Lucide 图标，在没有显式尺寸时随 Button 的 sm / md / lg 使用 14 / 16 / 20px。显式尺寸、嵌套图标、普通正文和自定义 SVG 保持原样。",
       "开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode=\"icon\" 图标切换表达状态。",
       "loading 状态会显示加载图标并禁用点击；强调操作用 tone=\"accent\"，危险操作用 tone=\"danger\"。",
     ],
@@ -2673,7 +2673,7 @@ export default function Demo() {
     <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
       <span><Icon icon={Search} size="sm" tone="muted" /> 搜索文档</span>
       <Icon icon={CircleCheck} tone="success" label="保存成功" />
-      <Button iconOnly variant="ghost" aria-label="搜索">
+      <Button iconOnly size="sm" variant="ghost" aria-label="搜索">
         <Icon icon={Search} />
       </Button>
     </div>
@@ -2681,7 +2681,7 @@ export default function Demo() {
 }`,
     props: [
       { name: "icon", type: "LucideIcon", description: "传入按需导入的 Lucide 图标组件，例如 icon={Search}。" },
-      { name: "size", type: '"sm" | "md" | "lg" | number', default: "md", description: "预设为 14 / 16 / 20px，也接受自定义像素值。预设可通过 --mt-icon-size-sm、--mt-icon-size-md、--mt-icon-size-lg 定制。" },
+      { name: "size", type: '"sm" | "md" | "lg" | number', default: "md", description: "预设为 14 / 16 / 20px，也接受自定义像素值。省略 size 的直属 Button 图标随按钮档位，在其它位置默认 md。显式 size 优先，预设可通过 --mt-icon-size-sm、--mt-icon-size-md、--mt-icon-size-lg 定制。" },
       { name: "tone", type: '"inherit" | "muted" | "accent" | "success" | "warning" | "danger"', default: "inherit", description: "继承文字色，或随 mtone 明暗主题应用指定语义色。" },
       { name: "label", type: "string", description: "只在图标独立传达含义时提供。省略或为空时默认忽略装饰图标。" },
       { name: "className", type: "string", description: "SVG 的自定义类名。" },

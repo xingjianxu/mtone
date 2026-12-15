@@ -5,6 +5,7 @@ import { SpinIndicator } from "./spin-indicator";
 import { useFieldsetDisabled } from "./fieldset-context";
 import { FloatingOwnerContext } from "./floating-owner";
 import { Card } from "./card";
+import { Icon, type IconSize } from "./icon";
 import type { MtoneAccent } from "./accent-colors";
 import * as React from "react";
 import { Button as BaseButton } from "@base-ui/react/button";
@@ -193,9 +194,9 @@ export type ButtonProps = Omit<
 function hasButtonSection(section: React.ReactNode) {
   return section != null && typeof section !== "boolean" && section !== "";
 }
-/** Lucide forwards SVG data attributes. Distinguish its implicit default
- * from an explicit size={24} before both render identical SVG dimensions. */
-function markDefaultButtonIcons(nodes: React.ReactNode) {
+/** Apply the resolved Button tier to a direct mtone Icon, or mark a direct
+ * Lucide icon whose implicit default would be indistinguishable from size={24}. */
+function prepareButtonIcons(nodes: React.ReactNode, buttonSize: Exclude<IconSize, number>) {
   const mark = (node: React.ReactNode) => {
     if (!React.isValidElement<{
       size?: unknown;
@@ -205,6 +206,7 @@ function markDefaultButtonIcons(nodes: React.ReactNode) {
     }>(node) || typeof node.type === "string" || node.type === React.Fragment) return node;
     const { size, width, height } = node.props;
     if (size != null || width != null || height != null) return node;
+    if (node.type === Icon) return React.cloneElement(node, { size: buttonSize });
     return React.cloneElement(node, { "data-mt-button-icon": "auto" });
   };
   return Array.isArray(nodes) ? React.Children.map(nodes, mark) : mark(nodes);
@@ -235,7 +237,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) {
     const groupSize = React.useContext(ButtonSizeContext);
-    const controlSize = useToolbarControlSize(size ?? groupSize);
+    const controlSize = buttonSizeClass[useToolbarControlSize(size ?? groupSize)];
     const [localPressed, setLocalPressed] = React.useState(defaultPressed);
     const isPressed = pressed ?? localPressed;
     const effectiveDisabled = useFieldsetDisabled(disabled) || loading;
@@ -295,23 +297,23 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(
           "mt-btn",
           `mt-btn-${variant}`,
-          `mt-size-${buttonSizeClass[controlSize]}`,
+          `mt-size-${controlSize}`,
           iconOnly && "mt-icon-btn",
           className,
         )}
       >
         {iconToggle ? (
           <span className="mt-btn-section mt-btn-section-start" aria-hidden="true">
-            {markDefaultButtonIcons(leading)}
+            {prepareButtonIcons(leading, controlSize)}
           </span>
         ) : hasButtonSection(leftSection) ? (
-          <span className="mt-btn-section mt-btn-section-start">{markDefaultButtonIcons(leading)}</span>
+          <span className="mt-btn-section mt-btn-section-start">{prepareButtonIcons(leading, controlSize)}</span>
         ) : (
-          markDefaultButtonIcons(leading)
+          prepareButtonIcons(leading, controlSize)
         )}
-        {iconOnly ? markDefaultButtonIcons(children) : children}
+        {iconOnly ? prepareButtonIcons(children, controlSize) : children}
         {hasButtonSection(trailing) && (
-          <span className="mt-btn-section mt-btn-section-end">{markDefaultButtonIcons(trailing)}</span>
+          <span className="mt-btn-section mt-btn-section-end">{prepareButtonIcons(trailing, controlSize)}</span>
         )}
       </BaseButton>
     );
