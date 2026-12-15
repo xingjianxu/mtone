@@ -27,10 +27,9 @@ export default function Demo() {
       <Button
         iconOnly
         aria-labelledby={addLabel}
+        leftSection={<Plus aria-hidden="true" />}
         onClick={() => setCount(count + 1)}
-      >
-        <Plus aria-hidden="true" />
-      </Button>
+      />
       <span id={addLabel}>添加文档</span>
       <Text muted role="status">
         已添加 {count} 个

@@ -851,9 +851,9 @@ export function FileManager({
                 <Button
                   iconOnly={compact}
                   aria-label={t.createFolder}
+                  leftSection={<FolderPlus aria-hidden="true" />}
                   onClick={() => openAction({ kind: "createFolder", folderId })}
                 >
-                  <FolderPlus />
                   {!compact && <span>{t.createFolder}</span>}
                 </Button>
               )}
@@ -863,9 +863,9 @@ export function FileManager({
                   tone="accent"
                   iconOnly={compact}
                   aria-label={t.upload}
+                  leftSection={<UploadIcon aria-hidden="true" />}
                   onClick={() => openAction({ kind: "upload", folderId })}
                 >
-                  <UploadIcon />
                   {!compact && <span>{t.upload}</span>}
                 </Button>
               )}

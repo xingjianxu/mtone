@@ -2558,7 +2558,7 @@ export default function Demo() {
     name: "Button",
     description: "基础操作按钮，提供多种视觉外观、尺寸、加载态、纯图标及开关按下态。开关背景和星标、图钉预设的填充轻微淡变。",
     importNames: ["Button"],
-    code: "import React from \"react\";\nimport { ArrowRight, Download, Image, Plus } from \"lucide-react\";\nimport { Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ display: \"flex\", gap: 8, flexWrap: \"wrap\" }}>\n      <Button leftSection={<Image aria-hidden=\"true\" />}>图库</Button>\n      <Button\n        variant=\"solid\"\n        rightSection={<Download aria-hidden=\"true\" />}\n      >\n        下载\n      </Button>\n      <Button\n        variant=\"soft\"\n        leftSection={<Image aria-hidden=\"true\" />}\n        rightSection={<ArrowRight aria-hidden=\"true\" />}\n      >\n        查看图库\n      </Button>\n      <Button iconOnly aria-label=\"添加文档\">\n        <Plus aria-hidden=\"true\" />\n      </Button>\n    </div>\n  );\n}",
+    code: "import React from \"react\";\nimport { ArrowRight, Download, Image, Plus } from \"lucide-react\";\nimport { Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ display: \"flex\", gap: 8, flexWrap: \"wrap\" }}>\n      <Button leftSection={<Image aria-hidden=\"true\" />}>图库</Button>\n      <Button\n        variant=\"solid\"\n        rightSection={<Download aria-hidden=\"true\" />}\n      >\n        下载\n      </Button>\n      <Button\n        variant=\"soft\"\n        leftSection={<Image aria-hidden=\"true\" />}\n        rightSection={<ArrowRight aria-hidden=\"true\" />}\n      >\n        查看图库\n      </Button>\n      <Button iconOnly aria-label=\"添加文档\" leftSection={<Plus aria-hidden=\"true\" />} />\n    </div>\n  );\n}",
     props: [
       {
         name: "variant",
@@ -2597,7 +2597,7 @@ export default function Demo() {
       {
         name: "icon",
         type: "ReactNode",
-        description: "旧版前置图标；未传 leftSection 时使用。",
+        description: "兼容旧用法；新代码请用 leftSection。只有未传 leftSection 时才读取 icon。",
       },
       {
         name: "leftSection",
@@ -2655,7 +2655,8 @@ export default function Demo() {
     notes: [
       "link 只改变外观，仍是原生 button。导航请使用带 href 的链接。",
       "默认高度 32px（可通过 --mt-control-height-md 调整）；纯图标按钮使用 iconOnly 保持正方形，并必须提供 aria-label 或 aria-labelledby。",
-      "直接传给图标槽（icon、leftSection、rightSection）或作为 iconOnly 按钮直属子元素的 mtone Icon、Lucide 图标，在没有显式尺寸时随 Button 的 sm / md / lg 使用 14 / 16 / 20px。显式尺寸、嵌套图标、普通正文和自定义 SVG 保持原样。",
+      "前置图标用 leftSection，后置图标用 rightSection；children 放按钮正文。纯图标按钮也优先用图标槽，并通过 iconOnly 与 aria-label 或 aria-labelledby 保留可访问名称。",
+      "直接传给图标槽的 mtone Icon 或 Lucide 图标未指定尺寸时，随 Button 的 sm / md / lg 使用 14 / 16 / 20px。显式尺寸优先；旧 icon 属性和纯图标按钮的直属图标仍兼容。",
       "开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode=\"icon\" 图标切换表达状态。",
       "loading 状态会显示加载图标并禁用点击；强调操作用 tone=\"accent\"，危险操作用 tone=\"danger\"。",
     ],
@@ -5113,6 +5114,7 @@ export default function Demo() {
 }`,
     notes: [
       "视图切换使用分段 RadioGroup 的列表与网格图标，保留可读名称和悬停提示；仅允许一种视图时不显示切换器。搜索、文本字段、排序、目标目录与多选也使用 mtone 标准控件。",
+      "新建文件夹与上传按钮的图标跟随默认 sm 工具栏：宽屏带文字、窄屏仅显示图标，默认图标均为 14px。",
       "组件不管理真实文件系统。没有提供操作回调时，不暴露对应操作；上传关闭会取消未完成的任务。",
     ],
     props: [

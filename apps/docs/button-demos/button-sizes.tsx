@@ -8,7 +8,7 @@ export default function Demo() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
       {sizes.map((size) => (
-        <Button key={size} size={size} icon={<Save aria-hidden="true" />}>
+        <Button key={size} size={size} leftSection={<Save aria-hidden="true" />}>
           保存 {size}
         </Button>
       ))}

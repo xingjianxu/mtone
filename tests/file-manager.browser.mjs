@@ -30,6 +30,17 @@ try {
     .locator("..")
     .locator(".mt-file-manager");
   await expect(manager.getByRole("table")).toBeVisible();
+  const toolbar = manager.locator(".mt-file-manager-toolbar");
+  async function checkActionIcons(compact) {
+    for (const name of ["新建文件夹", "上传"]) {
+      const button = toolbar.getByRole("button", { name, exact: true });
+      await expect(button).toHaveText(compact ? "" : name);
+      const icon = button.locator("svg");
+      await expect(icon).toHaveCSS("width", "14px");
+      await expect(icon).toHaveCSS("height", "14px");
+    }
+  }
+  await checkActionIcons(false);
   await expect(manager.getByRole("tree")).toBeVisible();
   await expect(manager.getByRole("separator")).toBeVisible();
   await expect(
@@ -122,6 +133,7 @@ try {
 
   await page.getByRole("button", { name: "窄容器演示", exact: true }).click();
   await expect(manager).toHaveAttribute("data-compact", "");
+  await checkActionIcons(true);
   await listMode.click();
   await manager
     .getByRole("button", { name: "目录", exact: true })
