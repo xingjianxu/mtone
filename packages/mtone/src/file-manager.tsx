@@ -9,8 +9,6 @@ import {
   FileText,
   Folder,
   FolderPlus,
-  LayoutGrid,
-  List,
   Trash2,
   Upload as UploadIcon,
   X,
@@ -20,7 +18,13 @@ import { Upload, type UploadContext } from "./data";
 import { DataTable } from "./data-table";
 import type { DataTableColumn } from "./table-types";
 import { Drawer } from "./drawer";
-import { Checkbox, Dialog, ConfirmDialog, Popover } from "./interactive";
+import {
+  Checkbox,
+  Dialog,
+  ConfirmDialog,
+  Popover,
+  RadioGroup,
+} from "./interactive";
 import { Input } from "./input";
 import { Select } from "./select";
 import { Breadcrumb } from "./navigation";
@@ -42,6 +46,13 @@ export interface FileManagerEntry {
   mimeType?: string;
 }
 export type FileManagerView = "list" | "grid";
+const fileManagerViews = ["list", "grid"] as const;
+function availableViews(allowed: readonly FileManagerView[] | undefined) {
+  const valid = [...new Set(allowed)].filter(
+    (view) => view === "list" || view === "grid",
+  );
+  return valid.length ? valid : fileManagerViews;
+}
 export type FileManagerAction =
   | "createFolder"
   | "rename"
@@ -59,7 +70,10 @@ export interface FileManagerProps extends Omit<
   rootLabel?: string;
   defaultFolderId?: string | null;
   defaultView?: FileManagerView;
+  /** Defaults to both views. A single allowed view hides the mode picker. */
+  allowedViews?: readonly FileManagerView[];
   onFolderChange?: (folderId: string | null) => void;
+  /** Notifies a user-initiated switch, not normalization of allowedViews. */
   onViewChange?: (view: FileManagerView) => void;
   renderPreview?: (entry: FileManagerEntry) => React.ReactNode;
   renderThumbnail?: (entry: FileManagerEntry) => React.ReactNode;
@@ -238,6 +252,7 @@ export function FileManager({
   rootLabel,
   defaultFolderId = null,
   defaultView = "list",
+  allowedViews,
   onFolderChange,
   onViewChange,
   renderPreview,
@@ -271,7 +286,11 @@ export function FileManager({
     id === null ? null : (index.byId.get(id) ?? null);
   const folder = resolve(folderId);
   const [query, setQuery] = React.useState("");
-  const [view, setView] = React.useState(defaultView);
+  const views = availableViews(allowedViews);
+  const [previousView, setView] = React.useState(defaultView);
+  const view = views.find((option) => option === previousView) ?? views[0]!;
+  // Keep the fallback when more modes become available again.
+  if (view !== previousView) setView(view);
   const [sort, setSort] = React.useState<Sort>("name");
   const [reverse, setReverse] = React.useState(false);
   const [selectedIds, select] = React.useState<Set<string>>(() => new Set());
@@ -801,38 +820,23 @@ export function FileManager({
                   }}
                 />
               )}
-              <div
-                className="mt-file-manager-view"
-                role="group"
-                aria-label={t.view}
-              >
-                <Button
-                  variant="ghost"
-                  iconOnly
-                  aria-label={t.list}
-                  toggle
-                  pressed={view === "list"}
-                  onClick={() => {
-                    setView("list");
-                    if (view !== "list") onViewChange?.("list");
+              {views.length > 1 && (
+                <RadioGroup
+                  label={t.view}
+                  variant="segmented"
+                  value={view}
+                  options={views.map((mode) => ({
+                    value: mode,
+                    label: t[mode],
+                  }))}
+                  onValueChange={(value) => {
+                    const next = views.find((mode) => mode === value);
+                    if (!next || next === view) return;
+                    setView(next);
+                    onViewChange?.(next);
                   }}
-                >
-                  <List />
-                </Button>
-                <Button
-                  variant="ghost"
-                  iconOnly
-                  aria-label={t.grid}
-                  toggle
-                  pressed={view === "grid"}
-                  onClick={() => {
-                    setView("grid");
-                    if (view !== "grid") onViewChange?.("grid");
-                  }}
-                >
-                  <LayoutGrid />
-                </Button>
-              </div>
+                />
+              )}
               {onCreateFolder && permitted("createFolder", folder) && (
                 <Button
                   iconOnly={compact}

@@ -66,7 +66,12 @@ try {
   await expect(
     manager.getByRole("row").filter({ hasText: "封面.png" }),
   ).toHaveAttribute("data-selected", "true");
-  await manager.getByRole("button", { name: "网格视图" }).click();
+  const mode = manager.getByRole("radiogroup", { name: "文件视图" });
+  const listMode = mode.getByRole("radio", { name: "列表视图" });
+  const gridMode = mode.getByRole("radio", { name: "网格视图" });
+  await expect(listMode).toBeChecked();
+  await listMode.press("ArrowRight");
+  await expect(gridMode).toBeChecked();
   await expect(selectedCover).toBeChecked();
   await selectedCover.press("Space");
   const sort = manager.getByRole("combobox", { name: "排序依据" });
@@ -108,7 +113,7 @@ try {
 
   await page.getByRole("button", { name: "窄容器演示", exact: true }).click();
   await expect(manager).toHaveAttribute("data-compact", "");
-  await manager.getByRole("button", { name: "列表视图" }).click();
+  await listMode.click();
   await manager
     .getByRole("button", { name: "目录", exact: true })
     .press("Enter");
@@ -137,6 +142,20 @@ try {
   ).toBeVisible();
   await page.setViewportSize({ width: 390, height: 800 });
   await expect(manager).toHaveAttribute("data-compact", "");
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    )
+    .toBe(true);
+  const lockGrid = page.getByRole("checkbox", { name: "仅允许网格视图" });
+  await lockGrid.click();
+  await expect(manager).toHaveAttribute("data-view", "grid");
+  await expect(mode).toHaveCount(0);
+  await expect(
+    manager.getByRole("combobox", { name: "排序依据" }),
+  ).toBeVisible();
+  await lockGrid.click();
+  await expect(gridMode).toBeChecked();
   await expect
     .poll(() =>
       page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),

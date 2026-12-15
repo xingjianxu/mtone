@@ -189,7 +189,7 @@ export const docSections = withCommonDemos(withPlaygrounds({
   FileManager: [{
     id: "file-manager-workspace",
     title: "浏览、预览与文件操作",
-    note: "尝试切换视图、模拟上传或启用窄容器。选择文件名以 retry- 开头的文件，可体验逐文件重试。",
+    note: "用分段单选切换视图，勾选「仅允许网格视图」可隐藏切换控件。也可试用窄容器或上传 retry- 开头的文件体验重试。",
     Demo: () => <ComponentExample name="FileManager" />,
     source: componentDocs.find((doc) => doc.name === "FileManager")!.code,
   }],

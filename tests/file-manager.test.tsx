@@ -200,7 +200,7 @@ test("uses standard mtone search and checkboxes and preserves mixed selection ac
   row.focus();
   await user.keyboard(" ");
   expect(all).toHaveAttribute("aria-checked", "mixed");
-  await user.click(screen.getByRole("button", { name: "Grid view" }));
+  await user.click(screen.getByRole("radio", { name: "Grid view" }));
   expect(
     screen.getByRole("checkbox", { name: "Select Cover.png" }),
   ).toBeChecked();
@@ -230,4 +230,75 @@ test("uses a standard mtone name input and submits creation with Enter", async (
   expect(input).toHaveClass("mt-input-control");
   await user.type(input, "Archive{Enter}");
   expect(onCreateFolder).toHaveBeenCalledExactlyOnceWith("Archive", null);
+});
+
+test.each(["list", "grid"] as const)(
+  "locks to the allowed %s view without showing a view picker",
+  (only) => {
+    const onViewChange = vi.fn();
+    const { container } = render(
+      <Manager
+        allowedViews={[only, only]}
+        defaultView={only === "list" ? "grid" : "list"}
+        onViewChange={onViewChange}
+      />,
+    );
+    expect(container.querySelector(".mt-file-manager")).toHaveAttribute(
+      "data-view",
+      only,
+    );
+    expect(
+      screen.queryByRole("radiogroup", { name: "File view" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Grid view" }),
+    ).not.toBeInTheDocument();
+    expect(onViewChange).not.toHaveBeenCalled();
+  },
+);
+
+test("uses one segmented radio group and retains selection and admissible view across restriction changes", async () => {
+  const user = userEvent.setup();
+  const onViewChange = vi.fn();
+  const { rerender, container } = render(
+    <Manager allowedViews={[]} onViewChange={onViewChange} />,
+  );
+  const group = screen.getByRole("radiogroup", { name: "File view" });
+  expect(group).toHaveClass("mt-segmented");
+  const listView = within(group).getByRole("radio", { name: "List view" });
+  expect(listView).toBeChecked();
+  await user.click(screen.getByRole("checkbox", { name: "Select Cover.png" }));
+  listView.focus();
+  await user.keyboard("{ArrowRight}");
+  expect(within(group).getByRole("radio", { name: "Grid view" })).toBeChecked();
+  expect(onViewChange).toHaveBeenCalledExactlyOnceWith("grid");
+  rerender(<Manager allowedViews={["list"]} onViewChange={onViewChange} />);
+  expect(container.querySelector(".mt-file-manager")).toHaveAttribute(
+    "data-view",
+    "list",
+  );
+  expect(
+    screen.queryByRole("radiogroup", { name: "File view" }),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("checkbox", { name: "Select Cover.png" }),
+  ).toBeChecked();
+  rerender(
+    <Manager allowedViews={["grid", "list"]} onViewChange={onViewChange} />,
+  );
+  const restored = screen.getByRole("radiogroup", { name: "File view" });
+  expect(
+    within(restored)
+      .getAllByRole("radio")
+      .map((r) => r.textContent),
+  ).toEqual(["Grid view", "List view"]);
+  expect(
+    within(restored).getByRole("radio", { name: "List view" }),
+  ).toBeChecked();
+  expect(onViewChange).toHaveBeenCalledTimes(1);
+});
+
+test("honors an allowed initial grid even when list is also available", () => {
+  render(<Manager defaultView="grid" />);
+  expect(screen.getByRole("radio", { name: "Grid view" })).toBeChecked();
 });

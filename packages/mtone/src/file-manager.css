@@ -12,10 +12,6 @@
   border-radius: inherit;
   overflow: clip;
 }
-.mt-file-manager-view {
-  display: inline-flex;
-  gap: 4px;
-}
 .mt-file-manager-items > li[data-selected] {
   background: var(--mt-selected-bg);
 }

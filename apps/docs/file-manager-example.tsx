@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import {
   Button,
+  Checkbox,
   FileManager,
   type FileManagerEntry,
 } from "../../packages/mtone/src";
@@ -46,6 +47,7 @@ const initial: FileManagerEntry[] = [
 export function FileManagerExample({ compact = false }: { compact?: boolean }) {
   const [entries, setEntries] = useState(initial);
   const [narrow, setNarrow] = useState(false);
+  const [gridOnly, setGridOnly] = useState(false);
   const [message, setMessage] = useState("");
   const failures = useRef(new WeakSet<File>());
   if (compact)
@@ -55,6 +57,7 @@ export function FileManagerExample({ compact = false }: { compact?: boolean }) {
       <div
         style={{
           display: "flex",
+          flexWrap: "wrap",
           gap: 8,
           alignItems: "center",
           marginBlockEnd: 8,
@@ -67,12 +70,18 @@ export function FileManagerExample({ compact = false }: { compact?: boolean }) {
         >
           窄容器演示
         </Button>
+        <Checkbox
+          checked={gridOnly}
+          onCheckedChange={setGridOnly}
+          label="仅允许网格视图"
+        />
         <span>示例只在当前页面模拟操作，不向服务器发送文件。</span>
       </div>
       <div style={{ maxInlineSize: narrow ? 390 : undefined }}>
         <FileManager
           rootLabel="项目资料"
           entries={entries}
+          allowedViews={gridOnly ? ["grid"] : undefined}
           renderThumbnail={(item) =>
             item.id === "cover" ? <img src={cover} alt="" /> : undefined
           }

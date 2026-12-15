@@ -2763,13 +2763,14 @@ export default function Demo() {
 - Import: FileManager from @bixlab/mtone
 - entries: readonly FileManagerEntry[]. 调用方维护完整的已知条目。每条有唯一 id、parentId、kind 和 name；根目录的子项 parentId 为 null。可附加 size（字节）、updatedAt（ISO 时间戳）和 mimeType。
 - rootLabel / defaultFolderId / defaultView: string / string | null / 'list' | 'grid'. 根目录名称、初始目录和初始视图；默认根目录以及列表。初始目录可以随数据加载而恢复。宿主宽度低于 680px 时使用单列和目录抽屉。
-- onFolderChange / onViewChange: (folderId: string | null) => void / (view: FileManagerView) => void. 通知目录和视图变化。搜索只匹配当前目录内的文件名，切换目录或搜索会清除选择。
+- allowedViews: readonly FileManagerView[]. 指定允许的视图与切换项的顺序。默认或传入空数组时开放列表、网格；重复项只显示一次。初始或当前视图不再可用时切换到第一个允许的视图。
+- onFolderChange / onViewChange: (folderId: string | null) => void / (view: FileManagerView) => void. 通知目录和用户主动切换视图；由允许项变化引起的回退不触发 onViewChange。搜索只匹配当前目录内的文件名，切换目录或搜索会清除选择。
 - renderPreview / renderThumbnail: (entry: FileManagerEntry) => ReactNode. 由调用方提供预览和缩略图，不自动访问文件地址。预览按需打开，容器不足 1000px 时使用抽屉。
 - onCreateFolder / onRename: (name, parentId) / (entry, name) => void | Promise<unknown>. 提供创建或重命名动作。操作成功后由调用方更新 entries。
 - onMove / onDelete / onDownload: (entries, parentId) / (entries) / (entries) => void | Promise<unknown>. 提供移动、删除或下载。仅在相应回调可用时显示操作。删除需确认；移动不能将目录移到自身或其子目录。
 - onUpload / uploadAccept / uploadMaxSize: (file: File, context: UploadContext & { parentId: string | null }) => Promise<unknown> / string / number. 逐文件上传并反馈进度；可重试传输失败，关闭上传窗口会取消未完成任务。文件类型、字节上限和存储由调用方决定。
 - can / canMoveTo: (action, entry) => boolean / (parentId, entries) => boolean. 控制动作是否可用和可选移动目标。创建与上传传入当前文件夹（根为 null）。服务端仍须独立验证权限和文件限制。
-- 搜索、文本字段、排序、目标目录与多选使用 mtone 标准控件，沿用主题与键盘交互。
+- 视图切换使用 RadioGroup 的 segmented 外观；仅允许一种视图时不显示切换器。搜索、文本字段、排序、目标目录与多选也使用 mtone 标准控件。
 - 组件不管理真实文件系统。没有提供操作回调时，不暴露对应操作；上传关闭会取消未完成的任务。
 
 ```tsx
@@ -2782,7 +2783,8 @@ const entries: FileManagerEntry[] = [
 ];
 
 export default function Demo() {
-  return <FileManager entries={entries} rootLabel="文件" defaultFolderId="docs" />;
+  // 省略 allowedViews 时可切换列表和网格；["grid"] 只显示网格。
+  return <FileManager entries={entries} rootLabel="文件" defaultFolderId="docs" allowedViews={["grid"]} />;
 }
 ```
 
