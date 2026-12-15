@@ -37,7 +37,7 @@ try {
       };
     });
   for (const [name, size] of [
-    ["Small icon", 28],
+    ["Small icon", 26],
     ["Medium icon", 32],
     ["Large icon", 36],
     ["Themed icon", 40],
@@ -57,7 +57,7 @@ try {
   assert.equal(tagClose.width, tagClose.height, "Tag close remains square");
   assert(tagClose.width > 0 && tagClose.width < 28, "Tag close stays compact");
   for (const [name, height, start, end, block] of [
-    ["Text with start", 28, "4px", "6px", "3px"],
+    ["Text with start", 26, "4px", "6px", "2px"],
     ["Normal text", 32, "9px", "9px", "5px"],
     ["Text with end", 36, "14px", "12px", "7px"],
   ]) {

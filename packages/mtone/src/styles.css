@@ -270,7 +270,7 @@
 }
 .mt-btn.mt-size-sm {
   --_mt-btn-section-padding: 4px;
-  --_mt-button-height: var(--mt-control-height-sm, 28px);
+  --_mt-button-height: var(--mt-button-input-height-sm, 26px);
   --_mt-button-icon-size: var(--mt-icon-size-sm, 14px);
   --_mt-button-inline-padding: 6px;
   font-size: 12px;

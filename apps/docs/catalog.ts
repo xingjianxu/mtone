@@ -2399,7 +2399,7 @@ export default function Demo() {
       { name: "原生属性 / ref", type: "div 原生属性（不含 children）/ HTMLDivElement", description: "支持 className、style、ref 和可访问名称；有 aria-label 或 aria-labelledby 时默认作为 group。内容通过三个插槽传入。" },
     ],
     notes: [
-      "尺寸覆盖适用于 Button（含 ButtonGroup 内的按钮）、Input（含 Search、Password、TextArea、OTP）、Select、RadioGroup、Switch、AutoComplete、Cascader、DatePicker、TreeSelect、MentionInput、TagToggleGroup、Pagination 与 Rate。各控件沿用自身的档位高度；不缩放原生或第三方节点，也不改工具栏间距。",
+      "尺寸覆盖适用于 Button（含 ButtonGroup 内的按钮）、Input（含 Search、Password、TextArea、OTP）、Select、RadioGroup、Switch、AutoComplete、Cascader、DatePicker、TreeSelect、MentionInput、TagToggleGroup、Pagination 与 Rate。Button 和单行 Input 在 sm 档的外框均为 26px；其他控件沿用各自的档位高度。不缩放原生或第三方节点，也不改工具栏间距。",
       "基于自身容器宽度自适应排布（而非仅依赖视口宽度），start 与 end 自动适配 RTL 方向。",
       "嵌入 DataTable 时，未指定 background 和 controlStyle 的 Toolbar 随 toolbarVariant 切换；显式外观、独立 Toolbar 和 DataList 不受影响。",
       "只有列表时，可使用 DataList 的 toolbar 槽共用外框；工具栏同时控制列表与卡片视图时可独立放置，保留焦点且不再为列表叠一层外框。",
@@ -2580,7 +2580,7 @@ export default function Demo() {
       {
         name: "size",
         type: 'ButtonSize',
-        description: "small / normal / large 分别高 28 / 32 / 36px；接受旧别名 sm / md / lg。未设置时继承 ButtonGroup，组外为 normal；AdminLayout.HeaderActions 内默认为 sm。",
+        description: "small / normal / large 分别高 26 / 32 / 36px；接受旧别名 sm / md / lg。未设置时继承 ButtonGroup，组外为 normal；AdminLayout.HeaderActions 内默认为 sm。",
         default: "normal",
       },
       {
@@ -2844,7 +2844,7 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "默认单行高度 32px（sm 为 24px、lg 为 36px），聚焦时呈现 1px 蓝色细边框，不引起布局抖动。",
+    "默认单行外框高度 32px（sm 为 26px、lg 为 36px；含 Search、Password），聚焦时呈现 1px 蓝色细边框，不引起布局抖动。",
     "原生 size、type、name、form、aria-* 与 ref 均透传到实际输入元素；className 与 style 作用于原生输入框而非外层包装器。",
     "Input.OTP 支持整段粘贴、方向键移动与退格前移（自动忽略空白字符）；Search 与 Password 继承基础输入属性，TextArea 与 OTP 遵循各自原生属性。",
   ]

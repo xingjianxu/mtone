@@ -75,7 +75,12 @@ try {for(const [name,engine,dpi] of [['chromium',chromium,1],['chromium-hidpi',c
  assert(page.url().endsWith('/tests/fixtures/control-height.html'));
  assert.equal(await tags.getByRole('button',{name:'Checked'}).getAttribute('aria-pressed'),'true');
  for(const selector of ['.mt-btn','.mt-input','.mt-select','.mt-number-group']) assert.equal((await page.locator('[data-case="unscoped"] '+selector).evaluate(measure)).height,32,name+' without Provider: '+selector);
- for(const [label,height] of [['Small input',24],['Large input',36]]) assert.equal((await page.getByLabel(label).evaluate(measure)).height,height,name+' '+label);
+ for(const [label,height] of [['Small input',26],['Large input',36]]) assert.equal((await page.getByLabel(label).evaluate(measure)).height,height,name+' '+label);
+ const password=page.getByLabel('Small password',{exact:true});
+ const passwordFrame=password.locator('..');
+ assert.equal((await passwordFrame.evaluate(measure)).height,26,name+' small Password outer height');
+ await password.focus();
+ assert.equal((await passwordFrame.evaluate(measure)).height,26,name+' focused small Password outer height');
  for(const step of await page.locator('main > .mt-number .mt-number-step').all()) assert.equal((await step.evaluate(measure)).height,30,name+' number steps fill the inside');
  assert((await page.getByLabel('Textarea').evaluate(measure)).height>=72);
  console.log('CONTROL_HEIGHT_'+name.replaceAll('-','_')+'='+(await page.locator('main').screenshot()).toString('base64'));console.log(name+' passed 32px, wrapping, narrow viewport, error/disabled and focus geometry');

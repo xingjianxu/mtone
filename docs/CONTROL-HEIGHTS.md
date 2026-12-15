@@ -5,9 +5,10 @@ This is the rendered outer **border-box**, including borders, rather than a chil
 
 | Surface | Default |
 | --- | --- |
-| Button, including inherited ButtonGroup size and icon-only mode | 32px normal |
+| Button, including inherited ButtonGroup size and icon-only mode | sm 26px, md (default) 32px, lg 36px |
 | Tabs and Panel tab item, all variants and placements | `sm` 28px, `md` (default) 32px, `lg` 36px |
-| Input, Input.Search, DatePicker input | 32px |
+| Input, Input.Search, Input.Password | sm 26px, md (default) 32px, lg 36px |
+| DatePicker input | 32px |
 | Single Select, TreeSelect, Cascader and AutoComplete trigger/input | 32px |
 | Input.Number complete group | 32px |
 | DataTable column filter input | 32px |
@@ -30,7 +31,7 @@ Navigation row gaps, group headings and the collapsed sidebar controls are uncha
   The shared Tabs and Panel height presets are independent of the global 32px baseline; legacy Tabs sizes still change typography only.
 - Independent component size variants remain supported. TreeSelect, Cascader and
   AutoComplete keep 24px small and 34px large variants; their default is now 32px.
-- Button and ButtonGroup use `small` / `normal` / `large` (28 / 32 / 36px).
+- Button and ButtonGroup use `small` / `normal` / `large` (26 / 32 / 36px).
   The aliases `sm` / `md` / `lg` are still accepted. Explicit Button sizes
   override an inherited group size, including for `Popover.Menu` triggers.
 - Single-line control text uses a 20px line height without resizing its font.
@@ -39,7 +40,11 @@ Navigation row gaps, group headings and the collapsed sidebar controls are uncha
   square with no padding.
 - Focus, errors and disabled states do not increase outer dimensions. Keyboard
   focus and forced-colors indicators remain available.
-- The shared scale is `--mt-control-height-sm/md/lg` (28/32/36px).
+- Use `--mt-button-input-height-sm` (26px) to theme the outer height of small
+  Button and single-line Input together. This replaces their previous small-size
+  mappings to `--mt-control-height-sm` and `--mt-control-height-xs`, respectively.
+  Select, DatePicker and Tabs keep their own small heights.
+- The shared scale for other controls is `--mt-control-height-sm/md/lg` (28/32/36px).
   Set `--mt-control-height-md` for the default controls listed above. Components
   opt into shared size steps where their APIs specify them; this does not change
   the height of layout regions, table rows, or the pagination band.

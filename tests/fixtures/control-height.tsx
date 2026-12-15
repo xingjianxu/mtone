@@ -14,6 +14,7 @@ createRoot(document.getElementById('root')!).render(<><MtoneProvider locale="en"
 <section data-case="wrap" style={{width:180}}><Select mode="multiple" label="Many labels" options={options} defaultValue={options.map(o=>o.value)}/></section>
 <AutoComplete options={options}/><TreeSelect items={[]}/><Cascader options={[]}/><TagToggleGroup options={options}/>
 <Input aria-label="Small input" controlSize="sm"/><Input aria-label="Large input" controlSize="lg"/>
+<Input.Password aria-label="Small password" controlSize="sm"/>
 <Input.TextArea aria-label="Textarea"/>
 <section data-case="date-sizes">
   <DatePicker size="sm" label="Small date"/>

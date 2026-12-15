@@ -10,7 +10,7 @@
   font-family: var(--mt-ui-font);
 }
 .mt-input-wrap.mt-input-size-sm {
-  --mt-input-height: var(--mt-control-height-xs, 24px);
+  --mt-input-height: var(--mt-button-input-height-sm, 26px);
 }
 .mt-input-wrap.mt-input-size-md {
   --mt-input-height: var(--mt-height, var(--mt-control-height-md, 32px));

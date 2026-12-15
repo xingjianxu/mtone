@@ -22,6 +22,7 @@
    * Override a scale step for a whole scope; keep structural offsets local. */
   --mt-control-height-xs: 24px;
   --mt-control-height-sm: 28px;
+  --mt-button-input-height-sm: 26px;
   --mt-control-height-md: 32px;
   --mt-control-height-lg: 36px;
   --mt-control-line-height: 20px;

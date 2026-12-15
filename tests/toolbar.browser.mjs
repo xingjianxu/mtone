@@ -238,11 +238,10 @@ try {
     const action = toolbar.getByRole("button", {name:"Size action"});
     const select = toolbar.getByRole("combobox", {name:"Size select"});
     const input = toolbar.locator(".mt-input-wrap");
-    for (const control of [action, select]) {
-      equalPx(await control.evaluate(node => node.getBoundingClientRect().height), height, `${size} action or selection height`);
-    }
-    // Input sm keeps its own 24px preset; the toolbar applies the named size, not a pixel height.
-    equalPx(await input.evaluate(node => node.getBoundingClientRect().height), size === "sm" ? 24 : height, `${size} search height`);
+    const actionHeight = size === "sm" ? 26 : height;
+    equalPx(await action.evaluate(node => node.getBoundingClientRect().height), actionHeight, `${size} action height`);
+    equalPx(await input.evaluate(node => node.getBoundingClientRect().height), actionHeight, `${size} search matches action height`);
+    equalPx(await select.evaluate(node => node.getBoundingClientRect().height), height, `${size} Select keeps its own height`);
   }
   console.log("Toolbar: standalone container wrapping, logical alignment, theme surfaces, actions and composed Table frames verified");
 } finally {
