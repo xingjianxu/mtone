@@ -205,6 +205,7 @@ export const layoutPlaygrounds = {
   Toolbar: p(
     "Toolbar",
     {
+      size: c("控件尺寸", "sm", sizes),
       background: c("背景", "gray", ["gray", "white"]),
       controlStyle: {
         ...c("控件边框", "borderless", ["default", "borderless"]),
@@ -245,13 +246,14 @@ export const layoutPlaygrounds = {
       </div>
     ),
     {
-      code: ({ background, controlStyle, search, start, end }) => {
+      code: ({ background, controlStyle, search, start, end, size }) => {
         const imports = ["Toolbar"];
         if (search) imports.push("Input");
         if (start) imports.push("Select");
         if (end) imports.push("Button", "ButtonGroup");
         const attrs = jsxAttrs({
           "aria-label": "文档工具栏",
+          size: size === "sm" ? undefined : size,
           background: background === "gray" ? undefined : background,
           controlStyle:
             background === "white" || controlStyle === "borderless"

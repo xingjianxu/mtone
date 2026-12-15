@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import * as React from "react";
 import { useFieldsetDisabled } from "./fieldset-context";
 
@@ -42,7 +43,7 @@ const InputOTPRoot = React.forwardRef<HTMLInputElement, InputOTPProps>(
       form,
       mask,
       inputMode = "numeric",
-      controlSize = "md",
+      controlSize: requestedSize = "md",
       separator,
       autoFocus,
       autoComplete = "one-time-code",
@@ -59,6 +60,7 @@ const InputOTPRoot = React.forwardRef<HTMLInputElement, InputOTPProps>(
       ? Math.max(1, Math.min(32, Math.floor(requestedLength)))
       : 6;
     const disabled = useFieldsetDisabled(disabledProp);
+    const controlSize = useToolbarControlSize(requestedSize);
     const [localValue, setLocalValue] = React.useState(() =>
       normalize(defaultValue, length),
     );

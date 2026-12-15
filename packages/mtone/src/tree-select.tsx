@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import * as React from "react";
 import { Popover } from "@base-ui/react/popover";
 import { ChevronDown, X } from "lucide-react";
@@ -87,6 +88,7 @@ const textOf = (node: TreeItem) =>
 
 export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
   function TreeSelect(props, ref) {
+    const size = useToolbarControlSize(props.size);
     const disabled = useFieldsetDisabled(props.disabled);
     const { locale } = useMtone();
     const zh = locale === "zh";
@@ -213,7 +215,7 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
           <div
             className="mt-tree-select"
             data-disabled={disabled || undefined}
-            data-size={props.size}
+            data-size={size}
             data-status={props.status}
           >
             <Popover.Trigger

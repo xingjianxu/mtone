@@ -2388,8 +2388,9 @@ export default function Demo() {
     name: "Toolbar",
     description: "通用工具栏容器，有序排列搜索框、筛选控件与操作按钮，可独立使用或嵌入表格与列表。",
     importNames: ["Toolbar"],
-    code: 'import { Button, Input, Toolbar } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Toolbar aria-label="项目操作" search={<Input.Search aria-label="搜索项目" placeholder="搜索项目" />} start={<Button>筛选</Button>} end={<Button>新建</Button>} />;\n}',
+    code: 'import { Button, Input, Toolbar } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return <Toolbar size="md" aria-label="项目操作" search={<Input.Search aria-label="搜索项目" placeholder="搜索项目" />} start={<Button>筛选</Button>} end={<Button>新建</Button>} />;\n}',
     props: [
+      { name: "size", type: '"sm" | "md" | "lg"', default: '"sm"', description: "统一覆盖三个插槽内支持尺寸档位的 mtone 交互控件，即使控件自己传入了尺寸。嵌套工具栏取最近一层的尺寸。" },
       { name: "search", type: "ReactNode", description: "可选搜索控件，空间不足时独占第一行。" },
       { name: "start", type: "ReactNode", description: "可选起始侧控件，例如筛选、分类或状态。" },
       { name: "end", type: "ReactNode", description: "可选末端控件，例如导出、视图切换或新建。在窄容器内可换行，沿逻辑末端对齐。" },
@@ -2398,6 +2399,7 @@ export default function Demo() {
       { name: "原生属性 / ref", type: "div 原生属性（不含 children）/ HTMLDivElement", description: "支持 className、style、ref 和可访问名称；有 aria-label 或 aria-labelledby 时默认作为 group。内容通过三个插槽传入。" },
     ],
     notes: [
+      "尺寸覆盖适用于 Button（含 ButtonGroup 内的按钮）、Input（含 Search、Password、TextArea、OTP）、Select、RadioGroup、Switch、AutoComplete、Cascader、DatePicker、TreeSelect、MentionInput、TagToggleGroup、Pagination 与 Rate。各控件沿用自身的档位高度；不缩放原生或第三方节点，也不改工具栏间距。",
       "基于自身容器宽度自适应排布（而非仅依赖视口宽度），start 与 end 自动适配 RTL 方向。",
       "嵌入 DataTable 时，未指定 background 和 controlStyle 的 Toolbar 随 toolbarVariant 切换；显式外观、独立 Toolbar 和 DataList 不受影响。",
       "只有列表时，可使用 DataList 的 toolbar 槽共用外框；工具栏同时控制列表与卡片视图时可独立放置，保留焦点且不再为列表叠一层外框。",

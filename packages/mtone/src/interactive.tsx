@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import { WatermarkPortalLayer } from "./watermark";
 import type { ControlSize } from "./size";
 import { useFieldsetDisabled } from "./fieldset-context";
@@ -107,7 +108,7 @@ export const Switch = React.forwardRef<HTMLElement, SwitchProps>(function Switch
   children,
   className,
   style,
-  size = "md",
+  size: requestedSize = "md",
   onContent,
   offContent,
   loading = false,
@@ -121,6 +122,7 @@ export const Switch = React.forwardRef<HTMLElement, SwitchProps>(function Switch
   ...props
 }, ref) {
   const disabled = useFieldsetDisabled(disabledProp);
+  const size = useToolbarControlSize(requestedSize);
   const labelId = useId();
   const outsideLabel = label ?? children;
   const root = React.useRef<HTMLElement>(null);
@@ -255,11 +257,12 @@ export function RadioGroup({
   variant = "default",
   animation = variant === "segmented" ? "slide" : "fade",
   animated = true,
-  size = "md",
+  size: requestedSize = "md",
   orientation = variant === "segmented" ? "horizontal" : "vertical",
   ...props
 }: RadioGroupProps) {
   props = { ...props, disabled: useFieldsetDisabled(props.disabled) };
+  const size = useToolbarControlSize(requestedSize);
   const segmented = variant === "segmented";
   const motion = !animated ? "none" : !segmented && animation === "slide" ? "fade" : animation;
   return (

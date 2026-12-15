@@ -38,6 +38,18 @@ function Example({ name, width, theme, dir, background, flexRow }: {
   );
 }
 
+function ControlSizeExamples() {
+  return <MtoneProvider locale="en">
+    {([undefined, "md", "lg"] as const).map(size => (
+      <Toolbar key={size ?? "sm"} aria-label={`Size ${size ?? "sm"}`} size={size}
+        search={<Input.Search aria-label="Size search" controlSize="lg" />}
+        start={<Select label="Size select" size="lg" options={[{value:"a",label:"A"}]} />}
+        end={<ButtonGroup connected size="lg"><Button size="sm">Size action</Button></ButtonGroup>}
+      />
+    ))}
+  </MtoneProvider>;
+}
+
 function ControlStyleExamples() {
   const [choice, setChoice] = React.useState("all");
   const examples = [
@@ -68,6 +80,7 @@ createRoot(document.getElementById("root")!).render(
       <div data-testid="list-demo" style={{ width: 320, maxWidth: "100%" }}><ListDemo /></div>
     </MtoneProvider>
   ) :
+  new URLSearchParams(location.search).has("control-size") ? <ControlSizeExamples /> :
   new URLSearchParams(location.search).has("control-style") ? <ControlStyleExamples /> :
   new URLSearchParams(location.search).has("framed") ? (
     <MtoneProvider>

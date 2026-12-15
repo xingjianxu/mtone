@@ -1,4 +1,5 @@
 import * as React from "react";
+import type { ControlSize } from "./size";
 
 /** Opts Toolbars into DataTable's separated appearance within its toolbar slot. */
 export const DataTableToolbarContext = React.createContext(false);
@@ -15,4 +16,15 @@ export function hasToolbarContent(node: React.ReactNode): boolean {
     return hasToolbarContent(node.props.children);
   }
   return true;
+}
+
+/** A Toolbar deliberately overrides local sizes on its descendant controls. */
+export const ToolbarSizeContext = React.createContext<ControlSize | undefined>(
+  undefined,
+);
+
+export function useToolbarControlSize<T extends string | undefined>(
+  fallback: T,
+): ControlSize | T {
+  return React.useContext(ToolbarSizeContext) ?? fallback;
 }

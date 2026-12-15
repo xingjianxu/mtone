@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
 import { Autocomplete as A } from "@base-ui/react/autocomplete";
@@ -72,7 +73,7 @@ export const AutoComplete = React.forwardRef<
     onClear,
     loading = false,
     notFoundContent,
-    size = "md",
+    size: requestedSize = "md",
     status,
     prefix,
     suffix,
@@ -92,6 +93,7 @@ export const AutoComplete = React.forwardRef<
   },
   ref,
 ) {
+  const size = useToolbarControlSize(requestedSize);
   disabled = useFieldsetDisabled(disabled);
   const { locale } = useMtone();
   const zh = locale === "zh";

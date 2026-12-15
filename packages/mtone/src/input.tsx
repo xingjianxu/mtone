@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import * as React from "react";
 import { Search, Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { ClearMark } from "./clear-mark";
@@ -70,7 +71,7 @@ export const InputRoot = React.forwardRef<HTMLInputElement, InputProps>(
       onClear,
       clearLabel,
       wrapperClassName,
-      controlSize = "md",
+      controlSize: requestedSize = "md",
       variant = "outlined",
       status,
       showCount,
@@ -87,6 +88,7 @@ export const InputRoot = React.forwardRef<HTMLInputElement, InputProps>(
   ) {
     const disabled = useFieldsetDisabled(disabledProp);
     const { locale } = useMtone();
+    const controlSize = useToolbarControlSize(requestedSize);
     const { ref, text, setLocal } = useNativeValue(
       value,
       defaultValue,
@@ -328,7 +330,7 @@ const Textarea = React.forwardRef<
 >(function Textarea(
   {
     autoSize,
-    controlSize = "md",
+    controlSize: requestedSize = "md",
     variant = "outlined",
     status,
     showCount,
@@ -344,6 +346,7 @@ const Textarea = React.forwardRef<
   forwarded,
 ) {
   const disabled = useFieldsetDisabled(disabledProp);
+  const controlSize = useToolbarControlSize(requestedSize);
   const { ref, text, setLocal } = useNativeValue(
     value,
     defaultValue,

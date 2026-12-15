@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import { ButtonSizeContext } from "./button-size-context";
 import type { AlertDefaults } from "./alert";
 import { SpinIndicator } from "./spin-indicator";
@@ -234,6 +235,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) {
     const groupSize = React.useContext(ButtonSizeContext);
+    const controlSize = useToolbarControlSize(size ?? groupSize);
     const [localPressed, setLocalPressed] = React.useState(defaultPressed);
     const isPressed = pressed ?? localPressed;
     const effectiveDisabled = useFieldsetDisabled(disabled) || loading;
@@ -293,7 +295,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(
           "mt-btn",
           `mt-btn-${variant}`,
-          `mt-size-${buttonSizeClass[size ?? groupSize]}`,
+          `mt-size-${buttonSizeClass[controlSize]}`,
           iconOnly && "mt-icon-btn",
           className,
         )}

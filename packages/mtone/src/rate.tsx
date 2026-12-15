@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import { normalizeControlSize, type ControlSize } from "./size";
 import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
@@ -96,7 +97,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
     readOnly = false,
     keyboard = true,
     autoFocus = false,
-    size = "md",
+    size: requestedSize = "md",
     character,
     tooltips,
     onHoverChange,
@@ -113,6 +114,7 @@ export const Rate = React.forwardRef<HTMLSpanElement, RateProps>(function Rate(
   },
   forwardedRef,
 ) {
+  const size = useToolbarControlSize(requestedSize);
   disabled = useFieldsetDisabled(disabled);
   const inactive = disabled || readOnly;
   if (!Number.isInteger(count) || count < 1)

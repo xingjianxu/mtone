@@ -66,7 +66,7 @@ try {
       equalPx(start.top - search.bottom, 8, `${name}: gap before filters on second row`);
       equalPx(start.top, end.top, `${name}: filters and actions share the second row`);
     } else {
-      equalPx(search.top, start.top, `${name}: search and filters share first row`);
+      equalPx(search.top + search.height / 2, start.top + start.height / 2, `${name}: search and filters are centered in the first row`);
       equalPx(start.top, end.top, `${name}: actions share first row`);
       equalPx(Math.abs(leading(start) - trailing(search)), 8, `${name}: horizontal gap`);
     }
@@ -229,6 +229,21 @@ try {
   await select.press("Enter");
   await page.getByRole("option", {name:"Open records"}).click();
   await expect(select).toContainText("Open records");
+  url.searchParams.delete("control-style");
+  url.searchParams.set("control-size", "");
+  await page.goto(url.href);
+  for (const [size, height] of [["sm", 28], ["md", 32], ["lg", 36]]) {
+    const toolbar = group(`Size ${size}`);
+    await expect(toolbar).toHaveAttribute("data-size", size);
+    const action = toolbar.getByRole("button", {name:"Size action"});
+    const select = toolbar.getByRole("combobox", {name:"Size select"});
+    const input = toolbar.locator(".mt-input-wrap");
+    for (const control of [action, select]) {
+      equalPx(await control.evaluate(node => node.getBoundingClientRect().height), height, `${size} action or selection height`);
+    }
+    // Input sm keeps its own 24px preset; the toolbar applies the named size, not a pixel height.
+    equalPx(await input.evaluate(node => node.getBoundingClientRect().height), size === "sm" ? 24 : height, `${size} search height`);
+  }
   console.log("Toolbar: standalone container wrapping, logical alignment, theme surfaces, actions and composed Table frames verified");
 } finally {
   await browser?.close();

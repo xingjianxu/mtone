@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
 import { useMotionPresence } from "./motion-presence";
@@ -131,7 +132,7 @@ export const MentionInput = React.forwardRef<MentionInputRef, MentionInputProps>
       getPopupContainer,
       popupRender,
       onPopupScroll,
-      size = "md",
+      size: requestedSize = "md",
       status,
       autoSize = false,
       allowClear = false,
@@ -155,6 +156,7 @@ export const MentionInput = React.forwardRef<MentionInputRef, MentionInputProps>
     },
     forwardedRef,
   ) {
+    const size = useToolbarControlSize(requestedSize);
     disabled = useFieldsetDisabled(disabled);
     const { locale } = useMtone();
     const inputRef = React.useRef<HTMLTextAreaElement>(null),

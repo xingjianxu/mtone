@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
 import { Popover } from "@base-ui/react/popover";
@@ -663,6 +664,7 @@ export function CascaderPanel(props: CascaderPanelProps) {
 }
 export const Cascader = React.forwardRef<HTMLButtonElement, CascaderProps>(
   function Cascader(props, forwardedRef) {
+    const size = useToolbarControlSize(props.size) ?? "md";
     props = { ...props, disabled: useFieldsetDisabled(props.disabled) };
     const state = useCascader(props);
     const { locale } = useMtone();
@@ -725,7 +727,7 @@ export const Cascader = React.forwardRef<HTMLButtonElement, CascaderProps>(
       <Popover.Root open={open} onOpenChange={changeOpen}>
         <div
           className={cn("mt-cascader", props.className)}
-          data-size={props.size ?? "md"}
+          data-size={size}
           data-status={props.status}
           data-disabled={props.disabled || undefined}
           style={props.style}

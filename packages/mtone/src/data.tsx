@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import * as React from "react";
 import { Button, cn, useMtone } from "./basic";
 import { ChevronDown, ChevronRight, Upload as UploadIcon } from "lucide-react";
@@ -18,11 +19,12 @@ export type PaginationProps = {
 export function Pagination({
   total,
   pageSize = 10,
-  size = "md",
+  size: requestedSize = "md",
   page,
   onPageChange,
   className,
 }: PaginationProps) {
+  const size = useToolbarControlSize(requestedSize);
   const zh = useMtone().locale === "zh";
   const count = Math.max(
     1,

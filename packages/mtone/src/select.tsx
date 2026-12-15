@@ -1,4 +1,5 @@
 "use client";
+import { useToolbarControlSize } from "./toolbar-slot";
 import React from "react";
 import { Check, ChevronDown, X } from "lucide-react";
 import { ClearMark } from "./clear-mark";
@@ -756,8 +757,9 @@ function SelectMultiple({ mode, options, clearable, emptyContent, renderOption, 
 }
 
 export function Select(props: SelectProps) {
-  if (props.mode === "multiple" || props.mode === "tags") return <SelectMultiple {...props} />;
-  if (props.searchable === "popup") return <SelectPopupSearch {...props} />;
-  return props.searchable ? <SelectSearchable {...props} /> : <SelectSingle {...props} />;
+  const size = useToolbarControlSize(props.size);
+  if (props.mode === "multiple" || props.mode === "tags") return <SelectMultiple {...props} size={size} />;
+  if (props.searchable === "popup") return <SelectPopupSearch {...props} size={size} />;
+  return props.searchable ? <SelectSearchable {...props} size={size} /> : <SelectSingle {...props} size={size} />;
 }
 Select.formValueType = (props: { mode?: unknown }) => props.mode === "multiple" || props.mode === "tags" ? "array" : "select-single";

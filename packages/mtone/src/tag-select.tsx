@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import * as React from "react";
 import { Check, ChevronDown, Minus } from "lucide-react";
 import { resolveAccentColor } from "./accent-colors";
@@ -71,7 +72,7 @@ export function TagToggleGroup<V extends string | number = string>({
   disabled,
   selectAll: requestedSelectAll = false,
   selectionMode = "multiple",
-  size = "md",
+  size: requestedSize = "md",
   selectAllLabel = "全选",
   expandable = true,
   expanded,
@@ -85,6 +86,7 @@ export function TagToggleGroup<V extends string | number = string>({
   styles,
   ...props
 }: TagToggleGroupProps<V>) {
+  const size = useToolbarControlSize(requestedSize);
   const single = selectionMode === "single";
   const selectAll = requestedSelectAll && !single;
   const isDisabled = useFieldsetDisabled(disabled);

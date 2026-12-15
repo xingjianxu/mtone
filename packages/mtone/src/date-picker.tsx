@@ -1,3 +1,4 @@
+import { useToolbarControlSize } from "./toolbar-slot";
 import * as React from "react";
 import { Popover } from "@base-ui/react/popover";
 import { ArrowRight, CalendarDays, X } from "lucide-react";
@@ -94,7 +95,7 @@ export function DatePicker(props: DatePickerProps) {
     confirm = precision === "datetime",
     panelDate,
     placement = "bottom",
-    size = "md",
+    size: requestedSize = "md",
     status,
     cellRender,
     footer,
@@ -102,6 +103,7 @@ export function DatePicker(props: DatePickerProps) {
     parse,
     placeholder,
   } = props;
+  const size = useToolbarControlSize(requestedSize);
   const mode = props.mode ?? "single";
   const isRange = mode === "range";
   const isMultiple = mode === "multiple";
