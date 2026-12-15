@@ -81,7 +81,7 @@ test("does not offer a selected folder or its descendants as a move destination"
   });
   expect(destination).toHaveClass("mt-select");
   await user.click(destination);
-  expect(screen.getByRole("option", { name: "Other" })).toBeVisible();
+  expect(await screen.findByRole("option", { name: "Other" })).toBeVisible();
   expect(screen.queryByRole("option", { name: "Reports" })).toBeNull();
   expect(screen.queryByRole("option", { name: /Nested$/ })).toBeNull();
 });
