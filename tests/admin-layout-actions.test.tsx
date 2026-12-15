@@ -20,6 +20,7 @@ function Wiki() {
             <button>Custom</button>
           </>
         } />
+        <Button size="lg">Standalone size</Button>
       </AdminLayout.HeaderActions>
       <p>Created {count}</p>
       <Button>Body</Button>
@@ -45,10 +46,11 @@ describe("AdminLayout.HeaderActions", () => {
     const header = within(screen.getByRole("banner"));
     const create = header.getByRole("button", { name: "Create Wiki" });
     expect(header.getAllByRole("button").map((button) => button.textContent)).toEqual([
-      "Create Wiki", "Edit", "Custom", "Account",
+      "Create Wiki", "Edit", "Custom", "Standalone size", "Account",
     ]);
     expect(create).toHaveClass("mt-size-sm");
-    expect(header.getByRole("button", { name: "Edit" })).toHaveClass("mt-size-md");
+    expect(header.getByRole("button", { name: "Edit" })).toHaveClass("mt-size-sm");
+    expect(header.getByRole("button", { name: "Standalone size" })).toHaveClass("mt-size-lg");
     expect(header.getByRole("button", { name: "Account" })).toHaveClass("mt-size-md");
     expect(header.getByRole("button", { name: "Custom" })).not.toHaveClass("mt-btn");
     expect(screen.getByRole("button", { name: "Body" })).toHaveClass("mt-size-md");

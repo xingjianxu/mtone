@@ -2524,7 +2524,7 @@ export default function Demo() {
         name: "AdminLayout.HeaderActions",
         type: '{ children?: ReactNode; placement?: "left" | "center" | "right" }',
         default: "right",
-        description: "由子页面声明，在客户端渲染到最近一层 AdminLayout.Header。left 在面包屑、状态和左侧内容之后；center 在现有居中内容之后并共同居中；right 在 extra 之前。卸载自动清除，内部 Button 默认 sm，显式 size 优先，可直接组合 Toolbar。",
+        description: "由子页面声明，在客户端渲染到最近一层 AdminLayout.Header。left 在面包屑、状态和左侧内容之后；center 在现有居中内容之后并共同居中；right 在 extra 之前。卸载自动清除，未放进 Toolbar 的内部 Button 默认 sm、显式 size 优先；放进 Toolbar 的控件以 Toolbar.size 为准。",
       },
       {
         name: "AdminLayout.Header.children",
@@ -2739,7 +2739,7 @@ export default function Demo() {
     ],
     notes: [
       "常规模式按钮间距 4px；开启 connected 后合并相邻边框，常用于工具切换或主按钮 + Popover.Menu 分割菜单。",
-      "在 ButtonGroup 上设置 size 可统一子按钮尺寸，子按钮显式传入 size 时优先；请使用 aria-label 为操作组命名。",
+      "在 ButtonGroup 上设置 size 可统一子按钮尺寸，子按钮显式传入 size 时优先；置于 Toolbar 内时，统一由 Toolbar.size 决定。请使用 aria-label 为操作组命名。",
     ],
   },
   {
