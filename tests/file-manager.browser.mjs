@@ -32,6 +32,9 @@ try {
   await expect(manager.getByRole("table")).toBeVisible();
   await expect(manager.getByRole("tree")).toBeVisible();
   await expect(manager.getByRole("separator")).toBeVisible();
+  await expect(
+    manager.locator(".mt-input-search").getByRole("searchbox"),
+  ).toBeVisible();
   await manager.getByRole("searchbox").fill("预算");
   await expect(
     manager.getByRole("button", { name: "预算表.xlsx", exact: true }),
@@ -52,7 +55,24 @@ try {
   await expect(
     manager.getByRole("button", { name: "新版预算.xlsx", exact: true }),
   ).toBeVisible();
+  const selectedCover = manager.getByRole("checkbox", {
+    name: "选择 封面.png",
+    exact: true,
+  });
+  await selectedCover.press("Space");
+  await expect(
+    manager.getByRole("checkbox", { name: "选择可见项目" }),
+  ).toHaveAttribute("aria-checked", "mixed");
+  await expect(
+    manager.getByRole("row").filter({ hasText: "封面.png" }),
+  ).toHaveAttribute("data-selected", "true");
   await manager.getByRole("button", { name: "网格视图" }).click();
+  await expect(selectedCover).toBeChecked();
+  await selectedCover.press("Space");
+  const sort = manager.getByRole("combobox", { name: "排序依据" });
+  await sort.press("ArrowDown");
+  await page.getByRole("option", { name: "名称 · 降序" }).click();
+  await expect(sort).toHaveText("名称 · 降序");
   await expect(manager.getByRole("table")).toHaveCount(0);
   await manager
     .getByRole("button", { name: "封面.png", exact: true })
@@ -66,13 +86,15 @@ try {
 
   await manager
     .getByRole("checkbox", { name: "选择 设计稿", exact: true })
-    .check();
+    .press("Space");
   await manager.getByRole("button", { name: "移动", exact: true }).click();
   const move = page.getByRole("dialog", { name: "移动", exact: true });
+  const destination = move.getByRole("combobox", { name: "目标文件夹" });
+  await destination.press("ArrowDown");
   await expect(
-    move.getByRole("option", { name: "设计稿", exact: true }),
+    page.getByRole("option", { name: "设计稿", exact: true }),
   ).toHaveCount(0);
-  await move.getByRole("combobox").selectOption({ label: "需求文档" });
+  await page.getByRole("option", { name: "需求文档", exact: true }).click();
   await move.getByRole("button", { name: "移动", exact: true }).click();
   await expect(move).toBeHidden();
   await expect(

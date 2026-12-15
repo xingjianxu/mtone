@@ -5108,7 +5108,10 @@ const entries: FileManagerEntry[] = [
 export default function Demo() {
   return <FileManager entries={entries} rootLabel="文件" defaultFolderId="docs" />;
 }`,
-    notes: ["组件不管理真实文件系统。没有提供操作回调时，不暴露对应操作；上传关闭会取消未完成的任务。"],
+    notes: [
+      "搜索、文本字段、排序、目标目录与多选使用 mtone 标准控件，沿用主题与键盘交互。",
+      "组件不管理真实文件系统。没有提供操作回调时，不暴露对应操作；上传关闭会取消未完成的任务。",
+    ],
     props: [
       { name: "entries", type: "readonly FileManagerEntry[]", description: "调用方维护完整的已知条目。每条有唯一 id、parentId、kind 和 name；根目录的子项 parentId 为 null。可附加 size（字节）、updatedAt（ISO 时间戳）和 mimeType。" },
       { name: "rootLabel / defaultFolderId / defaultView", type: "string / string | null / 'list' | 'grid'", description: "根目录名称、初始目录和初始视图；默认根目录以及列表。初始目录可以随数据加载而恢复。宿主宽度低于 680px 时使用单列和目录抽屉。" },

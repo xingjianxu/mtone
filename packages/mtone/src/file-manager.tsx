@@ -11,7 +11,6 @@ import {
   FolderPlus,
   LayoutGrid,
   List,
-  Search,
   Trash2,
   Upload as UploadIcon,
   X,
@@ -21,7 +20,9 @@ import { Upload, type UploadContext } from "./data";
 import { DataTable } from "./data-table";
 import type { DataTableColumn } from "./table-types";
 import { Drawer } from "./drawer";
-import { Dialog, ConfirmDialog, Popover } from "./interactive";
+import { Checkbox, Dialog, ConfirmDialog, Popover } from "./interactive";
+import { Input } from "./input";
+import { Select } from "./select";
 import { Breadcrumb } from "./navigation";
 import { SplitterLayout } from "./splitter";
 import { Toolbar } from "./toolbar";
@@ -203,16 +204,6 @@ function EntryIcon({ entry }: { entry: FileManagerEntry }) {
       )}
     />
   );
-}
-function Checkbox({
-  mixed = false,
-  ...props
-}: React.ComponentPropsWithoutRef<"input"> & { mixed?: boolean }) {
-  const ref = React.useRef<HTMLInputElement>(null);
-  React.useEffect(() => {
-    if (ref.current) ref.current.indeterminate = mixed;
-  }, [mixed]);
-  return <input ref={ref} type="checkbox" {...props} />;
 }
 function More({
   name,
@@ -517,7 +508,7 @@ export function FileManager({
     <Checkbox
       aria-label={`${t.select} ${entry.name}`}
       checked={selectedIds.has(entry.id)}
-      onChange={() =>
+      onCheckedChange={() =>
         select((old) => {
           const next = new Set(old);
           if (next.has(entry.id)) next.delete(entry.id);
@@ -530,11 +521,12 @@ export function FileManager({
   const allChecked = files.length > 0 && selected.length === files.length;
   const selectAll = (
     <Checkbox
+      label={view === "grid" || compact ? t.selectAll : undefined}
       aria-label={t.selectAll}
       checked={allChecked}
-      mixed={selected.length > 0 && !allChecked}
+      indeterminate={selected.length > 0 && !allChecked}
       disabled={!files.length}
-      onChange={() =>
+      onCheckedChange={() =>
         select(allChecked ? new Set() : new Set(files.map((x) => x.id)))
       }
     />
@@ -543,13 +535,14 @@ export function FileManager({
     const content = (
       <>
         {icon && <EntryIcon entry={entry} />}
-        <span title={entry.name}>{entry.name}</span>
+        <span className="mt-file-manager-entry-label" title={entry.name}>
+          {entry.name}
+        </span>
       </>
     );
     return entry.kind === "folder" || available("preview", [entry]) ? (
       <Button
         variant="ghost"
-        className="mt-file-manager-entry-name"
         onClick={(e) =>
           entry.kind === "folder"
             ? navigate(entry.id)
@@ -559,7 +552,7 @@ export function FileManager({
         {content}
       </Button>
     ) : (
-      <span className="mt-file-manager-entry-name">{content}</span>
+      <span className="mt-file-manager-static-name">{content}</span>
     );
   };
   const more = (x: FileManagerEntry) => (
@@ -667,17 +660,12 @@ export function FileManager({
           rowKey="id"
           bordered={false}
           pagination={false}
-          rowClassName={(x) =>
-            selectedIds.has(x.id) ? "mt-file-manager-selected" : ""
-          }
+          selectedKeys={[...selectedIds]}
           empty={empty}
         />
       ) : (
         <>
-          <label className="mt-file-manager-select-all">
-            {selectAll}
-            <span>{t.selectAll}</span>
-          </label>
+          <div className="mt-file-manager-select-all">{selectAll}</div>
           {!files.length ? (
             empty
           ) : (
@@ -742,50 +730,47 @@ export function FileManager({
         }
       }}
     >
-      <Toolbar
-        aria-label={root}
-        className="mt-file-manager-toolbar"
-        background="white"
-        start={
-          <>
-            {compact && (
-              <Button
-                ref={folderButton}
-                variant="ghost"
-                iconOnly
-                aria-label={t.folders}
-                onClick={() => setTreeOpen(true)}
-              >
-                <Folder />
-              </Button>
-            )}
-            {compact && folder && (
-              <Button
-                variant="ghost"
-                iconOnly
-                aria-label={t.parent}
-                onClick={() => navigate(folder.parentId)}
-              >
-                <ChevronLeft />
-              </Button>
-            )}
-            <Breadcrumb
-              className="mt-file-manager-path"
-              aria-label={t.path}
-              items={[
-                { label: root, onClick: () => navigate(null) },
-                ...path.map((x) => ({
-                  label: x.name,
-                  onClick: () => navigate(x.id),
-                })),
-              ]}
-            />
-          </>
-        }
-        search={
-          <label className="mt-file-manager-search">
-            <Search size={16} aria-hidden="true" />
-            <input
+      <div className="mt-file-manager-toolbar">
+        <Toolbar
+          aria-label={root}
+          background="white"
+          start={
+            <>
+              {compact && (
+                <Button
+                  ref={folderButton}
+                  variant="ghost"
+                  iconOnly
+                  aria-label={t.folders}
+                  onClick={() => setTreeOpen(true)}
+                >
+                  <Folder />
+                </Button>
+              )}
+              {compact && folder && (
+                <Button
+                  variant="ghost"
+                  iconOnly
+                  aria-label={t.parent}
+                  onClick={() => navigate(folder.parentId)}
+                >
+                  <ChevronLeft />
+                </Button>
+              )}
+              <Breadcrumb
+                aria-label={t.path}
+                items={[
+                  { label: root, onClick: () => navigate(null) },
+                  ...path.map((x) => ({
+                    label: x.name,
+                    onClick: () => navigate(x.id),
+                  })),
+                ]}
+              />
+            </>
+          }
+          search={
+            <Input.Search
               type="search"
               aria-label={t.search}
               placeholder={t.search}
@@ -795,89 +780,85 @@ export function FileManager({
                 select(new Set());
               }}
             />
-          </label>
-        }
-        end={
-          <>
-            {(compact || view === "grid") && (
-              <label className="mt-file-manager-sort">
-                <span className="mt-file-manager-sr">{t.sort}</span>
-                <select
+          }
+          end={
+            <>
+              {(compact || view === "grid") && (
+                <Select
+                  label={t.sort}
                   value={`${sort}:${reverse ? "desc" : "asc"}`}
-                  onChange={(e) => {
-                    const [key, direction] = e.currentTarget.value.split(
-                      ":",
-                    ) as [Sort, string];
+                  options={sortKeys.flatMap((key) =>
+                    [false, true].map((rev) => ({
+                      value: `${key}:${rev ? "desc" : "asc"}`,
+                      label: `${t[key]} · ${rev ? t.descending : t.ascending}`,
+                    })),
+                  )}
+                  onValueChange={(value) => {
+                    if (!value) return;
+                    const [key, direction] = value.split(":") as [Sort, string];
                     setSort(key);
                     setReverse(direction === "desc");
                   }}
+                />
+              )}
+              <div
+                className="mt-file-manager-view"
+                role="group"
+                aria-label={t.view}
+              >
+                <Button
+                  variant="ghost"
+                  iconOnly
+                  aria-label={t.list}
+                  toggle
+                  pressed={view === "list"}
+                  onClick={() => {
+                    setView("list");
+                    if (view !== "list") onViewChange?.("list");
+                  }}
                 >
-                  {sortKeys.flatMap((key) =>
-                    [false, true].map((rev) => (
-                      <option
-                        key={`${key}${rev}`}
-                        value={`${key}:${rev ? "desc" : "asc"}`}
-                      >
-                        {t[key]} · {rev ? t.descending : t.ascending}
-                      </option>
-                    )),
-                  )}
-                </select>
-              </label>
-            )}
-            <div
-              className="mt-file-manager-view"
-              role="group"
-              aria-label={t.view}
-            >
-              <Button
-                variant="ghost"
-                iconOnly
-                aria-label={t.list}
-                aria-pressed={view === "list"}
-                onClick={() => {
-                  setView("list");
-                  if (view !== "list") onViewChange?.("list");
-                }}
-              >
-                <List />
-              </Button>
-              <Button
-                variant="ghost"
-                iconOnly
-                aria-label={t.grid}
-                aria-pressed={view === "grid"}
-                onClick={() => {
-                  setView("grid");
-                  if (view !== "grid") onViewChange?.("grid");
-                }}
-              >
-                <LayoutGrid />
-              </Button>
-            </div>
-            {onCreateFolder && permitted("createFolder", folder) && (
-              <Button
-                aria-label={t.createFolder}
-                onClick={() => openAction({ kind: "createFolder", folderId })}
-              >
-                <FolderPlus />
-                <span>{t.createFolder}</span>
-              </Button>
-            )}
-            {onUpload && permitted("upload", folder) && (
-              <Button
-                variant="solid"
-                tone="accent"
-                aria-label={t.upload}
-                onClick={() => openAction({ kind: "upload", folderId })}
-              >
-                <UploadIcon />
-                <span>{t.upload}</span>
-              </Button>
-            )}
-          </>
-        }
-      />
+                  <List />
+                </Button>
+                <Button
+                  variant="ghost"
+                  iconOnly
+                  aria-label={t.grid}
+                  toggle
+                  pressed={view === "grid"}
+                  onClick={() => {
+                    setView("grid");
+                    if (view !== "grid") onViewChange?.("grid");
+                  }}
+                >
+                  <LayoutGrid />
+                </Button>
+              </div>
+              {onCreateFolder && permitted("createFolder", folder) && (
+                <Button
+                  iconOnly={compact}
+                  aria-label={t.createFolder}
+                  onClick={() => openAction({ kind: "createFolder", folderId })}
+                >
+                  <FolderPlus />
+                  {!compact && <span>{t.createFolder}</span>}
+                </Button>
+              )}
+              {onUpload && permitted("upload", folder) && (
+                <Button
+                  variant="solid"
+                  tone="accent"
+                  iconOnly={compact}
+                  aria-label={t.upload}
+                  onClick={() => openAction({ kind: "upload", folderId })}
+                >
+                  <UploadIcon />
+                  {!compact && <span>{t.upload}</span>}
+                </Button>
+              )}
+            </>
+          }
+        />
+      </div>
       {selected.length > 0 && (
         <div className="mt-file-manager-batch">
           <span role="status">
@@ -1079,42 +1060,43 @@ export function FileManager({
               }}
             >
               {dialog.kind === "move" ? (
-                <label>
-                  {t.destination}
-                  <select
-                    value={destination}
-                    onChange={(e) => setDestination(e.currentTarget.value)}
+                <div className="mt-file-manager-field">
+                  <span aria-hidden="true">{t.destination}</span>
+                  <Select
+                    label={t.destination}
+                    placeholder={t.destination}
+                    value={destination || null}
+                    onValueChange={(value) => setDestination(value ?? "")}
                     required
-                  >
-                    <option value="" disabled>
-                      {t.destination}
-                    </option>
-                    {allowedDestination(null) && (
-                      <option value="root">{root}</option>
-                    )}
-                    {[...index.byId.values()]
-                      .filter(
-                        (x) => x.kind === "folder" && allowedDestination(x.id),
-                      )
-                      .map((x) => (
-                        <option key={x.id} value={keyFor(x.id)}>
-                          {index
-                            .route(x.id)
-                            ?.map((f) => f.name)
-                            .join(" / ")}
-                        </option>
-                      ))}
-                  </select>
-                </label>
+                    options={[
+                      ...(allowedDestination(null)
+                        ? [{ value: "root", label: root }]
+                        : []),
+                      ...[...index.byId.values()]
+                        .filter(
+                          (x) =>
+                            x.kind === "folder" && allowedDestination(x.id),
+                        )
+                        .map((x) => ({
+                          value: keyFor(x.id),
+                          label: index
+                            .route(x.id)!
+                            .map((f) => f.name)
+                            .join(" / "),
+                        })),
+                    ]}
+                  />
+                </div>
               ) : (
-                <label>
-                  {t.name}
-                  <input
+                <div className="mt-file-manager-field">
+                  <span aria-hidden="true">{t.name}</span>
+                  <Input
+                    aria-label={t.name}
                     value={field}
                     onChange={(e) => setField(e.currentTarget.value)}
                     required
                   />
-                </label>
+                </div>
               )}
               {error && <p role="alert">{error}</p>}
               <div className="mt-file-manager-form-buttons">

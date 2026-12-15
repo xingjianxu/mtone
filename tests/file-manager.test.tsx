@@ -8,6 +8,9 @@ import {
   type FileManagerProps,
 } from "../packages/mtone/src";
 
+if (!window.PointerEvent)
+  window.PointerEvent = MouseEvent as typeof PointerEvent;
+
 const entries = [
   { id: "a", parentId: null, kind: "folder", name: "Reports" },
   { id: "b", parentId: "a", kind: "folder", name: "Nested" },
@@ -61,12 +64,26 @@ test("confirms removal and sends only selected visible entries", async () => {
 });
 test("does not offer a selected folder or its descendants as a move destination", async () => {
   const user = userEvent.setup();
-  render(<Manager onMove={vi.fn()} />);
+  render(
+    <Manager
+      onMove={vi.fn()}
+      entries={[
+        ...entries,
+        { id: "other", parentId: null, name: "Other", kind: "folder" },
+      ]}
+    />,
+  );
   await user.click(screen.getByRole("checkbox", { name: "Select Reports" }));
   await user.click(screen.getByRole("button", { name: "Move" }));
   const dialog = screen.getByRole("dialog");
-  expect(within(dialog).queryByRole("option", { name: "Reports" })).toBeNull();
-  expect(within(dialog).queryByRole("option", { name: /Nested$/ })).toBeNull();
+  const destination = within(dialog).getByRole("combobox", {
+    name: "Destination",
+  });
+  expect(destination).toHaveClass("mt-select");
+  await user.click(destination);
+  expect(screen.getByRole("option", { name: "Other" })).toBeVisible();
+  expect(screen.queryByRole("option", { name: "Reports" })).toBeNull();
+  expect(screen.queryByRole("option", { name: /Nested$/ })).toBeNull();
 });
 
 test("removes hidden selections and does not expose disallowed actions", async () => {
@@ -170,4 +187,47 @@ test("resolves an initial folder when entries arrive, then falls back when that 
   );
   expect(screen.getByText("Cover.png")).toBeVisible();
   expect(onFolderChange).toHaveBeenCalledExactlyOnceWith(null);
+});
+
+test("uses standard mtone search and checkboxes and preserves mixed selection across views", async () => {
+  const user = userEvent.setup();
+  render(<Manager />);
+  const search = screen.getByRole("searchbox");
+  expect(search.closest(".mt-input-search")).not.toBeNull();
+  const row = screen.getByRole("checkbox", { name: "Select Cover.png" });
+  const all = screen.getByRole("checkbox", { name: "Select visible items" });
+  expect(row).toHaveClass("mt-checkbox");
+  row.focus();
+  await user.keyboard(" ");
+  expect(all).toHaveAttribute("aria-checked", "mixed");
+  await user.click(screen.getByRole("button", { name: "Grid view" }));
+  expect(
+    screen.getByRole("checkbox", { name: "Select Cover.png" }),
+  ).toBeChecked();
+  expect(
+    screen.getByRole("checkbox", { name: "Select visible items" }),
+  ).toHaveAttribute("aria-checked", "mixed");
+  await user.click(
+    screen.getByRole("checkbox", { name: "Select visible items" }),
+  );
+  expect(
+    screen.getByRole("checkbox", { name: "Select Reports" }),
+  ).toBeChecked();
+  fireEvent.change(screen.getByRole("searchbox"), {
+    target: { value: "Cover" },
+  });
+  expect(
+    screen.getByRole("checkbox", { name: "Select visible items" }),
+  ).not.toBeChecked();
+});
+
+test("uses a standard mtone name input and submits creation with Enter", async () => {
+  const user = userEvent.setup();
+  const onCreateFolder = vi.fn();
+  render(<Manager onCreateFolder={onCreateFolder} />);
+  await user.click(screen.getByRole("button", { name: "New folder" }));
+  const input = screen.getByRole("textbox", { name: "Name" });
+  expect(input).toHaveClass("mt-input-control");
+  await user.type(input, "Archive{Enter}");
+  expect(onCreateFolder).toHaveBeenCalledExactlyOnceWith("Archive", null);
 });

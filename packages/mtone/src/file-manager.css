@@ -9,86 +9,14 @@
 }
 .mt-file-manager-toolbar {
   border-block-end: 1px solid var(--mt-border);
-  border-start-start-radius: inherit;
-  border-start-end-radius: inherit;
-}
-.mt-file-manager-toolbar .mt-toolbar-layout {
-  padding: 8px;
-  gap: 8px;
-}
-.mt-file-manager-toolbar .mt-toolbar-start {
-  flex: 1 1 180px;
-  min-inline-size: 0;
-}
-.mt-file-manager-toolbar .mt-toolbar-search {
-  order: 1;
-  min-inline-size: 0;
-  flex: 0 1 180px;
-}
-.mt-file-manager-toolbar .mt-toolbar-end {
-  order: 2;
-  flex-wrap: wrap;
-}
-.mt-file-manager-path {
-  min-inline-size: 0;
-}
-.mt-file-manager-path .mt-breadcrumb {
-  flex-wrap: wrap;
-}
-.mt-file-manager-path .mt-breadcrumb-label {
-  overflow-wrap: anywhere;
-}
-.mt-file-manager-search {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding-inline: 8px;
-  min-block-size: var(--mt-control-height-md, 32px);
-  border: 1px solid var(--mt-border);
-  border-radius: var(--mt-radius);
-  color: var(--mt-fg-secondary);
-  background: var(--mt-bg);
-}
-.mt-file-manager-search svg {
-  flex: none;
-}
-.mt-file-manager-search input {
-  flex: 1;
-  inline-size: 100%;
-  min-inline-size: 0;
-  border: 0;
-  outline: none;
-  padding: 2px 0;
-  color: var(--mt-fg);
-  background: transparent;
-  font-family: var(--mt-ui-font, inherit);
-}
-.mt-file-manager-search:focus-within,
-.mt-file-manager-sort select:focus-visible,
-.mt-file-manager-form :is(input, select):focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
-  outline-offset: 1px;
-}
-.mt-file-manager-sort select,
-.mt-file-manager-form :is(input, select) {
-  max-inline-size: 100%;
-  min-block-size: var(--mt-control-height-md, 32px);
-  padding-inline: 6px;
-  border: 1px solid var(--mt-border);
-  border-radius: var(--mt-radius);
-  background: var(--mt-bg);
-  color: var(--mt-fg);
-  font-family: var(--mt-ui-font, inherit);
+  border-radius: inherit;
+  overflow: clip;
 }
 .mt-file-manager-view {
   display: inline-flex;
-  border: 1px solid var(--mt-border);
-  border-radius: var(--mt-radius);
+  gap: 4px;
 }
-.mt-file-manager-view [aria-pressed="true"],
-.mt-file-manager-grid > li[data-selected],
-.mt-file-manager-items > li[data-selected],
-.mt-file-manager .mt-file-manager-selected > td {
+.mt-file-manager-items > li[data-selected] {
   background: var(--mt-selected-bg);
 }
 .mt-file-manager-batch,
@@ -131,20 +59,15 @@
 .mt-file-manager-folder-icon {
   color: var(--mt-accent-orange);
 }
-.mt-file-manager-entry-name {
+.mt-file-manager-static-name {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 400;
   max-inline-size: 100%;
-  min-inline-size: 0;
-  text-align: start;
 }
-.mt-file-manager-entry-name > span {
+.mt-file-manager-entry-label {
   min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .mt-file-manager-items {
   display: grid;
@@ -199,20 +122,7 @@
   block-size: 32px;
 }
 .mt-file-manager-select-all {
-  display: flex;
-  align-items: center;
-  gap: 6px;
   padding: 6px 8px;
-  color: var(--mt-fg-secondary);
-}
-.mt-file-manager input[type="checkbox"] {
-  margin: 0;
-  inline-size: 15px;
-  block-size: 15px;
-  accent-color: var(--mt-accent-blue);
-}
-.mt-file-manager-items input[type="checkbox"] {
-  margin-block-start: 7px;
 }
 .mt-file-manager-preview {
   flex: 0 0 258px;
@@ -243,7 +153,7 @@
   display: grid;
   gap: 8px;
 }
-.mt-file-manager-form label {
+.mt-file-manager-field {
   display: grid;
   gap: 4px;
 }
@@ -257,27 +167,6 @@
   color: var(--mt-danger-text);
   padding-inline: 8px;
 }
-.mt-file-manager-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.mt-file-manager[data-compact] .mt-toolbar-search {
-  flex-basis: 100%;
-}
-.mt-file-manager[data-compact] .mt-toolbar-end {
-  flex: 1 1 100%;
-  margin-inline-start: 0;
-  justify-content: flex-start;
-}
-.mt-file-manager[data-compact] .mt-toolbar-end button > span {
-  display: none;
-}
-
 /* Hide the desktop splitter in CSS before a narrow ResizeObserver delivery.
  * Otherwise the resize engine may rebalance an already too-narrow two-pane layout. */
 .mt-file-manager {
