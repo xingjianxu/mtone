@@ -45,6 +45,11 @@
 .mt-file-manager-content {
   overflow-x: auto;
 }
+/* The workspace supplies the outer frame; keep the table’s row dividers. */
+.mt-file-manager-content > .mt-table-wrap > .mt-table-frame {
+  border: 0;
+  border-radius: 0;
+}
 .mt-file-manager-tree {
   padding: 6px 4px;
 }

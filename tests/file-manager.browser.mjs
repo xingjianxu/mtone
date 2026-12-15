@@ -30,6 +30,19 @@ try {
     .locator("..")
     .locator(".mt-file-manager");
   await expect(manager.getByRole("table")).toBeVisible();
+  const frame = manager.locator(".mt-table-frame");
+  for (const side of ["top", "right", "bottom", "left"]) {
+    await expect(frame).toHaveCSS(`border-${side}-width`, "0px");
+  }
+  await expect(frame).toHaveCSS("border-top-left-radius", "0px");
+  await expect(
+    manager.getByRole("table").getByRole("columnheader").first(),
+  ).toHaveCSS("border-bottom-width", "1px");
+  const tableBounds = await manager.getByRole("table").boundingBox();
+  const contentBounds = await manager.locator(".mt-file-manager-content").boundingBox();
+  assert.ok(tableBounds && contentBounds);
+  expect(tableBounds.x).toBeCloseTo(contentBounds.x, 0);
+  expect(tableBounds.width).toBeCloseTo(contentBounds.width, 0);
   const toolbar = manager.locator(".mt-file-manager-toolbar");
   async function checkActionIcons(compact) {
     for (const name of ["新建文件夹", "上传"]) {

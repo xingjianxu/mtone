@@ -724,7 +724,7 @@ the calendar. No network request or data persistence is performed. Available sta
 
 ## FileManager
 
-提供嵌入式目录浏览和文件操作。传入扁平的 `entries: FileManagerEntry[]`，根目录下的 `parentId` 为 `null`。默认使用目录树和列表；切换网格不丢失当前选择。查询仅匹配当前目录的名称，切换目录或修改查询会清除选择。容器较窄时将目录和预览放入抽屉。异步加载时，`defaultFolderId` 会在对应目录及其祖先到齐后生效；主动导航会覆盖该初始值。
+提供嵌入式目录浏览和文件操作。传入扁平的 `entries: FileManagerEntry[]`，根目录下的 `parentId` 为 `null`。默认使用目录树和列表；宽布局的文件列表无独立外框，铺满列表区域，保留表头和行分隔线。切换网格不丢失当前选择。查询仅匹配当前目录的名称，切换目录或修改查询会清除选择。容器较窄时将目录和预览放入抽屉。异步加载时，`defaultFolderId` 会在对应目录及其祖先到齐后生效；主动导航会覆盖该初始值。
 
 只读使用无需提供操作回调。可按需连接 `onCreateFolder`、`onRename`、`onMove`、`onDownload`、`onDelete` 和 `onUpload`。回调完成后由应用更新条目，不内置文件存储、权限或网络请求。服务端仍需验证目录、权限与文件大小及类型。上传对话框关闭会取消未完成上传，适配器通过 `signal` 响应取消。通过 `renderPreview` 和 `renderThumbnail` 自定义文件内容。
 
