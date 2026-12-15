@@ -5110,7 +5110,7 @@ export default function Demo() {
   return <FileManager entries={entries} rootLabel="文件" defaultFolderId="docs" allowedViews={["grid"]} />;
 }`,
     notes: [
-      "视图切换使用 RadioGroup 的 segmented 外观；仅允许一种视图时不显示切换器。搜索、文本字段、排序、目标目录与多选也使用 mtone 标准控件。",
+      "视图切换使用分段 RadioGroup 的列表与网格图标，保留可读名称和悬停提示；仅允许一种视图时不显示切换器。搜索、文本字段、排序、目标目录与多选也使用 mtone 标准控件。",
       "组件不管理真实文件系统。没有提供操作回调时，不暴露对应操作；上传关闭会取消未完成的任务。",
     ],
     props: [

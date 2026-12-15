@@ -70,6 +70,15 @@ try {
   const listMode = mode.getByRole("radio", { name: "列表视图" });
   const gridMode = mode.getByRole("radio", { name: "网格视图" });
   await expect(listMode).toBeChecked();
+  for (const [option, label] of [
+    [listMode, "列表视图"],
+    [gridMode, "网格视图"],
+  ]) {
+    await expect(option).toHaveText("");
+    await expect(option.locator("svg")).toBeVisible();
+    await expect(option.locator("svg")).toHaveAttribute("aria-label", label);
+    await expect(option.getByTitle(label)).toBeVisible();
+  }
   await listMode.press("ArrowRight");
   await expect(gridMode).toBeChecked();
   await expect(selectedCover).toBeChecked();

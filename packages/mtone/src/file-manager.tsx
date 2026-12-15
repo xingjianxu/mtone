@@ -9,6 +9,8 @@ import {
   FileText,
   Folder,
   FolderPlus,
+  LayoutGrid,
+  List,
   Trash2,
   Upload as UploadIcon,
   X,
@@ -25,6 +27,7 @@ import {
   Popover,
   RadioGroup,
 } from "./interactive";
+import { Icon } from "./icon";
 import { Input } from "./input";
 import { Select } from "./select";
 import { Breadcrumb } from "./navigation";
@@ -827,7 +830,14 @@ export function FileManager({
                   value={view}
                   options={views.map((mode) => ({
                     value: mode,
-                    label: t[mode],
+                    label: (
+                      <span title={t[mode]}>
+                        <Icon
+                          icon={mode === "list" ? List : LayoutGrid}
+                          label={t[mode]}
+                        />
+                      </span>
+                    ),
                   }))}
                   onValueChange={(value) => {
                     const next = views.find((mode) => mode === value);

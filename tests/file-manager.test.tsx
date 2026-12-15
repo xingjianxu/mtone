@@ -290,7 +290,7 @@ test("uses one segmented radio group and retains selection and admissible view a
   expect(
     within(restored)
       .getAllByRole("radio")
-      .map((r) => r.textContent),
+      .map((r) => r.querySelector("svg")?.getAttribute("aria-label")),
   ).toEqual(["Grid view", "List view"]);
   expect(
     within(restored).getByRole("radio", { name: "List view" }),
@@ -302,3 +302,24 @@ test("honors an allowed initial grid even when list is also available", () => {
   render(<Manager defaultView="grid" />);
   expect(screen.getByRole("radio", { name: "Grid view" })).toBeChecked();
 });
+
+test.each([
+  ["en", "File view", "List view", "Grid view"],
+  ["zh", "文件视图", "列表视图", "网格视图"],
+] as const)(
+  "shows only labeled list and grid icons in %s",
+  (locale, groupName, listName, gridName) => {
+    render(
+      <MtoneProvider locale={locale}>
+        <FileManager entries={entries} />
+      </MtoneProvider>,
+    );
+    const group = screen.getByRole("radiogroup", { name: groupName });
+    for (const label of [listName, gridName]) {
+      const option = within(group).getByRole("radio", { name: label });
+      expect(option.textContent).toBe("");
+      expect(within(option).getByRole("img", { name: label })).toBeVisible();
+      expect(within(option).getByTitle(label)).toBeVisible();
+    }
+  },
+);

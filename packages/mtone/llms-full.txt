@@ -2770,7 +2770,7 @@ export default function Demo() {
 - onMove / onDelete / onDownload: (entries, parentId) / (entries) / (entries) => void | Promise<unknown>. 提供移动、删除或下载。仅在相应回调可用时显示操作。删除需确认；移动不能将目录移到自身或其子目录。
 - onUpload / uploadAccept / uploadMaxSize: (file: File, context: UploadContext & { parentId: string | null }) => Promise<unknown> / string / number. 逐文件上传并反馈进度；可重试传输失败，关闭上传窗口会取消未完成任务。文件类型、字节上限和存储由调用方决定。
 - can / canMoveTo: (action, entry) => boolean / (parentId, entries) => boolean. 控制动作是否可用和可选移动目标。创建与上传传入当前文件夹（根为 null）。服务端仍须独立验证权限和文件限制。
-- 视图切换使用 RadioGroup 的 segmented 外观；仅允许一种视图时不显示切换器。搜索、文本字段、排序、目标目录与多选也使用 mtone 标准控件。
+- 视图切换使用分段 RadioGroup 的列表与网格图标，保留可读名称和悬停提示；仅允许一种视图时不显示切换器。搜索、文本字段、排序、目标目录与多选也使用 mtone 标准控件。
 - 组件不管理真实文件系统。没有提供操作回调时，不暴露对应操作；上传关闭会取消未完成的任务。
 
 ```tsx
