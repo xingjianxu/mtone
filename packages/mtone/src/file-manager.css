@@ -124,6 +124,10 @@
 .mt-file-manager-select-all {
   padding: 6px 8px;
 }
+.mt-file-manager-detail-pane {
+  display: flex;
+  min-inline-size: 0;
+}
 .mt-file-manager-preview {
   flex: 0 0 258px;
   min-inline-size: 0;

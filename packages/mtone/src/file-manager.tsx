@@ -919,25 +919,33 @@ export function FileManager({
               >
                 <div className="mt-file-manager-tree">{folderTree}</div>
               </SplitterLayout.Panel>
-              <SplitterLayout.Panel>{content}</SplitterLayout.Panel>
+              <SplitterLayout.Panel>
+                {/* Keep the splitter axis stable when the file preview opens. */}
+                <div className="mt-file-manager-detail-pane">
+                  {content}
+                  {preview && !previewInDrawer && (
+                    <aside
+                      className="mt-file-manager-preview"
+                      aria-label={t.preview}
+                    >
+                      <div className="mt-file-manager-preview-header">
+                        <strong>{t.preview}</strong>
+                        <Button
+                          variant="ghost"
+                          iconOnly
+                          aria-label={t.closePreview}
+                          onClick={closePreview}
+                        >
+                          <X />
+                        </Button>
+                      </div>
+                      {previewBody}
+                    </aside>
+                  )}
+                </div>
+              </SplitterLayout.Panel>
             </SplitterLayout>
           </div>
-        )}
-        {preview && !previewInDrawer && (
-          <aside className="mt-file-manager-preview" aria-label={t.preview}>
-            <div className="mt-file-manager-preview-header">
-              <strong>{t.preview}</strong>
-              <Button
-                variant="ghost"
-                iconOnly
-                aria-label={t.closePreview}
-                onClick={closePreview}
-              >
-                <X />
-              </Button>
-            </div>
-            {previewBody}
-          </aside>
         )}
       </div>
       <div className="mt-file-manager-footer" role="status">

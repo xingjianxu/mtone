@@ -74,10 +74,15 @@ try {
   await page.getByRole("option", { name: "名称 · 降序" }).click();
   await expect(sort).toHaveText("名称 · 降序");
   await expect(manager.getByRole("table")).toHaveCount(0);
+  const splitter = manager.locator(".mt-file-manager-splitter");
+  const splitterWidth = () =>
+    splitter.evaluate((el) => el.getBoundingClientRect().width);
+  const originalSplitterWidth = await splitterWidth();
   await manager
     .getByRole("button", { name: "封面.png", exact: true })
     .press("Enter");
   await expect(page.getByRole("img", { name: "示例封面" })).toBeVisible();
+  expect(await splitterWidth()).toBeCloseTo(originalSplitterWidth);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("img", { name: "示例封面" })).toBeHidden();
   await expect(
