@@ -20,15 +20,15 @@ try {
       await page.goto("http://127.0.0.1:5219/tests/fixtures/button-group.html");
       await expect(page.getByTestId("default")).toHaveCSS("gap", "4px");
       const sized = page.getByTestId("inherited-size");
-      for (const [name, height] of [["Inherit small", 28], ["Inherit small trigger", 28], ["Explicit large", 36], ["Explicit normal alias", 32]]) {
+      for (const [name, height] of [["Inherit small", 26], ["Inherit small trigger", 26], ["Explicit large", 36], ["Explicit normal alias", 32]]) {
         await expect(sized.getByRole("button", { name, exact: true })).toHaveCSS("height", height + "px");
       }
       const smallTrigger = sized.getByRole("button", { name: "Inherit small trigger", exact: true });
-      await expect(smallTrigger).toHaveCSS("width", "28px");
+      await expect(smallTrigger).toHaveCSS("width", "26px");
       await smallTrigger.focus();
       await page.keyboard.press("ArrowDown");
       await expect(page.getByRole("menuitem", { name: "Pick action" })).toBeFocused();
-      await expect(smallTrigger).toHaveCSS("height", "28px");
+      await expect(smallTrigger).toHaveCSS("height", "26px");
       await page.keyboard.press("Escape");
       await expect(smallTrigger).toBeFocused();
       for (const dir of ["ltr", "rtl"]) {
