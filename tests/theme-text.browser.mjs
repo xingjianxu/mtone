@@ -120,7 +120,7 @@ try {
     await expect(dialog).toHaveCSS("color", rgb("#182736"));
     const paints = await readSurface(dialog);
     expect(paints.foreground).toEqual({
-      text: rgb("#364656"), "fg-text": rgb("#182736"), "fg-secondary": rgb("#304050"),
+      text: rgb("#d400d4"), "fg-text": rgb("#182736"), "fg-secondary": rgb("#304050"),
       muted: rgb("#485868"), "fg-disabled": rgb("#607080"),
     });
     await expect(dialog.getByRole("textbox", { name: "Custom input" })).toHaveCSS("color", rgb("#182736"));
@@ -132,6 +132,32 @@ try {
     await page.emulateMedia({ colorScheme: "light" });
     await expect(dialog).toHaveCSS("background-color", rgb(palette.light.card));
     await expect(dialog).toHaveCSS("color", rgb("#182736"));
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  }
+  const scoped = scope("interaction");
+  await expect(scoped.getByText("Opt-in prose")).toHaveCSS("color", rgb("#d400d4"));
+  await expect(scoped.getByRole("button", { name: "Toggle sample" })).toHaveCSS("color", rgb("#182736"));
+  const collapse = scoped.locator(".mt-card-collapse-toggle");
+  await collapse.hover();
+  await expect(collapse).toHaveCSS("color", rgb("#182736"));
+  const combobox = scoped.getByRole("combobox", { name: "Scoped select" });
+  await expect(combobox).toHaveCSS("color", rgb("#182736"));
+  await combobox.press("ArrowDown");
+  await expect(page.locator(".mt-select-inline-popup")).toHaveCSS("color", rgb("#182736"));
+  await combobox.press("Escape");
+
+  for (const mode of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme: mode });
+    await scope("system").getByRole("button", { name: "Open shortcuts" }).press("ArrowDown");
+    const row = page.getByRole("menuitem", { name: /Open file/ });
+    await expect(row).toHaveAttribute("data-highlighted", "");
+    const {ink, bg} = await row.evaluate((node) => ({
+      ink: getComputedStyle(node.querySelector(".mt-shortcut")).color,
+      bg: getComputedStyle(node).backgroundColor,
+    }));
+    expect(ratio(ink, bg), `${mode} highlighted shortcut`).toBeGreaterThanOrEqual(4.5);
+    await page.keyboard.press("Escape");
   }
   console.log(`Semantic text roles in ${engine}:\n${[...summary].join("\n")}`);
 } finally {

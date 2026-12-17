@@ -786,6 +786,10 @@
   font-size: 12px;
   color: var(--mt-muted, #787774);
 }
+/* A small keyboard hint must stay readable on the highlighted row. */
+.mt-menu-item[data-highlighted]:not([data-disabled]) .mt-shortcut {
+  color: var(--mt-fg-secondary, #62605a);
+}
 .mt-danger {
   color: var(--mt-error-text, var(--_mt-error-text-default, #d44c47));
 }
