@@ -41,12 +41,12 @@ describe("foundation", () => {
   });
   it("applies tokens without a density mode", () => {
     render(
-      <MtoneProvider tokens={{ "--mt-fg": "red" }}>
+      <MtoneProvider tokens={{ "--mt-fg-text": "red" }}>
         <Button>Go</Button>
       </MtoneProvider>,
     );
     const scope = screen.getByRole("button").closest(".mt-scope");
-    expect(scope).toHaveStyle({ "--mt-fg": "red" });
+    expect(scope).toHaveStyle({ "--mt-fg-text": "red" });
     expect(scope).not.toHaveAttribute("data-density");
   });
 });

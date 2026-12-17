@@ -16,7 +16,7 @@
     SFMono-Regular,
     Consolas,
     monospace;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   white-space: pre;
   vertical-align: baseline;
 }

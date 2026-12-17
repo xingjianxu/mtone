@@ -6,7 +6,7 @@
   min-height: 0;
   box-sizing: border-box;
   background: var(--mt-bg, #fff);
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
 }
 .mt-layout-has-sider {
   flex-direction: row;

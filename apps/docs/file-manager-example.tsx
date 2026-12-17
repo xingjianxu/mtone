@@ -5,6 +5,7 @@ import {
   FileManager,
   type FileManagerEntry,
 } from "../../packages/mtone/src";
+import { PlaygroundFrame } from "./playgrounds/toolbar-frame";
 import cover from "./block-editor-image.svg";
 
 const dates = ["2026-12-10T08:00:00Z", "2026-12-08T08:00:00Z"];
@@ -53,30 +54,26 @@ export function FileManagerExample({ compact = false }: { compact?: boolean }) {
   if (compact)
     return <FileManager rootLabel="项目资料" entries={initial.slice(0, 4)} />;
   return (
-    <>
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 8,
-          alignItems: "center",
-          marginBlockEnd: 8,
-        }}
-      >
-        <Button
-          size="sm"
-          aria-pressed={narrow}
-          onClick={() => setNarrow((v) => !v)}
-        >
-          窄容器演示
-        </Button>
-        <Checkbox
-          checked={gridOnly}
-          onCheckedChange={setGridOnly}
-          label="仅允许网格视图"
-        />
-        <span>示例只在当前页面模拟操作，不向服务器发送文件。</span>
-      </div>
+    <PlaygroundFrame
+      name="FileManager"
+      onReset={() => {
+        setNarrow(false);
+        setGridOnly(false);
+      }}
+      start={
+        <>
+          <Button aria-pressed={narrow} onClick={() => setNarrow((v) => !v)}>
+            窄容器演示
+          </Button>
+          <Checkbox
+            checked={gridOnly}
+            onCheckedChange={setGridOnly}
+            label="仅允许网格视图"
+          />
+        </>
+      }
+    >
+      <p>示例只在当前页面模拟操作，不向服务器发送文件。</p>
       <div style={{ maxInlineSize: narrow ? 390 : undefined }}>
         <FileManager
           rootLabel="项目资料"
@@ -178,6 +175,6 @@ export function FileManagerExample({ compact = false }: { compact?: boolean }) {
         />
       </div>
       {message && <p role="status">{message}</p>}
-    </>
+    </PlaygroundFrame>
   );
 }

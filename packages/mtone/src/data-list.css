@@ -98,7 +98,7 @@
 .mt-data-list-item {
   container: mt-data-list-item / inline-size;
   min-inline-size: 0;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   overflow-wrap: anywhere;
 }
 .mt-data-list-item-layout {

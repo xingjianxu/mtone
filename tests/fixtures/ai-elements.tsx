@@ -16,7 +16,7 @@ function Demo() {
   const [value, setValue] = React.useState("");
   const append = (text: string) => setMessages(rows => [...rows, text]);
   return <MtoneProvider locale={locale} theme={dark ? "dark" : "light"}>
-    <main style={{ maxWidth: 700, padding: 12, background: "var(--mt-bg)", color: "var(--mt-fg)" }}>
+    <main style={{ maxWidth: 700, padding: 12, background: "var(--mt-bg)", color: "var(--mt-fg-text)" }}>
       <Button type="button" onClick={() => setDark(!dark)}>Toggle theme</Button>
       <Button type="button" onClick={() => append("Stream update")}>Append</Button>
       <Button type="button" onClick={() => setLocale(locale === "en" ? "zh" : "en")}>Toggle language</Button>

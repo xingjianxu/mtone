@@ -5,7 +5,7 @@
   min-width: 0;
   min-height: 0;
   height: 420px;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
 }
 .mt-ai-chat-viewport {
   min-height: 0;
@@ -96,7 +96,7 @@
   border-radius: 8px;
   padding: 8px;
   background: var(--mt-bg, #fff);
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
 }
 .mt-ai-prompt .mt-textarea-wrap,
 .mt-ai-prompt .mt-textarea {

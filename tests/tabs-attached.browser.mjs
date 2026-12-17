@@ -69,7 +69,7 @@ try {
     const rail = lists.locator("..");
     const railColor = await themeColor("--mt-subtle");
     const divider = await themeColor("--mt-border");
-    const muted = await colorFor("color-mix(in srgb, var(--mt-muted) 84%, var(--mt-fg))");
+    const muted = await colorFor("color-mix(in srgb, var(--mt-muted) 84%, var(--mt-fg-text))");
     await expect(rail).toHaveCSS("background-color", railColor);
     await expect(code).toHaveCSS("height", "32px");
     await expect(code).toHaveCSS("line-height", "20px");

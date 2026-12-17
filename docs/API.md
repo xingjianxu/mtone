@@ -78,13 +78,13 @@ Migration: remove the former `density` prop. Compact/comfortable modes are no lo
 ```tsx
 <MtoneProvider
   locale="en"
-  tokens={{ "--mt-fg": "#24332c", "--mt-primary": "#446c52" }}
+  tokens={{ "--mt-fg-text": "#24332c", "--mt-primary": "#446c52" }}
 >
   <Button>Save</Button>
 </MtoneProvider>
 ```
 
-Tokens: `--mt-fg` text, `--mt-text` alias, `--mt-muted`, `--mt-bg`, `--mt-subtle`, `--mt-border`, `--mt-primary`, `--mt-hover`, `--mt-control-height-md`, `--mt-radius`, `--mt-focus`. Prefer tokens to override the look; className/style are available on documented component types. Arbitrary Tailwind class precedence is not guaranteed. No global Preflight or host heading reset. Overlay z-index ranges are 1200–1300; integrate with host layers accordingly. This is not Shadow DOM isolation.
+Tokens: `--mt-fg-text` component text, `--mt-text` opt-in application prose, `--mt-muted`, `--mt-bg`, `--mt-subtle`, `--mt-border`, `--mt-primary`, `--mt-hover`, `--mt-control-height-md`, `--mt-radius`, `--mt-focus`. Prefer tokens to override the look; className/style are available on documented component types. Arbitrary Tailwind class precedence is not guaranteed. No global Preflight or host heading reset. Overlay z-index ranges are 1200–1300; integrate with host layers accordingly. This is not Shadow DOM isolation.
 
 ### Shared theme accents (choose a color)
 

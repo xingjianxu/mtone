@@ -736,7 +736,7 @@ ${people.map((line) => "      " + line).join("\n")}
       >
         <div
           className="docs-playground-box"
-          style={{ background: "var(--mt-bg)", color: "var(--mt-fg)" }}
+          style={{ background: "var(--mt-bg)", color: "var(--mt-fg-text)" }}
         >
           {providerSample}
         </div>
@@ -782,7 +782,7 @@ ${people.map((line) => "      " + line).join("\n")}
       >
         <div
           className="docs-playground-box"
-          style={{ background: "var(--mt-bg)", color: "var(--mt-fg)" }}
+          style={{ background: "var(--mt-bg)", color: "var(--mt-fg-text)" }}
         >
           {withOverlay ? (
             providerSample

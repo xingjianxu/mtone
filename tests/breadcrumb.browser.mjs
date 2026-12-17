@@ -24,7 +24,7 @@ try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['web
  await trigger.click(); await expect(openMenu).toBeVisible(); const outside=await page.getByRole('button',{name:'Outside'}).boundingBox();
  // Click the actual backdrop at the outside control position; modal Menu intentionally intercepts it.
  await page.mouse.click(outside.x+outside.width/2,outside.y+outside.height/2); await expect(openMenu).toHaveCount(0);
- const link=page.getByRole('link',{name:'Projects'}); await link.hover(); assert.deepEqual(await link.evaluate(el=>{const s=getComputedStyle(el);return {color:s.color,background:s.backgroundColor,decoration:s.textDecorationLine};}),{color:'rgb(55, 53, 47)',background:'rgb(241, 241, 239)',decoration:'none'});
+ const link=page.getByRole('link',{name:'Projects'}); await link.hover(); assert.deepEqual(await link.evaluate(el=>{const s=getComputedStyle(el);return {color:s.color,background:s.backgroundColor,decoration:s.textDecorationLine};}),{color:'rgb(73, 71, 66)',background:'rgb(241, 241, 239)',decoration:'none'});
  await page.mouse.move(800,500);
  await link.focus();
  await page.keyboard.press('Shift+Tab');

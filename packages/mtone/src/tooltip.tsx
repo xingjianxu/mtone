@@ -155,7 +155,7 @@ function TooltipInstance({
       : { side: "flip", align: shift ? "shift" : "none" };
   const toneStyle = tone === "default" ? undefined : ({
     "--_mt-tooltip-bg": `color-mix(in srgb, var(--mt-accent-${tone}, #62605b) 18%, var(--mt-bg, white))`,
-    "--_mt-tooltip-fg": "var(--mt-fg, #37352f)",
+    "--_mt-tooltip-fg": "var(--mt-fg-text, #37352f)",
   } as React.CSSProperties);
 
   return (
