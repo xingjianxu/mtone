@@ -2,7 +2,7 @@
   display: grid;
   gap: var(--mt-page-layout-section-gap, 16px);
   min-inline-size: 0;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
 }
 .mt-page-layout-constrained {
   box-sizing: border-box;

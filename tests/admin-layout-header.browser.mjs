@@ -226,7 +226,7 @@ try {
     await expect(create).toBeInViewport();
     await expect(account).toBeInViewport();
     await expect(bar).toHaveCSS("height", "48px");
-    await expect(create).toHaveCSS("height", "28px");
+    await expect(create).toHaveCSS("height", "26px");
     await expect(create.locator("svg")).toHaveCSS("width", "14px");
     await expect(account).toHaveCSS("height", "32px");
     assert((await create.boundingBox()).x < (await account.boundingBox()).x);

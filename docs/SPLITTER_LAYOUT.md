@@ -200,7 +200,7 @@ the built-in cycle. The callback does not cancel the default action.
 ## Appearance
 
 The default separator occupies 6px and uses a 2px quiet grip, with a visible
-keyboard focus state. Shared mtone `--mt-bg`, `--mt-fg`, `--mt-border`,
+keyboard focus state. Shared mtone `--mt-bg`, `--mt-fg-text`, `--mt-border`,
 `--mt-subtle` and `--mt-focus` variables keep it consistent with existing controls.
 Do not change separator thickness in CSS without checking pixel sizing and
 separator hit testing. This version has no dedicated thickness token.

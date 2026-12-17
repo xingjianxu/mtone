@@ -15,7 +15,8 @@ export const designLanguageSections = [
 
 const sections = Object.fromEntries(designLanguageSections);
 const roleSamples = [
-  ["主文字", "--mt-fg", "项目详情"],
+  ["正文", "--mt-text", "项目详情"],
+  ["组件文字", "--mt-fg-text", "项目列表"],
   ["次文字", "--mt-fg-secondary", "负责人"],
   ["弱文字", "--mt-muted", "更新于今天"],
   ["禁用文字", "--mt-fg-disabled", "不可编辑"],
@@ -56,7 +57,7 @@ export function DesignLanguage() {
 
       <section>
         <DesignHeading id="color" />
-        <p>优先用语义变量说明文字的职责，而不是指定一串固定灰度。默认正文为暖灰近黑，不用纯黑。占位、错误、链接和品牌色仍有自己的角色；禁用色不用于可操作的控件或必须阅读的提示。</p>
+        <p>优先用语义变量说明文字的职责，而不是指定一串固定灰度。浅色主题下的正文保持暖灰近黑，不用纯黑；应用显式使用正文色，mtone 组件默认使用较柔和的界面文字色。占位、错误、链接和品牌色仍有自己的角色；禁用色不用于可操作的控件或必须阅读的提示。</p>
         <div className="design-language-colors">
           {(["light", "dark"] as const).map((theme) => (
             <M.MtoneScope key={theme} theme={theme} className="design-language-color-sample">

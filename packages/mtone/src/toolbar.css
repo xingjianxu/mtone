@@ -46,14 +46,14 @@
  * A group, nested toolbar, custom control or portal remains independent. */
 .mt-toolbar[data-background="gray"][data-control-style="borderless"] {
   --_mt-toolbar-control-hover: color-mix(
-    in srgb, var(--mt-subtle, #f7f7f5) 92%, var(--mt-fg, #37352f)
+    in srgb, var(--mt-subtle, #f7f7f5) 92%, var(--mt-fg-text, #494742)
   );
 
   & > .mt-toolbar-layout > :is(.mt-toolbar-search, .mt-toolbar-start, .mt-toolbar-end) {
     & > .mt-btn {
       border-color: transparent;
       background-color: transparent;
-      color: var(--mt-text, var(--mt-fg, #37352f));
+      color: var(--mt-fg-text, #494742);
 
       &:where([data-tone="accent"], [data-tone="danger"], [data-color]) {
         color: var(--_mt-btn-tone-ink);
@@ -65,11 +65,11 @@
 
       &[aria-pressed="true"]:not([data-toggle-mode="icon"]) {
         background-color: var(--mt-nav-selected, var(--mt-selected-bg, var(--_mt-original-nav-bg, #e5e5e5)));
-        color: var(--mt-select-ink, var(--mt-selected-text, var(--mt-text, var(--mt-fg, #37352f))));
+        color: var(--mt-select-ink, var(--mt-selected-text, var(--mt-fg-text, #494742)));
 
         &:hover:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
           background-color: color-mix(
-            in srgb, var(--mt-nav-selected, var(--mt-selected-bg, var(--_mt-original-nav-bg, #e5e5e5))) 95%, var(--mt-fg, #37352f)
+            in srgb, var(--mt-nav-selected, var(--mt-selected-bg, var(--_mt-original-nav-bg, #e5e5e5))) 95%, var(--mt-fg-text, #494742)
           );
         }
 
@@ -90,11 +90,11 @@
 
       &[data-toggle-mode="background"][aria-pressed="true"] {
         background-color: var(--mt-toggle-on-bg, var(--mt-nav-selected, var(--_mt-original-nav-bg, #e5e5e5)));
-        color: var(--mt-toggle-on-ink, var(--mt-text, var(--mt-fg, #37352f)));
+        color: var(--mt-toggle-on-ink, var(--mt-fg-text, #494742));
 
         &:hover:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
           background-color: color-mix(
-            in srgb, var(--mt-toggle-on-bg, var(--mt-nav-selected, var(--_mt-original-nav-bg, #e5e5e5))) 95%, var(--mt-fg, #37352f)
+            in srgb, var(--mt-toggle-on-bg, var(--mt-nav-selected, var(--_mt-original-nav-bg, #e5e5e5))) 95%, var(--mt-fg-text, #494742)
           );
         }
 

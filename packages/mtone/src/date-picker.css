@@ -43,7 +43,7 @@
   border: 0;
   box-shadow: none;
   outline: none;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   font: inherit;
   font-size: 14px;
 }
@@ -125,7 +125,7 @@
   border: 1px solid transparent;
   border-radius: var(--mt-radius, 4px);
   background: transparent;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   cursor: pointer;
   font: inherit;
 }
@@ -288,7 +288,7 @@
   cursor: pointer;
 }
 .mt-date-chip-label:hover:not(:disabled) {
-  color: var(--mt-selected-text, var(--mt-fg, #37352f));
+  color: var(--mt-selected-text, var(--mt-fg-text, #494742));
 }
 .mt-date-chip-label:focus-visible,
 .mt-date-chip-add:focus-visible {

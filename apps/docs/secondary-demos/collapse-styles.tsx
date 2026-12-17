@@ -11,7 +11,7 @@ export default function Demo() {
           value: "draft",
           label: "编辑草稿",
           content: <Input aria-label="草稿标题" defaultValue="项目笔记" />,
-          styles: { title: { color: "var(--mt-selected-text, var(--mt-fg))" } },
+          styles: { title: { color: "var(--mt-selected-text, var(--mt-fg-text))" } },
         },
       ]}
     />

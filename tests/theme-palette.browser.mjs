@@ -236,8 +236,8 @@ try {
   await expectCoral("#dark", coralDark);
   const light = "rgb(255, 255, 255)";
   const dark = "rgb(32, 32, 31)";
-  const lightText = "rgb(55, 53, 47)";
-  const darkText = "rgb(238, 236, 232)";
+  const lightText = "rgb(73, 71, 66)";
+  const darkText = "rgb(214, 211, 204)";
   for (const selector of ["#default > input.mt-input", "#nested input", "#system > input.mt-input", "#global"]) {
     await expect(page.locator(selector)).toHaveCSS("background-color", light);
     await expect(page.locator(selector)).toHaveCSS("color", lightText);
@@ -248,7 +248,7 @@ try {
   for (const selector of ["#dark > input", "#dark .mt-popup"]) {
     await expect(page.locator(selector)).toHaveCSS("color", darkText);
   }
-  await expect(page.locator("#dark .mt-btn-solid")).toHaveCSS("background-color", darkText);
+  await expect(page.locator("#dark .mt-btn-solid")).toHaveCSS("background-color", "rgb(238, 236, 232)");
   await expect(page.locator("#dark .mt-btn-solid")).toHaveCSS("color", dark);
   await expect(page.locator("#dark .mt-checkbox")).toHaveCSS("color", "rgb(10, 23, 38)");
   await expect(page.locator("#dark .mt-tone-red")).toHaveCSS("background-color", "rgb(73, 47, 45)");

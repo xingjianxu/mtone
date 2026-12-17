@@ -11,7 +11,7 @@
   box-sizing: border-box;
   min-width: 0;
   min-height: 0;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   background: var(--mt-bg, #fff);
 }
 .mt-splitter-separator {

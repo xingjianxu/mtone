@@ -9,7 +9,7 @@
   border: 1px solid var(--mt-border, #e9e9e7);
   border-radius: var(--mt-radius, 4px);
   background: var(--mt-bg, #fff);
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   box-sizing: border-box;
 }
 .mt-auto-complete:focus-within {

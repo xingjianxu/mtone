@@ -1,5 +1,5 @@
 .mt-calendar {
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   font: 14px/1.45 var(--mt-ui-font);
   background: var(--mt-bg, #fff);
   width: 100%;
@@ -72,7 +72,7 @@
 }
 .mt-calendar-day[data-selected]:not(:disabled) {
   background: var(--mt-selected-bg, var(--_mt-original-selected-bg, #e9eef4));
-  color: var(--mt-selected-text, var(--mt-fg, #37352f));
+  color: var(--mt-selected-text, var(--mt-fg-text, #494742));
   font-weight: 600;
   opacity: 1;
 }

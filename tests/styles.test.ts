@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import {readFileSync} from 'node:fs';import {it,expect} from 'vitest';
+import {readFileSync, readdirSync} from 'node:fs';import {it,expect} from 'vitest';
 it('does not ship preflight or unscoped host element rules',()=>{const css=readFileSync('packages/mtone/dist/styles.css','utf8');expect(css).not.toMatch(/(?:^|})\s*(?:body|h1|button|input|small)\s*[{,]/);expect(css).not.toContain('box-sizing:border-box;border:0 solid');expect(css).toContain('.mt-table');expect(css).toContain('.mt-modal');});
 
 it('uses neutral gray sidebar states while preserving focus indicators', () => {
@@ -146,7 +146,7 @@ it('keeps breadcrumb hover neutral and underline-free without removing keyboard 
   const css = readFileSync('packages/mtone/src/styles.css', 'utf8');
   const rule = css.slice(css.indexOf('.mt-breadcrumb a:hover {')).split('}')[0];
   expect(rule).toContain('text-decoration: none');
-  expect(rule).toContain('color: var(--mt-fg, #37352f)');
+  expect(rule).toContain('color: var(--mt-fg-text, #494742)');
   expect(rule).toContain('background: var(--mt-hover, #f1f1ef)');
   expect(css).toContain('.mt-breadcrumb a:focus-visible');
 });
@@ -222,4 +222,15 @@ it('paints hover feedback on the circular field clear mark rather than the Input
 
 it("the theme variable index is current with shipped component CSS and fallback values", () => {
   expect(() => execFileSync(process.execPath, ["apps/docs/theme-token-inventory.mjs", "--check"])).not.toThrow();
+});
+
+it("does not read application prose or a retired foreground token from component CSS or JSX", () => {
+  for (const root of ["packages/mtone/src", "packages/mtone-blockeditor/src"]) {
+    for (const file of readdirSync(root, { recursive: true, encoding: "utf8" })) {
+      if (!/\.(?:css|tsx?)$/.test(file)) continue;
+      const source = readFileSync(`${root}/${file}`, "utf8");
+      expect(source, file).not.toMatch(/var\(\s*--mt-text\s*[,)]/);
+      expect(source, file).not.toMatch(/--mt-fg(?![\w-])/);
+    }
+  }
 });

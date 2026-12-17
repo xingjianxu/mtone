@@ -62,8 +62,8 @@
 }
 
 :root[data-mt-theme="dark"] {
-  --docs-fg: var(--mt-fg, #eeece8);
-  --docs-text: var(--mt-fg, #eeece8);
+  --docs-fg: var(--mt-fg-text, #d6d3cc);
+  --docs-text: var(--mt-text, #eeece8);
   --docs-nav-text: #bdb9b1;
   --docs-strong-muted: #d0cdc6;
   --docs-muted: var(--mt-muted, #aeaaa4);
@@ -125,8 +125,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root[data-mt-theme="system"] {
-    --docs-fg: var(--mt-fg, #eeece8);
-    --docs-text: var(--mt-fg, #eeece8);
+    --docs-fg: var(--mt-fg-text, #d6d3cc);
+    --docs-text: var(--mt-text, #eeece8);
     --docs-nav-text: #bdb9b1;
     --docs-strong-muted: #d0cdc6;
     --docs-muted: var(--mt-muted, #aeaaa4);
@@ -208,5 +208,5 @@
 }
 .docs-theme-options .mt-segment:not([data-checked]):hover {
   background: var(--mt-hover, #f1f1ef);
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
 }

@@ -23,7 +23,7 @@ try {
       const boxes = [...el.querySelectorAll(".mt-page-layout-title, .mt-page-layout-actions, .mt-page-layout-tabs, .mt-page-layout-body, .mt-page-layout-description, .mt-page-layout-extra, .mt-page-layout-actions button")].map((item) => ({ box: item.getBoundingClientRect(), text: item.textContent?.trim(), className: item.className }));
       const rootBox = el.getBoundingClientRect();
       const probe = document.createElement("span");
-      probe.style.color = "var(--mt-fg)";
+      probe.style.color = "var(--mt-fg-text)";
       el.closest("[data-mt-theme]").append(probe);
       const themeColor = getComputedStyle(probe).color;
       probe.remove();

@@ -17,17 +17,19 @@ mtone distinguishes **an explicit choice of hue** from **the purpose of a compon
 
 | Role | Variable | Light | Dark | Use |
 | --- | --- | --- | --- | --- |
-| Primary | `--mt-fg` | `#37352f` | `#eeece8` | Body text, headings, values and key data |
-| Secondary | `--mt-fg-secondary` | `#57554f` | `#bab6af` | Headers, labels and supporting descriptions |
-| Muted | `--mt-muted` | `#6b6a67` | `#a6a29b` | Dates, counts and low-emphasis metadata |
+| Application prose | `--mt-text` | `#37352f` | `#eeece8` | Body text and headings where explicitly applied by the app |
+| Component foreground | `--mt-fg-text` | `#494742` | `#d6d3cc` | Default UI component labels and values |
+| Secondary | `--mt-fg-secondary` | `#62605a` | `#b0aca5` | Headers, labels and supporting descriptions |
+| Muted | `--mt-muted` | `#746f67` | `#99958e` | Dates, counts and low-emphasis metadata |
 | Disabled | `--mt-fg-disabled` | `#96938d` | `#75716b` | Text on genuinely inactive controls only |
 
-The new secondary and disabled roles are available to opt into in application CSS. They do not remap existing components: for example, Typography's existing `type="secondary"` still honors `--mt-muted`. The muted role has new defaults inside themed scopes; existing unscoped component fallbacks remain unchanged. An older component-specific variable, such as `--mt-text` on Dialog, still takes precedence where the component already accepts it. Link, placeholder, selected and feedback colors keep their existing roles.
+The new secondary and disabled roles are available to opt into in application CSS. They do not remap existing components: for example, Typography's existing `type="secondary"` still honors `--mt-muted`. The muted role has new defaults inside themed scopes; existing unscoped component fallbacks remain unchanged. Components do not read `--mt-text` by default. Placeholder, selected and feedback colors retain their separate roles.
 
 Consume the roles in a themed scope and override them there. Use `MtoneProvider`'s `tokens` for overrides that also need to reach a portal. Outside a scope, provide a paint-site fallback appropriate to the host:
 
 ```css
-.details-label { color: var(--mt-fg-secondary, #57554f); }
+.article-prose { color: var(--mt-text, #37352f); }
+.details-label { color: var(--mt-fg-secondary, #62605a); }
 .details-action:disabled { color: var(--mt-fg-disabled, #96938d); }
 ```
 
@@ -61,9 +63,10 @@ Set a specific token in CSS or in `MtoneProvider tokens` to change only the list
 
 ### Migrating older theme overrides
 
+Replace `--mt-fg` with `--mt-fg-text` in application theme overrides and custom CSS for controls. If you set `--mt-text` to color a component (for example a Dialog), move that override to `--mt-fg-text`. Keep `--mt-text` for explicitly styled prose.
+
 | Prefer | Older component overrides still read at the paint site |
 | --- | --- |
-| `--mt-fg` | `--mt-text` |
 | `--mt-option-hover-bg` | `--mt-nav-hover` (navigation only) |
 | `--mt-selected-bg` | `--mt-nav-selected`, `--mt-select-surface`, `--mt-choice-selected-bg`, `--mt-selected` |
 | `--mt-selected-text` | `--mt-nav-current-text`, `--mt-select-ink` |

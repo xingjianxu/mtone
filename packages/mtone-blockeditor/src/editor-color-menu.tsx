@@ -64,12 +64,12 @@ export function EditorColorMenu({
                 {
                   "--mt-swatch":
                     value === "default"
-                      ? "var(--mt-fg)"
+                      ? "var(--mt-fg-text)"
                       : `var(--mt-accent-${value})`,
                   "--mt-swatch-ink":
                     !isBackground && value !== "default"
                       ? `var(--mt-accent-${value})`
-                      : "var(--mt-fg)",
+                      : "var(--mt-fg-text)",
                 } as React.CSSProperties
               }
             >

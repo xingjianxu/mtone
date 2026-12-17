@@ -65,7 +65,7 @@
   min-block-size: 0;
   box-sizing: border-box;
   background: var(--mt-bg, #fff);
-  color: var(--mt-text, var(--mt-fg, #37352f));
+  color: var(--mt-fg-text, #494742);
   box-shadow: 0 0 24px var(--mt-shadow-light, #0002);
   outline: 0;
   pointer-events: auto;
