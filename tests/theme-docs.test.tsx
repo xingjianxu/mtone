@@ -105,9 +105,10 @@ test("the theme reference exposes all text roles, including app-only roles", asy
   const common = within(screen.getByRole("table", { name: "常用语义颜色" }));
   const input = screen.getByRole("searchbox", { name: "搜索语义变量" });
   for (const [key, light, dark] of [
-    ["--mt-fg", "#37352f", "#eeece8"],
-    ["--mt-fg-secondary", "#57554f", "#bab6af"],
-    ["--mt-muted", "#6b6a67", "#a6a29b"],
+    ["--mt-text", "#37352f", "#eeece8"],
+    ["--mt-fg-text", "#494742", "#d6d3cc"],
+    ["--mt-fg-secondary", "#62605a", "#b0aca5"],
+    ["--mt-muted", "#746f67", "#99958e"],
     ["--mt-fg-disabled", "#96938d", "#75716b"],
   ]) {
     expect(common.getByRole("cell", { name: key })).toBeInTheDocument();

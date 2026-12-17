@@ -1,6 +1,6 @@
 .mt-toc {
   min-width: 0;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   font-size: 13px;
 }
 .mt-toc-title {
@@ -31,11 +31,11 @@
 }
 .mt-toc-link:hover {
   background: var(--mt-hover, #f1f1ef);
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
 }
 .mt-toc-link[aria-current] {
   background: var(--mt-selected-bg, var(--_mt-original-selected-bg, #e9eef4));
-  color: var(--mt-selected-text, var(--mt-fg, #37352f));
+  color: var(--mt-selected-text, var(--mt-fg-text, #494742));
   font-weight: 600;
 }
 .mt-toc-subtle .mt-toc-link[aria-current] {

@@ -9,7 +9,7 @@
   border: 1px solid var(--mt-border, #e9e9e7);
   border-radius: 8px;
   background: var(--mt-bg, #fff);
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   box-shadow: 0 6px 24px var(--mt-overlay-shadow, #00000014);
 }
 .mt-floating-window-header,

@@ -65,7 +65,7 @@ try {
   };
   for (const scope of ["standalone", "system", "explicit"]) await expectAzure(scope, light);
   await expect(page.locator("#original > .mt-nav-item")).toHaveCSS("background-color", "rgb(229, 229, 229)");
-  await expect(page.locator("#original > .mt-tree-item")).toHaveCSS("color", "rgb(55, 53, 47)");
+  await expect(page.locator("#original > .mt-tree-item")).toHaveCSS("color", "rgb(73, 71, 66)");
   await expect(page.locator("#original > .mt-switch")).toHaveCSS("background-color", "rgb(55, 53, 47)");
   await expect(page.locator("#custom > .mt-nav-item")).toHaveCSS("background-color", "rgb(45, 59, 43)");
   await expect(page.locator("#custom > .mt-switch")).toHaveCSS("background-color", "rgb(238, 236, 232)");

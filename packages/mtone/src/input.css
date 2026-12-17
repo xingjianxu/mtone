@@ -5,7 +5,7 @@
   min-width: 0;
   vertical-align: middle;
   box-sizing: border-box;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   font: inherit;
   font-family: var(--mt-ui-font);
 }
@@ -138,7 +138,7 @@
   margin-right: -8px;
   border-radius: 0 3px 3px 0;
   background: var(--mt-hover, #f4f4f2);
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   font: inherit;
   cursor: pointer;
 }

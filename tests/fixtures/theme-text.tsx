@@ -1,7 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Blockquote, Card, Dialog, Input, Link, MtoneProvider, MtoneScope,
+  Blockquote, Button, Card, Dialog, Input, Link, MtoneProvider, MtoneScope, Popover, Select,
   Tag, Typography, mtoneOriginalTheme, type Tokens,
 } from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
@@ -13,7 +13,8 @@ if (new URLSearchParams(location.search).has("reset")) {
 function TextRoles() {
   return (
     <div>
-      <Typography.Text data-color-role="fg">正文 Primary</Typography.Text>{" "}
+      <span data-color-role="text" style={{ color: "var(--mt-text)" }}>正文 Body</span>{" "}
+      <Typography.Text data-color-role="fg-text">组件 Component</Typography.Text>{" "}
       <span data-color-role="fg-secondary" style={{ color: "var(--mt-fg-secondary)" }}>说明 Secondary</span>{" "}
       <span data-color-role="muted" style={{ color: "var(--mt-muted)" }}>昨天 Metadata</span>{" "}
       <button disabled data-color-role="fg-disabled" style={{ color: "var(--mt-fg-disabled)", background: "transparent" }}>
@@ -24,11 +25,11 @@ function TextRoles() {
 }
 
 const localTokens: Tokens = {
-  "--mt-fg": "#182736",
+  "--mt-fg-text": "#182736",
   "--mt-fg-secondary": "#304050",
   "--mt-muted": "#485868",
   "--mt-fg-disabled": "#607080",
-  "--mt-text": "#364656",
+  "--mt-text": "#d400d4",
   "--mt-placeholder-color": "#526272",
   "--mt-error-text": "#972724",
 };
@@ -70,9 +71,21 @@ function PortalSample({ custom = false }: { custom?: boolean }) {
 createRoot(document.getElementById("root")!).render(
   <>
     <MtoneProvider theme="system">
-      <main data-theme-case="system"><Surfaces /></main>
+      <main data-theme-case="system"><Surfaces />
+        <Popover.Menu trigger={<Button>Open shortcuts</Button>}
+          items={[{ key: "open", label: "Open file", shortcut: "Ctrl+O" }]} />
+      </main>
       <MtoneScope theme="light" data-theme-case="nested-light"><Surfaces /></MtoneScope>
       <MtoneScope theme="dark" themePreset={mtoneOriginalTheme} data-theme-case="nested-dark"><Surfaces /></MtoneScope>
+    </MtoneProvider>
+    <MtoneProvider locale="en" theme="light" themePreset={mtoneOriginalTheme} tokens={localTokens}>
+      <div data-theme-case="interaction">
+        <span style={{ color: "var(--mt-text)" }}>Opt-in prose</span>
+        <Select label="Scoped select" searchable defaultValue="alpha"
+          options={[{ value: "alpha", label: "Alpha" }, { value: "beta", label: "Beta" }]} />
+        <Button toggle pressed>Toggle sample</Button>
+        <Card title="Collapsible card" collapsible>Panel text</Card>
+      </div>
     </MtoneProvider>
     <PortalSample />
     <PortalSample custom />

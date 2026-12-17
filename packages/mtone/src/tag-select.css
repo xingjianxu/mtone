@@ -81,7 +81,7 @@
 .mt-tag-toggle-group-option[aria-pressed="mixed"],
 .mt-tag-toggle-group-option[aria-pressed="true"] {
   background: var(--mt-choice-selected-bg, var(--mt-select-surface, var(--mt-selected-bg, var(--mt-hover, #efefed))));
-  color: var(--mt-select-ink, var(--mt-selected-text, var(--mt-text, var(--mt-fg, #37352f))));
+  color: var(--mt-select-ink, var(--mt-selected-text, var(--mt-fg-text, #494742)));
   border-style: solid;
   border-color: var(--mt-focus, #93b4dc);
 }

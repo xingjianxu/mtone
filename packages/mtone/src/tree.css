@@ -1,6 +1,6 @@
 .mt-tree {
   min-width: 0;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
 }
 .mt-tree-item {
   box-sizing: border-box;
@@ -188,7 +188,7 @@
   pointer-events: none;
   opacity: 1;
   background: var(--mt-bg, #fff);
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   border-radius: 4px;
   outline: 1px solid var(--mt-list-drag-outline, #a6a6a0);
   outline-offset: -1px;

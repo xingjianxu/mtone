@@ -7,7 +7,7 @@ const project = fileURLToPath(new URL("../../", import.meta.url));
 const entries = ["packages/mtone/src", "packages/mtone-blockeditor/src"];
 // Migration-only inputs are kept out of the active token reference.
 // Public stock roles can be used directly by apps even when no component reads them.
-const appThemeRoles = new Set(["--mt-fg-secondary", "--mt-fg-disabled"]);
+const appThemeRoles = new Set(["--mt-text", "--mt-fg-secondary", "--mt-fg-disabled"]);
 const deprecatedHeightAliases = new Set(["--mt-height", "--mt-height-sm", "--mt-height-lg"]);
 const scaleNames = /^(--mt-accent-(?!neutral$)[a-z]+)$/;
 

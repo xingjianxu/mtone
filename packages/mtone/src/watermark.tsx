@@ -59,7 +59,7 @@ type LayerProps = Pick<
 };
 const WatermarkContext = React.createContext<LayerProps | null>(null);
 const defaultInk =
-  "var(--mt-watermark-ink, color-mix(in srgb, var(--mt-fg, #17171b) 15%, transparent))";
+  "var(--mt-watermark-ink, color-mix(in srgb, var(--mt-fg-text, #17171b) 15%, transparent))";
 const guardedAttributes = [
   "class",
   "style",

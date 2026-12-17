@@ -1,5 +1,5 @@
 .mt-ai-evidence {
-  color: var(--mt-fg, #30342f);
+  color: var(--mt-fg-text, #30342f);
   background: var(--mt-bg, #fff);
   border: 1px solid var(--mt-border, #d9ddd7);
   border-radius: var(--mt-radius, 6px);

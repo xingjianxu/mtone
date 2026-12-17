@@ -6,7 +6,7 @@
   --_mt-collapse-inline: 12px;
   --_mt-collapse-body-padding: var(--mt-collapse-body-padding, 8px);
   min-inline-size: 0;
-  color: var(--mt-fg, CanvasText);
+  color: var(--mt-fg-text, CanvasText);
   border-radius: var(--_mt-collapse-radius);
 }
 .mt-collapse[data-size="sm"] {
