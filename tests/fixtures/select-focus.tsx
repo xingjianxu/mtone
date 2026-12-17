@@ -10,6 +10,8 @@ createRoot(document.getElementById('root')!).render(<>
 <MtoneProvider locale="en" theme={theme}>
 <Input aria-label="Reference input" />
 {searchCueFixture ? <>
+<section><Select label="Ordinary selected" options={options.map(o => o.value === 'one' ? {...o, label:<strong>One</strong>} : o)} defaultValue="one" clearable /></section>
+<section><Select label="Ordinary empty" options={options} placeholder="Choose one" /></section>
 <section><Select searchable label="Search selected" options={options} defaultValue="one" clearable /></section>
 <section><Select searchable label="Search empty" options={options} placeholder="Choose one" /></section>
 <section><Select searchable="popup" label="Popup search" options={options} defaultValue="one" /></section>

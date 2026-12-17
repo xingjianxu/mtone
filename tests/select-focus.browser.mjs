@@ -7,7 +7,8 @@ await server.listen();
 await mkdir('artifacts/select-focus', {recursive:true});
 try {
   for (const [name, engine] of [['chromium',chromium],['firefox',firefox],['webkit',webkit]]) {
-    const browser = await engine.launch({headless:true});
+    if (process.env.MTONE_SELECT_BROWSER && process.env.MTONE_SELECT_BROWSER !== name) continue;
+    const browser = await engine.launch({headless:true, executablePath:name === 'chromium' ? process.env.CHROMIUM_PATH : undefined});
     try {
       const page = await browser.newPage({viewport:{width:800,height:700}});
       const errors=[]; page.on('pageerror', e=>errors.push(e.message));
@@ -93,6 +94,32 @@ try {
         const readText = (input) => input.evaluate((node) => getComputedStyle(node).color);
         const normal = await readText(selected);
         const idlePlaceholder = await readPlaceholder(empty);
+        const ordinary = page.getByRole('combobox', { name:'Ordinary selected' });
+        const ordinaryEmpty = page.getByRole('combobox', { name:'Ordinary empty' });
+        const ordinaryLabel = ordinary.locator('.mt-select-value');
+        const ordinaryPrompt = ordinaryEmpty.locator('.mt-select-value');
+        const ordinaryIcon = ordinary.locator('.mt-select-icon');
+        const iconInk = await readText(ordinaryIcon);
+        const ordinaryBackground = await ordinary.evaluate(node => getComputedStyle(node).backgroundColor);
+        await expect(ordinaryLabel.locator('strong')).toHaveText('One');
+        await expect(ordinaryLabel).toHaveCSS('color', normal);
+        await expect(ordinaryPrompt).toHaveCSS('color', idlePlaceholder);
+        await ordinary.press('ArrowDown');
+        await expect(ordinary).toHaveAttribute('aria-expanded','true');
+        await expect(ordinaryLabel).toHaveCSS('color', idlePlaceholder);
+        await expect(ordinary).toHaveCSS('background-color', ordinaryBackground);
+        await expect(ordinaryIcon).toHaveCSS('color', iconInk);
+        await ordinary.press('Escape');
+        await expect(ordinary).toBeFocused();
+        await expect(ordinaryLabel).toHaveCSS('color', normal);
+        await ordinaryEmpty.click();
+        await expect(ordinaryEmpty).toHaveAttribute('aria-expanded','true');
+        await expect.poll(() => readText(ordinaryPrompt)).not.toBe(idlePlaceholder);
+        const openPrompt = await readText(ordinaryPrompt);
+        await page.getByRole('option', { name:'Two', exact:true }).click();
+        await expect(ordinaryEmpty).toHaveAttribute('aria-expanded','false');
+        await expect(ordinaryPrompt).toHaveText('Two');
+        await expect(ordinaryPrompt).toHaveCSS('color', normal);
         const background = selected.locator('xpath=../..');
         const idle = await background.evaluate(node => getComputedStyle(node).backgroundColor);
         await selected.press('ArrowDown');
@@ -111,6 +138,7 @@ try {
         await empty.click();
         await expect(empty).toHaveAttribute('placeholder', 'Choose one');
         assert.notEqual(await readPlaceholder(empty), idlePlaceholder);
+        assert.equal(await readPlaceholder(empty), openPrompt);
         await empty.fill('One');
         assert.equal(await readText(empty), normal);
         await empty.press('Escape');

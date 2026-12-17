@@ -114,7 +114,7 @@ export const inlineDocSections: Readonly<
       id: "intrinsic-width",
       compact: true,
       title: "内容宽度与铺满容器",
-      note: "普通单选默认按占位符与最长选项定宽，切换选项不会抖动；通过 className 或 style 可设为固定宽度或铺满容器。",
+      note: "试着展开普通单选：已选文字或占位符会变浅，关闭后恢复。默认按占位符与最长选项定宽，也可以固定宽度或铺满容器。",
       Demo: SelectIntrinsic,
       source: source(SelectIntrinsicSource),
     },
