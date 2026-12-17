@@ -188,6 +188,7 @@ export const docSections = withCommonDemos(withPlaygrounds({
   DataList: dataListDocSections,
   FileManager: [{
     id: "file-manager-workspace",
+    playground: true,
     title: "浏览、预览与文件操作",
     note: "用分段单选切换视图，勾选「仅允许网格视图」可隐藏切换控件。也可试用窄容器或上传 retry- 开头的文件体验重试。",
     Demo: () => <ComponentExample name="FileManager" />,
