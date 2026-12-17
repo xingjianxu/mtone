@@ -1598,7 +1598,7 @@ export default function Demo() {
 - name: string. 表单字段名称。
 - className: string. 附加样式类；可通过 CSS width 设置固定宽度或铺满容器。普通 clearable 单选铺满时还应给其清除按钮外层设 100% 宽。
 - mode: "single" | "multiple" | "tags" (default: "single"). 单选值为 string | null，多选与标签模式均为可搜索的 string[]；只有 tags 可以创建自定义值。
-- searchable / searchPlaceholder: boolean | "popup" / string. 仅单选使用。true 在可见选择框内搜索，下拉只显示选项；"popup" 用按钮打开带独立搜索框的浮层。searchPlaceholder 设置搜索提示。
+- searchable / searchPlaceholder: boolean | "popup" / string. 仅单选使用。true 在可见选择框内搜索，下拉只显示选项；"popup" 用按钮打开带独立搜索框的浮层。框内搜索未输入时，显式 searchPlaceholder 优先于空值的 placeholder；已有选中项则优先显示已选标签。浮层搜索的 searchPlaceholder 设置独立搜索框提示。
 - trigger / popupWidth / popupTitle: ReactElement | string / number | string / ReactNode. 仅 searchable="popup" 使用。SelectPopupSearchProps 支持可选的自定义触发器、宽度和标题。宽度默认 320px（数字为 px）且受视口限制。省略触发器时使用标准 Select；省略标题时用 label 或本地化默认标题。
 - renderOption: (option: SelectOption) => ReactNode. 自定义选项行的内容，如图标或说明；不替换选项节点、键盘和禁用行为，不更改 value、搜索或已选显示。内容不应包含独立交互控件。
 - showClearOption: boolean (default: false). 可清空、非必填的单选可在下拉首项提供清除操作。与点 × 等价，返回 null，不加入业务选项值。未传时可通过 clearOptionLabel 启用。显式传 false 始终关闭。
@@ -1616,7 +1616,7 @@ export default function Demo() {
 - onOpenChange: (open: boolean) => void. 开关变化回调。
 - 默认单行高度 32px；普通单选按占位符与最长选项自动定宽，切换选项不跳宽；需要固定或铺满宽度时通过 className / style 指定。
 - 未选择时单选值为 null、多选与标签模式为 []；空字符串可作为合法显式选项值。
-- searchable={true} 启用框内搜索，searchable="popup" 启用独立触发器与浮层顶部搜索框；输入搜索不会直接改变已选值。框内搜索用鼠标或 Enter 确认后，收起列表、显示已选项，恢复当前主题的普通底色并保留选择框的焦点边框，不显示输入光标。按 ↓ 可重新打开完整候选列表，按 Tab 移到下一控件；Escape 取消搜索并恢复已选项。
+- searchable={true} 启用框内搜索，searchable="popup" 启用独立触发器与浮层顶部搜索框；展开时，框内未输入的已选标签或占位文字会变浅，不作为搜索词；输入后显示正常字色的查询，背景保持不变。浮层搜索仅淡化默认触发框文字。输入搜索不会直接改变已选值。框内搜索用鼠标或 Enter 确认后，收起列表、显示已选项，恢复当前主题的普通底色并保留选择框的焦点边框，不显示输入光标。按 ↓ 可重新打开完整候选列表，按 Tab 移到下一控件；Escape 取消搜索并恢复已选项。
 - mode="tags" 按 Enter 或点击「创建」添加自定义标签（不会按逗号拆分或在失焦时误创建），仅更新已选数组而不修改原 options。
 - 多选与标签模式的下拉层按内容自适应宽度（上限 320px），并保留已选中的禁用标签。
 

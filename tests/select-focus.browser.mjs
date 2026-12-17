@@ -85,6 +85,48 @@ try {
         await expect(field).toHaveAttribute('placeholder', 'Search…');
         await expect.poll(placeholderShown).toBe(true);
       }
+      for (const theme of ['light','dark']) {
+        await page.goto(`http://127.0.0.1:5198/tests/fixtures/select-focus.html?theme=${theme}&searchCue`);
+        const selected = page.getByRole('combobox', { name: 'Search selected' });
+        const empty = page.getByRole('combobox', { name: 'Search empty' });
+        const readPlaceholder = (input) => input.evaluate((node) => getComputedStyle(node, '::placeholder').color);
+        const readText = (input) => input.evaluate((node) => getComputedStyle(node).color);
+        const normal = await readText(selected);
+        const idlePlaceholder = await readPlaceholder(empty);
+        const background = selected.locator('xpath=../..');
+        const idle = await background.evaluate(node => getComputedStyle(node).backgroundColor);
+        await selected.press('ArrowDown');
+        await expect(selected).toHaveValue('');
+        await expect(selected).toHaveAttribute('placeholder', 'One');
+        assert.equal(await readPlaceholder(selected), idlePlaceholder);
+        assert.notEqual(await readPlaceholder(selected), normal);
+        await expect(background).toHaveCSS('background-color', idle);
+        await expect(page.getByRole('option', {name:'Two'})).toBeVisible();
+        await selected.fill('Two');
+        await expect(selected).toHaveValue('Two');
+        assert.equal(await readText(selected), normal);
+        await selected.press('Escape');
+        await expect(selected).toHaveValue('One');
+        await expect(selected).toBeFocused();
+        await empty.click();
+        await expect(empty).toHaveAttribute('placeholder', 'Choose one');
+        assert.notEqual(await readPlaceholder(empty), idlePlaceholder);
+        await empty.fill('One');
+        assert.equal(await readText(empty), normal);
+        await empty.press('Escape');
+        assert.equal(await readPlaceholder(empty), idlePlaceholder);
+        const trigger = page.getByRole('button', {name:'Popup search', exact:true, includeHidden:true});
+        const value = trigger.locator('.mt-select-value');
+        assert.equal(await readText(value), normal);
+        await trigger.click();
+        const popup = page.getByRole('dialog').getByRole('combobox');
+        await expect(popup).toBeFocused();
+        await expect.poll(() => readText(value)).toBe(idlePlaceholder);
+        await popup.fill('Two');
+        assert.equal(await readText(popup), normal);
+        await popup.press('Escape');
+        await expect.poll(() => readText(value)).toBe(normal);
+      }
       console.log(`${name}: Multiselect placeholder is hidden with selections and restored when empty`);
       assert.deepEqual(errors,[]); console.log(`${name}: Single/multiple Select background-only highlight, pointer/keyboard/selection, disabled and light/dark passed; forced colors verified where supported`);
     } finally { await browser.close(); }

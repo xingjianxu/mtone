@@ -19,6 +19,9 @@ export default function Demo() {
         placeholder="请选择资料" searchPlaceholder="在选择框内搜索" emptyContent="没有找到相关资料"
         value={selected} onValueChange={setSelected} />
       <Text muted>已选：{selected ?? "无"}</Text>
+      <Select label="未选资料" options={options} searchable placeholder="请选择资料"
+        emptyContent="没有找到相关资料" />
+      <Text muted>展开但未输入时，已选项或占位文字变浅。</Text>
     </div>
   );
 }

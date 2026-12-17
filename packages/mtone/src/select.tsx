@@ -324,14 +324,16 @@ function SelectSearchable({ options, searchPlaceholder, clearable, showClearOpti
   const selectedLabel = selected?.label ?? selection.value;
   const plainLabel = typeof selectedLabel === "string" || typeof selectedLabel === "number";
   const valueText = selection.value === null ? "" : plainLabel ? String(selectedLabel) : optionText(selected, selection.value);
-  const showRichLabel = !popup.open && selectedLabel != null && !plainLabel;
+  const showSearchCue = popup.open && draft === "";
+  const showRichLabel = (!popup.open || showSearchCue) && selectedLabel != null && !plainLabel;
   // The editable value cannot contain markup. Give assistive technology the
   // rendered selected label as well as any caller-provided description.
   const description = showRichLabel
     ? (describedBy ? `${describedBy} ${richLabelId}` : richLabelId) : describedBy;
-  const searchPrompt = searchPlaceholder ?? (locale === "zh" ? "搜索选项" : "Search options");
   const prompt = selection.value !== null && !valueText ? undefined
     : placeholder ?? (locale === "zh" ? "请选择" : "Select…");
+  const searchCue = selection.value === null ? searchPlaceholder ?? prompt
+    : showRichLabel ? undefined : valueText || undefined;
 
   React.useEffect(() => {
     if (!popup.open) setDraft("");
@@ -401,8 +403,9 @@ function SelectSearchable({ options, searchPlaceholder, clearable, showClearOpti
           <Combobox.Input ref={input} id={id}
             aria-label={label} aria-invalid={invalid} aria-busy={busy}
             aria-describedby={description} aria-labelledby={labelledBy} aria-required={required || undefined}
-            className="mt-select-inline-input" data-rich-label={showRichLabel || undefined}
-            placeholder={popup.open ? searchPrompt : prompt}
+            className="mt-select-inline-input" data-rich-label={!popup.open && showRichLabel || undefined}
+            data-search-cue={showSearchCue ? selection.value === null ? "placeholder" : "selected" : undefined}
+            placeholder={popup.open ? showSearchCue ? searchCue : undefined : prompt}
             onBeforeInput={(event) => { prepareQuery(event.currentTarget); }}
             onPaste={(event) => { prepareQuery(event.currentTarget); }}
             onCompositionStart={(event) => {
@@ -429,7 +432,7 @@ function SelectSearchable({ options, searchPlaceholder, clearable, showClearOpti
                 }
               }
             }} />
-          {showRichLabel && <span id={richLabelId} className="mt-select-value mt-select-rich-label" aria-hidden="true">{selectedLabel}</span>}
+          {showRichLabel && <span id={richLabelId} className="mt-select-value mt-select-rich-label" data-search-cue={showSearchCue ? "" : undefined} aria-hidden="true">{selectedLabel}</span>}
         </span>
         <span className="mt-select-action-slot mt-select-inline-action">
           <Combobox.Trigger className="mt-select-icon mt-select-inline-trigger" tabIndex={-1}
@@ -517,7 +520,8 @@ function SelectPopupSearch({ options, renderOption, trigger, popupWidth = 320, p
           aria-describedby={describedBy} aria-labelledby={labelledBy} aria-required={undefined}
           className={cn(!renderTrigger && "mt-select", className)} data-size={renderTrigger ? undefined : size}>
           {!renderTrigger && <>
-            <span className="mt-select-value" data-placeholder={selection.value === null ? "" : undefined}>{selectedLabel}</span>
+            <span className="mt-select-value" data-placeholder={selection.value === null ? "" : undefined}
+              data-search-cue={popup.open ? selection.value === null ? "placeholder" : "selected" : undefined}>{selectedLabel}</span>
             <Combobox.Icon className="mt-select-icon"><ChevronDown className="mt-control-icon" size={16} aria-hidden="true" /></Combobox.Icon>
           </>}
         </Combobox.Trigger>

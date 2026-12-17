@@ -104,7 +104,7 @@ test("searchable single uses the only combobox in its surface and keeps grouped 
   await user.click(search);
   expect(search).toHaveFocus();
   expect(search).toHaveValue("");
-  expect(search).toHaveAttribute("placeholder", "Find projects");
+  expect(search).toHaveAttribute("placeholder", "Help desk");
   expect(screen.getAllByRole("combobox")).toEqual([search]);
   expect(screen.getByRole("group", { name: "Systems" })).toBeVisible();
   expect(screen.getByRole("group", { name: "Services" })).toBeVisible();
@@ -131,6 +131,39 @@ test("searchable single uses the only combobox in its surface and keeps grouped 
   expect(form.checkValidity()).toBe(false);
   await act(async () => form.reset());
   expect(search).toHaveValue("Help desk");
+});
+
+test.each([undefined, "Find a project"])("searchable single dims the empty field cue (%s)", async (searchPlaceholder) => {
+  const user = userEvent.setup();
+  render(<Select searchable label="Project" options={grouped} placeholder="Choose a project"
+    searchPlaceholder={searchPlaceholder} />);
+  const field = screen.getByRole("combobox", { name: "Project" });
+  expect(field).toHaveAttribute("placeholder", "Choose a project");
+  await user.click(field);
+  expect(field).toHaveAttribute("placeholder", searchPlaceholder ?? "Choose a project");
+  expect(field).toHaveAttribute("data-search-cue", "placeholder");
+  await user.type(field, "vault");
+  expect(field).toHaveValue("vault");
+  expect(field).not.toHaveAttribute("data-search-cue");
+  await user.clear(field);
+  expect(field).toHaveAttribute("data-search-cue", "placeholder");
+  await user.keyboard("{Escape}");
+  expect(field).toHaveAttribute("placeholder", "Choose a project");
+  expect(field).not.toHaveAttribute("data-search-cue");
+});
+
+test("searchable single keeps rich selected content visible with an empty query", async () => {
+  const user = userEvent.setup();
+  const { container } = render(<Select searchable label="Project" options={grouped} defaultValue="" />);
+  const field = screen.getByRole("combobox", { name: "Project" });
+  await user.click(field);
+  expect(field).toHaveValue("");
+  expect(field).not.toHaveAttribute("placeholder");
+  expect(container.querySelector(".mt-select-rich-label strong")).toHaveTextContent("Default workspace");
+  expect(field).toHaveAccessibleDescription("Default workspace");
+  await user.type(field, "vault");
+  expect(field).toHaveValue("vault");
+  expect(container.querySelector(".mt-select-rich-label")).not.toBeInTheDocument();
 });
 
 test("searchable single retains focus without selecting text and reopens with Down Arrow", async () => {

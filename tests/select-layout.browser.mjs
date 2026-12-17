@@ -241,12 +241,12 @@ try {
   await expect(options).toBeVisible();
   await expect(field).toBeFocused();
   await expect(field).toHaveValue("");
-  await expect(field).toHaveAttribute("placeholder", "Search projects");
+  await expect(field).toHaveAttribute("placeholder", "Repository 0");
   const focusColor = await inlineSurface.evaluate((node) => getComputedStyle(node).getPropertyValue("--mt-focus").trim());
   const focusRgb = `rgb(${focusColor.slice(1).match(/../g).map((pair) => parseInt(pair, 16)).join(", ")})`;
   await expect(inlineSurface).toHaveCSS("border-inline-start-color", focusRgb);
   await expect(inlineSurface).toHaveCSS("outline-style", "none");
-  await expect(inlineSurface).not.toHaveCSS("background-color", idleFocusStyles.background);
+  await expect(inlineSurface).toHaveCSS("background-color", idleFocusStyles.background);
   await expect(field).toHaveCSS("border-inline-start-width", "0px");
   await expect(field).toHaveCSS("outline-style", "none");
   await expect(scroller.locator("input")).toHaveCount(0);
@@ -346,7 +346,7 @@ try {
   assert.notEqual(darkIdleBackground, idleFocusStyles.background);
   await field.click();
   await expect(options).toBeVisible();
-  await expect(inlineSurface).not.toHaveCSS("background-color", darkIdleBackground);
+  await expect(inlineSurface).toHaveCSS("background-color", darkIdleBackground);
   await field.fill("Repository 2");
   await expect(options.getByRole("option", { name: "Repository 2", exact: true })).toBeVisible();
   await page.keyboard.press("Enter");

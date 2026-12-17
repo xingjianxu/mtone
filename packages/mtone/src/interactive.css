@@ -375,11 +375,29 @@
   cursor: pointer;
 }
 .mt-select-inline-search[data-disabled] .mt-select-inline-trigger { cursor: not-allowed; }
-/* Tint only the active editor, not the focused collapsed Select. */
-.mt-select-inline-search:has(.mt-select-inline-input[aria-expanded="true"]:focus) {
-  background: var(--mt-hover, #f1f1ef);
+/* Dim only the cue for an empty search, never its editor, caret, or popup. */
+.mt-select-inline-search,
+.mt-select:has(> .mt-select-value[data-search-cue]) {
+  --_mt-select-search-value-ink: var(--mt-placeholder-color, #696863);
+  --_mt-select-search-placeholder-ink: color-mix(in srgb, var(--_mt-select-search-value-ink) 92%, var(--mt-bg, #fff));
+}
+.mt-select-inline-search .mt-select-inline-input[data-search-cue="selected"]::placeholder,
+.mt-select-rich-label[data-search-cue],
+.mt-select > .mt-select-value[data-search-cue="selected"] {
+  color: var(--_mt-select-search-value-ink);
+  opacity: 1;
+}
+.mt-select-inline-search .mt-select-inline-input[data-search-cue="placeholder"]::placeholder,
+.mt-select > .mt-select-value[data-search-cue="placeholder"] {
+  color: var(--_mt-select-search-placeholder-ink);
+  opacity: 1;
 }
 @media (forced-colors: active) {
+  .mt-select-inline-search,
+  .mt-select:has(> .mt-select-value[data-search-cue]) {
+    --_mt-select-search-value-ink: currentColor;
+    --_mt-select-search-placeholder-ink: currentColor;
+  }
   .mt-select-inline-value:has(.mt-select-inline-input:focus-visible) {
     forced-color-adjust: none;
     background: Highlight;
