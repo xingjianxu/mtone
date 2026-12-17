@@ -4,7 +4,7 @@
   min-inline-size: 0;
   border-radius: var(--mt-radius);
   background: var(--mt-subtle, Canvas);
-  color: var(--mt-fg, CanvasText);
+  color: var(--mt-fg-text, CanvasText);
 }
 
 .mt-carousel-viewport {
@@ -123,7 +123,7 @@
   inline-size: var(--mt-height, var(--mt-control-height-md, 32px));
   block-size: var(--mt-height, var(--mt-control-height-md, 32px));
   background: var(--mt-bg, Canvas);
-  color: var(--mt-fg, CanvasText);
+  color: var(--mt-fg-text, CanvasText);
   cursor: pointer;
 }
 .mt-carousel-arrow {
@@ -193,7 +193,7 @@
   --_mt-carousel-bar-thickness: var(--mt-carousel-bar-thickness, 4px);
   --_mt-carousel-bar-color: var(
     --mt-carousel-bar-color,
-    var(--mt-selected-text, var(--mt-fg, CanvasText))
+    var(--mt-selected-text, var(--mt-fg-text, CanvasText))
   );
   --_mt-carousel-bar-track: var(
     --mt-carousel-bar-track,

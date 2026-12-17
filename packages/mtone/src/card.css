@@ -246,7 +246,7 @@
 }
 .mt-card-collapse-toggle:hover {
   background: var(--mt-hover, #f1f1ef);
-  color: var(--mt-text, #37352f);
+  color: var(--mt-fg-text, #494742);
 }
 .mt-card-collapse-toggle:focus-visible {
   outline: 1px solid var(--mt-focus, #93b4dc);

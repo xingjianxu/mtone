@@ -6473,7 +6473,7 @@ export default function Demo() {
         name: "tokens",
         type: "Tokens",
         description:
-          "CSS 自定义属性与 CSSProperties。可设置 --mt-fg、--mt-fg-secondary、--mt-muted、--mt-fg-disabled 等文字角色；新增的次要文字和禁用文字变量由自定义 CSS 显式读取。",
+          "CSS 自定义属性与 CSSProperties。组件默认字色由 --mt-fg-text 控制；--mt-text 只供应用正文显式读取。可覆盖 --mt-fg-secondary、--mt-muted、--mt-fg-disabled 等语义色。",
       },
       {
         name: "alert",

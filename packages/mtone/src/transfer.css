@@ -5,7 +5,7 @@
   width: 100%;
   min-width: 0;
   font-size: 13px;
-  color: var(--mt-fg, #292524);
+  color: var(--mt-fg-text, #292524);
 }
 .mt-transfer-panel {
   flex: 1 1 0;
@@ -62,7 +62,7 @@
 }
 .mt-transfer-row[data-selected]:not([data-disabled]) {
   background: var(--mt-selected-bg, var(--_mt-original-selected-bg, #e9eef4));
-  color: var(--mt-selected-text, var(--mt-fg, #292524));
+  color: var(--mt-selected-text, var(--mt-fg-text, #292524));
 }
 .mt-transfer-row[data-disabled] {
   opacity: 0.5;

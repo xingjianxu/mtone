@@ -16,7 +16,7 @@
   list-style: none;
   font-size: 14px;
   line-height: 20px;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   min-width: 0;
 }
 .mt-timeline-item {

@@ -11,7 +11,7 @@
   align-items: center;
   gap: 8px 20px;
   padding: 12px 16px;
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   font-size: 14px;
   line-height: 1.45;
 }

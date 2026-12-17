@@ -13,7 +13,8 @@ if (new URLSearchParams(location.search).has("reset")) {
 function TextRoles() {
   return (
     <div>
-      <Typography.Text data-color-role="fg">正文 Primary</Typography.Text>{" "}
+      <span data-color-role="text" style={{ color: "var(--mt-text)" }}>正文 Body</span>{" "}
+      <Typography.Text data-color-role="fg-text">组件 Component</Typography.Text>{" "}
       <span data-color-role="fg-secondary" style={{ color: "var(--mt-fg-secondary)" }}>说明 Secondary</span>{" "}
       <span data-color-role="muted" style={{ color: "var(--mt-muted)" }}>昨天 Metadata</span>{" "}
       <button disabled data-color-role="fg-disabled" style={{ color: "var(--mt-fg-disabled)", background: "transparent" }}>
@@ -24,7 +25,7 @@ function TextRoles() {
 }
 
 const localTokens: Tokens = {
-  "--mt-fg": "#182736",
+  "--mt-fg-text": "#182736",
   "--mt-fg-secondary": "#304050",
   "--mt-muted": "#485868",
   "--mt-fg-disabled": "#607080",

@@ -9,7 +9,7 @@
   border: 1px solid var(--mt-border, #e9e9e7);
   border-radius: var(--mt-radius, 4px);
   background: var(--mt-bg, #fff);
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   font-size: 14px;
   line-height: 1.45;
   transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
@@ -56,7 +56,7 @@
 }
 .mt-check-card:has(> .mt-check-card-control:checked) {
   background: var(--mt-select-surface, var(--mt-selected-bg, var(--_mt-original-selected-bg, #e9eef4)));
-  color: var(--mt-select-ink, var(--mt-selected-text, var(--mt-fg, #37352f)));
+  color: var(--mt-select-ink, var(--mt-selected-text, var(--mt-fg-text, #494742)));
 }
 .mt-check-card[data-bordered="true"]:has(> .mt-check-card-control:checked) {
   border-color: var(--mt-focus, #93b4dc);

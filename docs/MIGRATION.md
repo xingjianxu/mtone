@@ -26,6 +26,12 @@ BlockEditor 2.0 also accepts mtone 4.x as a peer. Upgrade both together.
 
 # Unreleased
 
+## Component foreground and opt-in prose
+
+- Rename component color overrides from `--mt-fg` to `--mt-fg-text`. The old name is no longer read.
+- `--mt-text` now supplies the original foreground values for explicitly styled application prose. If a component previously used your `--mt-text` override, migrate the component override to `--mt-fg-text`.
+- Selected, placeholder, validation and feedback tokens keep their explicit roles. See [text hierarchy](COLOR-TOKENS.md#text-hierarchy).
+
 ## Complete AI coding reference moved to `llms-full.txt`
 
 The package and documentation site still expose `llms.txt`, now as a short

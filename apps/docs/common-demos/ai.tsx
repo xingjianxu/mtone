@@ -540,7 +540,7 @@ function MtoneScopeDemo() {
     padding: 12,
     borderRadius: 6,
     background: "var(--mt-bg)",
-    color: "var(--mt-fg)",
+    color: "var(--mt-fg-text)",
   };
   return (
     <div
@@ -578,7 +578,7 @@ function ThemeModeSwitchDemo() {
           gap: 8,
           padding: 12,
           background: "var(--mt-bg)",
-          color: "var(--mt-fg)",
+          color: "var(--mt-fg-text)",
         }}
       >
         <div>

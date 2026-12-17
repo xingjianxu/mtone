@@ -7,7 +7,7 @@ createRoot(document.getElementById("root")!).render(
   <MtoneProvider
     tokens={
       dark
-        ? { "--mt-bg": "#242424", "--mt-border": "#666", "--mt-fg": "#eee" }
+        ? { "--mt-bg": "#242424", "--mt-border": "#666", "--mt-fg-text": "#eee" }
         : undefined
     }
   >

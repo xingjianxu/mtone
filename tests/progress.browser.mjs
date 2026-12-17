@@ -88,7 +88,7 @@ try {
           els.forEach(
             (el) =>
               (el.style.cssText =
-                "--mt-fg:#ecebe8;--mt-hover:#373633;--mt-progress-track:#373633;--mt-bg:#252422;background:#252422"),
+                "--mt-fg-text:#ecebe8;--mt-hover:#373633;--mt-progress-track:#373633;--mt-bg:#252422;background:#252422"),
           ),
         );
       await page.screenshot({

@@ -8,7 +8,8 @@ import { ThemeVariableIndex } from "./theme-variable-index";
 type ColorRole = readonly [label: string, token: string, fallback?: string];
 
 const semanticColors = [
-  ["正文", "--mt-fg"],
+  ["正文（显式使用）", "--mt-text"],
+  ["组件默认文字", "--mt-fg-text"],
   ["次要文字", "--mt-fg-secondary"],
   ["弱文字与辅助信息", "--mt-muted"],
   ["禁用文字", "--mt-fg-disabled"],
@@ -48,13 +49,13 @@ const advancedColors = [
     "--mt-toast-default-icon-ink",
     "var(--mt-indicator, #5378aa)",
   ],
-  ["中性按钮文字", "--mt-action-neutral-text", "var(--mt-fg, #37352f)"],
+  ["中性按钮文字", "--mt-action-neutral-text", "var(--mt-fg-text, #494742)"],
   ["中性按钮边框", "--mt-action-neutral-border", "var(--mt-border, #e9e9e7)"],
   ["中性按钮底色", "--mt-action-neutral-bg", "var(--mt-bg, #fff)"],
   ["中性按钮悬停底色", "--mt-action-neutral-hover-bg", "var(--mt-subtle, #f7f7f5)"],
   ["中性浅底按钮底色", "--mt-action-neutral-subtle-bg", "var(--mt-subtle, #f7f7f5)"],
   ["中性浅底按钮悬停底色", "--mt-action-neutral-subtle-hover-bg", "var(--mt-hover, #f1f1ef)"],
-  ["中性实色按钮底色", "--mt-action-neutral-filled-bg", "var(--mt-fg, #37352f)"],
+  ["中性实色按钮底色", "--mt-action-neutral-filled-bg", "var(--mt-primary, #37352f)"],
   ["中性实色按钮前景", "--mt-action-neutral-filled-ink", "var(--mt-on-primary, #fff)"],
   ["中性实色按钮悬停底色", "--mt-action-neutral-filled-hover-bg", "var(--mt-solid-hover, #53514c)"],
   ["强调操作文字与描边", "--mt-action-emphasis-text", "var(--mt-accent-blue, #2563ad)"],
@@ -216,9 +217,9 @@ export function ThemeTokens() {
         </p>
         <SemanticColorTable label="常用语义颜色" rows={semanticColors} />
         <p>
-          自定义界面可用 <code>--mt-fg</code> 显示正文和关键值，<code>--mt-fg-secondary</code> 显示表头、标签与说明，
+          应用正文显式使用 <code>--mt-text</code>；mtone 组件默认字色使用 <code>--mt-fg-text</code>，不读取正文变量。<code>--mt-fg-secondary</code> 显示表头、标签与说明，
           <code>--mt-muted</code> 显示时间、计数等辅助信息。<code>--mt-fg-disabled</code> 只用于真正禁用的控件。
-          两个新增变量不会改写组件原先的覆盖关系；链接、选中与状态文字仍用各自的颜色。
+          升级时，将旧的 <code>--mt-fg</code> 覆写迁移到 <code>--mt-fg-text</code>。选中与状态文字仍用各自的颜色。
         </p>
         <p>
           <code>--mt-placeholder-color</code> 仅用于输入框或选择控件的占位提示，不改变已输入或已选中的值。

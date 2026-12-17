@@ -25,7 +25,7 @@ try {
   for (const theme of ["light", "dark", "system"]) {
     const section = page.locator(`[data-theme-case="${theme}"]`);
     const color = theme === "light" ? "rgb(105, 104, 99)" : "rgb(174, 170, 164)";
-    const fg = theme === "light" ? "rgb(55, 53, 47)" : "rgb(238, 236, 232)";
+    const fg = theme === "light" ? "rgb(73, 71, 66)" : "rgb(214, 211, 204)";
     const control = (name) => section.locator(`[data-case="${name}"]`);
     for (const name of native) {
       const fields = control(name).getByPlaceholder("Choose a value", { exact: true });

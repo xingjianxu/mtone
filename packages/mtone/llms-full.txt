@@ -26,7 +26,7 @@ This file describes this package checkout, not necessarily the latest published 
 - Built-in control affordances use --mt-control-icon (#8A8A8A) and --mt-control-icon-hover (#7C7C7C) for the normal and interactive states. These paint input icons or the fill of circular clear marks, not selection, status, or user-supplied icons. Override them with scoped theme tokens.
 - Shared theme accents: use --mt-accent-neutral/blue/green/orange/red/purple/teal/coral with CSS var() or override the matching keys via MtoneProvider tokens. Tabs indicatorColor accepts these preset names or a CSS color for the selected line only.
 - Semantic colors select a purpose, not a hue: --mt-selected-bg for selected surfaces, --mt-focus for keyboard focus, --mt-alert-info-bg for an info surface. New role overrides limit changes to that purpose and preserve legacy CSS fallbacks when unset; existing hue presets remain public.
-- Text roles: --mt-fg for primary text, --mt-fg-secondary for supporting labels and descriptions, --mt-muted for low-emphasis metadata, --mt-fg-disabled only for inactive controls. The new secondary and disabled roles are opt-in for custom CSS; existing component overrides are unchanged. Keep placeholder, selected, link and feedback colors separate.
+- Text roles: --mt-fg-text is the default component foreground; use --mt-text explicitly for application prose. Rename old --mt-fg overrides to --mt-fg-text. Use --mt-fg-secondary for supporting labels and descriptions, --mt-muted for low-emphasis metadata, --mt-fg-disabled only for inactive controls. Do not use --mt-text for component defaults. Keep placeholder, selected, link and feedback colors separate.
 - Selected surfaces: use --mt-selected-bg and --mt-selected-text together for selected navigation and choice items. Azure defaults are #E9F2FF / #2561AD in light mode and #24384F / #BCD9FF in dark mode. Original still defaults to neutral navigation when not overridden. These are separate from focus and toggle state. Legacy selection names still work as component-scoped overrides.
 - Dialog modal defaults true: outside clicks do not close; false allows outside dismissal. Both retain focus trapping, backdrop and scroll lock. Escape and close button remain available.
 - Use Tag for content labels with optional removal, and Status for a state indicator. BlockEditor is documented separately and belongs to the optional @bixlab/mtone-blockeditor package, not this npm package. Upload requires an application service; examples are not backend persistence. DatePicker uses a theme-aware calendar popup and date strings; it does not convert time zones.
@@ -3745,7 +3745,7 @@ export default function Demo() {
 - locale: "zh" | "en" (default: zh). 内置控件文案语言。
 - theme: MtoneTheme ("light" | "dark" | "system") (default: 最外层为 light). 浅色、深色或实时跟随设备设置；省略时继承上层主题。
 - themePreset: MtoneThemePreset (default: 继承上层；最外层为 mtoneAzureTheme（澄蓝）). 独立于明暗模式的设计预设。显式传入 mtoneOriginalTheme 可切回原调。
-- tokens: Tokens. CSS 自定义属性与 CSSProperties。可设置 --mt-fg、--mt-fg-secondary、--mt-muted、--mt-fg-disabled 等文字角色；新增的次要文字和禁用文字变量由自定义 CSS 显式读取。
+- tokens: Tokens. CSS 自定义属性与 CSSProperties。组件默认字色由 --mt-fg-text 控制；--mt-text 只供应用正文显式读取。可覆盖 --mt-fg-secondary、--mt-muted、--mt-fg-disabled 等语义色。
 - alert: AlertDefaults. 配置子树内 Alert 的状态图标、关闭图标及 showIcon / variant 默认值；实例可覆写。
 - 默认采用浅色「澄蓝」主题与中文界面；传入 theme="system" 可实时跟随操作系统明暗模式。
 - 组件库内置预编译 CSS，无需宿主配置 Tailwind；弹窗与下拉浮层会自动继承所在 Provider 的主题上下文。

@@ -297,7 +297,7 @@ function Demo() {
             locale="en"
             tokens={{
               "--mt-bg": "#202020",
-              "--mt-fg": "#ededed",
+              "--mt-fg-text": "#ededed",
               "--mt-muted": "#aaaaaa",
               "--mt-subtle": "#292929",
               "--mt-hover": "#333333",

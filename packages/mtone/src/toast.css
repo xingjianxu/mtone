@@ -58,7 +58,7 @@
   pointer-events: auto;
   padding: 10px 36px 10px 12px;
   background: var(--mt-bg, #fff);
-  color: var(--mt-fg, #37352f);
+  color: var(--mt-fg-text, #494742);
   border: 1px solid var(--mt-border, #e9e9e7);
   border-radius: 8px;
   /* Transient feedback uses the light floating-surface elevation. */
