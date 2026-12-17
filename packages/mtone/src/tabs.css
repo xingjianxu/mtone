@@ -155,7 +155,7 @@
   width: var(--active-tab-width);
   height: 2px;
   transform: translate(var(--_mt-tab-line-x), var(--_mt-tab-line-y));
-  background: var(--mt-tabs-indicator-color, var(--mt-primary, #37352f));
+  background: var(--mt-tabs-indicator-color, var(--mt-fg-text, #494742));
   pointer-events: none;
 }
 .mt-tabs[data-placement="bottom"] > .mt-tab-bar > .mt-tab-list > .mt-tab-indicator {
