@@ -426,7 +426,10 @@ export const action = () => useToast().success({title:'Saved', body:'Ready', pos
     assert.match(readFileSync(join(editorDir, "dist/index.d.ts"), "utf8"), /\bBlockEditorProps\b/);
     const editorMetadata = JSON.parse(readFileSync(join(editorDir, "package.json"), "utf8"));
     assert.equal(editorMetadata.version, editorPack.version);
-    assert.match(editorMetadata.peerDependencies["@bixlab/mtone"], /\^4\.0\.0/);
+    // BlockEditor 3 uses mtone 6 foreground roles with no legacy aliases.
+    assert.equal(editorMetadata.peerDependencies["@bixlab/mtone"], "^6.0.0");
+    assert.match(editorStyles, /var\(--mt-fg-text\b/);
+    assert.doesNotMatch(editorStyles, /var\(--mt-fg(?:,|\s*\))/);
     console.log(`Paired package smoke passed: ${editorPack.filename} with ${pack.filename}`);
   }
   console.log(
