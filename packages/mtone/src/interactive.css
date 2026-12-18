@@ -379,8 +379,8 @@
 .mt-select-inline-search,
 .mt-select-intrinsic[aria-expanded="true"],
 .mt-select:has(> .mt-select-value[data-search-cue]) {
-  --_mt-select-search-value-ink: var(--mt-placeholder-color, #696863);
-  --_mt-select-search-placeholder-ink: color-mix(in srgb, var(--_mt-select-search-value-ink) 92%, var(--mt-bg, #fff));
+  --_mt-select-search-value-ink: var(--mt-fg-secondary, #62605a);
+  --_mt-select-search-placeholder-ink: color-mix(in srgb, var(--mt-placeholder-color, #696863) 92%, var(--mt-bg, #fff));
 }
 .mt-select-inline-search .mt-select-inline-input[data-search-cue="selected"]::placeholder,
 .mt-select-rich-label[data-search-cue],

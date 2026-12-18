@@ -23,7 +23,7 @@ mtone distinguishes **an explicit choice of hue** from **the purpose of a compon
 | Muted | `--mt-muted` | `#746f67` | `#99958e` | Dates, counts and low-emphasis metadata |
 | Disabled | `--mt-fg-disabled` | `#96938d` | `#75716b` | Text on genuinely inactive controls only |
 
-The new secondary and disabled roles are available to opt into in application CSS. They do not remap existing components: for example, Typography's existing `type="secondary"` still honors `--mt-muted`. The muted role has new defaults inside themed scopes; existing unscoped component fallbacks remain unchanged. Components do not read `--mt-text` by default. Placeholder, selected and feedback colors retain their separate roles.
+Typography `type="secondary"`, Table/DataTable headers, and the committed value shown in an open default single Select use `--mt-fg-secondary`. Explicit muted text remains `--mt-muted`. A closed Select value or an active search query uses `--mt-fg-text`; unselected prompts use `--mt-placeholder-color`, with a slight background mix while open. Disabled Button, Input, Tabs labels, and Typography use `--mt-fg-disabled`; do not add whole-control opacity to these labels. Components do not read `--mt-text` by default.
 
 Consume the roles in a themed scope and override them there. Use `MtoneProvider`'s `tokens` for overrides that also need to reach a portal. Outside a scope, provide a paint-site fallback appropriate to the host:
 
@@ -34,6 +34,16 @@ Consume the roles in a themed scope and override them there. Use `MtoneProvider`
 ```
 
 On the stock Card and Blockquote backgrounds, the three readable roles meet 4.5:1 in both modes without alpha reduction. Check the actual foreground and background again when using a custom or translucent surface. For a selectable or branded surface use its matching foreground, and don't use disabled ink for active controls or necessary instructions.
+
+## Feedback: success, warning and error
+
+| Status | Alert text | Representative status icon | Alert border | Alert surface |
+| --- | --- | --- | --- | --- |
+| Success | `--mt-alert-success-fg` | `--mt-status-success-icon` | `--mt-alert-success-border` | `--mt-alert-success-bg` |
+| Warning | `--mt-alert-warning-fg` | `--mt-result-warning` (Result) | `--mt-alert-warning-border` | `--mt-alert-warning-bg` |
+| Error | `--mt-alert-error-fg` | `--mt-status-error-icon` | `--mt-alert-error-border` | `--mt-alert-error-bg` |
+
+Alert's inline icon uses its foreground. The icon column identifies Result or Toast roles, not the hue palette. Input validation uses the separate `--mt-field-warning-border` / `--mt-field-error-border` and accompanying text. Toast decorative borders, destructive-action colors and brand accents retain distinct roles. Do not combine them just because current values match. [Feedback roles](https://xingjianxu.github.io/mtone/#/design-language?section=feedback) shows stock light/dark values, comparison surfaces, ratios and counterexamples. Decorative edges and tints are not standalone state indicators.
 
 ## Role-specific overrides
 

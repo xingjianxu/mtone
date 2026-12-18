@@ -70,3 +70,43 @@
   color: var(--mt-muted);
   font-size: 12px;
 }
+
+.design-color-table-scroll {
+  overflow-x: auto;
+  margin-block: 12px;
+}
+.design-color-table-scroll:focus-visible {
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus));
+  outline-offset: -1px;
+}
+.design-color-table {
+  min-inline-size: 39rem;
+}
+.design-color-table th,
+.design-color-table td {
+  text-align: start;
+  vertical-align: top;
+}
+.design-color-table code {
+  white-space: nowrap;
+}
+.design-color-avoid {
+  color: var(--mt-fg-secondary);
+}
+.design-contrast-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.design-color-swatch {
+  inline-size: 10px;
+  block-size: 10px;
+  border: 1px solid var(--mt-border);
+  border-radius: 2px;
+}
+
+.design-language-feedback-demo {
+  display: grid;
+  gap: 8px;
+}

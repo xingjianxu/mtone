@@ -1,8 +1,8 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Blockquote, Button, Card, Dialog, Input, Link, MtoneProvider, MtoneScope, Popover, Select,
-  Tag, Typography, mtoneOriginalTheme, type Tokens,
+  Blockquote, Button, Card, DataTable, Dialog, Input, Link, MtoneProvider, MtoneScope, Popover, Select,
+  Tabs, Tag, Typography, mtoneOriginalTheme, type Tokens,
 } from "../../packages/mtone/src";
 import "../../packages/mtone/dist/styles.css";
 
@@ -42,6 +42,12 @@ function Surfaces() {
       <Tag.Checkable checked data-surface="selected">Selected label</Tag.Checkable>
       <Input aria-label="Input sample" placeholder="Hint" />
       <Link href="#content">Enabled link</Link>
+      <Button disabled variant="solid" tone="accent">Disabled action</Button>
+      <Input disabled aria-label="Disabled field" defaultValue="Saved" />
+      <Input disabled aria-label="Disabled decorated" prefix="@" defaultValue="Saved" />
+      <Typography.Text type="secondary" disabled>Disabled secondary label</Typography.Text>
+      <Tabs variant="attached" label="Sample tabs" items={[{ value:"a", label:"Active tab", content:"Active" }, { value:"b", label:"Disabled tab", content:"Disabled", disabled:true }]} />
+      <DataTable data={[{ id:"1", value:"Demo" }]} columns={[{key:"value",title:"Column sample"}]} rowKey="id" />
     </>
   );
 }
@@ -57,7 +63,7 @@ function PortalSample({ custom = false }: { custom?: boolean }) {
           <TextRoles />
           {custom && (
             <>
-              <Typography.Text type="secondary">Legacy muted</Typography.Text>
+              <Typography.Text type="secondary">Secondary sample</Typography.Text>
               <Typography.Text type="danger">Legacy error color</Typography.Text>
               <Input aria-label="Custom input" placeholder="Custom hint" />
             </>

@@ -408,6 +408,15 @@ try {
     await expect(guide.getByRole("heading", { name: "设计语言", level: 1 })).toBeVisible();
     await expect(guide.getByRole("heading", { name: "配色与对比", level: 2 })).toBeFocused();
     assert(await guide.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await expect(guide.getByRole("table", { name: "文字角色对比度" }).getByRole("row", { name: /--mt-fg-secondary/ })).toContainText("6.29:1");
+    await guide.getByRole("navigation", { name: "设计语言目录" }).getByRole("link", { name: "成功、警告与错误" }).click();
+    await expect(guide.getByRole("heading", { name: "成功、警告与错误", level: 2 })).toBeFocused();
+    for (const [name, word] of [["成功", "success"], ["警告", "warning"], ["错误", "error"]]) {
+      const table = guide.getByRole("table", { name: name + "反馈配色" });
+      await expect(table.getByRole("row", {name:new RegExp("--mt-alert-" + word + "-fg")})).toContainText(":1");
+      await expect(table).not.toContainText("未计算");
+    }
+    assert(await guide.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await guide.getByRole("navigation", { name: "设计语言目录" }).getByRole("link", { name: "交互状态与动效" }).click();
     await expect(guide.getByRole("heading", { name: "交互状态与动效", level: 2 })).toBeFocused();
     await guide.goto(`${base}#/start`);

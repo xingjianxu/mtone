@@ -40,9 +40,11 @@
   padding-block-end: 8px;
   border-block-end: 1px solid var(--mt-border, #e9e9e7);
 }
-.mt-typography.mt-muted,
-.mt-typography-secondary {
+.mt-typography.mt-muted {
   color: var(--mt-muted, #787774);
+}
+.mt-typography-secondary {
+  color: var(--mt-fg-secondary, #62605a);
 }
 .mt-typography-success {
   color: var(--mt-success, #448361);
@@ -53,9 +55,8 @@
 .mt-typography-danger {
   color: var(--mt-error-text, var(--_mt-error-text-default, #d44c47));
 }
-.mt-typography-disabled {
-  color: var(--mt-muted, #787774);
-  opacity: 0.55;
+.mt-typography.mt-typography-disabled {
+  color: var(--mt-fg-disabled, #96938d);
 }
 .mt-typography mark {
   background: var(--mt-mark-bg, #fbf3db);
@@ -203,9 +204,11 @@
   display: inline-block;
   max-width: 100%;
 }
-.mt-typography-link.mt-typography-secondary,
 .mt-typography-link.mt-muted {
   color: var(--mt-muted, #787774);
+}
+.mt-typography-link.mt-typography-secondary {
+  color: var(--mt-fg-secondary, #62605a);
 }
 .mt-typography-link.mt-typography-success {
   color: var(--mt-success, #448361);
@@ -217,7 +220,7 @@
   color: var(--mt-error-text, var(--_mt-error-text-default, #d44c47));
 }
 .mt-typography-link.mt-typography-disabled {
-  color: var(--mt-muted, #787774);
+  color: var(--mt-fg-disabled, #96938d);
 }
 
 /* A compact quotation surface, not an alert. Accent is opt-in. */

@@ -2,11 +2,13 @@ import * as M from "../../packages/mtone/src";
 import { focusDocSection } from "./doc-section";
 import { componentDocGroups } from "./catalog";
 import { componentDocHref } from "./component-navigation";
+import { FeedbackColorRoles, TextColorRoles } from "./design-color-roles";
 import "./design-language.css";
 
 export const designLanguageHref = "#/design-language";
 export const designLanguageSections = [
   ["color", "配色与对比"],
+  ["feedback", "成功、警告与错误"],
   ["type", "排版与密度"],
   ["surfaces", "表面与动作"],
   ["states", "交互状态与动效"],
@@ -73,7 +75,18 @@ export function DesignLanguage() {
             </M.MtoneScope>
           ))}
         </div>
+        <TextColorRoles />
         <p>普通正文以 4.5:1 为最低对比基准；需要用于辨认控件或状态的图标和边界，按相邻颜色验收。半透明色、选中底色和深色模式都应单独检查。<a className="docs-inline-link" href="#/theme">查看主题变量和覆盖方式</a>。</p>
+      </section>
+
+      <section>
+        <DesignHeading id="feedback" />
+        <div className="design-language-feedback-demo" aria-label="反馈配色示例">
+          <M.Alert tone="success" title="保存成功" description="你的修改已保存。" />
+          <M.Alert tone="warning" title="仍有未提交的修改" description="离开页面前请先保存草稿。" />
+          <M.Alert tone="error" title="保存失败" description="请检查连接后再试。" />
+        </div>
+        <FeedbackColorRoles />
       </section>
 
       <section>

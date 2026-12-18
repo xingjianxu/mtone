@@ -90,10 +90,10 @@
   white-space: nowrap;
 }
 .mt-input-wrap[data-disabled] {
-  opacity: 0.6;
+  color: var(--mt-fg-disabled, #96938d);
 }
-.mt-input-wrap[data-disabled] > .mt-input {
-  opacity: 1;
+.mt-input:disabled::placeholder {
+  color: var(--mt-fg-disabled, #96938d);
 }
 .mt-input-decorated[data-disabled] {
   background: var(--mt-subtle, #f7f7f5);

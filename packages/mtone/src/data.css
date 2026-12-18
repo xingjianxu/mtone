@@ -86,7 +86,7 @@
 .mt-table thead .mt-table-cell,
 .mt-native-table > thead > tr > :is(th, td) {
   font-weight: 500;
-  color: var(--mt-muted, #787774);
+  color: var(--mt-fg-secondary, #62605a);
   background: var(--mt-subtle, #f7f7f5);
   text-align: inherit;
 }

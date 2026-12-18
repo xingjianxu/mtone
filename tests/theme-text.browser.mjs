@@ -76,6 +76,18 @@ try {
     expect(selectedRatio, `${mode} selected ${name}`).toBeGreaterThanOrEqual(4.5);
     summary.add(`${mode} ${name === "nested-dark" ? "Original" : "Azure"} selected: ${selectedRatio.toFixed(2)}:1`);
 
+    await expect(scoped.getByRole("columnheader", { name:"Column sample" })).toHaveCSS("color", rgb(expected["fg-secondary"]));
+    for (const control of [
+      scoped.getByRole("button", { name:"Disabled action" }),
+      scoped.getByText("Disabled secondary label"),
+      scoped.getByRole("textbox", { name:"Disabled field" }),
+      scoped.getByRole("textbox", { name:"Disabled decorated" }),
+      scoped.getByRole("tab", { name:"Disabled tab" }),
+    ]) {
+      await expect(control).toHaveCSS("color", rgb(expected["fg-disabled"]));
+      await expect(control).toHaveCSS("opacity", "1");
+    }
+    await expect(scoped.getByRole("textbox", { name:"Disabled decorated" }).locator("..")).toHaveCSS("opacity", "1");
     const input = await scoped.getByRole("textbox", { name: "Input sample" }).evaluate((node) => ({
       ink: getComputedStyle(node, "::placeholder").color,
       bg: getComputedStyle(node).backgroundColor,
@@ -125,7 +137,7 @@ try {
     });
     await expect(dialog.getByRole("textbox", { name: "Custom input" })).toHaveCSS("color", rgb("#182736"));
     await expect(dialog.getByText("Muted description")).toHaveCSS("color", rgb("#485868"));
-    await expect(dialog.getByText("Legacy muted")).toHaveCSS("color", rgb("#485868"));
+    await expect(dialog.getByText("Secondary sample")).toHaveCSS("color", rgb("#304050"));
     await expect(dialog.getByText("Legacy error color")).toHaveCSS("color", rgb("#972724"));
     expect(await dialog.getByRole("textbox", { name: "Custom input" }).evaluate((node) =>
       getComputedStyle(node, "::placeholder").color)).toBe(rgb("#526272"));
@@ -144,6 +156,7 @@ try {
   const combobox = scoped.getByRole("combobox", { name: "Scoped select" });
   await expect(combobox).toHaveCSS("color", rgb("#182736"));
   await combobox.press("ArrowDown");
+  expect(await combobox.evaluate(node => getComputedStyle(node, "::placeholder").color)).toBe(rgb("#304050"));
   await expect(page.locator(".mt-select-inline-popup")).toHaveCSS("color", rgb("#182736"));
   await combobox.press("Escape");
 

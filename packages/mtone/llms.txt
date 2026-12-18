@@ -11,6 +11,8 @@ For your installed version, read `@bixlab/mtone/llms-full.txt` and `dist/index.d
 - [Getting started](https://xingjianxu.github.io/mtone/#/start): install and import mtone
 - [Design language](https://xingjianxu.github.io/mtone/#/design-language): visual rules and exceptions
 - [Theme and styling](https://xingjianxu.github.io/mtone/#/theme): semantic tokens and scoped overrides
+- [Color system](https://xingjianxu.github.io/mtone/#/design-language?section=color): text roles, uses and light/dark contrast
+- [Feedback colors](https://xingjianxu.github.io/mtone/#/design-language?section=feedback): success, warning and error text, icons, borders and surfaces
 - [Component gallery](https://xingjianxu.github.io/mtone/#/gallery): browse all components
 - [Migration guide](https://github.com/xingjianxu/mtone/blob/master/docs/MIGRATION.md): version-specific changes
 

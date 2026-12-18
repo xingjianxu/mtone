@@ -50,7 +50,7 @@
 .mt-tab:disabled,
 .mt-tab[data-disabled] {
   cursor: not-allowed;
-  opacity: 0.45;
+  color: var(--mt-fg-disabled, #96938d);
 }
 .mt-tab-icon {
   display: inline-flex;
@@ -469,13 +469,17 @@
   border: 1px solid transparent;
   border-block-end: 0;
   border-radius: 6px 6px 0 0;
+}
+.mt-tabs[data-variant="attached"] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab:not(:disabled, [data-disabled]) {
   /* Keep the muted appearance legible on the tinted rail and on hover. */
   color: color-mix(in srgb, var(--mt-muted, #787774) 84%, var(--mt-fg-text, #494742));
 }
 .mt-tabs[data-variant="attached"] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab[data-active] {
-  color: var(--mt-fg-text, #494742);
   border-color: var(--mt-tabs-attached-border);
   background: var(--mt-tabs-attached-surface);
+}
+.mt-tabs[data-variant="attached"] > .mt-tab-bar > .mt-tab-list > .mt-tab-item > .mt-tab[data-active]:not(:disabled, [data-disabled]) {
+  color: var(--mt-fg-text, #494742);
 }
 .mt-tabs[data-variant="attached"] > .mt-tab-panel {
   background: var(--mt-bg, #fff);

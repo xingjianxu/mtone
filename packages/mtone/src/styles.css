@@ -264,9 +264,18 @@
     outline-color: HighlightText;
   }
 }
-.mt-btn:disabled {
-  opacity: 0.45;
+/* Keep the disabled label legible without fading the whole control. */
+.mt-btn:is(:disabled, [data-disabled], [aria-disabled="true"]) {
+  color: var(--mt-fg-disabled, #96938d);
   cursor: not-allowed;
+}
+.mt-btn.mt-btn-solid:is(:disabled, [data-disabled], [aria-disabled="true"]),
+.mt-btn.mt-btn-solid[data-toggle-mode][aria-pressed="true"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
+  background: var(--mt-subtle, #f7f7f5);
+  color: var(--mt-fg-disabled, #96938d);
+}
+.mt-btn[data-toggle-mode="background"][aria-pressed="true"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
+  color: var(--mt-fg-disabled, #96938d);
 }
 .mt-btn.mt-size-sm {
   --_mt-btn-section-padding: 4px;
@@ -371,7 +380,8 @@
 }
 .mt-input:disabled {
   background: var(--mt-subtle, #f7f7f5);
-  opacity: 0.6;
+  color: var(--mt-fg-disabled, #96938d);
+  -webkit-text-fill-color: currentColor;
 }
 .mt-input[aria-invalid="true"] {
   border-color: var(--mt-input-error, var(--mt-field-error-border, #c66660));

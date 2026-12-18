@@ -94,6 +94,7 @@ try {
         const readText = (input) => input.evaluate((node) => getComputedStyle(node).color);
         const normal = await readText(selected);
         const idlePlaceholder = await readPlaceholder(empty);
+        const secondary = theme === 'dark' ? 'rgb(176, 172, 165)' : 'rgb(98, 96, 90)';
         const ordinary = page.getByRole('combobox', { name:'Ordinary selected' });
         const ordinaryEmpty = page.getByRole('combobox', { name:'Ordinary empty' });
         const ordinaryLabel = ordinary.locator('.mt-select-value');
@@ -106,7 +107,7 @@ try {
         await expect(ordinaryPrompt).toHaveCSS('color', idlePlaceholder);
         await ordinary.press('ArrowDown');
         await expect(ordinary).toHaveAttribute('aria-expanded','true');
-        await expect(ordinaryLabel).toHaveCSS('color', idlePlaceholder);
+        await expect(ordinaryLabel).toHaveCSS('color', secondary);
         await expect(ordinary).toHaveCSS('background-color', ordinaryBackground);
         await expect(ordinaryIcon).toHaveCSS('color', iconInk);
         await ordinary.press('Escape');
@@ -125,7 +126,7 @@ try {
         await selected.press('ArrowDown');
         await expect(selected).toHaveValue('');
         await expect(selected).toHaveAttribute('placeholder', 'One');
-        assert.equal(await readPlaceholder(selected), idlePlaceholder);
+        assert.equal(await readPlaceholder(selected), secondary);
         assert.notEqual(await readPlaceholder(selected), normal);
         await expect(background).toHaveCSS('background-color', idle);
         await expect(page.getByRole('option', {name:'Two'})).toBeVisible();
@@ -149,7 +150,7 @@ try {
         await trigger.click();
         const popup = page.getByRole('dialog').getByRole('combobox');
         await expect(popup).toBeFocused();
-        await expect.poll(() => readText(value)).toBe(idlePlaceholder);
+        await expect.poll(() => readText(value)).toBe(secondary);
         await popup.fill('Two');
         assert.equal(await readText(popup), normal);
         await popup.press('Escape');
