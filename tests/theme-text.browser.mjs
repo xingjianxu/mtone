@@ -156,7 +156,7 @@ try {
   const combobox = scoped.getByRole("combobox", { name: "Scoped select" });
   await expect(combobox).toHaveCSS("color", rgb("#182736"));
   await combobox.press("ArrowDown");
-  expect(await combobox.evaluate(node => getComputedStyle(node, "::placeholder").color)).toBe(rgb("#304050"));
+  expect(await combobox.evaluate(node => getComputedStyle(node, "::placeholder").color)).toBe(rgb("#536475"));
   await expect(page.locator(".mt-select-inline-popup")).toHaveCSS("color", rgb("#182736"));
   await combobox.press("Escape");
 

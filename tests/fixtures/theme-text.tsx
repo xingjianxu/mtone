@@ -27,6 +27,7 @@ function TextRoles() {
 const localTokens: Tokens = {
   "--mt-fg-text": "#182736",
   "--mt-fg-secondary": "#304050",
+  "--mt-fg-dimmed": "#536475",
   "--mt-muted": "#485868",
   "--mt-fg-disabled": "#607080",
   "--mt-text": "#d400d4",
