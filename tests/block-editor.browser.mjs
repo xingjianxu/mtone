@@ -112,6 +112,7 @@ try {
     return geometry;
   };
   const framedActions = await assertBlockActionsInset(8);
+  assert.equal(framedActions.width, 26, "block actions use the compact Button width");
   const frameWidth = () =>
     usageDemo.evaluate((node) => getComputedStyle(node).borderTopWidth);
   assert.equal(await frameWidth(), "1px");

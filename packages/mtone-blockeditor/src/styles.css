@@ -55,7 +55,7 @@
    Reserve the same width as its small icon Button plus the outer inset;
    padding begins inside the frame border, so subtract its width. */
 .mt-block-editor:not([data-read-only]) .bn-editor {
-  padding-left: calc(var(--mt-control-height-sm, 28px) + var(--_mt-editor-left-inset) - var(--_mt-editor-frame-border));
+  padding-left: calc(var(--mt-button-input-height-sm, 26px) + var(--_mt-editor-left-inset) - var(--_mt-editor-frame-border));
 }
 .mt-block-editor .bn-editor:focus-visible {
   outline: 1px solid var(--mt-focus, #93b4dc);

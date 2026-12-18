@@ -194,7 +194,7 @@ try {
         return { height: rect.height, below: rect.bottom - list.bottom, action: action.height };
       });
       assert.equal(geometry.height, height + 2, `${direction} ${preset}: the whole header follows the live tab height`);
-      assert.equal(geometry.action, 28, "Header actions retain their compact height");
+      assert.equal(geometry.action, 26, "Header actions retain the compact Button height");
       if (direction === "top") assert.equal(geometry.below, 1, "The indicator meets the header hairline");
     }
   }

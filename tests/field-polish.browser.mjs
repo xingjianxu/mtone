@@ -138,7 +138,7 @@ try {
         const section = sample(page, id);
         const input = section.getByRole("textbox", { name: label });
         const initial = await input.evaluate(geometry);
-        if (id === "Input") assert.equal(initial[1], 24);
+        if (id === "Input") assert.equal(initial[1], 26);
         await section.getByRole("button", { name: `Before ${id}` }).click();
         await page.keyboard.press("Tab");
         await expect(input).toBeFocused();

@@ -26,6 +26,7 @@ try {
     const section = page.locator(`[data-theme-case="${theme}"]`);
     const color = theme === "light" ? "rgb(105, 104, 99)" : "rgb(174, 170, 164)";
     const fg = theme === "light" ? "rgb(73, 71, 66)" : "rgb(214, 211, 204)";
+    const disabledFg = theme === "light" ? "rgb(150, 147, 141)" : "rgb(117, 113, 107)";
     const control = (name) => section.locator(`[data-case="${name}"]`);
     for (const name of native) {
       const fields = control(name).getByPlaceholder("Choose a value", { exact: true });
@@ -37,7 +38,10 @@ try {
           opacity: getComputedStyle(node, "::placeholder").opacity,
           value: getComputedStyle(node).color,
         }));
-        assert.deepEqual(proto, { placeholder: color, opacity: "1", value: fg }, `${theme}: ${name}`);
+        const expected = name === "disabled"
+          ? { placeholder: disabledFg, opacity: "1", value: disabledFg }
+          : { placeholder: color, opacity: "1", value: fg };
+        assert.deepEqual(proto, expected, `${theme}: ${name}`);
       }
     }
     for (const [name, selector] of Object.entries(rendered)) {

@@ -253,11 +253,17 @@ try {
       const filter = controls.getByRole("button", { name: "Filter City" });
       const filterIcon = filter.locator("svg");
       await expect(filterIcon).toHaveAttribute("fill", "none");
-      // Header labels must keep resolving the existing local theme override.
+      // Header labels resolve the secondary foreground, not muted metadata.
       const header = controls.getByRole("columnheader", { name: /City/ });
-      await header.evaluate((el) => el.style.setProperty("--mt-muted", "#305162"));
+      await header.evaluate((el) => {
+        el.style.setProperty("--mt-muted", "#552266");
+        el.style.setProperty("--mt-fg-secondary", "#305162");
+      });
       await expect(header).toHaveCSS("color", "rgb(48, 81, 98)");
-      await header.evaluate((el) => el.style.removeProperty("--mt-muted"));
+      await header.evaluate((el) => {
+        el.style.removeProperty("--mt-muted");
+        el.style.removeProperty("--mt-fg-secondary");
+      });
       await filter.click();
       await page
         .getByRole("searchbox", { name: "Search filters" })
