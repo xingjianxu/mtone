@@ -2,7 +2,7 @@
 
 > Compact, ready-styled React components powered by Base UI, Tailwind CSS and Lucide.
 
-This file describes this package checkout, not necessarily the latest published npm release. Package version: 5.4.0.
+This file describes this package checkout, not necessarily the latest published npm release. Package version: 6.0.0.
 For your installed version, read `@bixlab/mtone/llms-full.txt` and `dist/index.d.ts`. The links below point to the live website, which follows master.
 
 ## Start here

@@ -1,3 +1,11 @@
+# mtone 6.0.0 / BlockEditor 3.0.0: text color roles
+
+- Rename component color overrides from `--mt-fg` to `--mt-fg-text` in theme declarations and `var()` references. The old name is no longer read.
+- `--mt-text` now supplies the original foreground values for explicitly styled application prose. If a component previously used your `--mt-text` override, migrate the component override to `--mt-fg-text`.
+- Selected, placeholder, validation and feedback tokens keep their explicit roles. See [text hierarchy](COLOR-TOKENS.md#text-hierarchy).
+- If you use BlockEditor, upgrade both packages together: `npm install @bixlab/mtone@^6 @bixlab/mtone-blockeditor@^3`. BlockEditor 3 requires mtone 6; the editor API and saved document format are unchanged.
+- Toolbar defaults to `size="sm"` and sets the size of supported controls, even where they specify a size themselves. Set the size on the Toolbar to retain a larger presentation.
+
 # mtone 4.0.0 / BlockEditor 2.0.0: numeric spacing tokens removed
 
 The shared numeric scale `--mt-space-*` has been removed from both packages.
@@ -25,12 +33,6 @@ an app-owned token. No component props or document formats changed.
 BlockEditor 2.0 also accepts mtone 4.x as a peer. Upgrade both together.
 
 # Unreleased
-
-## Component foreground and opt-in prose
-
-- Rename component color overrides from `--mt-fg` to `--mt-fg-text`. The old name is no longer read.
-- `--mt-text` now supplies the original foreground values for explicitly styled application prose. If a component previously used your `--mt-text` override, migrate the component override to `--mt-fg-text`.
-- Selected, placeholder, validation and feedback tokens keep their explicit roles. See [text hierarchy](COLOR-TOKENS.md#text-hierarchy).
 
 ## Complete AI coding reference moved to `llms-full.txt`
 

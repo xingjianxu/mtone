@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.0.0
+
+- **Breaking:** Rename the component foreground token from `--mt-fg` to `--mt-fg-text` without an alias. Reserve `--mt-text` for opt-in application prose. See the [migration guide](docs/MIGRATION.md#mtone-600--blockeditor-300-text-color-roles).
+- Add FileManager with list/grid modes, a view picker for enabled modes, and a flush file list. The caller owns file operations and persistence.
+- Give Toolbar a uniform `size` (`sm` by default). Small Button/Input controls are 26px; default Button icons follow its size. Use `leftSection` and `rightSection` for labeled button icons.
+- Keep the selected NavItem background on hover. Dim the displayed selection when a single Select opens, without dimming a typed query.
+- Standardize secondary and disabled text roles. Document text, icon, border and surface feedback tokens and their light/dark contrast pairs in the Design Language guide.
+
+### BlockEditor 3.0.0 (separate package)
+
+- **Breaking:** Require mtone 6.x and use its renamed component foreground token for editor UI. No editor API or saved document format changes.
+
 ## 5.4.0
 
 - Clarify mtone's text hierarchy with `--mt-fg-secondary` and `--mt-fg-disabled`; retain the warm primary foreground, scope overrides, and separate placeholder/status roles.
