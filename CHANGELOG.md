@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.0.1
+
+- Use `--mt-fg-dimmed` for the committed value while a single Select is open. Search input, placeholder, and closed-state colors are unchanged.
+
 ## 6.0.0
 
 - **Breaking:** Rename the component foreground token from `--mt-fg` to `--mt-fg-text` without an alias. Reserve `--mt-text` for opt-in application prose. See the [migration guide](docs/MIGRATION.md#mtone-600--blockeditor-300-text-color-roles).
