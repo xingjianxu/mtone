@@ -76,7 +76,7 @@
   margin-block: 12px;
 }
 .design-color-table-scroll:focus-visible {
-  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus));
+  outline: 1px solid var(--mt-focus, #93b4dc);
   outline-offset: -1px;
 }
 .design-color-table {

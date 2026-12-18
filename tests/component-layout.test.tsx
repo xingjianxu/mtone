@@ -279,7 +279,11 @@ test("design language sections are deep-linked and keyboard focusable", () => {
   render(<DocsApp />);
   expect(screen.getByRole("heading", { name: "配色与对比", level: 2 })).toHaveFocus();
   expect(screen.getByRole("navigation", { name: "设计语言目录" })).toBeVisible();
-  expect(screen.getAllByText("--mt-fg-secondary", { exact: true })).toHaveLength(2);
+  const swatches = document.querySelector<HTMLElement>(".design-language-colors")!;
+  expect(within(swatches).getAllByText("--mt-fg-secondary", { exact: true })).toHaveLength(2);
+  const textTable = screen.getByRole("table", { name: "文字角色对比度" });
+  expect(within(textTable).getByRole("row", { name: /--mt-fg-secondary/ })).toHaveTextContent("6.29:1");
+  expect(screen.getByRole("link", { name: "成功、警告与错误" })).toHaveAttribute("href", "#/design-language?section=feedback");
   const scoped = document.querySelector(".design-language-component-index")!;
   expect(scoped.querySelectorAll("a")).toHaveLength(componentDocs.length);
   expect(scoped.querySelector('a[href="#/components/DataTable"]')?.parentElement).toHaveTextContent("本轮有调整");
