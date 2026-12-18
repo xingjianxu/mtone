@@ -180,6 +180,7 @@ try {
     ["--mt-text", "#37352F", "#EEECE8"],
     ["--mt-fg-text", "#494742", "#D6D3CC"],
     ["--mt-fg-secondary", "#62605A", "#B0ACA5"],
+    ["--mt-fg-dimmed", "#747474", "#96938F"],
     ["--mt-muted", "#746F67", "#99958E"],
     ["--mt-fg-disabled", "#96938D", "#75716B"],
     ["--mt-selected-bg", "#E9F2FF", "#24384F"],

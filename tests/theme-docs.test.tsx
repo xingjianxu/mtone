@@ -108,6 +108,7 @@ test("the theme reference exposes all text roles, including app-only roles", asy
     ["--mt-text", "#37352f", "#eeece8"],
     ["--mt-fg-text", "#494742", "#d6d3cc"],
     ["--mt-fg-secondary", "#62605a", "#b0aca5"],
+    ["--mt-fg-dimmed", "#747474", "#96938f"],
     ["--mt-muted", "#746f67", "#99958e"],
     ["--mt-fg-disabled", "#96938d", "#75716b"],
   ]) {

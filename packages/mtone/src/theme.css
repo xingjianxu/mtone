@@ -80,6 +80,7 @@
   --mt-text: #37352f;
   --mt-fg-text: #494742;
   --mt-fg-secondary: #62605a;
+  --mt-fg-dimmed: #747474;
   --mt-muted: #746f67;
   --mt-fg-disabled: #96938d;
   --mt-bg: #fff;
@@ -169,6 +170,7 @@
   --mt-text: #eeece8;
   --mt-fg-text: #d6d3cc;
   --mt-fg-secondary: #b0aca5;
+  --mt-fg-dimmed: #96938f;
   --mt-muted: #99958e;
   --mt-fg-disabled: #75716b;
   --mt-bg: #20201f;
@@ -257,6 +259,7 @@
     --mt-text: #eeece8;
     --mt-fg-text: #d6d3cc;
     --mt-fg-secondary: #b0aca5;
+    --mt-fg-dimmed: #96938f;
     --mt-muted: #99958e;
     --mt-fg-disabled: #75716b;
     --mt-bg: #20201f;

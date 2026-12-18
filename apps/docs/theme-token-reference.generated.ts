@@ -116,6 +116,7 @@ export const themeTokenReference: readonly ThemeTokenRow[] = [
   ["--mt-error-strong",[["#b42318",""],["#f69e96","深色"]],["#b42318"],["ai-activity","ai-chat","ai-evidence","popconfirm"],["color"]],
   ["--mt-error-text",[],["var(--_mt-error-text-default, #d44c47)","var(--mt-field-error-border, #c66660)"],["interactive","mentions","typography"],["color","border-color"]],
   ["--mt-error-tree",[],["var(--mt-status-error-text, #b74444)"],["tree"],["color"]],
+  ["--mt-fg-dimmed",[["#747474",""],["#96938f","深色"]],["#747474"],["interactive"],[]],
   ["--mt-fg-disabled",[["#96938d",""],["#75716b","深色"]],["#96938d"],["input","btn","tabs","typography"],["color"]],
   ["--mt-fg-muted",[],["#615f59"],["interactive"],["color"]],
   ["--mt-fg-secondary",[["#62605a",""],["#b0aca5","深色"]],["var(--mt-accent-neutral, #62605b)","#62605a"],["ai-activity","ai-chat","ai-evidence","data","file-manager","interactive","typography","BlockEditor"],["color"]],

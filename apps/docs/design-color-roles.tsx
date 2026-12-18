@@ -5,8 +5,9 @@ const roles = new Map(themeTokenReference.map(([name, defaults]) => [name, defau
 const textRoles: readonly Role[] = [
   ["正文", "--mt-text", "应用显式设置的文章正文与标题", "作为 mtone 控件的默认字色"],
   ["组件正文", "--mt-fg-text", "控件标签、已选值、搜索输入", "用作浅底、焦点或错误提示"],
-  ["次级文字", "--mt-fg-secondary", "表头、说明、Select 展开时的已选值", "用作禁用色或未选择提示"],
+  ["次级文字", "--mt-fg-secondary", "表头、说明", "用作禁用色或未选择提示"],
   ["辅助文字", "--mt-muted", "时间戳、非关键计数与辅助信息", "用于密集表头或重要说明而不核对背景"],
+  ["淡化文字", "--mt-fg-dimmed", "单选 Select 展开时暂时淡化已选值", "用于实际搜索词、占位符、禁用控件或一直可见的正文"],
   ["占位符", "--mt-placeholder-color", "输入框未填写时的提示", "用于已选值，或代替字段标签"],
   ["禁用文字", "--mt-fg-disabled", "真正不可操作的按钮、输入、标签页和文字", "用于只读值或可操作元素；不要再叠整体透明度"],
 ];

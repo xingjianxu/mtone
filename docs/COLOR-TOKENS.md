@@ -21,9 +21,10 @@ mtone distinguishes **an explicit choice of hue** from **the purpose of a compon
 | Component foreground | `--mt-fg-text` | `#494742` | `#d6d3cc` | Default UI component labels and values |
 | Secondary | `--mt-fg-secondary` | `#62605a` | `#b0aca5` | Headers, labels and supporting descriptions |
 | Muted | `--mt-muted` | `#746f67` | `#99958e` | Dates, counts and low-emphasis metadata |
+| Dimmed | `--mt-fg-dimmed` | `#747474` | `#96938f` | Temporarily de-emphasized committed values in an open single Select |
 | Disabled | `--mt-fg-disabled` | `#96938d` | `#75716b` | Text on genuinely inactive controls only |
 
-Typography `type="secondary"`, Table/DataTable headers, and the committed value shown in an open default single Select use `--mt-fg-secondary`. Explicit muted text remains `--mt-muted`. A closed Select value or an active search query uses `--mt-fg-text`; unselected prompts use `--mt-placeholder-color`, with a slight background mix while open. Disabled Button, Input, Tabs labels, and Typography use `--mt-fg-disabled`; do not add whole-control opacity to these labels. Components do not read `--mt-text` by default.
+Typography `type="secondary"` and Table/DataTable headers use `--mt-fg-secondary`. Explicit muted text remains `--mt-muted`. The committed value shown in an open default single Select uses `--mt-fg-dimmed`, not the disabled or placeholder role. A closed Select value or an active search query uses `--mt-fg-text`; unselected prompts use `--mt-placeholder-color`, with a slight background mix while open. Disabled Button, Input, Tabs labels, and Typography use `--mt-fg-disabled`; do not add whole-control opacity to these labels. Components do not read `--mt-text` by default.
 
 Consume the roles in a themed scope and override them there. Use `MtoneProvider`'s `tokens` for overrides that also need to reach a portal. Outside a scope, provide a paint-site fallback appropriate to the host:
 

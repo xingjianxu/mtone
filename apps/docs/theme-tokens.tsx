@@ -11,6 +11,7 @@ const semanticColors = [
   ["正文（显式使用）", "--mt-text"],
   ["组件默认文字", "--mt-fg-text"],
   ["次要文字", "--mt-fg-secondary"],
+  ["淡化文字", "--mt-fg-dimmed"],
   ["弱文字与辅助信息", "--mt-muted"],
   ["禁用文字", "--mt-fg-disabled"],
   ["输入占位提示", "--mt-placeholder-color"],
@@ -218,7 +219,7 @@ export function ThemeTokens() {
         <SemanticColorTable label="常用语义颜色" rows={semanticColors} />
         <p>
           应用正文显式使用 <code>--mt-text</code>；mtone 组件默认字色使用 <code>--mt-fg-text</code>，不读取正文变量。<code>--mt-fg-secondary</code> 显示表头、标签与说明，
-          <code>--mt-muted</code> 显示时间、计数等辅助信息。<code>--mt-fg-disabled</code> 只用于真正禁用的控件。
+          <code>--mt-muted</code> 显示时间、计数等辅助信息。<code>--mt-fg-dimmed</code> 用于单选下拉展开时暂时淡化已选值。<code>--mt-fg-disabled</code> 只用于真正禁用的控件。
           升级时，将旧的 <code>--mt-fg</code> 覆写迁移到 <code>--mt-fg-text</code>。选中与状态文字仍用各自的颜色。
         </p>
         <p>
