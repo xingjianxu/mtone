@@ -25,6 +25,7 @@ const feedback: readonly [string, readonly Role[]][] = [
     ["边框", "--mt-alert-warning-border", "警告提醒容器的装饰边", "代替字段验证边线", "--mt-alert-warning-bg"],
     ["浅底", "--mt-alert-warning-bg", "警告提醒容器的低强调底色", "焦点、选中行或按钮填充"],
     ["字段边框", "--mt-field-warning-border", "可提交但需要注意的字段", "提醒面板的装饰边；不要只靠颜色"],
+    ["填充式字段内侧", "--mt-field-warning-border", "填充式 Input 的警告边与内侧填充的对比", "不要沿用白底对比度，也不要省略警告文字", "--mt-hover"],
     ["独立状态", "--mt-warning", "Typography 警告字色、Icon 与部分徽标的警告色", "默认 Alert 文字或品牌黄"],
   ]],
   ["错误", [
@@ -69,7 +70,7 @@ function RoleTable({ name, entries }: { name: string; entries: readonly Role[] }
   return <div className="design-color-table-scroll" role="region" aria-label={name} tabIndex={0}>
     <table className="mt-native-table design-color-table" aria-label={name}>
       <thead><tr><th scope="col">角色与变量</th><th scope="col">用途 / 反例</th><th scope="col">对比基准</th><th scope="col">浅色</th><th scope="col">深色</th></tr></thead>
-      <tbody>{entries.map(([part, token, use, avoid, against = "--mt-bg"]) => <tr key={token}>
+      <tbody>{entries.map(([part, token, use, avoid, against = "--mt-bg"]) => <tr key={token + against}>
         <th scope="row">{part}<br /><code>{token}</code></th>
         <td>{use}<br /><span className="design-color-avoid">不用：{avoid}</span></td>
         <td><code>{against}</code></td>

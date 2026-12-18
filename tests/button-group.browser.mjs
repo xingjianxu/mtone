@@ -90,7 +90,10 @@ try {
       await danger.first().focus();
       await expect(danger.first()).toHaveCSS("border-inline-end-color", "rgba(255, 255, 255, 0.3)");
       await expect(danger.last()).toBeDisabled();
-      await expect(danger.last()).toHaveCSS("background-color", "rgb(182, 64, 59)");
+      // Disabled solid buttons use a neutral fill, independent of their active tone.
+      await expect(danger.last()).toHaveCSS("background-color", "rgb(247, 247, 245)");
+      await expect(danger.last()).toHaveCSS("color", "rgb(150, 147, 141)");
+      await expect(danger.last()).toHaveCSS("opacity", "1");
       const menu = page.getByRole("menu");
       const dangerTrigger = danger.nth(1);
       await dangerTrigger.focus();

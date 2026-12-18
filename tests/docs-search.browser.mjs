@@ -415,6 +415,9 @@ try {
       const table = guide.getByRole("table", { name: name + "反馈配色" });
       await expect(table.getByRole("row", {name:new RegExp("--mt-alert-" + word + "-fg")})).toContainText(":1");
       await expect(table).not.toContainText("未计算");
+      if (word === "warning") {
+        await expect(table.getByRole("row", { name: /填充式字段内侧/ })).toContainText("2.74:1");
+      }
     }
     assert(await guide.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await guide.getByRole("navigation", { name: "设计语言目录" }).getByRole("link", { name: "交互状态与动效" }).click();
