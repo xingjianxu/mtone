@@ -10,7 +10,7 @@ try {
   browser = await engine.launch({ headless: true, executablePath: process.env.BROWSER_PATH });
   for (const scenario of [
     { query: "", width: 980, rtl: false, touch: false },
-    { query: "?admin&rtl&dark", width: 320, rtl: true, touch: true },
+    { query: "?admin&rtl&dark&bold", width: 320, rtl: true, touch: true },
   ]) {
     const context = await browser.newContext({ viewport: { width: scenario.width, height: 500 }, hasTouch: scenario.touch });
     const page = await context.newPage();
@@ -35,9 +35,9 @@ try {
       marker: getComputedStyle(row, "::before").content,
     }));
     const activeTypography = await parentTypography();
-    assert.equal(activeTypography.label, 500);
+    assert.equal(activeTypography.label, scenario.query.includes("bold") ? 500 : activeTypography.row);
     assert.equal(activeTypography.labelColor, activeTypography.rowColor);
-    assert(activeTypography.label > activeTypography.row);
+    assert.equal(activeTypography.label > activeTypography.row, scenario.query.includes("bold"));
     assert.deepEqual([activeTypography.icon, activeTypography.height, activeTypography.marker], [activeTypography.row, 32, "none"]);
     const paint = await current.evaluate((button) => {
       const marker = getComputedStyle(button, "::before");

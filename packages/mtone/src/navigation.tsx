@@ -279,6 +279,8 @@ export function NavGroup({ label, children, divider = true, actions }: NavGroupP
   );
 }
 export interface NavSubmenuProps {
+  /** Emphasize the branch label when a child NavItem is active. Defaults to false. */
+  boldWhenChildActive?: boolean;
   label: React.ReactNode;
   children: React.ReactNode;
   icon?: React.ReactNode;
@@ -304,6 +306,7 @@ export function NavSubmenu({
   expanded,
   onExpandedChange,
   disabled = false,
+  boldWhenChildActive = false,
 }: NavSubmenuProps) {
   const collapsed = React.useContext(SidebarContext);
   const [inlineExpanded, setInlineExpanded] = React.useState(defaultExpanded);
@@ -353,7 +356,7 @@ export function NavSubmenu({
         : collapsed ? <Circle size={16} aria-hidden="true" /> : null}
       <span className={cn(
         collapsed ? "mt-sidebar-sr-only" : "mt-nav-item-label",
-        hasActiveNavItem(children) && "mt-nav-submenu-label-active",
+        boldWhenChildActive && hasActiveNavItem(children) && "mt-nav-submenu-label-active",
       )}>{label}</span>
       {!collapsed && <ChevronDown size={14} className="mt-nav-submenu-chevron" aria-hidden="true" />}
     </button>

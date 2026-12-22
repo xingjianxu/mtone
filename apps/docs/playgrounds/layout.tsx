@@ -561,6 +561,7 @@ export const layoutPlaygrounds = {
     {
       initial: f("初始展开", true),
       collapsedRail: f("侧栏图标模式"),
+      boldWhenChildActive: f("子项选中时父级加粗"),
       disabled: f("禁用"),
       icon: f("图标", true, true),
       label: t("标签", "项目资料", true),

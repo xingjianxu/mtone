@@ -3695,6 +3695,7 @@ export default function Demo() {
       { name: "expanded", type: "boolean", description: "受控内联状态，不控制窄栏弹出层。" },
       { name: "onExpandedChange", type: "(expanded: boolean) => void", description: "用户切换内联展开状态时调用。" },
       { name: "disabled", type: "boolean", default: "false", description: "禁用分支触发按钮。" },
+      { name: "boldWhenChildActive", type: "boolean", default: "false", description: "子 NavItem 选中时将本级标题字重设为 500；默认保持常规字重，不影响子项高亮。" },
     ],
     notes: [
       "仅支持一层子导航（静态分组请使用 NavGroup）；当前页状态标记在子 NavItem 的 active 上。",

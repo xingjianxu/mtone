@@ -12,7 +12,7 @@ function Fixture() {
   const rtl = scenario.has("rtl");
   const [current, setCurrent] = useState("Usage");
   const navigation = <NavGroup label="Account">
-    <NavSubmenu label="Billing and licensing" icon={<CreditCard size={16} />} defaultExpanded>
+    <NavSubmenu label="Billing and licensing" boldWhenChildActive={scenario.has("bold") ? true : undefined} icon={<CreditCard size={16} />} defaultExpanded>
       <NavItem disabled>Disabled</NavItem>
       {["Overview", "Usage", "Licensing", "Payment history", "Receipt details"].map((label) =>
         <NavItem active={current === label} key={label} onClick={() => setCurrent(label)}>{label}</NavItem>)}
