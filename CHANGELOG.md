@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.0.2
+
+- Add opt-in `NavSubmenu.boldWhenChildActive` to use weight 500 on a parent label with an active child. Parent labels are no longer bold by default; child selection styling is unchanged.
+
 ## 6.0.1
 
 - Use `--mt-fg-dimmed` for the committed value while a single Select is open. Search input, placeholder, and closed-state colors are unchanged.
