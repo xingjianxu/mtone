@@ -18,4 +18,6 @@ Button 和表单内的清除、日历操作、步进、移除或展开等独立�
 
 仅内置功能图标及清除圆点采用 `--mt-control-icon`（`#8A8A8A`）和 `--mt-control-icon-hover`（`#7C7C7C`）。自定义图标、选中和状态图标不变；日期范围之间的静态分隔箭头也维持原有颜色。作用域覆盖仍按原变量生效。
 
+系统启用减少动效时，Button 背景、按下态图标、内置功能图标和清除圆点直接切换颜色。
+
 `tests/field-polish.browser.mjs` 验证明暗主题下的键盘与鼠标、1px 内轮廓、功能图标对比度、24px 控件与长文本、局部覆盖和 forced-colors；`tests/field-focus.browser.mjs` 继续核对复合字段、错误/禁用及几何不变。

@@ -118,6 +118,19 @@ export function AiMessage({
   ...props
 }: AiMessageProps) {
   const { locale } = useMtone();
+  const previousStatus = React.useRef(status);
+  const [announcement, setAnnouncement] = React.useState("");
+  const statusText = status === "streaming"
+    ? locale === "zh" ? "生成中" : "Generating"
+    : locale === "zh" ? "生成失败" : "Generation failed";
+  const completionText = locale === "zh" ? "生成已结束" : "Generation ended";
+  React.useEffect(() => {
+    if (status !== "idle") setAnnouncement(statusText);
+    else if (previousStatus.current === "streaming") setAnnouncement(completionText);
+    else if (previousStatus.current === "error") setAnnouncement("");
+    previousStatus.current = status;
+  }, [status, statusText, completionText]);
+  const showAnnouncement = status !== "idle" && statusLabel == null && announcement === statusText;
   const sender =
     name ??
     {
@@ -136,18 +149,16 @@ export function AiMessage({
       <div className="mt-ai-message-main">
         <div className="mt-ai-message-name">{sender}</div>
         <div className="mt-ai-message-body">{children}</div>
-        {status !== "idle" && (
-          <div className="mt-ai-message-status" role="status">
-            {statusLabel ??
-              (status === "streaming"
-                ? locale === "zh"
-                  ? "生成中"
-                  : "Generating"
-                : locale === "zh"
-                  ? "生成失败"
-                  : "Generation failed")}
-          </div>
+        {status !== "idle" && !showAnnouncement && (
+          <div className="mt-ai-message-status">{statusLabel ?? statusText}</div>
         )}
+        <div
+          className={showAnnouncement ? "mt-ai-message-status" : "mt-ai-message-announcement"}
+          role="status"
+          aria-live="polite"
+        >
+          {announcement}
+        </div>
         {actions != null && (
           <div className="mt-ai-message-actions">{actions}</div>
         )}

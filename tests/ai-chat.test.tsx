@@ -1,4 +1,5 @@
 import React from "react";
+import { renderToString } from "react-dom/server";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import {
@@ -114,6 +115,53 @@ test("messages render caller content, actions and accessible status without inte
   expect(screen.getByText("<script>bad()</script>")).toBeInTheDocument();
   expect(screen.getByRole("status")).toHaveTextContent("生成中");
   expect(screen.getByRole("button", { name: "复制" })).toBeInTheDocument();
+});
+test("renders the visible message status before hydration", () => {
+  const html = renderToString(<AiMessage from="assistant" status="error">回复失败</AiMessage>);
+  expect(html).toContain('<div class="mt-ai-message-status">生成失败</div>');
+});
+test("announces generation transitions without announcing streamed content or label changes", () => {
+  const conversation = (
+    status: "idle" | "streaming" | "error",
+    content: string,
+    statusLabel?: string,
+  ) => (
+    <AiChat>
+      <AiMessage from="assistant" status={status} statusLabel={statusLabel}>
+        {content}
+      </AiMessage>
+    </AiChat>
+  );
+  const { rerender } = render(conversation("idle", "旧消息"));
+  const liveRegion = screen.getByRole("status");
+  expect(screen.getByRole("log")).toHaveAttribute("aria-live", "off");
+  expect(liveRegion).toBeEmptyDOMElement();
+  expect(liveRegion).toHaveAttribute("aria-live", "polite");
+
+  rerender(conversation("streaming", "回复", "已生成两个字"));
+  expect(liveRegion).toHaveTextContent("生成中");
+  const observer = new MutationObserver(() => {});
+  observer.observe(liveRegion, { childList: true, characterData: true, subtree: true });
+  rerender(conversation("streaming", "回复内容", "已生成四个字"));
+  expect(screen.getByText("已生成四个字")).toBeVisible();
+  expect(observer.takeRecords()).toHaveLength(0);
+
+  rerender(conversation("idle", "回复内容已完成"));
+  expect(screen.getByRole("status")).toBe(liveRegion);
+  expect(liveRegion).toHaveTextContent("生成已结束");
+  expect(liveRegion).not.toHaveTextContent("回复内容");
+  expect(observer.takeRecords()).not.toHaveLength(0);
+
+  rerender(conversation("streaming", "重试"));
+  rerender(conversation("error", "重试的回复", "模型暂时不可用"));
+  expect(liveRegion).toHaveTextContent("生成失败");
+  expect(screen.getByText("模型暂时不可用")).toBeVisible();
+  observer.takeRecords();
+  rerender(conversation("error", "重试的回复", "稍后可重试"));
+  expect(observer.takeRecords()).toHaveLength(0);
+  rerender(conversation("idle", "等待重试"));
+  expect(liveRegion).toBeEmptyDOMElement();
+  observer.disconnect();
 });
 test("suggestion is a native action and respects preventDefault and disabled", () => {
   const select = vi.fn();

@@ -42,6 +42,11 @@ try {
             ),
           pseudo,
         );
+    await expect(button("Open dialog")).toBeVisible();
+    for (const selector of [".mt-btn:has-text('Open dialog')", ".mt-clear-mark", ".mt-select .mt-control-icon"]) {
+      await expect(page.locator(selector)).toBeVisible();
+      assert.equal((await ms(selector)) > 0, !reduced, selector);
+    }
     const before = await button("Second").boundingBox();
     await button("Second").click();
     const marker = page.locator(".mt-nav-item.mt-active");

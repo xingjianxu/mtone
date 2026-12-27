@@ -890,7 +890,12 @@ export default function Demo() {
   "importNames": [
     "Transfer"
   ],
-  "code": "<Transfer items={[{key:\"a\",label:\"资料 A\"}]} defaultTargetKeys={[]} showSearch onChange={setKeys} />",
+  "code": `import { Transfer } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return <Transfer items={[{ key: "a", label: "资料 A" }, { key: "b", label: "资料 B" }]} defaultTargetKeys={[]} showSearch onChange={(keys) => console.log(keys)} />;
+}`,
   "props": [
     {
       "name": "items",
@@ -987,7 +992,7 @@ export default function Demo() {
     }
   ],
   "notes": [
-    "勾选行使用主题选中背景和文字变量；未勾选时悬停仍使用独立色。",
+    "勾选行使用主题选中背景和文字变量。未勾选时悬停使用独立色。未配置 Provider 时沿用浅色暖灰前景和 4px 圆角。",
     "每个选项的 key 必须唯一且稳定，items 应包含左右两栏的完整数据。",
     "搜索和分页不会清除已隐藏项的勾选状态，移动按钮会转移当前侧全部已勾选项；分页下的全选仅作用于当前页。",
     "容器窄于 480px 时自动转为上下排列；自定义 renderList 需自行维护键盘与无障碍交互。",
@@ -2586,7 +2591,7 @@ export default function Demo() {
   },
   {
     name: "Button",
-    description: "基础操作按钮，提供多种视觉外观、尺寸、加载态、纯图标及开关按下态。开关背景和星标、图钉预设的填充轻微淡变。",
+    description: "用按钮触发操作。每组操作只突出一个主动作，纯图标按钮要提供可访问名称。",
     importNames: ["Button"],
     code: "import React from \"react\";\nimport { ArrowRight, Download, Image, Plus } from \"lucide-react\";\nimport { Button } from \"@bixlab/mtone\";\nimport \"@bixlab/mtone/styles.css\";\n\nexport default function Demo() {\n  return (\n    <div style={{ display: \"flex\", gap: 8, flexWrap: \"wrap\" }}>\n      <Button leftSection={<Image aria-hidden=\"true\" />}>图库</Button>\n      <Button\n        variant=\"solid\"\n        rightSection={<Download aria-hidden=\"true\" />}\n      >\n        下载\n      </Button>\n      <Button\n        variant=\"soft\"\n        leftSection={<Image aria-hidden=\"true\" />}\n        rightSection={<ArrowRight aria-hidden=\"true\" />}\n      >\n        查看图库\n      </Button>\n      <Button iconOnly aria-label=\"添加文档\" leftSection={<Plus aria-hidden=\"true\" />} />\n    </div>\n  );\n}",
     props: [
@@ -2689,6 +2694,7 @@ export default function Demo() {
       "直接传给图标槽的 mtone Icon 或 Lucide 图标未指定尺寸时，随 Button 的 sm / md / lg 使用 14 / 16 / 20px。显式尺寸优先；旧 icon 属性和纯图标按钮的直属图标仍兼容。",
       "开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode=\"icon\" 图标切换表达状态。",
       "loading 状态会显示加载图标并禁用点击；强调操作用 tone=\"accent\"，危险操作用 tone=\"danger\"。",
+      "系统启用减少动效时，停用按钮背景与按下态的颜色过渡。",
     ],
   },
   {
@@ -6636,7 +6642,7 @@ export default function Demo() {
       },
     ],
     notes: [
-      "为容器指定明确高度后消息区即可内部滚动；消息请求与流式状态由应用管理。",
+      "为容器指定明确高度后消息区即可内部滚动。消息请求与流式状态由应用管理，消息正文不会在逐字更新时连续播报。",
     ],
     demoLabel: "对话容器",
   },
@@ -6665,6 +6671,7 @@ export default function Demo() {
     ],
     notes: [
       "消息正文由调用方控制渲染，不会自动把纯字符串解析为 Markdown 或执行 HTML。",
+      "读屏会提示生成状态变化。同一条消息从 streaming 切换到 idle 时提示生成已结束，切换到 error 时提示失败。statusLabel 用于可见状态文字。",
     ],
     demoLabel: "消息气泡",
     sidebarParent: "AiChat",

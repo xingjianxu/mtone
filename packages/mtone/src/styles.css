@@ -152,7 +152,8 @@
   fill: currentColor;
 }
 @media (prefers-reduced-motion: reduce) {
-  .mt-btn[data-toggle-mode],
+  .mt-btn,
+  .mt-btn[data-toggle-mode="background"],
   .mt-btn[data-toggle-mode="icon"] > .mt-btn-section-start,
   .mt-btn[data-toggle-mode="icon"] .mt-btn-toggle-preset {
     transition: none;

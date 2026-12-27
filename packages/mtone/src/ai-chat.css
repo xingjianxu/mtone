@@ -80,6 +80,14 @@
   color: var(--mt-fg-secondary, var(--mt-accent-neutral, #62605b));
   margin-top: 4px;
 }
+.mt-ai-message-announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .mt-ai-message[data-status="error"] .mt-ai-message-status,
 .mt-ai-prompt-error {
   color: var(--mt-error-strong, #b42318);

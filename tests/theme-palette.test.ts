@@ -18,6 +18,20 @@ test("inverted buttons and dark surfaces do not use a fixed light foreground", (
   expect(theme()).toMatch(/\[data-mt-theme="system"\]\s*\{[^}]*--mt-bg:\s*#20201f/);
 });
 
+test("explicit dark and system dark define the same base and preset tokens", () => {
+  const css = theme();
+  const regions = (mode: "dark" | "system") =>
+    [...css.matchAll(new RegExp(`\\[data-mt-theme="${mode}"\\](?::where\\([^{]*)?\\s*\\{([^}]*)\\}`, "g"))]
+      .map(([, declarations]) =>
+        Object.fromEntries([...declarations.matchAll(/(--[\w-]+):\s*([^;]+);/g)]
+          .map(([, name, value]) => [name, value.trim()])),
+      )
+      .filter((tokens) => Object.keys(tokens).length);
+
+  expect(regions("dark")).toHaveLength(2);
+  expect(regions("dark")).toEqual(regions("system"));
+});
+
 
 test("defines the coral accent in the default, dark and system-dark palettes", () => {
   const css = theme();

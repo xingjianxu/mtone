@@ -4,6 +4,7 @@ import {
   AiReasoning,
   Button,
   Dialog,
+  Input,
   LoadingOverlay,
   MtoneProvider,
   NavGroup,
@@ -55,6 +56,7 @@ function Fixture() {
           { value: "red", label: "Red" },
         ]}
       />
+      <Input aria-label="Clearable input" defaultValue="Clear this" allowClear />
       <Button onClick={() => toast.success({ title: "Saved" })}>
         Show toast
       </Button>

@@ -23,7 +23,7 @@
 .mt-chip-remove:is(:hover, :focus-visible):not(:disabled) {
   color: var(--mt-control-icon-hover);
 }
-@media (forced-colors: active) {
+@media (forced-colors: active), (prefers-reduced-motion: reduce) {
   :is(.mt-control-icon, .mt-chip-remove) {
     transition: none;
   }

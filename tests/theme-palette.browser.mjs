@@ -38,6 +38,8 @@ const sizeSamples = ["sm", "md", "lg"].map((size) => `
   <span data-geometry="control" class="mt-tag" data-size="${size}" data-size-scale="control">Control Tag</span>
 `).join("");
 
+const transfer = `<div class="mt-transfer"><div class="mt-transfer-panel"></div></div>`;
+
 const browserName = process.env.BROWSER ?? "chromium";
 const browser = await { chromium, firefox, webkit }[browserName].launch({
   headless: true,
@@ -108,11 +110,25 @@ try {
     <div class="mt-scope" id="button-palette-dark" data-mt-theme="dark">
       <button class="mt-btn mt-btn-outline" data-color="magenta">Dark palette</button>
     </div>
+    <div id="transfer-fallback">${transfer}</div>
+    <div id="transfer-azure" class="mt-scope" data-mt-theme-preset="azure">${transfer}</div>
+    <div class="mt-scope" data-mt-theme="dark">
+      <div id="transfer-original" class="mt-scope" data-mt-theme="light"
+        data-mt-theme-preset="original">${transfer}</div>
+      <div id="transfer-override" class="mt-scope" data-mt-theme="dark"
+        style="--mt-radius: 10px; --mt-fg-text: #f2f0ee">${transfer}</div>
+    </div>
   `);
   await page.addStyleTag({ path: resolve(process.env.THEME_CSS_PATH ?? "packages/mtone/dist/styles.css") });
   const affordance = page.locator("#control-icons .mt-control-icon");
   const clear = page.getByRole("button", { name: "Clear", exact: true });
   const mark = clear.locator(".mt-clear-mark");
+  for (const selector of ["#transfer-fallback", "#transfer-azure", "#transfer-original"]) {
+    await expect(page.locator(`${selector} .mt-transfer-panel`)).toHaveCSS("border-top-left-radius", "4px");
+    await expect(page.locator(`${selector} .mt-transfer`)).toHaveCSS("color", "rgb(73, 71, 66)");
+  }
+  await expect(page.locator("#transfer-override .mt-transfer-panel")).toHaveCSS("border-top-left-radius", "10px");
+  await expect(page.locator("#transfer-override .mt-transfer")).toHaveCSS("color", "rgb(242, 240, 238)");
   await expect(affordance).toHaveCSS("color", "rgb(138, 138, 138)");
   await expect(mark).toHaveCSS("background-color", "rgb(138, 138, 138)");
   await affordance.hover();

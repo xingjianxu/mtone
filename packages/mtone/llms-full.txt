@@ -473,13 +473,18 @@ export default function Demo() {
 - renderItem: (item,direction)=>ReactNode. 自定义项目内容；不要嵌套交互控件到复选标签内。
 - renderList / footer: (context: TransferListContext)=>ReactNode. 自定义列表或页脚；context含direction、过滤items、该侧selectedKeys、disabled、select(keys,boolean) 与 remove(keys)，过滤未知/禁用/异侧项；remove 只对目标侧生效。
 - ref / ...divProps: HTMLDivElement / HTMLAttributes. 根节点 ref、className、style、aria 属性。
-- 勾选行使用主题选中背景和文字变量；未勾选时悬停仍使用独立色。
+- 勾选行使用主题选中背景和文字变量。未勾选时悬停使用独立色。未配置 Provider 时沿用浅色暖灰前景和 4px 圆角。
 - 每个选项的 key 必须唯一且稳定，items 应包含左右两栏的完整数据。
 - 搜索和分页不会清除已隐藏项的勾选状态，移动按钮会转移当前侧全部已勾选项；分页下的全选仅作用于当前页。
 - 容器窄于 480px 时自动转为上下排列；自定义 renderList 需自行维护键盘与无障碍交互。
 
 ```tsx
-<Transfer items={[{key:"a",label:"资料 A"}]} defaultTargetKeys={[]} showSearch onChange={setKeys} />
+import { Transfer } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return <Transfer items={[{ key: "a", label: "资料 A" }, { key: "b", label: "资料 B" }]} defaultTargetKeys={[]} showSearch onChange={(keys) => console.log(keys)} />;
+}
 ```
 
 ### AutoComplete
@@ -1247,7 +1252,7 @@ export default function Demo() {
 
 ### Button
 
-- [Button](https://xingjianxu.github.io/mtone/#/components/Button): 基础操作按钮，提供多种视觉外观、尺寸、加载态、纯图标及开关按下态。开关背景和星标、图钉预设的填充轻微淡变。
+- [Button](https://xingjianxu.github.io/mtone/#/components/Button): 用按钮触发操作。每组操作只突出一个主动作，纯图标按钮要提供可访问名称。
 - [Button plain-text reference](https://xingjianxu.github.io/mtone/components/Button/llms.txt)
 - Import: Button from @bixlab/mtone
 - variant: ButtonVariant (default: outline). 外观：solid 实色、outline 实线、dashed 虚线、soft 浅底、ghost 无底无框、link 链接式文字。
@@ -1273,6 +1278,7 @@ export default function Demo() {
 - 直接传给图标槽的 mtone Icon 或 Lucide 图标未指定尺寸时，随 Button 的 sm / md / lg 使用 14 / 16 / 20px。显式尺寸优先；旧 icon 属性和纯图标按钮的直属图标仍兼容。
 - 开启 toggle 后自动管理 aria-pressed；建议保持按钮文案不变，通过按下态外观或 toggle.mode="icon" 图标切换表达状态。
 - loading 状态会显示加载图标并禁用点击；强调操作用 tone="accent"，危险操作用 tone="danger"。
+- 系统启用减少动效时，停用按钮背景与按下态的颜色过渡。
 
 ```tsx
 import React from "react";
@@ -3857,7 +3863,7 @@ export default function Demo() {
 - bottomThreshold: number (default: 64). 判断靠近底部的距离，单位 px。
 - scrollToBottomLabel: string. 覆盖回到底部按钮的名称。
 - className / style / aria-label: HTMLAttributes<HTMLDivElement>. 设置对话高度、样式和可访问名称等。
-- 为容器指定明确高度后消息区即可内部滚动；消息请求与流式状态由应用管理。
+- 为容器指定明确高度后消息区即可内部滚动。消息请求与流式状态由应用管理，消息正文不会在逐字更新时连续播报。
 
 ```tsx
 import { AiChat, AiMessage } from "@bixlab/mtone";
@@ -3882,6 +3888,7 @@ export default function Demo() {
 - name / avatar / children / actions: ReactNode. 自定义名称、头像、消息内容和操作。
 - status / statusLabel: "idle" | "streaming" | "error" / string (default: idle). 消息状态与可覆盖的状态文字。
 - 消息正文由调用方控制渲染，不会自动把纯字符串解析为 Markdown 或执行 HTML。
+- 读屏会提示生成状态变化。同一条消息从 streaming 切换到 idle 时提示生成已结束，切换到 error 时提示失败。statusLabel 用于可见状态文字。
 
 ```tsx
 import { AiMessage, Button } from "@bixlab/mtone";
