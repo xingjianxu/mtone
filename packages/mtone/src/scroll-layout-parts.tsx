@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef, HTMLAttributes } from "react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 
 // Internal building blocks also support semantic roots and slot styling in Sidebar.
 type FrameProps =

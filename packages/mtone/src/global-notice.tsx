@@ -1,6 +1,8 @@
 import * as React from "react";
 import { ShieldAlert, X } from "lucide-react";
-import { Button, cn, useMtone } from "./basic";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 
 export type GlobalNoticeProps = Omit<
   React.ComponentPropsWithRef<"div">,

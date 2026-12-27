@@ -1,6 +1,7 @@
 import * as React from "react";
-import { cn, useMtone } from "./basic";
-import { Dialog, type DialogProps } from "./interactive";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
+import { Dialog, type DialogProps } from "./dialog";
 import { Input } from "./input";
 import { NavGroup, NavItem } from "./navigation";
 import {

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 
 export type CardGroupBreakpoint = "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
 export type CardGroupResponsive =

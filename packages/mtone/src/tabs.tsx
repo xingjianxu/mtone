@@ -6,7 +6,8 @@ import {
 import { Tabs as BTabs } from "@base-ui/react/tabs";
 import { Menu } from "@base-ui/react/menu";
 import { Plus, X, Ellipsis } from "lucide-react";
-import { cn, useMtone, MtoneScope } from "./basic";
+import { cn } from "./classnames";
+import { useMtone, MtoneScope } from "./theme-provider";
 import { resolveAccentColor, type MtoneAccent } from "./accent-colors";
 
 import { useLayoutPreference } from "./layout-persistence";

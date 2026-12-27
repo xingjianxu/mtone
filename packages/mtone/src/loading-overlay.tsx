@@ -1,5 +1,6 @@
 import * as React from "react";
-import { cn, Spinner } from "./basic";
+import { cn } from "./classnames";
+import { Spinner } from "./spinner";
 import { useMotionPresence } from "./motion-presence";
 
 export interface LoadingOverlayProps extends Omit<

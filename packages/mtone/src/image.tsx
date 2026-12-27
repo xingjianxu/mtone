@@ -14,7 +14,8 @@ import {
   ImageOff,
   LoaderCircle,
 } from "lucide-react";
-import { cn, MtoneScope, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { MtoneScope, useMtone } from "./theme-provider";
 import { useSlideNavigation } from "./slide-navigation";
 
 export interface ImageItem {

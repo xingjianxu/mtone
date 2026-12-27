@@ -1,5 +1,6 @@
 import * as React from "react";
-import { cn, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { Breadcrumb, useBreadcrumbs } from "./navigation";
 
 export interface TopbarProps extends React.HTMLAttributes<HTMLElement> {

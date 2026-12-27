@@ -124,12 +124,14 @@ export function treeCheckDisabled(item: TreeItem): boolean {
 export function conductTreeChecks(
   items: TreeItem[],
   keys: TreeKey[],
+  index = buildTreeIndex(items),
 ): TreeCheckState {
-  const index = buildTreeIndex(items);
   const checked = new Set(keys.filter((key) => index.has(key)));
   const halfChecked = new Set<TreeKey>();
+  const visited = new Set<TreeKey>();
   const down = (item: TreeItem) => {
-    if (treeCheckDisabled(item)) return;
+    if (visited.has(item.id) || treeCheckDisabled(item)) return;
+    visited.add(item.id);
     checked.add(item.id);
     item.children?.forEach(down);
   };
@@ -164,10 +166,10 @@ export function toggleTreeCheck(
   keys: TreeKey[],
   key: TreeKey,
   next: boolean,
+  index = buildTreeIndex(items),
 ): TreeCheckState {
-  const index = buildTreeIndex(items);
   const entity = index.get(key);
-  const normalized = conductTreeChecks(items, keys);
+  const normalized = conductTreeChecks(items, keys, index);
   if (!entity || treeCheckDisabled(entity.item)) return normalized;
   const checked = new Set(normalized.checked);
   if (next) checked.add(key);
@@ -186,7 +188,7 @@ export function toggleTreeCheck(
         parent.parent === undefined ? undefined : index.get(parent.parent);
     }
   }
-  return conductTreeChecks(items, [...checked]);
+  return conductTreeChecks(items, [...checked], index);
 }
 
 /**

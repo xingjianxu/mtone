@@ -1,7 +1,9 @@
 import * as React from "react";
-import { Button, cn, useMtone } from "./basic";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { Input } from "./input";
-import { Checkbox, RadioGroup } from "./interactive";
+import { Checkbox, RadioGroup } from "./selection-controls";
 import { Progress } from "./progress";
 
 export type QuestionnaireChoice = {

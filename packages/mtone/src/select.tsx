@@ -5,11 +5,13 @@ import { Check, ChevronDown, X } from "lucide-react";
 import { ClearMark } from "./clear-mark";
 import { Select as BSelect } from "@base-ui/react/select";
 import { Combobox } from "@base-ui/react/combobox";
-import { Button, MtoneScope, cn, useMtone } from "./basic";
+import { Button } from "./button";
+import { MtoneScope, useMtone } from "./theme-provider";
+import { cn } from "./classnames";
 import { Input } from "./input";
 import { useFieldsetDisabled } from "./fieldset-context";
 import type { ControlSize } from "./size";
-import type { OpenProps, Option } from "./interactive";
+import type { OpenProps, Option } from "./interaction-types";
 
 export interface SelectOption extends Option {
   /** Text to search when the visible label is not plain text. */

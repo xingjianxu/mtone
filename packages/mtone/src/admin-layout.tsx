@@ -2,7 +2,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { ButtonSizeContext } from "./button-size-context";
 import { readBoolean, useLayoutPreference } from "./layout-persistence";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 import { Sidebar, type SidebarProps } from "./navigation";
 import { SidebarResize, type SidebarResizeOptions } from "./sidebar-resize";
 import { Topbar, TopbarFrame, type TopbarProps } from "./topbar";

@@ -2,8 +2,9 @@
 import * as React from "react";
 import { Tooltip as Base } from "@base-ui/react/tooltip";
 import type { MtoneAccent } from "./accent-colors";
-import { MtoneScope, cn } from "./basic";
-import type { OpenProps } from "./interactive";
+import { MtoneScope } from "./theme-provider";
+import { cn } from "./classnames";
+import type { OpenProps } from "./interaction-types";
 import {
   FloatingHintArrowGraphic,
   floatingHintPositioner,

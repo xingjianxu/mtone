@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 import {
   FieldsetDisabledContext,
   useFieldsetDisabled,

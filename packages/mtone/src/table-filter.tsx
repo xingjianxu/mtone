@@ -1,7 +1,9 @@
 import * as React from "react";
 import { Popover } from "@base-ui/react/popover";
 import { Filter, ChevronRight } from "lucide-react";
-import { Button, cn, MtoneScope } from "./basic";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { MtoneScope } from "./theme-provider";
 import type {
   DataTableColumn,
   DataTableFilterDropdownProps,

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Check, Copy, Pencil } from "lucide-react";
-import { cn, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { CodeTokens, type CodeToken } from "./typography-code-tokens";
 import { resolveCodeLanguage } from "./typography-language";
 

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 
 type ListSpacing = {
   /** Block-axis space between direct items only. Numbers are pixels. */

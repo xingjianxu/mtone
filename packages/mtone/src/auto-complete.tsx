@@ -4,7 +4,8 @@ import * as React from "react";
 import { Autocomplete as A } from "@base-ui/react/autocomplete";
 import { LoaderCircle } from "lucide-react";
 import { ClearMark } from "./clear-mark";
-import { cn, MtoneScope, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { MtoneScope, useMtone } from "./theme-provider";
 export type AutoCompleteOption = {
   value: string;
   label?: React.ReactNode;

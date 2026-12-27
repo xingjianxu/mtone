@@ -1,7 +1,8 @@
 import React from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
-import { cn, type MtoneTheme, useMtone } from "./basic";
-import { RadioGroup } from "./interactive";
+import { cn } from "./classnames";
+import { type MtoneTheme, useMtone } from "./theme-provider";
+import { RadioGroup } from "./selection-controls";
 
 export interface ThemeModeSwitchProps {
   value: MtoneTheme;

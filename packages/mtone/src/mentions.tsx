@@ -5,7 +5,8 @@ import { useMotionPresence } from "./motion-presence";
 import { createPortal } from "react-dom";
 import { LoaderCircle } from "lucide-react";
 import { ClearMark } from "./clear-mark";
-import { cn, MtoneScope, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { MtoneScope, useMtone } from "./theme-provider";
 import {
   findMention,
   insertMention,

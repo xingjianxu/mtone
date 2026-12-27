@@ -1,7 +1,10 @@
 import * as React from "react";
 import { ArrowDown, ArrowUp, Paperclip, Square, X } from "lucide-react";
-import { Button, Input, cn, useMtone, type ButtonProps } from "./basic";
-import { Select } from "./interactive";
+import { Button, type ButtonProps } from "./button";
+import { Input } from "./input";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
+import { Select } from "./select";
 
 export interface AiChatProps extends React.HTMLAttributes<HTMLDivElement> {
   autoFollow?: boolean;

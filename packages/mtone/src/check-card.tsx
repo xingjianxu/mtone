@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Check, LoaderCircle } from "lucide-react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 import { useFieldsetDisabled } from "./fieldset-context";
 
 export type CheckCardSize = "sm" | "md" | "lg";

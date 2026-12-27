@@ -1,6 +1,7 @@
 import * as React from "react";
 import { File, Folder } from "lucide-react";
-import { cn, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { Progress } from "./progress";
 import { Tree, type TreeItem } from "./tree";
 

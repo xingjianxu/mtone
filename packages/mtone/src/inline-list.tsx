@@ -1,5 +1,7 @@
 import * as React from "react";
-import { cn, useMtone, type Tone } from "./basic";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
+import { type Tone } from "./basic";
 import { Link, type LinkProps } from "./typography";
 
 export interface InlineListProps extends React.ComponentPropsWithoutRef<"span"> {

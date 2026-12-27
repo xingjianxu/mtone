@@ -7,7 +7,8 @@ import {
   FolderOpen,
   File,
 } from "lucide-react";
-import { cn, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { HoverMarquee } from "./hover-marquee";
 import { Checkbox as BCheckbox } from "@base-ui/react/checkbox";
 import { Check, Minus } from "lucide-react";
@@ -27,6 +28,7 @@ const DEFAULT_TREE_ROW_HEIGHT = 32;
 const MIN_TREE_ROW_HEIGHT = 24;
 const DEFAULT_TREE_ROW_GAP = 2;
 const DEFAULT_TREE_INDENT = 20;
+const emptyKeys: TreeKey[] = [];
 
 export type { TreeItem, TreeKey, TreeNode } from "./tree-types";
 export type TreeCheckedKeys =
@@ -210,7 +212,7 @@ export const TreeViewport = React.forwardRef<
     checkable = false,
     checkStrictly = false,
     checkedKeys,
-    defaultCheckedKeys = [],
+    defaultCheckedKeys = emptyKeys,
     onCheck,
     disabled = false,
     label,
@@ -261,9 +263,10 @@ export const TreeViewport = React.forwardRef<
 ) {
   const zh = useMtone().locale === "zh";
   const treeId = React.useId();
+  const { key: keyField, title: titleField, children: childrenField } = fieldNames ?? {};
   const nodes = React.useMemo(
-    () => normalizeTree(items, treeData, fieldNames),
-    [items, treeData, fieldNames],
+    () => normalizeTree(items, treeData, { key: keyField, title: titleField, children: childrenField }),
+    [items, treeData, keyField, titleField, childrenField],
   );
   const index = React.useMemo(() => buildTreeIndex(nodes), [nodes]);
   const branch = (n: TreeItem) =>
@@ -276,25 +279,35 @@ export const TreeViewport = React.forwardRef<
   });
   const controlledExpand = expandedKeys !== undefined || expanded !== undefined;
   const rawOpen = expandedKeys ?? expanded ?? open;
-  const openKeys = autoExpandParent
-    ? expandTreeParents(index, rawOpen)
-    : rawOpen;
-  const openSet = new Set(openKeys);
+  const openKeys = React.useMemo(
+    () => autoExpandParent ? expandTreeParents(index, rawOpen) : rawOpen,
+    [autoExpandParent, index, rawOpen],
+  );
+  const openSet = React.useMemo(() => new Set(openKeys), [openKeys]);
   const [selection, setSelection] = React.useState<TreeKey[]>(
     defaultSelectedKeys ?? (defaultValue !== undefined ? [defaultValue] : []),
   );
-  const selected = selectedKeys ?? (value !== undefined ? [value] : selection);
+  const selected = React.useMemo(
+    () => selectedKeys ?? (value !== undefined ? [value] : selection),
+    [selectedKeys, value, selection],
+  );
+  const selectedSet = React.useMemo(() => new Set(selected), [selected]);
   const [checks, setChecks] = React.useState<TreeKey[]>(defaultCheckedKeys);
   const inputChecks = checkedKeys ?? checks;
   const checkList = Array.isArray(inputChecks)
     ? inputChecks
     : inputChecks.checked;
-  const checked = checkStrictly
-    ? {
-        checked: checkList,
-        halfChecked: Array.isArray(inputChecks) ? [] : inputChecks.halfChecked,
-      }
-    : conductTreeChecks(nodes, checkList);
+  const strictMixedKeys = Array.isArray(inputChecks) ? emptyKeys : inputChecks.halfChecked;
+  const checked = React.useMemo(
+    () => checkStrictly
+      ? { checked: checkList, halfChecked: strictMixedKeys }
+      : checkList.length
+        ? conductTreeChecks(nodes, checkList, index)
+        : { checked: emptyKeys, halfChecked: emptyKeys },
+    [checkStrictly, checkList, strictMixedKeys, nodes, index],
+  );
+  const checkedSet = React.useMemo(() => new Set(checked.checked), [checked.checked]);
+  const mixedSet = React.useMemo(() => new Set(checked.halfChecked), [checked.halfChecked]);
   const [loaded, setLoaded] = React.useState<TreeKey[]>(defaultLoadedKeys);
   const [loading, setLoading] = React.useState<Set<TreeKey>>(new Set());
   const [errors, setErrors] = React.useState<Set<TreeKey>>(new Set());
@@ -336,9 +349,20 @@ export const TreeViewport = React.forwardRef<
   const [scrollTop, setScrollTop] = React.useState(0);
   const root = React.useRef<HTMLDivElement>(null),
     rows = React.useRef(new Map<TreeKey, HTMLDivElement>());
-  const visible = flattenTree(nodes, openSet),
-    enabled = visible.filter((e) => !disabled && !e.item.disabled);
-  const focusKey = enabled.some((e) => e.item.id === active)
+  const visible = React.useMemo(() => flattenTree(nodes, openSet), [nodes, openSet]);
+  const visibleIndex = React.useMemo(
+    () => new Map(visible.map((entry, i) => [entry.item.id, i])),
+    [visible],
+  );
+  const enabled = React.useMemo(
+    () => disabled ? [] : visible.filter((entry) => !entry.item.disabled),
+    [visible, disabled],
+  );
+  const enabledIndex = React.useMemo(
+    () => new Map(enabled.map((entry, i) => [entry.item.id, i])),
+    [enabled],
+  );
+  const focusKey = active !== undefined && enabledIndex.has(active)
     ? active
     : enabled[0]?.item.id;
   const rowHeight =
@@ -364,6 +388,7 @@ export const TreeViewport = React.forwardRef<
   const end = isVirtual
     ? Math.min(visible.length, start + Math.ceil(viewport! / rowStride) + 7)
     : visible.length;
+  const visibleFocusIndex = focusKey === undefined ? -1 : visibleIndex.get(focusKey) ?? -1;
   const selectedAnchor = React.useRef<TreeKey | undefined>(undefined);
   const pendingFocus = React.useRef<TreeKey | undefined>(undefined);
   const setExpanded = (next: TreeKey[], node?: TreeItem, expand?: boolean) => {
@@ -461,10 +486,10 @@ export const TreeViewport = React.forwardRef<
       });
   };
   const focus = (key?: TreeKey) => {
-    if (key === undefined || !enabled.some((e) => e.item.id === key)) return;
+    if (key === undefined || !enabledIndex.has(key)) return;
     setActive(key);
     pendingFocus.current = key;
-    scrollIndex(visible.findIndex((e) => e.item.id === key));
+    scrollIndex(visibleIndex.get(key) ?? -1);
     rows.current.get(key)?.focus({ preventScroll: true });
   };
   React.useLayoutEffect(() => {
@@ -482,7 +507,7 @@ export const TreeViewport = React.forwardRef<
   React.useLayoutEffect(() => {
     if (scrollRequest.current) {
       const opts = scrollRequest.current,
-        i = visible.findIndex((e) => e.item.id === opts.key);
+        i = visibleIndex.get(opts.key) ?? -1;
       if (i >= 0) {
         scrollIndex(i, opts.align, opts.offset);
         scrollRequest.current = undefined;
@@ -493,7 +518,7 @@ export const TreeViewport = React.forwardRef<
     nativeElement: root.current,
     focus: () => focus(focusKey),
     scrollTo: (opts) => {
-      const i = visible.findIndex((e) => e.item.id === opts.key);
+      const i = visibleIndex.get(opts.key) ?? -1;
       if (i >= 0) scrollIndex(i, opts.align, opts.offset);
       else if (opts.autoExpand && !controlledExpand && index.has(opts.key)) {
         scrollRequest.current = opts;
@@ -519,14 +544,14 @@ export const TreeViewport = React.forwardRef<
       event.shiftKey &&
       selectedAnchor.current !== undefined
     ) {
-      const a = enabled.findIndex((e) => e.item.id === selectedAnchor.current),
-        b = enabled.findIndex((e) => e.item.id === node.id);
+      const a = selectedAnchor.current === undefined ? -1 : enabledIndex.get(selectedAnchor.current) ?? -1,
+        b = enabledIndex.get(node.id) ?? -1;
       next = enabled
         .slice(Math.min(a < 0 ? b : a, b), Math.max(a, b) + 1)
         .filter((e) => e.item.selectable !== false)
         .map((e) => e.item.id);
     } else if (multiple && (!directory || event.ctrlKey || event.metaKey))
-      next = selected.includes(node.id)
+      next = selectedSet.has(node.id)
         ? selected.filter((k) => k !== node.id)
         : [...selected, node.id];
     else next = [node.id];
@@ -550,7 +575,7 @@ export const TreeViewport = React.forwardRef<
       node.checkable === false
     )
       return;
-    const nextChecked = !checked.checked.includes(node.id);
+    const nextChecked = !checkedSet.has(node.id);
     const next = checkStrictly
       ? {
           checked: nextChecked
@@ -558,7 +583,7 @@ export const TreeViewport = React.forwardRef<
             : checked.checked.filter((k) => k !== node.id),
           halfChecked: checked.halfChecked.filter((k) => k !== node.id),
         }
-      : toggleTreeCheck(nodes, checked.checked, node.id, nextChecked);
+      : toggleTreeCheck(nodes, checked.checked, node.id, nextChecked, index);
     if (checkedKeys === undefined) setChecks(next.checked);
     onCheck?.(checkStrictly ? next : next.checked, {
       checked: nextChecked,
@@ -695,7 +720,7 @@ export const TreeViewport = React.forwardRef<
       role="tree"
       tabIndex={
         isVirtual &&
-        !visible.slice(start, end).some((e) => e.item.id === focusKey) &&
+        (visibleFocusIndex < start || visibleFocusIndex >= end) &&
         enabled.length
           ? 0
           : undefined
@@ -756,13 +781,13 @@ export const TreeViewport = React.forwardRef<
           const isDisabled = disabled || !!node.disabled,
             isBranch = branch(node),
             isOpen = openSet.has(node.id),
-            isChecked = checked.checked.includes(node.id),
-            mixed = checked.halfChecked.includes(node.id),
+            isChecked = checkedSet.has(node.id),
+            mixed = mixedSet.has(node.id),
             busy = loading.has(node.id);
           const info = {
             node,
             expanded: isOpen,
-            selected: selected.includes(node.id),
+            selected: selectedSet.has(node.id),
             checked: isChecked,
             loading: busy,
           };
@@ -836,7 +861,7 @@ export const TreeViewport = React.forwardRef<
               aria-setsize={setSize}
               aria-selected={
                 selectable && node.selectable !== false
-                  ? selected.includes(node.id)
+                  ? info.selected
                   : undefined
               }
               aria-expanded={isBranch ? isOpen : undefined}
@@ -884,7 +909,7 @@ export const TreeViewport = React.forwardRef<
                   isDisabled
                 )
                   return;
-                const i = enabled.findIndex((x) => x.item.id === node.id);
+                const i = enabledIndex.get(node.id) ?? -1;
                 if (
                   [
                     "ArrowDown",

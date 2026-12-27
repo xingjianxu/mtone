@@ -15,18 +15,17 @@ import {
   Upload as UploadIcon,
   X,
 } from "lucide-react";
-import { Button, Empty, cn, useMtone } from "./basic";
+import { Button } from "./button";
+import { Empty } from "./empty";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { Upload, type UploadContext } from "./data";
 import { DataTable } from "./data-table";
 import type { DataTableColumn } from "./table-types";
 import { Drawer } from "./drawer";
-import {
-  Checkbox,
-  Dialog,
-  ConfirmDialog,
-  Popover,
-  RadioGroup,
-} from "./interactive";
+import { Checkbox, RadioGroup } from "./selection-controls";
+import { Dialog, ConfirmDialog } from "./dialog";
+import { Popover } from "./popover";
 import { Icon } from "./icon";
 import { Input } from "./input";
 import { Select } from "./select";

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 import { DataTableToolbarContext, ToolbarSizeContext } from "./toolbar-slot";
 import type { ControlSize } from "./size";
 

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { cn, MtoneScope, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { MtoneScope, useMtone } from "./theme-provider";
 import { SpinIndicator } from "./spin-indicator";
 
 export type SpinSize = "sm" | "md" | "lg";

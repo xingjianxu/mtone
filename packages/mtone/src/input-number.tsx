@@ -1,6 +1,7 @@
 import React from "react";
 import { NumberField } from "@base-ui/react/number-field";
-import { cn, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { useFieldsetDisabled } from "./fieldset-context";
 
 export interface InputNumberProps extends Pick<React.AriaAttributes, "aria-labelledby" | "aria-describedby"> {

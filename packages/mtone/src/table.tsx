@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 
 export interface TableProps extends React.ComponentPropsWithoutRef<"table"> {
   /** Adds an outer border and vertical cell dividers. */

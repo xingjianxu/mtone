@@ -1,6 +1,6 @@
 import * as React from "react";
 import { LoaderCircle } from "lucide-react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 import { resolveAccentColor, type MtoneAccent } from "./accent-colors";
 
 export type TimelinePlacement = "start" | "end";

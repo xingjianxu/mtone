@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 
 export type SectionGroupProps = React.ComponentPropsWithoutRef<"div"> & {
   /** Show a separator between sections. */

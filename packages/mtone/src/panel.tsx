@@ -1,7 +1,9 @@
 import React from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
 import { useDirection } from "@base-ui/react/direction-provider";
-import { Button, cn, useMtone } from "./basic";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { Tabs, TabsPanelContext, TabsStorageScopeContext, tabHint, type TabItem, type TabsProps, type TabsSize } from "./tabs";
 
 import { readBoolean, useLayoutPreference } from "./layout-persistence";

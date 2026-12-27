@@ -1,6 +1,7 @@
 import * as React from "react";
-import { Button, cn } from "./basic";
-import { Select } from "./interactive";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { Select } from "./select";
 import { PaginationControls } from "./pagination-controls";
 import type { DataTablePagination } from "./table-types";
 

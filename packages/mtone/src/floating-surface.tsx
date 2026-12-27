@@ -3,7 +3,8 @@ import { Menu as BMenu } from "@base-ui/react/menu";
 import { ContextMenu as BContextMenu } from "@base-ui/react/context-menu";
 import { Popover as BPopover } from "@base-ui/react/popover";
 import { useDirection } from "@base-ui/react/direction-provider";
-import { MtoneScope, cn } from "./basic";
+import { MtoneScope } from "./theme-provider";
+import { cn } from "./classnames";
 
 export const MenuSurfaceOwnerContext = React.createContext<string | undefined>(
   undefined,

@@ -11,7 +11,8 @@ import {
   X,
 } from "lucide-react";
 import { ClearMark } from "./clear-mark";
-import { cn, MtoneScope, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { MtoneScope, useMtone } from "./theme-provider";
 
 export type CascaderKey = string | number;
 export type CascaderPath = CascaderKey[];

@@ -1,5 +1,5 @@
 import React from "react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 
 export interface SettingRowControlProps {
   "aria-labelledby": string;

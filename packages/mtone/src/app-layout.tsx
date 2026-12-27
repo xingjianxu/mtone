@@ -1,7 +1,11 @@
 import * as React from "react";
 import { ChevronUp } from "lucide-react";
-import { Avatar, Button, cn, useMtone } from "./basic";
-import { Popover, type MenuEntry } from "./interactive";
+import { Avatar } from "./avatar";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
+import { Popover } from "./popover";
+import { type MenuEntry } from "./menu";
 import { Sidebar } from "./navigation";
 import { SidebarResize, type SidebarResizeOptions } from "./sidebar-resize";
 

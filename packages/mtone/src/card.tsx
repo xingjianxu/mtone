@@ -1,7 +1,9 @@
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
-import { cn, Skeleton, useMtone } from "./basic";
-import { Tabs, type TabsProps } from "./interactive";
+import { cn } from "./classnames";
+import { Skeleton } from "./skeleton";
+import { useMtone } from "./theme-provider";
+import { Tabs, type TabsProps } from "./tabs";
 
 export type CardSemantic =
   "root" | "header" | "title" | "extra" | "cover" | "body" | "actions" | "tabs";

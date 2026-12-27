@@ -1,5 +1,5 @@
 import React from "react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 
 const LOOP_GAP = 16;
 const PIXELS_PER_SECOND = 30;

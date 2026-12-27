@@ -1,7 +1,7 @@
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { INTERNAL_COL_DEFINE } from "@rc-component/table";
-import { Popover } from "./interactive";
+import { Popover } from "./popover";
 import type {
   DataTableColumn,
   DataTableLocale,

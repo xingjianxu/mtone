@@ -7,7 +7,8 @@ import {
   type PanelImperativeHandle,
   type Layout,
 } from "react-resizable-panels";
-import { cn, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { readLayout, saveLayout, SplitterStorageScopeContext } from "./layout-persistence";
 import {
   splitterControlledLayout,

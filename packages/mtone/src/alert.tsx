@@ -1,6 +1,8 @@
 import * as React from "react";
 import { AlertCircle, CheckCircle, Info, TriangleAlert, X } from "lucide-react";
-import { Button, cn, useMtone } from "./basic";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 
 export type AlertTone = "info" | "success" | "warning" | "error";
 export type AlertVariant = "outlined" | "filled";

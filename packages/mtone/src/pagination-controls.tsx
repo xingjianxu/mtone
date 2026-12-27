@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Button } from "./basic";
+import { Button } from "./button";
 
 export function getPaginationWindow(count: number, current: number) {
   return Array.from(

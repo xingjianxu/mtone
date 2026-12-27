@@ -7,7 +7,7 @@ import {
   type ToastManagerPromiseOptions,
   type ToastObject,
 } from "@base-ui/react/toast";
-import { MtoneScope, useMtone } from "./basic";
+import { MtoneScope, useMtone } from "./theme-provider";
 
 export type ToastPosition =
   | "top-right"

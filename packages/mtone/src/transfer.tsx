@@ -1,8 +1,11 @@
 import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { Button, Input, cn, useMtone } from "./basic";
-import { Checkbox } from "./interactive";
+import { Button } from "./button";
+import { Input } from "./input";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
+import { Checkbox } from "./selection-controls";
 export interface TransferItem {
   key: string;
   label: React.ReactNode;

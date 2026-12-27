@@ -1,6 +1,8 @@
 import * as React from "react";
 import { X } from "lucide-react";
-import { Button, cn, useMtone } from "./basic";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { resolveAccentColor, type MtoneAccent } from "./accent-colors";
 import { useFieldsetDisabled } from "./fieldset-context";
 

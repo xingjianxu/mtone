@@ -9,7 +9,9 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
-import { Button, cn, useMtone } from "./basic";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 
 export type AiActivityStatus =
   "pending" | "running" | "completed" | "error" | "cancelled";

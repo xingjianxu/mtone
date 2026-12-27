@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Popover } from "@base-ui/react/popover";
-import { cn, MtoneScope, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { MtoneScope, useMtone } from "./theme-provider";
 
 export type AvatarBreakpoint = "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
 export type AvatarSize =

@@ -1,8 +1,9 @@
 "use client";
 import React from "react";
-import { Input, useMtone } from "./basic";
+import { Input } from "./input";
+import { useMtone } from "./theme-provider";
 import { useFieldsetDisabled } from "./fieldset-context";
-import { Dialog } from "./interactive";
+import { Dialog } from "./dialog";
 import { isShortcutInEditable, useHasShortcutsProvider, useShortcutBinding } from "./shortcuts";
 
 export interface SpotlightAction {

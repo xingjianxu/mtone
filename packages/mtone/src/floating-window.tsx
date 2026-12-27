@@ -2,7 +2,8 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { GripHorizontal, Maximize2, Minus, PanelTop, X } from "lucide-react";
-import { Button, MtoneScope, useMtone } from "./basic";
+import { Button } from "./button";
+import { MtoneScope, useMtone } from "./theme-provider";
 
 import { useLayoutPreference } from "./layout-persistence";
 

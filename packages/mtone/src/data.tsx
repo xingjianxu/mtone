@@ -1,6 +1,8 @@
 import { useToolbarControlSize } from "./toolbar-slot";
 import * as React from "react";
-import { Button, cn, useMtone } from "./basic";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { ChevronDown, ChevronRight, Upload as UploadIcon } from "lucide-react";
 import { PaginationControls } from "./pagination-controls";
 import { useFieldsetDisabled } from "./fieldset-context";

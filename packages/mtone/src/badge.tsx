@@ -1,6 +1,6 @@
 import * as React from "react";
 import { resolveAccentColor, type MtoneAccent } from "./accent-colors";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 import type { ControlSize } from "./size";
 
 export type BadgePlacement = "top-start" | "top-end" | "bottom-start" | "bottom-end";

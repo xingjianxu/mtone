@@ -7,7 +7,8 @@ import {
   Pause,
   Play,
 } from "lucide-react";
-import { cn, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { useMtone } from "./theme-provider";
 import { useSlideNavigation } from "./slide-navigation";
 
 export interface CarouselAutoplay {

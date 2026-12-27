@@ -4,7 +4,8 @@ import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
 import { Star } from "lucide-react";
 import { Tooltip as BTooltip } from "@base-ui/react/tooltip";
-import { cn, MtoneScope, useMtone } from "./basic";
+import { cn } from "./classnames";
+import { MtoneScope, useMtone } from "./theme-provider";
 import type { TooltipProps } from "./tooltip";
 
 export interface RateCharacterInfo {

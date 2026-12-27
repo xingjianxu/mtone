@@ -3,7 +3,9 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import { Button, MtoneScope, cn, useMtone, type ButtonProps } from "./basic";
+import { Button, type ButtonProps } from "./button";
+import { MtoneScope, useMtone } from "./theme-provider";
+import { cn } from "./classnames";
 import { Divider, type DividerProps } from "./divider";
 import { useMotionPresence } from "./motion-presence";
 

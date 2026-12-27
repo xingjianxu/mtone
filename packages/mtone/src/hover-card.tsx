@@ -1,7 +1,7 @@
 import React from "react";
 import { PreviewCard } from "@base-ui/react/preview-card";
 import { tabbable } from "tabbable";
-import { MtoneScope } from "./basic";
+import { MtoneScope } from "./theme-provider";
 import { FloatingOwnerContext, isWithinFloatingOwner } from "./floating-owner";
 import {
   FloatingHintArrowGraphic,

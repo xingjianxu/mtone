@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 
 export type FloatingHintSide = "top" | "bottom" | "left" | "right";
 export type FloatingHintAlign = "start" | "center" | "end";

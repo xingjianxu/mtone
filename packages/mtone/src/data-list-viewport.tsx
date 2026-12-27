@@ -10,7 +10,7 @@ import React, {
   useState,
 } from "react";
 import { GripVertical } from "lucide-react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 
 export type DataListScrollTarget =
   | number

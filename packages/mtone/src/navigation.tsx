@@ -8,8 +8,12 @@ import {
   Circle,
 } from "lucide-react";
 import { Popover as BPopover } from "@base-ui/react/popover";
-import { Button, cn, MtoneScope, useMtone } from "./basic";
-import { Popover, type PopoverMenuProps, Tooltip } from "./interactive";
+import { Button } from "./button";
+import { cn } from "./classnames";
+import { MtoneScope, useMtone } from "./theme-provider";
+import { Popover } from "./popover";
+import { type PopoverMenuProps } from "./menu";
+import { Tooltip } from "./tooltip";
 import { Tabs, TabsStorageScopeContext, type TabItem, type TabsProps } from "./tabs";
 import { readBoolean, useLayoutPreference, SidebarResizeCollapseContext } from "./layout-persistence";
 import { NavSubmenuSelectionContext, SidebarContext } from "./navigation-context";

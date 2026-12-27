@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Accordion } from "@base-ui/react/accordion";
 import { ChevronDown } from "lucide-react";
-import { cn } from "./basic";
+import { cn } from "./classnames";
 
 export type CollapseSlot =
   | "root"
