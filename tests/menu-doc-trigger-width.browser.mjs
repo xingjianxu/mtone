@@ -68,10 +68,13 @@ try {
     await expect(plain).toBeFocused();
     await expect(defaultPanel).toHaveCount(0);
 
-    await menuDemo.getByRole("combobox", { name: "对齐" }).click();
-    await page.getByRole("option", { name: "对齐：end", exact: true }).click();
-    await menuDemo.getByRole("button", { name: "更多设置", exact: true }).click();
+    const more = menuDemo.getByRole("button", { name: "更多设置", exact: true });
     const advanced = page.getByRole("dialog", { name: "Popover.Menu 更多设置" });
+    const narrow = viewport === 390;
+    if (narrow) await more.click();
+    await (narrow ? advanced : menuDemo).getByRole("combobox", { name: "对齐" }).click();
+    await page.getByRole("option", { name: narrow ? "end" : "对齐：end", exact: true }).click();
+    if (!narrow) await more.click();
     const widthInput = advanced.getByRole("textbox", { name: "宽度（0 为自动）" });
     await widthInput.fill("240");
     await widthInput.press("Enter");

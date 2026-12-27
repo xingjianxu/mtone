@@ -173,6 +173,10 @@ try {
   await expect(page.locator("#editor-gap-custom")).toHaveCSS("column-gap", "7px");
   await expect(geometry.locator(".mt-nav-item")).toHaveCSS("margin-bottom", "5px");
   const expectSemanticColors = async (dark) => {
+    // Focus and style changes can scroll a button under the pointer left by a
+    // previous hover check. Sample resting colors only after the pointer leaves.
+    await page.mouse.move(0, 0);
+    await expect(page.locator('[data-paint="action"]:hover')).toHaveCount(0);
     const paints = await page.evaluate(measureSemanticColors, semanticColorCases(dark));
     for (const { selector, role, actual, expected } of paints) {
       expect(actual, `${role}: ${selector}`).toBe(expected);
