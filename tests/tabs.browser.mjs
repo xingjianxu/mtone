@@ -363,24 +363,34 @@ try {
           return Math.max(...Object.keys(expected).map(key => Math.abs(expected[key] - view[key])));
         }).toBeLessThan(1.01);
       };
+      // getAnimations() can expose a pending transition before transitionrun.
+      // Only sample the geometry after the handler has sought and paused it.
+      const pauseNextTransition = async () => {
+        await expect.poll(() => moving.evaluate(el => el.getAnimations().length)).toBe(0);
+        await moving.evaluate(el => {
+          el.addEventListener("transitionrun", () => {
+            for (const animation of el.getAnimations()) {
+              animation.pause();
+              animation.currentTime = 100;
+            }
+          }, { once: true });
+        });
+      };
+      const waitForMidpoint = count => expect.poll(() => moving.evaluate(el =>
+        el.getAnimations().filter(animation => animation.playState === "paused" &&
+          Math.abs(animation.currentTime - 100) < 0.01).length,
+      )).toBeGreaterThanOrEqual(count);
       await expect(moving).toBeVisible();
       await fits(moving, a, "top");
       expect(await moving.evaluate(el => el.getAnimations().length)).toBe(0);
       const from = await measure(moving);
       const target = await measure(b);
-      await moving.evaluate(el => {
-        el.addEventListener("transitionrun", () => {
-          for (const animation of el.getAnimations()) {
-            animation.pause();
-            animation.currentTime = 100;
-          }
-        }, { once: true });
-      });
+      await pauseNextTransition();
       await a.press("ArrowRight");
       await expect(b).toBeFocused();
       await b.press("Enter");
       await expect(b).toHaveAttribute("aria-selected", "true");
-      await expect.poll(() => moving.evaluate(el => el.getAnimations().length)).toBeGreaterThanOrEqual(2);
+      await waitForMidpoint(2);
       const halfway = await measure(moving);
       expect(halfway.x).toBeGreaterThan(from.x);
       expect(halfway.x).toBeLessThan(target.x);
@@ -406,18 +416,11 @@ try {
       await fits(moving, renamed, "end", "rtl");
       const yFrom = (await measure(moving)).y;
       const yTarget = (await measure(a)).y;
-      await moving.evaluate(el => {
-        el.addEventListener("transitionrun", () => {
-          for (const animation of el.getAnimations()) {
-            animation.pause();
-            animation.currentTime = 100;
-          }
-        }, { once: true });
-      });
+      await pauseNextTransition();
       await renamed.press("ArrowUp");
       await expect(a).toBeFocused();
       await a.press("Enter");
-      await expect.poll(() => moving.evaluate(el => el.getAnimations().length)).toBeGreaterThanOrEqual(1);
+      await waitForMidpoint(1);
       const middleY = (await measure(moving)).y;
       expect(middleY).toBeGreaterThan(yTarget);
       expect(middleY).toBeLessThan(yFrom);
