@@ -140,7 +140,7 @@ a:hover:not(:where(.mt-nav-item, .mt-typography-link)) {
   font-weight: 600;
 }
 .docs-sidebar .mt-nav-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--docs-faint);
@@ -148,7 +148,7 @@ a:hover:not(:where(.mt-nav-item, .mt-typography-link)) {
   margin: 0 10px 8px;
 }
 .sidebar-foot {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--docs-faint);
   letter-spacing: 0.1em;
   padding: 8px 20px 16px;
@@ -159,20 +159,20 @@ a:hover:not(:where(.mt-nav-item, .mt-typography-link)) {
   display: flex;
   max-width: 1600px;
 }
-main {
+#main-content {
   min-width: 0;
   padding: 53px 56px 20px;
   flex: 1;
   outline: 0;
 }
-h1 {
+#main-content > h1 {
   font-size: 40px;
   line-height: 1.25;
   letter-spacing: -1.5px;
   font-weight: 650;
   margin: 14px 0 18px;
 }
-h2 {
+h2:not(:where(.example-stage *, .gallery-preview *)) {
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.3px;
@@ -181,11 +181,11 @@ h2 {
   align-items: center;
   gap: 10px;
 }
-h2 a {
+h2:not(:where(.example-stage *, .gallery-preview *)) a {
   color: var(--docs-intro-arrow);
   font-size: 14px;
 }
-p {
+p:not(:where(.example-stage *, .gallery-preview *)) {
   color: var(--docs-muted);
   margin: 8px 0 18px;
 }
@@ -196,7 +196,7 @@ p {
 }
 .eyebrow {
   color: var(--docs-accent-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.18em;
 }
@@ -214,10 +214,10 @@ p {
   gap: 4px;
 }
 /* Docs prose spacing must not leak into rendered component examples. */
-section:not(:where(.example-stage *)) {
+section:not(:where(.example-stage *, .gallery-preview *)) {
   margin: 40px 0 50px;
 }
-section:not(:where(.example-stage *)) > p {
+section:not(:where(.example-stage *, .gallery-preview *)) > p {
   font-size: 13px;
 }
 .intro-actions {
@@ -227,7 +227,7 @@ section:not(:where(.example-stage *)) > p {
   margin: 25px 0 36px;
 }
 .intro-actions > span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--docs-faint);
 }
 .primary-link {
@@ -263,7 +263,7 @@ section:not(:where(.example-stage *)) > p {
 }
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 16px;
 }
 .gallery-card {
@@ -278,10 +278,10 @@ section:not(:where(.example-stage *)) > p {
 .gallery-preview {
   height: 156px;
   overflow: auto;
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 14px;
+  display: grid;
+  place-items: safe center;
+  grid-template-columns: minmax(0, 1fr);
   background: var(--docs-sidebar);
   border-radius: 8px 8px 0 0;
   border-bottom: 1px solid var(--docs-hairline);
@@ -298,15 +298,15 @@ section:not(:where(.example-stage *)) > p {
   align-items: center;
   font-size: 13px;
 }
-.gallery-card p {
+.gallery-card > p {
   padding: 0 15px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
   min-height: 38px;
   margin: 5px 0 15px;
 }
 .section-count {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--docs-eyebrow);
   font-weight: 400;
 }
@@ -382,17 +382,69 @@ section:not(:where(.example-stage *)) > p {
   vertical-align: top;
 }
 .props-table td code {
-  font-size: 11px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 .props-table td small {
   display: block;
   color: var(--docs-faint);
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 5px;
 }
 .props-table td:last-child {
   min-width: 150px;
+}
+.component-shortcuts {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--docs-accent-link);
+}
+.component-shortcuts a { text-decoration: underline; text-underline-offset: 3px; }
+.props-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: var(--docs-muted);
+  font-size: 13px;
+}
+.props-filter input {
+  padding: 6px 10px;
+  border: 1px solid var(--docs-border);
+  border-radius: 5px;
+  background: var(--docs-canvas);
+  color: var(--docs-fg);
+  inline-size: min(16rem, 75%);
+  min-width: 0;
+}
+.props-filter input::placeholder, .gallery-filter input::placeholder { color: var(--docs-muted); opacity: 1; }
+.props-scroll:has(.component-props) { container-type: inline-size; margin-block-start: 12px; }
+.component-props { table-layout: fixed; font-size: 13px; overflow-wrap: anywhere; }
+.component-props thead th:first-child { width: max(184px, 24%); }
+.component-props thead th:nth-child(2) { width: 34%; }
+.component-props tbody th {
+  white-space: normal;
+  color: var(--docs-fg);
+  background: transparent;
+  text-align: left;
+  font-size: 12px;
+}
+.component-props tbody th code { font-weight: 600; }
+@container (max-width: 655px) {
+  .component-props, .component-props tbody, .component-props tr { display: block; }
+  .component-props thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .component-props tbody tr { padding-block: 10px; border-bottom: 1px solid var(--docs-border); }
+  .component-props tbody :is(td, th) { display: block; min-width: 0; padding: 3px 0; border: 0; }
+  .component-props tbody th { font-size: 13px; }
+  .component-props tbody td:first-of-type { color: var(--docs-muted); }
+}
+#main-content > section[id] { scroll-margin-top: 88px; }
+/* Show focus beside the heading instead of framing a many-screen API table. */
+#main-content > section[id]:focus { outline: none; }
+#main-content > section[id]:focus-visible > :is(h2, h3):first-child {
+  border-inline-start: 3px solid var(--mt-primary, currentColor);
+  padding-inline-start: 8px;
 }
 .notes {
   padding-left: 19px;
@@ -450,19 +502,13 @@ section:not(:where(.example-stage *)) > p {
   scroll-margin-top: 95px;
 }
 @media (min-width: 1550px) {
-  main {
+  #main-content {
     padding-left: 70px;
     padding-right: 70px;
   }
-  .gallery-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 @media (max-width: 1200px) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  main {
+  #main-content {
     padding: 40px 32px 20px;
   }
 }
@@ -499,6 +545,7 @@ section:not(:where(.example-stage *)) > p {
     width: 260px;
     background: var(--docs-sidebar);
   }
+  body:has(.docs-sidebar.is-open) { overflow: hidden; }
   .docs-sidebar.is-open {
     transform: translateX(0);
     visibility: visible;
@@ -515,30 +562,27 @@ section:not(:where(.example-stage *)) > p {
     margin-left: 0;
     padding-top: 60px;
   }
-  main {
+  #main-content {
     padding: 32px 20px 15px;
   }
-  h1 {
+  #main-content > h1 {
     font-size: 32px;
   }
   .lead {
     font-size: 14px;
   }
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
+  .gallery-grid { gap: 10px; }
   .gallery-preview {
-    height: 140px;
-    padding: 14px;
+    height: 156px;
+    padding: 12px;
   }
   .gallery-card-title {
     padding: 10px 10px 0;
-    font-size: 12px;
+    font-size: 13px;
   }
-  .gallery-card p {
+  .gallery-card > p {
     padding: 0 10px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .intro-actions {
     flex-wrap: wrap;
@@ -557,12 +601,6 @@ section:not(:where(.example-stage *)) > p {
 }
 @media (max-width: 420px) {
   .topbar { padding: 0 12px; }
-  .gallery-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .gallery-preview {
-    height: 150px;
-  }
   .top-actions {
     gap: 8px;
   }
@@ -622,7 +660,7 @@ section:not(:where(.example-stage *)) > p {
 .input-example-nav button:focus-visible { outline: 1px solid var(--mt-focus, #93b4dc); outline-offset: -1px; }
 
 /* Only component detail pages use the shared on-page navigation. */
-.component-content-layout main { position: relative; padding-right: 216px; }
+.component-content-layout #main-content { position: relative; padding-right: 216px; }
 .component-outline {
   position: fixed;
   top: 112px;
@@ -659,6 +697,17 @@ section:not(:where(.example-stage *)) > p {
   margin: 40px 0 50px;
 }
 .component-doc-pair > .component-doc-section { min-width: 0; margin: 0; }
+/* Share the title, explanatory text and preview tracks across a compact pair. */
+@supports (grid-template-rows: subgrid) {
+  .component-doc-pair > .component-doc-section {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-self: stretch;
+  }
+  .component-doc-pair > .component-doc-section > .component-demo-card { grid-row: 3; align-self: start; }
+}
 /* The audited compact examples can use smaller tracks than older previews.
  * auto-fit uses the actual article width after the navigation and outline. */
 .component-common-demos > .component-doc-pair {
@@ -681,9 +730,9 @@ section:not(:where(.example-stage *)) > p {
   text-align: right;
 }
 .component-demo-source .code-box { margin: 0; border-radius: 0 0 6px 6px; }
-.component-import { display: inline-block; max-width: 100%; }
+
 @media (max-width: 1110px) {
-  .component-content-layout main { padding-right: 32px; }
+  .component-content-layout #main-content { padding-right: 32px; }
   .component-outline {
     position: static;
     width: auto;
@@ -704,10 +753,11 @@ section:not(:where(.example-stage *)) > p {
   }
 }
 @media (max-width: 760px) {
-  .component-content-layout main { padding-right: 18px; }
+  .component-content-layout #main-content { padding-right: 18px; }
   .component-demo-stage { padding: 10px; }
 }
 .component-import {
+  max-width: 100%;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -719,6 +769,19 @@ section:not(:where(.example-stage *)) > p {
   margin: 0 0 14px;
 }
 .component-import > code { min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
+.component-copy { position: relative; display: inline-flex; }
+.component-copy-status:not(:empty) {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto auto;
+  z-index: 2;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border: 1px solid var(--docs-border);
+  border-radius: 4px;
+  background: var(--docs-canvas);
+  color: var(--docs-fg);
+  font-size: 12px;
+}
 .component-copy-button {
   flex: none;
   display: grid;
@@ -742,7 +805,7 @@ section:not(:where(.example-stage *)) > p {
   font-size: 12px;
 }
 .component-reference a { color: var(--docs-component-muted); text-decoration: underline; text-underline-offset: 2px; }
-.component-reference-section { margin: -3px 0 6px; }
+.component-reference-section { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: -3px 0 6px; font-size: 13px; }
 .component-reference-section .component-reference { padding-inline-start: 0; border-inline-start: 0; }
 .component-reference a:focus-visible,
 .component-copy-button:focus-visible { outline: 1px solid var(--mt-focus, #93b4dc); outline-offset: -1px; }

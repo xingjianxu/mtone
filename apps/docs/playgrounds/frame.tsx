@@ -1,10 +1,5 @@
-import { useId, useState, type ReactNode } from "react";
-import {
-  Button,
-  Input,
-  Select,
-  Switch,
-} from "../../../packages/mtone/src";
+import { useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Button, Input, Select, Switch } from "../../../packages/mtone/src";
 
 import { DemoPanel } from "../demo-panel";
 import { PlaygroundFrame } from "./toolbar-frame";
@@ -24,7 +19,8 @@ export function jsxAttrs(
     if (val === undefined || val === false) continue;
     if (val === true) parts.push(key);
     else if (typeof val === "number") parts.push(`${key}={${val}}`);
-    else if (val.startsWith("{") && val.endsWith("}")) parts.push(`${key}=${val}`);
+    else if (val.startsWith("{") && val.endsWith("}"))
+      parts.push(`${key}=${val}`);
     else parts.push(`${key}=${JSON.stringify(val)}`);
   }
   return parts.length ? " " + parts.join(" ") : "";
@@ -97,6 +93,17 @@ export function choice<const T extends string>(
 export const sizes = ["sm", "md", "lg"] as const;
 export const sides = ["top", "bottom", "left", "right"] as const;
 export const alignments = ["start", "center", "end"] as const;
+
+const narrowViewport = "(max-width: 760px)";
+const desktopSnapshot = () => false;
+function getNarrowViewport() {
+  return window.matchMedia?.(narrowViewport).matches ?? false;
+}
+function subscribeNarrowViewport(refresh: () => void) {
+  const viewport = window.matchMedia?.(narrowViewport);
+  viewport?.addEventListener?.("change", refresh);
+  return () => viewport?.removeEventListener?.("change", refresh);
+}
 
 function Control({
   field,
@@ -196,14 +203,21 @@ export function playground<F extends Fields>(
   return function Playground({ defaultCode }: { defaultCode?: string }) {
     const [values, setValues] = useState(defaults);
     const [resetCount, setResetCount] = useState(0);
+    const narrow = useSyncExternalStore(
+      subscribeNarrowViewport,
+      getNarrowViewport,
+      desktopSnapshot,
+    );
+    const visible = entries.filter(
+      ([, field]) => !field.hidden && (!field.when || field.when(values)),
+    );
+    const primary = visible.filter(([, field]) => !field.advanced);
+    const shown = new Set(
+      (narrow ? primary.slice(0, 2) : primary).map(([key]) => key),
+    );
     const controls = (advanced: boolean) =>
-      entries
-        .filter(
-          ([, field]) =>
-            !field.hidden &&
-            !!field.advanced === advanced &&
-            (!field.when || field.when(values)),
-        )
+      visible
+        .filter(([key]) => shown.has(key) !== advanced)
         .map(([key, field]) => (
           <Control
             key={key}
@@ -225,9 +239,13 @@ export function playground<F extends Fields>(
       resetCount,
       ...(options?.remountOn?.map((k) => values[String(k)]) ?? []),
     ]);
-    const liveCode = options?.code?.(values as Inferred<F>) ?? defaultCode;
+    const configuredCode = options?.code?.(values as Inferred<F>);
     return (
-      <DemoPanel variant="playground" code={liveCode}>
+      <DemoPanel
+        variant="playground"
+        code={configuredCode ?? defaultCode}
+        codeKind={configuredCode === undefined ? "baseline" : "configuration"}
+      >
         <PlaygroundFrame
           name={name}
           start={controls(false)}

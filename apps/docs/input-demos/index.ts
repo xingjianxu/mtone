@@ -7,7 +7,7 @@ export const inputDocSections: readonly DocSection[] = [
   {
     id: "input-search",
     title: "Input.Search · 搜索输入",
-    note: "内置搜索图标，支持搜索按钮、加载态以及回车提交（自动处理中文输入法合成）。",
+    note: "在中文输入法候选列表打开时按 Enter 会确认候选词。完成输入后再次按 Enter 或点击搜索按钮，组件才调用 onSearch。异步查询可以同时打开加载状态。",
     ...playgroundDemo(inputSubPlaygrounds.search),
   },
   {

@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import { docSections } from "../apps/docs/docs-app";
@@ -21,9 +21,11 @@ test("BorderBeam uses the shared playground toolbar and keeps its deep link", as
     ...preview.querySelectorAll<HTMLElement>(".mt-border-beam"),
   ];
   const source = () =>
-    container.querySelector(".component-demo-source code")?.textContent;
+    container.querySelector(".component-demo-source pre code")?.textContent;
   expect(layers()).toHaveLength(3);
   expect(container.querySelectorAll(".component-demo-source")).toHaveLength(1);
+  fireEvent.click(screen.getByText("查看代码"));
+  await waitFor(() => expect(source()).toContain("BorderBeam"));
 
   const count = toolbar.getByRole("combobox", { name: "浅色示例束数" });
   count.focus();

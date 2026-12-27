@@ -57,7 +57,15 @@ try {
     await goToStart();
     const toggle = page.locator(".mobile-menu");
     const mobile = await toggle.isVisible();
-    if (mobile) await toggle.click();
+    if (mobile) {
+      await toggle.click();
+      await expect(page.locator(".content-layout")).toHaveAttribute("inert", "");
+      await sidebar.locator('a[href="#/start"]').focus();
+      await page.keyboard.press("Escape");
+      await expect(toggle).toBeFocused();
+      await expect(page.locator(".content-layout")).not.toHaveAttribute("inert", "");
+      await toggle.click();
+    }
     const viewport = sidebar.locator(".docs-sidebar-scrollport");
     const footer = sidebar.getByText("BASE UI · TAILWIND · LUCIDE", { exact: true });
     await expect(footer).toBeInViewport();
@@ -98,6 +106,7 @@ try {
       if (mobile) {
         await popupGroup.getByRole("link", { name: "Menu", exact: true }).click();
         await page.waitForURL("**/#/components/Menu");
+        await expect(page.getByRole("heading", { name: "Menu", level: 1, exact: true })).toBeFocused();
         assert.equal(await toggle.getAttribute("aria-expanded"), "false");
         await toggle.click();
         await popupGroup.getByRole("link", { name: "Menu", exact: true, current: "page" }).waitFor();
@@ -401,6 +410,53 @@ try {
     await icons.getByRole("radio", { name: "卡片", checked: true }).waitFor();
   } finally {
     await radiosPage.close();
+  }
+  const referencePage = await browser.newPage();
+  try {
+    const verifyText = async (selector, background) => {
+      const measurement = await referencePage.locator(selector).first().evaluate((node, background) => {
+        const luminance = (color) => {
+          const [red, green, blue] = color.match(/[\d.]+/g).slice(0, 3).map((channel) => {
+            const ratio = Number(channel) / 255;
+            return ratio <= 0.04045 ? ratio / 12.92 : ((ratio + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+        };
+        const style = getComputedStyle(node);
+        const fg = luminance(style.color);
+        const bg = luminance(getComputedStyle(document.querySelector(background)).backgroundColor);
+        return { ratio: (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05), size: parseFloat(style.fontSize) };
+      }, background);
+      assert(measurement.size >= 12 && measurement.ratio >= 4.5, `${selector} readability: ${JSON.stringify(measurement)}`);
+    };
+    for (const colorScheme of ["light", "dark"]) {
+      await referencePage.emulateMedia({ colorScheme });
+      await referencePage.setViewportSize({ width: 1440, height: 900 });
+      await referencePage.goto(`${base}#/gallery`);
+      await verifyText(".docs-sidebar .mt-nav-label", ".docs-sidebar");
+      await verifyText(".section-count", ":root");
+      await verifyText(".gallery-card > p", ":root");
+      await referencePage.goto(`${base}#/components/Button?section=props`);
+      await expect(referencePage.locator("#props")).toBeFocused();
+      await verifyText(".component-props thead th", ".component-props thead th");
+      await verifyText(".component-props small", ":root");
+      for (const width of [1440, 390, 320]) {
+        await referencePage.setViewportSize({ width, height: 844 });
+        const prop = referencePage.locator("th[scope=row] code").getByText("onPressedChange", { exact: true });
+        const name = referencePage.getByRole("rowheader", { name: "onPressedChange" }).locator("code");
+        await expect(name).toBeVisible();
+        assert.equal(await name.evaluate((node) => node.getClientRects().length), 1);
+        assert(await referencePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
+    }
+    await referencePage.goto(`${base}#/components/AiMessage`);
+    await expect(referencePage.locator("#ai-message")).toBeFocused();
+    await referencePage.getByRole("link", { name: "查看 AiMessage API" }).click();
+    await expect(referencePage.locator("#api-AiMessage")).toBeFocused();
+    await referencePage.getByRole("link", { name: "返回 AiMessage 示例" }).click();
+    await expect(referencePage.locator("#ai-message")).toBeFocused();
+  } finally {
+    await referencePage.close();
   }
   const guide = await browser.newPage({ viewport: { width: 390, height: 740 } });
   try {

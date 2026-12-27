@@ -1,3 +1,4 @@
+import { DatePickerPlayground } from "./date-picker";
 import { useState } from "react";
 import { Search, Star } from "lucide-react";
 import * as M from "../../../packages/mtone/src";
@@ -36,6 +37,16 @@ const cities = [
     ],
   },
 ];
+const citySuggestions = [
+  { value: "shanghai", label: "上海" },
+  { value: "beijing", label: "北京" },
+  { value: "shenzhen", label: "深圳" },
+];
+const transferItems = choices.map(({ value, label, disabled }) => ({
+  key: value,
+  label,
+  disabled,
+}));
 export const treeItems: M.TreeItem[] = [
   {
     id: "docs",
@@ -392,14 +403,15 @@ export const formPlaygrounds = {
       }) => {
         const extra = withIcon ? 'import { Search } from "lucide-react";' : "";
         const attrs = jsxAttrs({
-          "aria-label": "项目名称",
+          "aria-label": "示例输入框",
           placeholder,
+          defaultValue: "组件文档",
           variant: v === "outlined" ? undefined : v,
           controlSize: controlSize === "md" ? undefined : controlSize,
           allowClear,
           status: status === "default" ? undefined : status,
           showCount,
-          maxLength: showCount ? maxLength : undefined,
+          maxLength,
           disabled,
           readOnly,
           prefix: withIcon ? "{<Search size={14} />}" : undefined,
@@ -607,7 +619,13 @@ export const formPlaygrounds = {
       return <M.Select key={mode} mode={mode} {...common} />;
     },
     {
-      code: ({ mode, search, clearable, disabled, required, popupWidth, placeholder, size }) => {
+      code: ({ mode, search, clearable, disabled, required, popupWidth, placeholder, size, group, render }) => {
+        const options = group
+          ? [
+              { label: "进行中", options: choices.slice(0, 2) },
+              { label: "后续", options: choices.slice(2) },
+            ]
+          : choices;
         const attrs = jsxAttrs({
           label: "工作类别",
           placeholder,
@@ -623,13 +641,16 @@ export const formPlaygrounds = {
             mode === "single" && search === "popup" && popupWidth > 0
               ? popupWidth
               : undefined,
-          clearable,
+          clearable: clearable ? true : "{false}",
           disabled,
           required,
+          renderOption: render ? "{(option) => <><Star size={13} /> {option.label}</>}" : undefined,
         });
         return demoCode(
           ["Select"],
-          `return (\n  <Select${attrs}\n    options={[\n      { value: "design", label: "设计" },\n      { value: "development", label: "开发" },\n      { value: "release", label: "发布" },\n    ]}\n  />\n);`,
+          `const options = ${JSON.stringify(options, null, 2)};\nreturn <Select${attrs} options={options} />;`,
+          "@bixlab/mtone",
+          render ? 'import { Star } from "lucide-react";' : "",
         );
       },
     },
@@ -709,42 +730,7 @@ export const formPlaygrounds = {
         ),
     },
   ),
-  DatePicker: p(
-    "DatePicker",
-    {
-      mode: c("选择方式", "single", [["single", "单选"], ["range", "范围"], ["multiple", "多选"]]),
-      precision: c("粒度", "date", [["date", "日期"], ["week", "周"], ["month", "月"], ["quarter", "季度"], ["year", "年"], ["datetime", "日期时间"]]),
-      confirm: f("确认后提交"),
-      clearable: f("可清空", true),
-      disabled: f("禁用", false, true),
-      limit: f("限 2026 年 11 月", false, true),
-    },
-    ({ mode, limit, ...props }) => {
-      const shared = { ...props, panelDate:"2026-11-18", min:limit ? "2026-11-01" : undefined, max:limit ? "2026-11-30" : undefined };
-      return <div style={{maxWidth:380}}>
-        {mode === "range" ? <M.DatePicker {...shared} mode="range" label="日期范围" /> :
-          mode === "multiple" ? <M.DatePicker {...shared} mode="multiple" label="选多个日期" /> :
-            <M.DatePicker {...shared} label="日期" />}
-      </div>;
-    },
-    {
-      remountOn: ["mode","precision"],
-      code: ({mode, precision, confirm, clearable, disabled, limit}) => demoCode(
-        ["DatePicker"],
-        `return <DatePicker${jsxAttrs({
-          label: "日期",
-          mode: mode === "single" ? undefined : mode,
-          precision: precision === "date" ? undefined : precision,
-          confirm: confirm ? true : precision === "datetime" ? "{false}" : undefined,
-          clearable: clearable ? undefined : "{false}",
-          disabled,
-          min: limit ? "2026-11-01" : undefined,
-          max: limit ? "2026-11-30" : undefined,
-          panelDate: "2026-11-18",
-        })} />;`,
-      ),
-    },
-  ),
+  DatePicker: DatePickerPlayground,
   Rate: p(
     "Rate",
     {
@@ -854,15 +840,21 @@ export const formPlaygrounds = {
         {...props}
         aria-label="城市搜索"
         placeholder="输入 sh 或 be"
-        options={[
-          { value: "shanghai", label: "上海" },
-          { value: "beijing", label: "北京" },
-          { value: "shenzhen", label: "深圳" },
-        ]}
+        options={citySuggestions}
         popupWidth={popupWidth || undefined}
         status={status === "default" ? undefined : status}
       />
     ),
+    {
+      code: ({ popupWidth, status, ...props }) => demoCode(
+        ["AutoComplete"],
+        `return <AutoComplete aria-label="城市搜索" placeholder="输入 sh 或 be"${jsxAttrs({
+          ...props,
+          popupWidth: popupWidth || undefined,
+          status: status === "default" ? undefined : status,
+        })} options={${JSON.stringify(citySuggestions, null, 2)}} />;`,
+      ),
+    },
   ),
   Cascader: p(
     "Cascader",
@@ -894,6 +886,15 @@ export const formPlaygrounds = {
           status={status === "default" ? undefined : status}
         />
       ),
+    {
+      code: ({ status, ...props }) => demoCode(
+        ["Cascader"],
+        `return <Cascader${jsxAttrs({
+          ...props,
+          status: status === "default" ? undefined : status,
+        })} options={${JSON.stringify(cities, null, 2)}} />;`,
+      ),
+    },
   ),
   CascaderPanel: p(
     "CascaderPanel",
@@ -909,6 +910,12 @@ export const formPlaygrounds = {
       ) : (
         <M.CascaderPanel key="single" options={cities} {...props} />
       ),
+    {
+      code: (props) => demoCode(
+        ["CascaderPanel"],
+        `return <CascaderPanel${jsxAttrs(props)} options={${JSON.stringify(cities, null, 2)}} />;`,
+      ),
+    },
   ),
   TreeSelect: p(
     "TreeSelect",
@@ -975,13 +982,19 @@ export const formPlaygrounds = {
       <M.Transfer
         {...props}
         pagination={pagination && { pageSize: 3 }}
-        items={choices.map((o) => ({
-          key: o.value,
-          label: o.label,
-          disabled: o.disabled,
-        }))}
+        items={transferItems}
       />
     ),
+    {
+      code: ({ pagination, showSelectAll, ...props }) => demoCode(
+        ["Transfer"],
+        `return <Transfer${jsxAttrs({
+          ...props,
+          pagination: pagination ? "{{ pageSize: 3 }}" : undefined,
+          showSelectAll: showSelectAll ? undefined : "{false}",
+        })} items={${JSON.stringify(transferItems, null, 2)}} />;`,
+      ),
+    },
   ),
   CheckCard: p(
     "CheckCard",

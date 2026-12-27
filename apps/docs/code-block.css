@@ -1,0 +1,19 @@
+.demo-source-kind {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding-inline: 6px;
+  background: var(--docs-subtle);
+  border-radius: 4px;
+}
+
+.demo-source-note {
+  padding: 6px 12px;
+  color: var(--docs-component-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.demo-source-note button {
+  margin-inline-start: 6px;
+  font: inherit;
+}

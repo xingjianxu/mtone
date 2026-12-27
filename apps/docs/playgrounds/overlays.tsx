@@ -1,3 +1,7 @@
+import DialogActions from "./dialog-actions";
+import dialogActionsSource from "./dialog-actions.tsx?raw";
+import PopoverActions from "./popover-actions";
+import popoverActionsSource from "./popover-actions.tsx?raw";
 import ActionBarUsage from "../secondary-demos/action-bar-usage";
 import ActionBarUsageRaw from "../secondary-demos/action-bar-usage.tsx?raw";
 import { useState, type ReactNode } from "react";
@@ -14,6 +18,13 @@ import {
   sides,
   text as t,
 } from "./frame";
+
+function sourceWithSettings(source: string, props: Parameters<typeof jsxAttrs>[0]) {
+  const preview = source
+    .replace('../../../packages/mtone/src', '@bixlab/mtone')
+    .replace("export default function Demo(", "function Example(");
+  return `import "@bixlab/mtone/styles.css";\n${preview}\nexport default function Demo() {\n  return <Example${jsxAttrs(props)} />;\n}`;
+}
 
 const menuItems: { key: string; label: string }[] = [
   { key: "open", label: "打开文档" },
@@ -186,28 +197,37 @@ function ToastAction({
     </M.Button>
   );
 }
-function PopoverPreview({
-  withTitle,
-  width,
+function DrawerPreview({
+  description,
+  footer,
+  maskMode,
+  dismissible,
+  closePosition,
   ...props
-}: Pick<M.PopoverProps, "side" | "align" | "unstyled"> & {
-  withTitle: boolean;
-  width: number;
+}: Pick<M.DrawerProps, "placement" | "size" | "resizable" | "loading" | "title" | "keyboard"> & {
+  description: boolean;
+  footer: boolean;
+  maskMode: "dim" | "blur" | "none";
+  dismissible: boolean;
+  closePosition: "start" | "end" | "none";
 }) {
+  const [open, setOpen] = useState(false);
   return (
-    <M.Popover
+    <M.Drawer
       {...props}
-      width={width || undefined}
-      title={withTitle ? "项目详情" : undefined}
       trigger={trigger}
-      content={
-        <M.Card variant="borderless" title={withTitle ? undefined : "项目详情"}>
-          {body}
-        </M.Card>
-      }
-    />
+      open={open}
+      onOpenChange={setOpen}
+      mask={maskMode === "none" ? false : { blur: maskMode === "blur", dismissible }}
+      closeButton={closePosition === "none" ? false : { position: closePosition }}
+      description={description ? "在不离开当前页面的情况下查看详情。" : undefined}
+      footer={footer ? <M.Button onClick={() => setOpen(false)}>关闭详情</M.Button> : undefined}
+    >
+      <p>项目资料包括会议纪要和交付清单。</p>
+    </M.Drawer>
   );
 }
+
 function FloatingWindowPreview({
   width,
   height,
@@ -398,28 +418,15 @@ export const overlayPlaygrounds = {
       description: f("说明", true, true),
       footer: f("底部操作", true, true),
     },
-    ({ description, footer, ...props }) => (
-      <M.Dialog
-        {...props}
-        trigger={trigger}
-        description={description ? "修改项目文档信息。" : undefined}
-        footer={footer ? <M.Button>保存</M.Button> : undefined}
-      >
-        <M.Input aria-label="文档名称" defaultValue="项目文档" />
-      </M.Dialog>
-    ),
+    (props) => <DialogActions {...props} />,
     {
       code: ({ modal, title, description, footer }) =>
-        demoCode(
-          ["Button", "Dialog", "Input"],
-          `return (\n  <Dialog${jsxAttrs({
-            title,
-            modal: modal ? undefined : "{false}",
-            description: description ? "修改项目文档信息。" : undefined,
-            trigger: "{<Button>打开示例</Button>}",
-            footer: footer ? "{<Button>保存</Button>}" : undefined,
-          })}>\n    <Input aria-label="文档名称" defaultValue="项目文档" />\n  </Dialog>\n);`,
-        ),
+        sourceWithSettings(dialogActionsSource, {
+          title,
+          modal: modal ? undefined : "{false}",
+          description: description ? undefined : "{false}",
+          footer: footer ? undefined : "{false}",
+        }),
     },
   ),
   Drawer: p(
@@ -437,24 +444,15 @@ export const overlayPlaygrounds = {
       dismissible: f("点击遮罩关闭", true, true),
       closePosition: c("关闭按钮", "end", [["start", "起始侧"], ["end", "末尾侧"], ["none", "隐藏"]], true),
     },
-    ({ description, footer, maskMode, dismissible, closePosition, ...props }) => (
-      <M.Drawer
-        {...props}
-        trigger={trigger}
-        mask={maskMode === "none" ? false : { blur: maskMode === "blur", dismissible }}
-        closeButton={closePosition === "none" ? false : { position: closePosition }}
-        description={description ? "在不离开当前页面的情况下查看详情。" : undefined}
-        footer={footer ? <M.Button>保存</M.Button> : undefined}
-      >
-        {body}
-      </M.Drawer>
-    ),
+    (props) => <DrawerPreview {...props} />,
     {
       code: ({ placement, size, title, description, footer, maskMode, dismissible, closePosition, resizable, loading, keyboard }) =>
         demoCode(
           ["Button", "Drawer"],
-          `return (\n  <Drawer${jsxAttrs({
+          `const [open, setOpen] = useState(false);\nreturn (\n  <Drawer${jsxAttrs({
             title,
+            open: "{open}",
+            onOpenChange: "{setOpen}",
             placement: placement === "right" ? undefined : placement,
             size: size === "md" ? undefined : size,
             mask: maskMode === "none" ? "{false}" : `{{ blur: ${maskMode === "blur"}, dismissible: ${dismissible} }}`,
@@ -464,8 +462,10 @@ export const overlayPlaygrounds = {
             keyboard: keyboard ? undefined : "{false}",
             description: description ? "在不离开当前页面的情况下查看详情。" : undefined,
             trigger: "{<Button>打开示例</Button>}",
-            footer: footer ? "{<Button>保存</Button>}" : undefined,
-          })}>\n    <p>抽屉内容</p>\n  </Drawer>\n);`,
+            footer: footer ? "{<Button onClick={() => setOpen(false)}>关闭详情</Button>}" : undefined,
+          })}>\n    <p>项目资料包括会议纪要和交付清单。</p>\n  </Drawer>\n);`,
+          "@bixlab/mtone",
+          'import { useState } from "react";',
         ),
     },
   ),
@@ -565,21 +565,16 @@ export const overlayPlaygrounds = {
       withTitle: f("标题", true),
       unstyled: f("自定义外观", false, true),
     },
-    (props) => <PopoverPreview {...props} />,
+    (props) => <PopoverActions {...props} />,
     {
-      code: ({ side: s, align: a, width, withTitle, unstyled }) =>
-        demoCode(
-          ["Button", "Popover"],
-          `return (\n  <Popover${jsxAttrs({
-            side: s === "bottom" ? undefined : s,
-            align: a === "center" ? undefined : a,
-            width: width || undefined,
-            title: withTitle ? "项目详情" : undefined,
-            unstyled,
-            trigger: "{<Button>打开示例</Button>}",
-            content: "{<p>浮层内容</p>}",
-          })} />\n);`,
-        ),
+      code: ({ side, align, width, withTitle, unstyled }) =>
+        sourceWithSettings(popoverActionsSource, {
+          side: side === "bottom" ? undefined : side,
+          align: align === "center" ? undefined : align,
+          width: width || undefined,
+          withTitle: withTitle ? undefined : "{false}",
+          unstyled,
+        }),
     },
   ),
   Tooltip: p(

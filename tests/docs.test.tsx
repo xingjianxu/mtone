@@ -3,7 +3,6 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import * as M from "../packages/mtone/src";
 import { componentDocs } from "../apps/docs/catalog";
-import { ComponentExample } from "../apps/docs/examples";
 import { docSections, parseRoute, searchDocs } from "../apps/docs/docs-app";
 // These supporting exports share a component guide instead of having standalone pages.
 const nonStandaloneExports = [
@@ -110,7 +109,8 @@ describe("documentation", () => {
     expect(local).toContain("<Toolbar");
     expect(local).toMatch(/start=\{[\s\S]*<DataList\.Selection>[\s\S]*<DataList\.Search/);
     expect(local).not.toMatch(/filters=|renderBatchActions=/);
-    const remote = docSections.DataList.find(({ id }) => id === "remote-data")?.source;
+    const remote = docSections.DataList.find(({ id }) => id === "data-loading")
+      ?.children?.find(({ id }) => id === "remote-data")?.source;
     expect(remote).toContain("search={<DataList.Search");
   });
   it("documents default gray borderless Toolbar controls and an explicit white alternative", () => {
@@ -171,19 +171,7 @@ describe("documentation", () => {
     expect(searchDocs("zzzzzz")).toEqual([]);
     expect(searchDocs("")).toHaveLength(componentDocs.length);
   });
-  it.each(
-    Object.keys(M).filter((k) => !nonStandaloneExports.includes(k)),
-  )("renders %s example", (name) => {
-    render(
-      <M.MtoneProvider>
-        <M.ToastProvider>
-          <ComponentExample name={name} />
-        </M.ToastProvider>
-      </M.MtoneProvider>,
-    );
-    expect(document.body.textContent).not.toContain("暂无示例");
-    cleanup();
-  });
+
 });
 
 describe("documentation navigation", () => {

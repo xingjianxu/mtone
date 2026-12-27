@@ -62,7 +62,7 @@ test("docs expose one 32px control baseline without density API or switches", as
   const { componentDocs: docs } = await import("../apps/docs/catalog");
   const provider = docs.find((entry) => entry.name === "MtoneProvider")!;
   expect(provider.props.some((prop) => prop.name === "density")).toBe(false);
-  for (const file of ["apps/docs/docs-app.tsx", "apps/docs/menubar-example.tsx", "apps/docs/inline-demos/mtone-provider-usage.tsx", "scripts/generate-llms.mjs"]) {
+  for (const file of ["apps/docs/docs-app.tsx", "apps/docs/docs-shell.tsx", "apps/docs/menubar-example.tsx", "apps/docs/inline-demos/mtone-provider-usage.tsx", "scripts/generate-llms.mjs"]) {
     const source = await readFile(file, "utf8");
     expect(source).not.toMatch(/density=|setDensity|docs-density-toggle|density: compact/);
   }

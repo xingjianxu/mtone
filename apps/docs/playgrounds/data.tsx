@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { BookOpen, FileText, Folder } from "lucide-react";
 import * as M from "../../../packages/mtone/src";
-import photo from "../block-editor-image.svg";
+const photo = import.meta.env.BASE_URL + "block-editor-media/publish-flow.svg";
 import {
   choice as c,
   demoCode,
@@ -769,12 +769,12 @@ return <Accordion${jsxAttrs({ ...props, animated: undefined, showIndicator: unde
     "Watermark",
     {
       content: t("水印文字", "团队内部资料"),
+      enabled: f("启用水印", true),
       secondLine: t("第二行", ""),
       rotate: n("旋转角度", -22, -180, 180),
       fontSize: n("字号（px）", 16, 8, 40),
       horizontalGap: n("水平间距（px）", 65, 0, 200),
       verticalGap: n("垂直间距（px）", 40, 0, 200),
-      enabled: f("启用水印", true),
       width: n("单个水印宽度（0 自动）", 0, 0, 360, true),
       height: n("单个水印高度（0 自动）", 0, 0, 200, true),
       offsetX: n("水平偏移（-1 自动）", -1, -1, 200, true),

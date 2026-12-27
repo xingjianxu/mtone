@@ -164,9 +164,14 @@ test("demo disclosure uses Typography.Code and copies the exact source", async (
     const demo = document.getElementById("sidebar")!.parentElement!;
     const disclosure = within(demo).getByText("查看代码", { exact: true }).closest("details")!;
     expect(disclosure.open).toBe(false);
+    expect(disclosure.querySelector("pre")).toBeNull();
     fireEvent.click(disclosure.querySelector("summary")!);
     expect(disclosure.open).toBe(true);
-    const block = disclosure.querySelector("pre");
+    const block = await waitFor(() => {
+      const pre = disclosure.querySelector("pre");
+      expect(pre).toBeInTheDocument();
+      return pre!;
+    });
     const expected = docSections.PageLayout.find(({ id }) => id === "sidebar")!.source;
     expect(expected).not.toContain("../playgrounds/");
     expect(block).toHaveClass("mt-typography-code-block");
@@ -215,10 +220,8 @@ test("PageLayout puts the combined playground first and reuses the old topbar de
 });
 
 test.each([
-  ["DatePicker", "precision-date", "precision-week", "interactive"],
   ["Button", "button-variants", "button-sizes", "interactive"],
-  ["Button", "icon-only", "button-toggle", "button-palette"],
-  ["Button", "button-state", "button-sections", "interactive"],
+  ["Button", "icon-only", "button-state", "button-palette"],
   ["Select", "intrinsic-width", "popup-search", "interactive"],
   ["Popover", "controlled", "card", "menu"],
   ["Tooltip", "triggers", "disabled", "container"],
@@ -286,5 +289,5 @@ test("design language sections are deep-linked and keyboard focusable", () => {
   expect(screen.getByRole("link", { name: "成功、警告与错误" })).toHaveAttribute("href", "#/design-language?section=feedback");
   const scoped = document.querySelector(".design-language-component-index")!;
   expect(scoped.querySelectorAll("a")).toHaveLength(componentDocs.length);
-  expect(scoped.querySelector('a[href="#/components/DataTable"]')?.parentElement).toHaveTextContent("本轮有调整");
+  expect(scoped.querySelector('a[href="#/components/DataTable"]')?.parentElement).toHaveTextContent("使用共享主题");
 });

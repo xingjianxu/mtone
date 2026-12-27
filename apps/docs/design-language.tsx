@@ -1,7 +1,6 @@
 import * as M from "../../packages/mtone/src";
 import { focusDocSection } from "./doc-section";
-import { componentDocGroups } from "./catalog";
-import { componentDocHref } from "./component-navigation";
+import { entriesByName, navigationGroups } from "./docs-groups";
 import { FeedbackColorRoles, TextColorRoles } from "./design-color-roles";
 import "./design-language.css";
 
@@ -24,19 +23,14 @@ const roleSamples = [
   ["禁用文字", "--mt-fg-disabled", "不可编辑"],
 ] as const;
 const componentLink = (name: string, text = name) =>
-  <a className="docs-inline-link" href={componentDocHref(name)}>{text}</a>;
+  <a className="docs-inline-link" href={entriesByName.get(name)!.href}>{text}</a>;
 
-const adjusted = new Set([
-  "AiActivity", "AiChat", "AiEvidence", "BlockEditor", "Breadcrumb", "Button",
-  "Card", "Cascader", "DataList", "DataTable", "DatePicker", "InlineList", "Input",
-  "Pagination", "Select", "Toast", "Toolbar", "Tree", "TreeSelect",
-]);
 const scopeExceptions = new Set([
   "BorderBeam", "Dialog", "Drawer", "HoverCard", "Image", "PageLayout",
   "ScrollLayout", "SplitterLayout", "Typography", "Watermark",
 ]);
 const coverage = (name: string) =>
-  adjusted.has(name) ? "本轮有调整" : scopeExceptions.has(name) ? "保留组件专用规则" : "沿用公共主题";
+  scopeExceptions.has(name) ? "组件专用规则" : "使用共享主题";
 
 function DesignHeading({ id }: { id: (typeof designLanguageSections)[number][0] }) {
   return <h2 id={`design-language-${id}`} tabIndex={-1}>{sections[id]}</h2>;
@@ -127,15 +121,15 @@ export function DesignLanguage() {
         <ul className="notes">
           <li>单行控件：{componentLink("Button")}、{componentLink("Input")}、{componentLink("Select")} 等使用同一高度基准，不强制压缩多行或换行内容。</li>
           <li>数据与导航：简单语义用 {componentLink("List")} / {componentLink("Table")}；需要搜索、分页或虚拟化时选 {componentLink("DataList")} / {componentLink("DataTable")}。</li>
-          <li>容器与反馈：{componentLink("ScrollLayout")} 的边框用于区分固定头尾和正文；{componentLink("Dialog")}、{componentLink("Popover")}、{componentLink("Toast")} 根据用途选择层级，不为普通卡片添加遮罩。</li>
-          <li>内容：{componentLink("BlockEditor")} 保留阅读/无边框约定、代码与媒体的独立样式；{componentLink("AiChat")}、{componentLink("AiActivity")} 和 {componentLink("AiEvidence")} 让正文优先，状态仍要可辨认。</li>
+          <li>容器与反馈：{componentLink("ScrollLayout")} 的边框用于区分固定头尾和正文；{componentLink("Dialog")}、{componentLink("Popover")}、{componentLink("ToastProvider", "ToastProvider 通知")} 根据用途选择层级，不为普通卡片添加遮罩。</li>
+          <li>内容：{componentLink("BlockEditor")} 保留阅读/无边框约定、代码与媒体的独立样式；{componentLink("AiChat")}、{componentLink("AiPlan", "AiPlan 任务过程")} 和 {componentLink("AiSources", "AiSources 引用与证据")} 让正文优先，状态仍要可辨认。</li>
           <li>保留品牌、媒体、语法高亮及系统强制颜色的例外。优先用变量覆盖，不把规则写成全局替换颜色、去框或关闭焦点。</li>
         </ul>
         <details className="design-language-component-index">
-          <summary>按组件查看本轮适用范围</summary>
-          <p>“沿用公共主题”表示本轮不单独修改该组件，不等同于单独进行过视觉验收。</p>
+          <summary>哪些样式由应用控制</summary>
+          <p>共享主题控制文字、颜色和默认控件高度。涉及布局、浮层、排版或媒体的组件还提供专用规则，点击组件名查看尺寸和样式接口。</p>
           <ul className="design-language-index-groups">
-            {componentDocGroups.map(({ label, members }) => <li key={label}>
+            {navigationGroups.map(({ label, members }) => <li key={label}>
               <strong>{label}</strong>
               <ul>
                 {members.map(({ name }) => <li key={name}>

@@ -285,7 +285,24 @@ function KnowledgeWorkspace({ toolbarExtra }: { toolbarExtra?: React.ReactNode }
                   <span /> A PLACE FOR IDEAS
                 </div>
                 <h2>团队知识库</h2>
-                <p>将散落的经验，变成共同的知识。</p>
+                <details className="showcase-component-guide">
+                  <summary>用到哪些组件</summary>
+                  <ul>
+                    {([
+                      ["AdminLayout", "工作区外壳与侧栏"],
+                      ["Breadcrumb", "顶部路径"],
+                      ["Button", "筛选和视图切换"],
+                      ["Input", "关键词搜索和标题输入"],
+                      ["Dialog", "文档编辑表单"],
+                      ["ConfirmDialog", "删除确认"],
+                      ["ToastProvider", "操作通知"],
+                    ] as const).map(([component, purpose]) => (
+                      <li key={component}>
+                        {purpose} <a href={`./index.html#/components/${component}`}>{component}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               </div>
               <Button
                 variant="solid"

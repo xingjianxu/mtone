@@ -1,5 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import ts from "typescript";
+import { componentDocs, componentDocGroups } from "../apps/docs/catalog.ts";
+import { componentDocHref } from "../apps/docs/component-navigation.ts";
+import { componentLlmsLines, componentLlmsPath, fullLlmsPath, globalLlmsPath } from "../apps/docs/llms-reference.ts";
 const root = new URL("../", import.meta.url);
 const args = process.argv.slice(2);
 const checkBuilt = args.length === 1 && args[0] === "--check-built";
@@ -7,13 +9,6 @@ if (args.length && !checkBuilt) {
   throw new Error("Usage: node scripts/generate-llms.mjs [--check-built]");
 }
 const pkg = JSON.parse(readFileSync(new URL("packages/mtone/package.json", root), "utf8"));
-async function loadDocsSource(path) {
-  const source = readFileSync(new URL(path, root), "utf8");
-  const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
-  return import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
-}
-const { componentDocs, componentDocGroups, familyDocHref } = await loadDocsSource("apps/docs/catalog.ts");
-const { componentLlmsLines, componentLlmsPath, fullLlmsPath, globalLlmsPath } = await loadDocsSource("apps/docs/llms-reference.ts");
 const site = "https://xingjianxu.github.io/mtone/";
 const versionNotice = "This file describes this package checkout, not necessarily the latest published npm release. Package version: " + pkg.version + ".";
 const lines = [
@@ -43,7 +38,7 @@ versionNotice + " Prefer the llms-full.txt and dist/index.d.ts bundled with your
 "- Pair controlled values/open state with the documented change callbacks; defaultValue/defaultOpen are for uncontrolled initial state.",
 "- Give controls accessible labels and icon-only buttons aria-label. Keep keyboard/focus behavior intact. Text-entry and pointer focus use --mt-focus (#93B4DC in light mode). For button-backed Select, TreeSelect, Cascader and existing focus outlines on Buttons and form actions, --mt-focus-keyboard can override the stronger 1px keyboard edge without changing layout. Filled buttons use their own foreground as the default outline. Select option highlights remain background-only in all modes.",
 "- Built-in control affordances use --mt-control-icon (#8A8A8A) and --mt-control-icon-hover (#7C7C7C) for the normal and interactive states. These paint input icons or the fill of circular clear marks, not selection, status, or user-supplied icons. Override them with scoped theme tokens.",
-"- Shared theme accents: use --mt-accent-neutral/blue/green/orange/red/purple/teal/coral with CSS var() or override the matching keys via MtoneProvider tokens. Tabs indicatorColor accepts these preset names or a CSS color for the selected line only.",
+"- Shared theme accents: use --mt-accent-neutral/blue/green/orange/red/purple/teal/coral/magenta with CSS var() or override the matching keys via MtoneProvider tokens. Tabs indicatorColor accepts these preset names or a CSS color for the selected line only.",
 "- Semantic colors select a purpose, not a hue: --mt-selected-bg for selected surfaces, --mt-focus for keyboard focus, --mt-alert-info-bg for an info surface. New role overrides limit changes to that purpose and preserve legacy CSS fallbacks when unset; existing hue presets remain public.",
 "- Text roles: --mt-fg-text is the default component foreground; use --mt-text explicitly for application prose. Rename old --mt-fg overrides to --mt-fg-text. Use --mt-fg-secondary for supporting labels and descriptions, --mt-muted for low-emphasis metadata, --mt-fg-disabled only for inactive controls. Do not use --mt-text for component defaults. Keep placeholder, selected, link and feedback colors separate.",
 "- Select text: closed committed values and actual queries use --mt-fg-text; open committed values in standard single Select use --mt-fg-dimmed; empty prompts are based on --mt-placeholder-color. Typography secondary and table headers use --mt-fg-secondary; disabled Button, Input, Tabs labels and Typography use --mt-fg-disabled.",
@@ -70,7 +65,7 @@ versionNotice + " Prefer the llms-full.txt and dist/index.d.ts bundled with your
 ""
 ];
 for (const doc of componentDocs) {
-  const [blank, docLink, ...details] = componentLlmsLines(doc, site + (familyDocHref(doc.name) ?? "#/components/" + doc.name));
+  const [blank, docLink, ...details] = componentLlmsLines(doc, site + componentDocHref(doc.name));
   lines.push("### " + doc.name, blank, docLink,
     `- [${doc.name} plain-text reference](${site}${componentLlmsPath(doc.name)})`,
     ...details);

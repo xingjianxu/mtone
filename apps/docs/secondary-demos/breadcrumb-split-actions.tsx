@@ -7,7 +7,7 @@ export default function Demo() {
         items={[
           {
             label: "组件",
-            href: "#/components",
+            href: "#/gallery",
             menu: {
               align: "right",
               width: 180,

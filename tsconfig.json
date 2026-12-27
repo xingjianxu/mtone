@@ -12,6 +12,7 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
     "noEmit": true
   },
   "include": ["packages/mtone/src", "packages/mtone-blockeditor/src", "apps/docs", "tests"]

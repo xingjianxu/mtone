@@ -26,6 +26,10 @@ import DataTableExample11 from "./table-demos/virtual";
 import tableSource11 from "./table-demos/virtual.tsx?raw";
 import DataTableExample12 from "./table-demos/edit";
 import tableSource12 from "./table-demos/edit.tsx?raw";
+import BasicTable from "./table-demos/basic";
+import basicTableSource from "./table-demos/basic.tsx?raw";
+import EditCell from "./table-demos/edit-cell";
+import editCellSource from "./table-demos/edit-cell.tsx?raw";
 import React, { useRef, useState } from "react";
 import { DataTable, Button, Tag, Text } from "../../packages/mtone/src";
 import type { DataTableColumn, DataTableRef } from "../../packages/mtone/src";
@@ -642,12 +646,31 @@ function displayTableSource(source: string) {
 
 export const dataTableDocSections: readonly DocSection[] = [
   {
-    id: "compact-pagination",
-    title: "紧凑分页与窄容器",
-    note: "底部分页位于表格外框之外。切换 sm / md / lg 对比单行 31 / 37 / 45px 栏高，再切换到 234px 观察页码收敛。每页条数和跳页保持可用，不影响表格行高。",
-    panelSurface: "plain",
-    Demo: CompactPagination,
-    source: displayTableSource(compactPaginationSource),
+    id: "basic-data",
+    title: "从数据行与列开始",
+    note: "用 dataSource 传入记录，用 columns 选出显示字段。每条记录使用稳定的 key。",
+    Demo: BasicTable,
+    source: displayTableSource(basicTableSource),
+  },
+  {
+    id: "sort-filter",
+    title: "多列排序与筛选",
+    children: [
+      {
+        id: "sorting",
+        title: "多列排序",
+        note: "先按标题排序，再切换完成度，观察多个排序条件的优先顺序。",
+        Demo: DataTableExample4,
+        source: displayTableSource(tableSource4),
+      },
+      {
+        id: "filters",
+        title: "自定义与树形筛选",
+        note: "打开列头过滤菜单，比较树形选项和由应用自定义渲染的筛选项。",
+        Demo: DataTableExample5,
+        source: displayTableSource(tableSource5),
+      },
+    ],
   },
   {
     id: "toolbar",
@@ -658,45 +681,22 @@ export const dataTableDocSections: readonly DocSection[] = [
     source: displayTableSource(toolbarTableSource),
   },
   {
-    id: "remote-search",
-    title: "工具栏远程实时查询",
-    note: "manual 模式不在本地过滤。输入立即回显，应用将关键词和第 1 页写入同一份状态，300ms 后查询，并在条件改变时取消旧请求。",
-    Demo: RemoteTableSearch,
-    source: displayTableSource(remoteTableSearchSource),
-  },
-  {
     id: "row-selection",
     title: "行选择",
     children: [
       {
         id: "selection-menu",
         title: "表头选择菜单",
+        note: "打开表头选择菜单，比较全选、清除和反选。保存稳定的行键可以在翻页后识别已选记录。",
         Demo: DataTableExample2,
         source: displayTableSource(tableSource2),
       },
       {
         id: "radio",
         title: "单选",
+        note: "切换所选记录。rowSelection.type 为 radio 时始终只保留一条。",
         Demo: DataTableExample3,
         source: displayTableSource(tableSource3),
-      },
-    ],
-  },
-  {
-    id: "sort-filter",
-    title: "多列排序与筛选",
-    children: [
-      {
-        id: "sorting",
-        title: "多列排序",
-        Demo: DataTableExample4,
-        source: displayTableSource(tableSource4),
-      },
-      {
-        id: "filters",
-        title: "自定义与树形筛选",
-        Demo: DataTableExample5,
-        source: displayTableSource(tableSource5),
       },
     ],
   },
@@ -720,28 +720,62 @@ export const dataTableDocSections: readonly DocSection[] = [
     ],
   },
   {
-    id: "fixed",
-    title: "固定列与多级表头",
-    Demo: DataTableExample9,
-    source: displayTableSource(tableSource9),
+    id: "remote-search",
+    title: "工具栏远程实时查询",
+    note: "manual 模式不在本地过滤。输入立即回显，应用将关键词和第 1 页写入同一份状态，300ms 后查询，并在条件改变时取消旧请求。",
+    Demo: RemoteTableSearch,
+    source: displayTableSource(remoteTableSearchSource),
   },
   {
-    id: "summary",
-    title: "单元格合并与汇总",
-    Demo: DataTableExample10,
-    source: displayTableSource(tableSource10),
+    id: "dimensions",
+    title: "表格布局与窄容器",
+    children: [
+      {
+        id: "compact-pagination",
+        title: "紧凑分页与窄容器",
+        note: "底部分页位于表格外框之外。切换 sm / md / lg 对比单行 31 / 37 / 45px 栏高，再切换到 234px 观察页码收敛。每页条数和跳页保持可用，不影响表格行高。",
+        panelSurface: "plain",
+        Demo: CompactPagination,
+        source: displayTableSource(compactPaginationSource),
+      },
+      {
+        id: "fixed",
+        title: "固定列与多级表头",
+        Demo: DataTableExample9,
+        source: displayTableSource(tableSource9),
+      },
+      {
+        id: "summary",
+        title: "单元格合并与汇总",
+        Demo: DataTableExample10,
+        source: displayTableSource(tableSource10),
+      },
+    ],
   },
   {
-    id: "virtual",
-    title: "虚拟滚动",
-    Demo: DataTableExample11,
-    source: displayTableSource(tableSource11),
-  },
-  {
-    id: "edit",
-    title: "行内编辑与拖拽排序",
-    note: "通过 render、onRow 与 onHeaderCell 组合实现编辑和原生拖拽。",
-    Demo: DataTableExample12,
-    source: displayTableSource(tableSource12),
+    id: "large-and-editable",
+    title: "大数据与编辑",
+    children: [
+      {
+        id: "virtual",
+        title: "虚拟滚动",
+        Demo: DataTableExample11,
+        source: displayTableSource(tableSource11),
+      },
+      {
+        id: "edit-one-cell",
+        title: "编辑一列",
+        note: "点击标题进入编辑。保存只更新当前行，取消或按 Escape 回到标题。通过 columns.render 放入表单，由应用负责保存。",
+        Demo: EditCell,
+        source: displayTableSource(editCellSource),
+      },
+      {
+        id: "edit",
+        title: "行内编辑与拖拽排序",
+        note: "通过 render、onRow 与 onHeaderCell 组合实现编辑和原生拖拽。",
+        Demo: DataTableExample12,
+        source: displayTableSource(tableSource12),
+      },
+    ],
   },
 ];

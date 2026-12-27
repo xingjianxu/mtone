@@ -21,14 +21,14 @@ try {
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(
-    server.resolvedUrls.local[0] +
-      "#/components/FileManager?section=file-manager-workspace",
-  );
-  const manager = page
-    .locator("#file-manager-workspace")
-    .locator("..")
-    .locator(".mt-file-manager");
+  await page.goto(server.resolvedUrls.local[0] + "#/components/FileManager?section=file-manager-workspace");
+  const section = (name) => page.locator(`#file-manager-${name}`).locator("..");
+  const findManager = (name) => section(name).locator(".mt-file-manager");
+  const browse = findManager("workspace");
+  await expect(browse.getByRole("table")).toBeVisible();
+  await expect(browse.getByRole("button", { name: "上传", exact: true })).toHaveCount(0);
+  await expect(browse.getByRole("button", { name: "新建文件夹", exact: true })).toHaveCount(0);
+  const manager = findManager("operations");
   await expect(manager.getByRole("table")).toBeVisible();
   const frame = manager.locator(".mt-table-frame");
   for (const side of ["top", "right", "bottom", "left"]) {
@@ -43,17 +43,15 @@ try {
   assert.ok(tableBounds && contentBounds);
   expect(tableBounds.x).toBeCloseTo(contentBounds.x, 0);
   expect(tableBounds.width).toBeCloseTo(contentBounds.width, 0);
-  const toolbar = manager.locator(".mt-file-manager-toolbar");
-  async function checkActionIcons(compact) {
-    for (const name of ["新建文件夹", "上传"]) {
-      const button = toolbar.getByRole("button", { name, exact: true });
-      await expect(button).toHaveText(compact ? "" : name);
-      const icon = button.locator("svg");
-      await expect(icon).toHaveCSS("width", "14px");
-      await expect(icon).toHaveCSS("height", "14px");
-    }
+  async function checkActionIcon(surface, name, compact) {
+    const toolbar = surface.locator(".mt-file-manager-toolbar");
+    const button = toolbar.getByRole("button", { name, exact: true });
+    await expect(button).toHaveText(compact ? "" : name);
+    const icon = button.locator("svg");
+    await expect(icon).toHaveCSS("width", "14px");
+    await expect(icon).toHaveCSS("height", "14px");
   }
-  await checkActionIcons(false);
+  await checkActionIcon(manager, "新建文件夹", false);
   await expect(manager.getByRole("tree")).toBeVisible();
   await expect(manager.getByRole("separator")).toBeVisible();
   await expect(
@@ -61,10 +59,10 @@ try {
   ).toBeVisible();
   await manager.getByRole("searchbox").fill("预算");
   await expect(
-    manager.getByRole("button", { name: "预算表.xlsx", exact: true }),
+    manager.getByText("预算表.xlsx", { exact: true }),
   ).toBeVisible();
   await expect(
-    manager.getByRole("button", { name: "项目计划.pdf", exact: true }),
+    manager.getByText("项目计划.pdf", { exact: true }),
   ).toHaveCount(0);
   await manager.getByRole("searchbox").fill("");
   await manager
@@ -77,7 +75,7 @@ try {
     .fill("新版预算.xlsx");
   await rename.getByRole("button", { name: "保存", exact: true }).click();
   await expect(
-    manager.getByRole("button", { name: "新版预算.xlsx", exact: true }),
+    manager.getByText("新版预算.xlsx", { exact: true }),
   ).toBeVisible();
   const selectedCover = manager.getByRole("checkbox", {
     name: "选择 封面.png",
@@ -112,20 +110,19 @@ try {
   await page.getByRole("option", { name: "名称 · 降序" }).click();
   await expect(sort).toHaveText("名称 · 降序");
   await expect(manager.getByRole("table")).toHaveCount(0);
-  const splitter = manager.locator(".mt-file-manager-splitter");
+  const preview = findManager("preview");
+  const previewTrigger = preview.getByRole("button", { name: "发布记录.txt", exact: true });
+  const splitter = preview.locator(".mt-file-manager-splitter");
   const splitterWidth = () =>
     splitter.evaluate((el) => el.getBoundingClientRect().width);
   const originalSplitterWidth = await splitterWidth();
-  await manager
-    .getByRole("button", { name: "封面.png", exact: true })
-    .press("Enter");
-  await expect(page.getByRole("img", { name: "示例封面" })).toBeVisible();
+  await previewTrigger.press("Enter");
+  const previewText = page.getByText("新版加入文件预览。发布前请核对文档目录、示例代码和迁移说明。", { exact: true });
+  await expect(previewText).toBeVisible();
   expect(await splitterWidth()).toBeCloseTo(originalSplitterWidth);
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("img", { name: "示例封面" })).toBeHidden();
-  await expect(
-    manager.getByRole("button", { name: "封面.png", exact: true }),
-  ).toBeFocused();
+  await expect(previewText).toBeHidden();
+  await expect(previewTrigger).toBeFocused();
 
   await manager
     .getByRole("checkbox", { name: "选择 设计稿", exact: true })
@@ -144,21 +141,36 @@ try {
     manager.getByRole("button", { name: "设计稿", exact: true }),
   ).toHaveCount(0);
 
-  await page.getByRole("button", { name: "窄容器演示", exact: true }).click();
-  await expect(manager).toHaveAttribute("data-compact", "");
-  await checkActionIcons(true);
-  await listMode.click();
-  await manager
-    .getByRole("button", { name: "目录", exact: true })
-    .press("Enter");
+  await manager.getByRole("tree").getByText("需求文档", { exact: true }).click();
+  await expect(manager.getByRole("button", { name: "设计稿", exact: true })).toBeVisible();
+  await section("operations").getByRole("button", { name: "恢复示例数据" }).click();
+  await expect(manager.getByRole("button", { name: "设计稿", exact: true })).toBeVisible();
+  await expect(manager.getByText("预算表.xlsx", { exact: true })).toBeVisible();
+  await expect(manager.getByText("新版预算.xlsx", { exact: true })).toHaveCount(0);
+
+  const view = findManager("views");
+  const viewExample = section("views");
+  await viewExample.getByRole("button", { name: "窄容器演示", exact: true }).click();
+  await expect(view).toHaveAttribute("data-compact", "");
+  await view.getByRole("button", { name: "目录", exact: true }).press("Enter");
   const folders = page.getByRole("dialog", { name: "目录", exact: true });
   await expect(folders.getByRole("tree")).toBeVisible();
-  await folders.getByText("需求文档", { exact: true }).click();
+  await folders.getByText("设计稿", { exact: true }).click();
   await expect(folders).toBeHidden();
-  await expect(
-    manager.getByRole("button", { name: "设计稿", exact: true }),
-  ).toBeVisible();
-  await manager.getByRole("button", { name: "上传", exact: true }).click();
+  await expect(view.getByText("页面草图.png", { exact: true })).toBeVisible();
+  const viewMode = view.getByRole("radiogroup", { name: "文件视图" });
+  const lockGrid = viewExample.getByRole("checkbox", { name: "仅允许网格视图" });
+  await lockGrid.click();
+  await expect(view).toHaveAttribute("data-view", "grid");
+  await expect(viewMode).toHaveCount(0);
+  await viewExample.getByRole("button", { name: "重置参数" }).click();
+  await expect(viewMode.getByRole("radio", { name: "网格视图" })).toBeChecked();
+  await expect(lockGrid).not.toBeChecked();
+  await expect(view).not.toHaveAttribute("data-compact", "");
+
+  const uploadManager = findManager("upload");
+  await checkActionIcon(uploadManager, "上传", false);
+  await uploadManager.getByRole("button", { name: "上传", exact: true }).click();
   const upload = page.getByRole("dialog", { name: "上传", exact: true });
   await upload.getByLabel("选择文件").setInputFiles({
     name: "retry-demo.txt",
@@ -172,24 +184,14 @@ try {
   await upload.getByRole("button", { name: "关闭", exact: true }).click();
   await expect(upload).toBeHidden();
   await expect(
-    manager.getByText("retry-demo.txt", { exact: true }),
+    uploadManager.getByText("retry-demo.txt", { exact: true }),
   ).toBeVisible();
+  await section("upload").getByRole("button", { name: "恢复示例数据" }).click();
+  await expect(uploadManager.getByText("retry-demo.txt", { exact: true })).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 800 });
-  await expect(manager).toHaveAttribute("data-compact", "");
-  await expect
-    .poll(() =>
-      page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-    )
-    .toBe(true);
-  const lockGrid = page.getByRole("checkbox", { name: "仅允许网格视图" });
-  await lockGrid.click();
-  await expect(manager).toHaveAttribute("data-view", "grid");
-  await expect(mode).toHaveCount(0);
-  await expect(
-    manager.getByRole("combobox", { name: "排序依据" }),
-  ).toBeVisible();
-  await lockGrid.click();
-  await expect(gridMode).toBeChecked();
+  await expect(uploadManager).toHaveAttribute("data-compact", "");
+  await checkActionIcon(manager, "新建文件夹", true);
+  await checkActionIcon(uploadManager, "上传", true);
   await expect
     .poll(() =>
       page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),

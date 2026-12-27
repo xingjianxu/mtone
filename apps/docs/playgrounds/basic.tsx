@@ -446,7 +446,7 @@ ${people.map((line) => "      " + line).join("\n")}
               ? "{<ArrowRight />}"
               : undefined,
         });
-        const content = iconOnly ? "<Save />" : label;
+        const content = iconOnly ? "<Save />" : `{${JSON.stringify(label)}}`;
         return demoCode(
           ["Button"],
           `return <Button${attrs}>${content}</Button>;`,

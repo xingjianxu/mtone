@@ -7,7 +7,7 @@ export default function Demo() {
       <Breadcrumb
         items={[
           { label: null, icon: <Home />, href: "#/", "aria-label": "首页" },
-          { label: "知识库", icon: <Folder />, href: "#/components" },
+          { label: "知识库", icon: <Folder />, href: "#/gallery" },
           { label: "组件规范", icon: <BookOpen /> },
         ]}
       />

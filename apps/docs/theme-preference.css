@@ -1,24 +1,24 @@
-/* Preserve the original light swatches while sharing the library color scheme. */
+/* Keep text on the light canvas, sidebar and table headers above 4.5:1. */
 :root {
   --docs-fg: #37352f;
   --docs-text: #292929;
   --docs-nav-text: #6c6b65;
   --docs-strong-muted: #555;
-  --docs-muted: #787774;
+  --docs-muted: #66645e;
   --docs-component-muted: #686660;
   --docs-showcase-muted: #6b6b6b;
   --docs-showcase-overline: #737373;
   --docs-showcase-active-ink: #444;
-  --docs-faint: #99988f;
-  --docs-eyebrow: #a3a398;
-  --docs-gallery-filter: #9b9b91;
-  --docs-version: #8a8984;
-  --docs-keycap: #96958f;
-  --docs-code-caption: #96968b;
-  --docs-api-column: #8b8b82;
+  --docs-faint: #66645e;
+  --docs-eyebrow: #66645e;
+  --docs-gallery-filter: #66645e;
+  --docs-version: #66645e;
+  --docs-keycap: #66645e;
+  --docs-code-caption: #66645e;
+  --docs-api-column: #66645e;
   --docs-intro-arrow: #b3b4ac;
-  --docs-intro-description: #929189;
-  --docs-accent-muted: #8e978b;
+  --docs-intro-description: #66645e;
+  --docs-accent-muted: #66645e;
   --docs-accent-link: #537260;
   --docs-accent-code: #53634e;
   --docs-accent-visited: #6c8066;

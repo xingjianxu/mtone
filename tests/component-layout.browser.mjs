@@ -1,9 +1,34 @@
 import assert from "node:assert/strict";
-import { createServer } from "vite";
+import { access } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { createServer, preview } from "vite";
 import { chromium, expect, firefox, webkit } from "@playwright/test";
 const port = 5217;
-const server = await createServer({ root: "apps/docs", server: { host: "127.0.0.1", port, strictPort: true }, logLevel: "error" });
-await server.listen();
+const prebuilt = process.env.MTONE_DOCS_PREBUILT === "1";
+const address = { host: "127.0.0.1", port, strictPort: true };
+const basePath = prebuilt ? "/mtone/" : "/";
+const base = `http://127.0.0.1:${port}${basePath}`;
+
+async function docsServer() {
+  if (prebuilt) {
+    const outDir = fileURLToPath(new URL("../dist/docs", import.meta.url));
+    await access(new URL("../dist/docs/index.html", import.meta.url));
+    return preview({
+      configFile: false,
+      root: fileURLToPath(new URL("../", import.meta.url)),
+      base: basePath,
+      build: { outDir },
+      preview: address,
+      logLevel: "error",
+    });
+  }
+
+  const devServer = await createServer({ root: "apps/docs", server: address, logLevel: "error" });
+  await devServer.listen();
+  return devServer;
+}
+
+const server = await docsServer();
 let browser;
 try {
   browser = await ({ chromium, firefox, webkit })[process.env.BROWSER || "chromium"].launch({ headless: true, executablePath: process.env.CHROMIUM_PATH });
@@ -19,51 +44,57 @@ try {
   const demoSection = (id) => page.locator(`#${id}`).locator("..");
   const demoBounds = (id) => demoSection(id).boundingBox();
   await page.setViewportSize({ width: 1440, height: 800 });
-  await page.goto(`http://127.0.0.1:${port}/#/components/DatePicker?section=precision-date`);
-  await page.waitForFunction(() => document.activeElement?.id === "precision-date");
-  const firstDate = await demoBounds("precision-date");
-  const secondDate = await demoBounds("precision-week");
-  const interactiveDate = await demoBounds("interactive");
-  assert(Math.abs(firstDate.y - secondDate.y) < 1 && secondDate.x > firstDate.x + firstDate.width,
-    "compact DatePicker examples share a row at desktop widths");
-  assert(Math.abs(interactiveDate.width - (secondDate.x + secondDate.width - firstDate.x)) < 1,
-    "the interactive playground still spans both columns");
-  const dateOutline = page.getByRole("navigation", { name: "本页目录", exact: true });
-  for (const id of ["precision-date", "precision-week", "precision-date"]) {
-    const link = dateOutline.locator(`a[href$="?section=${id}"]`);
-    await link.click();
-    await page.waitForFunction((id) => document.activeElement?.id === id, id);
-    await expect(link).toHaveAttribute("aria-current", "location");
+  const dateUrl = `${base}#/components/DatePicker`;
+  await page.goto(`${dateUrl}?section=precision-week`);
+  await page.waitForFunction(() => document.activeElement?.id === "interactive");
+  const datePreview = demoSection("interactive");
+  await expect(datePreview.getByRole("combobox", { name: "粒度", exact: true })).toHaveText(/周/);
+  await expect(datePreview.getByRole("combobox", { name: "选择方式", exact: true })).toHaveText(/单选/);
+
+  for (const id of ["mode-range", "range-datetime"]) {
+    await page.goto(`${dateUrl}?section=${id}`);
+    await page.waitForFunction(() => document.activeElement?.id === "interactive");
+    await expect(datePreview.getByRole("combobox", { name: "选择方式", exact: true })).toHaveText(/范围/);
+    await expect(datePreview.getByRole("combobox", { name: "粒度", exact: true })).toHaveText(/日期时间/);
+    if (id === "mode-range") {
+      const mode = datePreview.getByRole("combobox", { name: "选择方式", exact: true });
+      await mode.click();
+      await page.getByRole("option", { name: "选择方式：多选" }).click();
+      await expect(mode).toHaveText(/多选/);
+    }
   }
-  const dateSource = demoSection("precision-date").locator("details.component-demo-source");
+  await page.goto(`${dateUrl}?section=precision-date`);
+  await page.waitForFunction(() => document.activeElement?.id === "interactive");
+  await datePreview.getByRole("combobox", { name: "日期", exact: true }).click();
+  await page.getByRole("gridcell", { name: "2026-11-18", exact: true }).click();
+  await expect(datePreview.getByRole("status")).toHaveText(/2026-11-18/);
+  const dateSource = datePreview.locator("details.component-demo-source");
   await dateSource.locator("summary").press("Enter");
-  const dateCode = dateSource.locator("pre code");
-  await expect(dateCode).toContainText('precision="date"');
+  await expect(dateSource.locator("pre code")).toContainText("onValueChange={setValue}");
   assert(await dateSource.locator("pre").evaluate((node) =>
     node.getBoundingClientRect().right <= node.closest("details").getBoundingClientRect().right + 1),
   "code disclosure fits its column");
-  assert.equal(await demoSection("precision-week").locator("details[open]").count(), 0);
 
   for (const width of [1200, 390]) {
     await page.setViewportSize({ width, height: 800 });
-    const first = await demoBounds("precision-date");
-    const second = await demoBounds("precision-week");
-    assert(Math.abs(first.x - second.x) < 1 && second.y > first.y + first.height,
-      `DatePicker examples stack at ${width}px: ${JSON.stringify({ first, second })}`);
+    const main = await demoBounds("interactive");
+    const confirmation = await demoBounds("confirm-range");
+    assert(Math.abs(main.width - confirmation.width) < 1,
+      `DatePicker examples keep their whole row at ${width}px`);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 
   await page.setViewportSize({ width: 1440, height: 800 });
-  await page.goto(`http://127.0.0.1:${port}/#/components/Button?section=icon-only`);
+  await page.goto(`${base}#/components/Button?section=icon-only`);
   await page.waitForFunction(() => document.activeElement?.id === "icon-only");
   const iconOnly = await demoBounds("icon-only");
-  const toggle = await demoBounds("button-toggle");
+  const state = await demoBounds("button-state");
   const variants = await demoBounds("button-variants");
   await expect(page.getByRole("heading", { name: "图标与尺寸", exact: true })).toBeVisible();
   const sizes = await demoBounds("button-sizes");
   const palette = await demoBounds("button-palette");
   const interactiveButton = await demoBounds("interactive");
-  assert(Math.abs(iconOnly.y - toggle.y) < 1 && toggle.x > iconOnly.x + iconOnly.width);
+  assert(Math.abs(iconOnly.y - state.y) < 1 && state.x > iconOnly.x + iconOnly.width);
   assert(Math.abs(variants.y - sizes.y) < 1 && sizes.x > variants.x + variants.width,
     "Button variants and sizes share a row after the main playground");
   assert(interactiveButton.y < variants.y && Math.abs(interactiveButton.width - palette.width) < 1,
@@ -82,10 +113,13 @@ try {
   await expect(demoSection("icon-only").getByRole("button", { name: "收藏文档" })).toHaveAttribute("aria-pressed", "true");
   await demoSection("icon-only").getByRole("button", { name: "收藏文档" }).click();
   await expect(demoSection("icon-only").getByRole("button", { name: "收藏文档" })).toHaveAttribute("aria-pressed", "false");
+  await page.goto(`${base}#/components/Button?section=button-sections`);
+  await page.waitForFunction(() => document.activeElement?.id === "button-sizes");
+  await expect(demoSection("button-sizes").getByRole("button", { name: "下载", exact: true })).toBeVisible();
 
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto(`http://127.0.0.1:${port}/#/components/DataTable`);
+    await page.goto(`${base}#/components/DataTable`);
     await page.getByRole("heading", { level: 1, name: "DataTable", exact: true }).waitFor();
     const paginationDemo = demoSection("compact-pagination");
     const sampleTable = paginationDemo.locator(".mt-table-wrap");
@@ -167,12 +201,12 @@ try {
     });
     await page.reload();
     await page.waitForFunction((id) => document.activeElement?.id === id, id);
-    await page.goto(`http://127.0.0.1:${port}/#/components/Input?section=input-search`);
+    await page.goto(`${base}#/components/Input?section=input-search`);
     await page.waitForFunction(() => document.activeElement?.id === "input-search");
     assert.equal(await page.getByRole("heading", { level: 1, name: "Input", exact: true }).count(), 1);
   }
   await page.setViewportSize({ width: 1440, height: 800 });
-  await page.goto("http://127.0.0.1:" + port + "/#/components/Table");
+  await page.goto(base + "#/components/Table");
   await page.getByRole("heading", { level: 1, name: "Table", exact: true }).waitFor();
   const preview = page.locator('[data-playground="Table"]');
   const nativeTable = preview.locator("table.mt-native-table");

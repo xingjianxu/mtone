@@ -1109,7 +1109,7 @@ try {
   });
   await expect(uploadBody.locator(".mt-block-editor-image img")).toHaveAttribute(
     "src",
-    /block-editor-image-.*\.svg$/,
+    base + "block-editor-media/publish-flow.svg",
   );
 
   const dropTarget = uploadBody.getByText(/Copied plain text/);

@@ -7,8 +7,8 @@ import {
   type BlockEditorInput,
   type BlockEditorRef,
 } from "@bixlab/mtone-blockeditor";
+import "@bixlab/mtone/styles.css";
 import "@bixlab/mtone-blockeditor/styles.css";
-import overviewImage from "./block-editor-image.svg?no-inline";
 
 const blockSpecs = {
   projectCard: createReactBlockSpec(
@@ -25,7 +25,9 @@ const blockSpecs = {
   )(),
 };
 
-export default function BlockEditorCustomBlocksExample() {
+export default function BlockEditorCustomBlocksExample({
+  overviewImage = "https://xingjianxu.github.io/mtone/block-editor-media/publish-flow.svg",
+}: { overviewImage?: string } = {}) {
   const editorRef = React.useRef<BlockEditorRef<{}, typeof blockSpecs>>(null);
   const [readOnly, setReadOnly] = React.useState(true);
   const [preview, setPreview] = React.useState<BlockEditorImageRenderProps | null>(null);
@@ -33,7 +35,7 @@ export default function BlockEditorCustomBlocksExample() {
     { type: "paragraph", content: "普通段落保留原样；项目卡片是新增块类型。" },
     { type: "projectCard", props: { projectId: "WIKI-01" }, content: "整理文档目录与发布范围。" },
     { type: "image", props: {
-      url: new URL(overviewImage, window.location.href).href,
+      url: overviewImage,
       alt: "发布流程",
       caption: "阅览时点击图片打开应用提供的查看器。",
     } },

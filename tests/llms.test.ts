@@ -23,6 +23,7 @@ describe("AI reference", () => {
     for (const doc of componentDocs) {
       expect(text).toContain("### " + doc.name + "\n");
       expect(text).toContain(`(https://xingjianxu.github.io/mtone/${componentLlmsPath(doc.name)})`);
+      expect(text).toContain(`[${doc.name}](https://xingjianxu.github.io/mtone/${componentDocHref(doc.name)})`);
       expect(text).toContain(doc.code);
       for (const prop of doc.props) expect(text).toContain("- " + prop.name + ": " + prop.type);
     }
@@ -42,6 +43,7 @@ describe("AI reference", () => {
       const text = formatComponentLlms(doc, docUrl, "0.13.0");
       expect(text).toMatch(new RegExp(`^# ${doc.name}\n`));
       expect(text).toContain(`- [${doc.name}](${docUrl})`);
+      expect(text).toContain(`[${doc.name}](https://xingjianxu.github.io/mtone/${componentDocHref(doc.name)})`);
       expect(text).toContain(doc.code);
       for (const prop of doc.props) expect(text).toContain("- " + prop.name + ": " + prop.type);
       expect(text).not.toMatch(/^## (Setup|AI coding guidance|Components)$/m);

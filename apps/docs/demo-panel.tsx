@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
-import { DemoSource } from "./code-block";
+import { DemoSource, type DemoSourceKind } from "./code-block";
 
 export type DemoPanelSurface = "framed" | "plain";
 
 type DemoPanelProps = {
   children: ReactNode;
   code?: string;
+  codeKind?: DemoSourceKind;
+  codeDependencies?: readonly string[];
   variant?: "standard" | "playground";
   surface?: DemoPanelSurface;
 };
@@ -14,6 +16,8 @@ type DemoPanelProps = {
 export function DemoPanel({
   children,
   code,
+  codeKind,
+  codeDependencies,
   variant = "standard",
   surface = "framed",
 }: DemoPanelProps) {
@@ -23,9 +27,19 @@ export function DemoPanel({
       : "component-demo-stage example-stage";
 
   return (
-    <div className="component-demo-card" data-demo-panel={variant} data-demo-surface={surface === "plain" ? surface : undefined}>
+    <div
+      className="component-demo-card"
+      data-demo-panel={variant}
+      data-demo-surface={surface === "plain" ? surface : undefined}
+    >
       <div className={stage}>{children}</div>
-      {code && <DemoSource code={code} />}
+      {code && (
+        <DemoSource
+          code={code}
+          kind={codeKind}
+          dependencies={codeDependencies}
+        />
+      )}
     </div>
   );
 }

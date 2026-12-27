@@ -6,6 +6,7 @@ import {
   SuggestionMenuController,
   type SuggestionMenuProps,
 } from "@blocknote/react";
+import "@bixlab/mtone/styles.css";
 import "@bixlab/mtone-blockeditor/styles.css";
 
 // Persist the ID and a display label, not the React component or search response.

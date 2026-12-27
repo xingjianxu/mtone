@@ -1,6 +1,6 @@
 # mtone
 
-Compact, ready-styled React components for knowledge and content applications. Base UI supplies interaction primitives; mtone supplies a cohesive warm-neutral visual system and high-level APIs. Tailwind builds the distributed CSS. Lucide supplies icons.
+Compact, ready-styled React components for knowledge and content applications. mtone combines Base UI interactions, a warm-neutral visual system, and Lucide icons. Tailwind builds the distributed stylesheet.
 
 ## Install @bixlab/mtone
 
@@ -9,18 +9,23 @@ npm install @bixlab/mtone
 ```
 
 ```tsx
-import { MtoneProvider, Button, Select } from '@bixlab/mtone';
-import '@bixlab/mtone/styles.css';
+import { Button } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
 
 export function App() {
-  return <MtoneProvider locale="zh">
-    <Button variant="solid">新建</Button>
-    <Select label="知识库" options={[{value:'notes',label:'研究笔记'}]} />
-  </MtoneProvider>;
+  return <Button variant="solid">新建文档</Button>;
 }
 ```
 
-One package, no component-copy CLI, no Tailwind setup in the consuming application. React/ReactDOM ^19.2.0 are peer dependencies. ESM only. The install command above uses published npm releases. To try an unreleased checkout, build and pack it locally with `npm ci`, `npm run build -w @bixlab/mtone`, and `npm pack -w @bixlab/mtone`, then install the generated `.tgz` in your application.
+Import the precompiled stylesheet once in your application entry point. The package provides ESM and TypeScript declarations and requires React and ReactDOM `^19.2.0`. Use `MtoneProvider` when you need a different locale, theme, or token values. See the [theme guide](docs/THEMES.md).
+
+### Optional BlockEditor
+
+Install `npm install @bixlab/mtone @bixlab/mtone-blockeditor` to add block editing. Import `BlockEditor` from `@bixlab/mtone-blockeditor` and load both packages’ styles. The editor has its own releases and requires a compatible mtone peer. See the [BlockEditor package guide](packages/mtone-blockeditor/README.md).
+
+### Package versions
+
+The documentation site follows `master`, which may be ahead of npm. For your installed release, check the bundled `dist/index.d.ts` and `llms-full.txt`. Releases with only `llms.txt` use that file as their reference. To try a repository checkout, run `npm ci`, `npm run build -w @bixlab/mtone`, and `npm pack -w @bixlab/mtone`, then install the generated `.tgz` in the consuming application.
 
 ### Optional document reset
 
@@ -37,8 +42,8 @@ Components use the same default UI font stack with or without the reset. Without
 
 ## Explore
 
-- [Component Gallery](https://xingjianxu.github.io/mtone/#/gallery): individual component previews and API documentation.
-- [App Showcase](https://xingjianxu.github.io/mtone/showcase.html): a standalone interactive knowledge workspace built from mtone components. Search, filter, switch views, edit documents, favorite and delete items. Changes are held only in page memory and reset when leaving or refreshing; no backend or block editor is included.
+- Explore component previews, examples, and APIs in the [Component Gallery](https://xingjianxu.github.io/mtone/#/gallery).
+- Search, filter, switch views, and edit document details in the interactive [App Showcase](https://xingjianxu.github.io/mtone/showcase.html). Edits use ordinary text and stay in page memory until you leave or refresh.
 
 ## Develop
 
@@ -46,33 +51,30 @@ Components use the same default UI font stack with or without the reset. Without
 npm ci
 npm run build
 npm run dev
-npm test
 npm run typecheck
 ```
 
 Node 24 recommended. The documentation app lives in `apps/docs`; its static build is `dist/docs`. It consumes the precompiled library stylesheet, so run build after editing library CSS. Components are in `packages/mtone/src`.
 
+Choose checks based on the files you changed. See the [CI guide](docs/CONTRIBUTING-CI.md).
+
 ## Scope
 
-Buttons, forms, plain-text mentions, selection controls, navigation, directory tree, tabs, menus, lists, table, status and property displays, dialogs/drawers, feedback and upload. No block editor or backend. See [API](docs/API.md), [coverage](docs/COVERAGE.md) and [verification](docs/VERIFICATION.md).
+The main package covers controls, forms, navigation, layouts, data views, overlays, feedback, and AI interface components. The app owns its data, backend integrations, uploads, and persistence. See the [API guide](docs/API.md) and [component coverage](docs/COVERAGE.md). The [verification report](docs/VERIFICATION.md) records the historical 0.1.0 checks.
 
-The current source removes the `density` prop from `MtoneProvider`; remove it when migrating. Controls share a 32px baseline, while independent size variants and token customization remain available. This source change is not a statement that a new npm version has been published.
+The default single-line control height is 32px, with independent size variants and token customization. To migrate an earlier version that used `MtoneProvider.density`, remove that prop. See the [migration guide](docs/MIGRATION.md).
 
-Default style: text #37352F, muted #787774, border #E9E9E7, subtle surface #F7F7F5, white canvas, 14px text, 32px default controls, 4px radius. CSS is precompiled, prefixed and contains no Tailwind Preflight. Existing applications remain light by default. Since 0.7.0, set `theme="dark"` or `theme="system"` on `MtoneProvider`; system mode follows the operating system without reloading. `MtoneScope` can override the mode locally and mtone popups follow their trigger context. The library leaves preference storage to the application.
+The default Azure (澄蓝) design uses warm neutrals and blue selection states. The default mode is light. Set `theme="dark"` or `theme="system"` on `MtoneProvider` to support dark mode. System mode follows the operating system without reloading. A nested `MtoneScope` can change the mode locally, and mtone popups inherit their trigger's context. The application owns preference storage. See the [theme guide](docs/THEMES.md).
 
 ## Documentation website
 
-The documentation includes a searchable component gallery and pages for components and related families. Each page contains a real preview, copyable code, API summary and implementation boundaries.
+The documentation includes a searchable component gallery and pages grouped by component family. Use the examples to try the behavior, then open the API summary for defaults and limitations.
 
 ```bash
 npm run build:docs
 ```
 
-Production assets use the GitHub Pages `/mtone/` base. Component URLs use hash routes, e.g. `#/components/Button`, so refreshing a deep link does not require a server rewrite. See [deployment instructions](docs/DEPLOYMENT.md) for initial Pages setup and [the documentation workflow](.github/workflows/docs.yml). The ChatGPT Site is no longer updated.
-
-The source checkout also includes `MentionInput` for plain-text @ / # completion. See the [API guide](docs/API.md#mentioninput) for current scope and version guidance.
-
-`Calendar` is also available in the source checkout, with month/year panels, custom date content, range restrictions and keyboard navigation. It uses ISO date strings and mtone styling; see [Calendar API](docs/API.md#calendar). Available starting in 0.4.0.
+Production assets use the GitHub Pages `/mtone/` base. Component URLs use hash routes such as `#/components/Button`, so refreshing a deep link works on static hosting. See the [deployment instructions](docs/DEPLOYMENT.md) and [documentation workflow](.github/workflows/docs.yml).
 
 ## npm releases
 

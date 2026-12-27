@@ -6,7 +6,7 @@ export default function Demo() {
       <Breadcrumb
         items={[
           { label: "首页", href: "#/" },
-          { label: "组件", href: "#/components" },
+          { label: "组件", href: "#/gallery" },
           { label: "Breadcrumb" },
         ]}
       />

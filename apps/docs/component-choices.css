@@ -1,0 +1,38 @@
+.component-choices {
+  margin-block: 16px 20px;
+  padding: 8px 12px;
+  border: 1px solid var(--docs-border);
+  border-radius: 6px;
+  font-size: 13px;
+}
+.component-choices summary {
+  cursor: pointer;
+  color: var(--docs-fg);
+  font-weight: 600;
+}
+.component-choices dl {
+  margin: 6px 0 0;
+}
+.component-choices dl > div {
+  display: grid;
+  grid-template-columns: minmax(98px, 20%) 1fr;
+  gap: 8px 14px;
+  align-items: baseline;
+  border-top: 1px solid var(--docs-border);
+  padding: 7px 0;
+}
+.component-choices dd {
+  margin: 0;
+  color: var(--docs-muted);
+}
+.component-choices a {
+  color: var(--docs-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 400px) {
+  .component-choices dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

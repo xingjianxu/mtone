@@ -15,10 +15,14 @@ test("topbar Spotlight replaces sidebar search and retains every searchable comp
   expect(container.querySelector(".docs-sidebar input")).toBeNull();
   fireEvent.click(topbar.getByRole("button", { name: "搜索组件" }));
   const input = await screen.findByRole("combobox");
-  expect(screen.getAllByRole("option")).toHaveLength(componentDocs.length + 1);
+  const results = screen.getAllByRole("option");
+  expect(results.length).toBeGreaterThan(componentDocs.length);
+  for (const doc of componentDocs) expect(results.some((result) => result.firstElementChild?.firstElementChild?.textContent === doc.name)).toBe(true);
+  expect(screen.getByRole("option", { name: /快速开始/ })).toBeInTheDocument();
   for (const query of ["button", "表单输入", "布局", "zzzzzz"]) {
     fireEvent.change(input, { target: { value: query } });
-    expect(screen.queryAllByRole("option")).toHaveLength(searchDocs(query).length);
+    const labels = screen.queryAllByRole("option").map((option) => option.firstElementChild?.firstElementChild?.textContent);
+    expect(labels).toEqual(expect.arrayContaining(searchDocs(query).map((doc) => doc.name)));
   }
   expect(screen.getByRole("status")).toHaveTextContent("没有匹配的组件");
   expect(container.querySelector('.docs-sidebar a[href="#/components/Button"]')).toBeInTheDocument();
@@ -36,7 +40,7 @@ test("shortcut, keyboard selection and pointer selection navigate and reset sear
   input = await screen.findByRole("combobox");
   expect(input).toHaveValue("");
   fireEvent.change(input, { target: { value: "Spotlight" } });
-  fireEvent.click(screen.getByRole("option"));
+  fireEvent.click(screen.getByRole("option", { name: /^Spotlight / }));
   await waitFor(() => expect(window.location.hash).toBe("#/components/Spotlight"));
 });
 

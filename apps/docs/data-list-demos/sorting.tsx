@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { Button, DataList } from "../../../packages/mtone/src";
 export default function Demo() {
-  const [order, setOrder] = useState(["设计规范", "研究笔记", "项目归档"]);
+  const [{ order, announcement }, setOrder] = useState({
+    order: ["设计规范", "研究笔记", "项目归档"],
+    announcement: "",
+  });
   const move = (from: number, to: number) =>
     setOrder((previous) => {
-      if (from < 0 || to < 0 || to >= previous.length || from === to)
+      if (from < 0 || from >= previous.order.length || to < 0 || to >= previous.order.length || from === to)
         return previous;
-      const next = [...previous];
+      const next = [...previous.order];
       const [item] = next.splice(from, 1);
       next.splice(to, 0, item);
-      return next;
+      return { order: next, announcement: `「${item}」已移至第 ${to + 1} 项，共 ${next.length} 项。` };
     });
   return (
     <div style={{ width: "100%", minWidth: 0 }}>
@@ -26,6 +29,7 @@ export default function Demo() {
             <Button
               size="sm"
               disabled={!index}
+              focusableWhenDisabled
               aria-label={`${item}上移`}
               onClick={() => move(index, index - 1)}
             >
@@ -34,6 +38,7 @@ export default function Demo() {
             <Button
               size="sm"
               disabled={index === order.length - 1}
+              focusableWhenDisabled
               aria-label={`${item}下移`}
               onClick={() => move(index, index + 1)}
             >
@@ -42,6 +47,7 @@ export default function Demo() {
           </div>
         )}
       />
+      <p role="status">{announcement}</p>
     </div>
   );
 }

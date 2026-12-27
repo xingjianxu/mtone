@@ -1,5 +1,5 @@
-import { componentDocs, familyDocHref } from "./catalog";
-import { componentDocHref as baseComponentDocHref } from "./typography-navigation";
+import { componentDocs, familyDocHref } from "./catalog.ts";
+import { componentDocHref as baseComponentDocHref } from "./typography-navigation.ts";
 
 export const aiDemoId = (name: string) =>
   name

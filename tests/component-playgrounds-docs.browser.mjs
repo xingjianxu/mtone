@@ -51,7 +51,7 @@ try {
     );
     return {
       rowCenters: groups.map((group) => center(group.getBoundingClientRect())),
-      keyOffsets: groups.flatMap((group) => Array.from(group.querySelectorAll("kbd"), (key) =>
+      keyOffsets: groups.map((group) => Array.from(group.querySelectorAll("kbd"), (key) =>
         center(key.getBoundingClientRect()) - center(group.getBoundingClientRect()),
       )),
       center: center(node.getBoundingClientRect()),
@@ -71,8 +71,11 @@ try {
   assert(narrowInstruction.rowCenters[1] > narrowInstruction.rowCenters[0],
     "Kbd chords should be able to wrap independently");
   assert(!narrowInstruction.overflows, "Kbd instructions must not overflow");
-  assert(narrowInstruction.keyOffsets.every((offset) => Math.abs(offset) <= 0.5),
+  assert(narrowInstruction.keyOffsets.every((offsets) =>
+    offsets.every((offset) => Math.abs(offset - offsets[0]) <= 0.5)),
     "Keys inside each chord must stay centered on one line");
+  assert(narrowInstruction.keyOffsets.flat().every((offset) => Math.abs(offset) <= 1),
+    "Allow a subpixel baseline difference between the keys and the chord separator");
   await instruction.evaluate((node) => { node.style.removeProperty("max-inline-size"); });
   await page.setViewportSize({ width: 1360, height: 860 });
   const kbdDemo = page.locator('[data-playground="Kbd"]');
@@ -363,11 +366,17 @@ try {
         );
         await demo.getByRole("button", { name: "重置", exact: true }).click();
       }
-      await demo.getByRole("button", { name: "拖拽调宽", exact: true }).click();
+      const settings = demo.getByRole("button", { name: "更多设置", exact: true });
+      const config = page.getByRole("dialog", { name: `${name} 更多设置` });
+      if (width <= 760) {
+        await settings.click();
+        await config.getByRole("switch", { name: "拖拽调宽", exact: true }).click();
+      } else {
+        await demo.getByRole("button", { name: "拖拽调宽", exact: true }).click();
+        await settings.click();
+      }
       await expect(root).toHaveClass(/resizable/);
       assert(await fits(), `${name} resizable preview overflows at ${width}px`);
-      await demo.getByRole("button", { name: "更多设置", exact: true }).click();
-      const config = page.getByRole("dialog", { name: `${name} 更多设置` });
       await config.getByRole("switch", { name: "充满所在区域" }).click();
       assert(
         await fits(),

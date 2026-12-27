@@ -1,5 +1,5 @@
 import React from "react";
-import { Save } from "lucide-react";
+import { Download, Save } from "lucide-react";
 import { Button } from "../../../packages/mtone/src";
 
 const sizes = ["sm", "md", "lg"] as const;
@@ -12,6 +12,7 @@ export default function Demo() {
           保存 {size}
         </Button>
       ))}
+      <Button rightSection={<Download aria-hidden="true" />}>下载</Button>
     </div>
   );
 }

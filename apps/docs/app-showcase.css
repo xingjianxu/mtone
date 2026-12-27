@@ -167,6 +167,22 @@
   margin: 0;
   line-height: 1.7;
 }
+.showcase-component-guide {
+  font-size: 12px;
+}
+.showcase-component-guide summary {
+  color: var(--docs-strong-muted);
+  cursor: pointer;
+}
+.showcase-component-guide ul {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+}
+.showcase-component-guide a {
+  color: var(--docs-strong-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .showcase .showcase-heading > .mt-btn {
   font-size: 11px;
   flex-shrink: 0;

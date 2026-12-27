@@ -1,5 +1,10 @@
 # Verification report — mtone 0.1.0
 
+This historical report records checks for release 0.1.0. Its results, browser
+environment, and component limitations describe that release. For current
+behavior and how changes are validated, see [component coverage](COVERAGE.md)
+and the [CI guide](CONTRIBUTING-CI.md).
+
 ## Passed
 - TypeScript `tsc --noEmit` across package, documentation app and tests.
 - 40 behavior tests covering primitives, labels, disabled/loading states, selected values, tabs, menus, modal Escape/focus restoration, portal provider values, table sort/filter/selection/pagination, tree keyboard behavior, date range rejection, upload validation/retry/cancellation and stale callbacks.

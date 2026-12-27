@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
-import { defineConfig } from "vite";
+import { defineConfig, runnerImport } from "vite";
 import { fileURLToPath } from "node:url";
 import { highlightCode } from "../../packages/mtone/src/typography-highlight";
 import { source as syntaxExample } from "./typography-code-sample";
+import { docsIndex } from "./docs-index";
 import { componentDocs } from "./catalog";
 import { componentDocHref } from "./component-navigation";
 import { componentLlmsPath, formatComponentLlms, rootLlmsPaths } from "./llms-reference";
@@ -19,13 +20,36 @@ const componentReferences = new Map(componentDocs.map((doc) => [
   formatComponentLlms(doc, docsSite + componentDocHref(doc.name), packageInfo.version),
 ]));
 
-export default defineConfig({
-  resolve: { alias: [
+const resolve = { alias: [
     { find: /^@bixlab\/mtone$/, replacement: fileURLToPath(new URL("../../packages/mtone/src/index.ts", import.meta.url)) },
     { find: /^@bixlab\/mtone-blockeditor$/, replacement: fileURLToPath(new URL("../../packages/mtone-blockeditor/src/index.ts", import.meta.url)) },
     { find: /^@bixlab\/mtone-blockeditor\/styles\.css$/, replacement: fileURLToPath(new URL("../../packages/mtone-blockeditor/src/styles.css", import.meta.url)) },
-  ] },
+  ] };
+
+export default defineConfig({
+  resolve,
   plugins: [{
+    name: "mtone-docs-index",
+    apply: "build",
+    enforce: "pre",
+    async load(id) {
+      if (id === fileURLToPath(new URL("./docs-index.ts", import.meta.url))) {
+        return `export const docsIndex = ${JSON.stringify(docsIndex)};`;
+      }
+      if (id !== fileURLToPath(new URL("./examples-index.ts", import.meta.url))) return;
+      const { module } = await runnerImport<typeof import("./examples-index")>(id, {
+        configFile: false, resolve,
+        // Example modules may import CSS. The index only reads their metadata.
+        plugins: [{
+          name: "mtone-index-skip-css",
+          enforce: "pre",
+          resolveId(path) { if (path.endsWith(".css")) return "\0empty-style"; },
+          load(path) { if (path === "\0empty-style") return 'export default ""'; },
+        }],
+      });
+      return `export const exampleIndex = ${JSON.stringify(module.exampleIndex)};`;
+    },
+  }, {
     name: "mtone-typography-syntax-sample",
     async load(id) {
       if (id !== syntaxSamplePath) return;

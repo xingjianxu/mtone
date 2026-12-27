@@ -1,18 +1,31 @@
 # Component coverage
 
-Reference groups 01–09, 11–12 are implemented. Group10 block editor was explicitly postponed.
+`@bixlab/mtone` provides the following families. The [component gallery](https://xingjianxu.github.io/mtone/#/gallery)
+lists individual components and subcomponents. The [API guide](API.md) explains
+how to choose and combine them.
 
-| Reference group | Exports                                                                            |
-| --------------- | ---------------------------------------------------------------------------------- |
-| Buttons         | Button (including iconOnly), ButtonGroup                                          |
-| Forms           | Input, Input.Search, Input.TextArea, Form, Form.Item                                      |
-| Selection       | Checkbox, RadioGroup (including segmented), Switch, Select (single, multiple, and tags), Slider, Input.Number, DatePicker |
-| Navigation      | Sidebar, NavItem, NavGroup, Tree, Breadcrumb, Tabs, Pagination |
-| Menus           | Menu, ContextMenu, Popover, Tooltip                                        |
-| Documents       | List, ListItem, DocumentList, DocumentCard, Card, Text, Divider                    |
-| Tables          | Table (native display), DataTable (data-driven behavior)                           |
-| Status          | Tag, Status, Avatar, AvatarGroup, Progress, PropertyList, PropertyItem |
-| Dialogs         | Dialog, ConfirmDialog, Drawer                                                       |
-| Feedback        | Alert, ToastProvider, useToast, Empty, Skeleton, Spinner, Upload    |
+| Task | Components |
+| --- | --- |
+| Actions and text | Button, ButtonGroup, Icon, Kbd, Typography and HoverMarquee |
+| Layout and navigation | AppLayout, AdminLayout, PageLayout, ScrollLayout, Panel, Toolbar, Sidebar, Tabs, Breadcrumb, Pagination and TableOfContents |
+| Forms and input | Input and its subcomponents, Form, Fieldset, Questionnaire, Checkbox, RadioGroup, Switch, Select, TreeSelect, Cascader, AutoComplete, MentionInput, Transfer, Slider, Rate and DatePicker |
+| Lists, tables and files | Card, CardGroup, List, InlineList, DataList, Table, DataTable, Tree, FileManager, Calendar, Timeline and Upload |
+| Media and status | Image, Carousel, Avatar, Badge, Tag, PropertyList, Progress, Spin, LoadingOverlay, Alert, GlobalNotice, ToastProvider and Result |
+| Menus and overlays | Menu, Popover, ContextMenu, Menubar, Tooltip, HoverCard, Popconfirm, Dialog, ConfirmDialog, Drawer, SettingsDialog, FloatingWindow and Spotlight |
+| AI interfaces | AiChat and message input, AiPlan and task progress, AiSources and evidence |
+| Theme and keyboard setup | MtoneProvider, MtoneScope, ThemeModeSwitch and ShortcutsProvider |
 
-The simple implementation boundaries in API.md are intentional. DatePicker is native, not a custom themed calendar. Upload requires a host adapter. Reference menu shortcuts are display-only, not global registrations. No full form-state engine, dark theme or editor.
+**Optional block editing.** `@bixlab/mtone-blockeditor` ships separately. Install it
+alongside the main package and load both stylesheets. See the
+[editor package guide](../packages/mtone-blockeditor/README.md).
+
+**Application responsibilities.** Apps own server requests, persistence, access
+control, model and tool execution, and the upload adapter. Menu shortcuts are
+display labels. Bind actions with ShortcutsProvider when a shortcut should
+execute. DatePicker renders mtone's themed date-entry popup, while Calendar
+renders dates in the page. Both light and dark modes are available, with local
+overrides through MtoneScope.
+
+The live documentation follows `master` and can describe changes newer than
+npm. Check the installed package's declarations and AI reference for your
+version.

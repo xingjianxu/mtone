@@ -4,6 +4,8 @@ import type { ComponentType } from "react";
 export interface OutlineEntry {
   id: string;
   title: string;
+  /** Existing section anchor whose children can be listed directly. */
+  hideHeading?: boolean;
   children?: readonly OutlineEntry[];
 }
 
@@ -17,6 +19,7 @@ export interface DocSection extends OutlineEntry {
   /** Skip a second frame if this example already carries its own boundary. */
   panelSurface?: DemoPanelSurface;
   source?: string;
+  sourceDependencies?: readonly string[];
   note?: string;
   relatedLink?: { href: string; label: string };
   children?: readonly DocSection[];
@@ -40,4 +43,8 @@ export function focusDocSection(id: string) {
   // Scroll after focusing so browser focus scrolling cannot replace the
   // explicit alignment, including on an initial mobile deep link.
   section.scrollIntoView?.({ block: "start", behavior: "instant" });
+}
+
+export function apiSectionId(name: string) {
+  return `api-${name.replaceAll(".", "-")}`;
 }

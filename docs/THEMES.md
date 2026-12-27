@@ -1,13 +1,30 @@
-# mtone themes: Azure (澄蓝) and Original (原调)
+# mtone themes
 
-Azure is the built-in default design, exported as `mtoneAzureTheme`. It is
-based on Original, retaining the 32px single-line control baseline, 4px
-control radius and 3px compact row gap. Its light-mode selection is pale
-blue (`#e9f2ff`) with deep-blue ink (`#2561ad`); active switches and toggle
-buttons use deep blue. Dark mode uses a blue surface with light blue ink
-for contrast. These designs are not color modes. Without a color mode,
-mtone starts in light mode. See the [interactive theme example](https://xingjianxu.github.io/mtone/#/theme)
-and its semantic-color and geometry tables. The [color presets page](https://xingjianxu.github.io/mtone/#/theme/color-presets) contains only hue choices.
+Azure (澄蓝), exported as `mtoneAzureTheme`, is the default design. It shares
+the 32px single-line control baseline, 4px radius, and 3px compact row gap with
+Original (原调). For a palette that uses a neutral navigation selection, set
+`themePreset={mtoneOriginalTheme}`.
+
+Use `theme` to choose light (default), dark, or system mode independently of
+the design. In system mode, mtone follows the operating system's preference.
+Try both settings in the [interactive theme example](https://xingjianxu.github.io/mtone/#/theme).
+
+## Selection and accents
+
+Set `--mt-selected-bg` and `--mt-selected-text` together to theme selected
+surfaces. Azure uses pale blue `#E9F2FF` and dark blue text `#2561AD` in
+light mode, then `#24384F` and `#BCD9FF` in dark mode. Original preserves
+neutral navigation selection unless you override these shared roles. Use
+`--mt-toggle-on-bg` and `--mt-toggle-on-ink` to change a pressed or checked
+control separately. Existing component overrides, including
+`--mt-select-surface` and `--mt-select-ink`, continue to take precedence at
+supported paint sites. See the [role and fallback inventory](COLOR-TOKENS.md).
+
+The nine theme accents are neutral, blue, green, orange, red, purple, teal,
+coral, and magenta. Reference the matching `--mt-accent-*` property for
+decorative color, for example `color: var(--mt-accent-magenta)`. The
+[color presets page](https://xingjianxu.github.io/mtone/#/theme/color-presets)
+shows the palette in both modes.
 
 ## Apply a named design
 
@@ -27,11 +44,11 @@ const reading: MtoneThemePreset = {
 </MtoneProvider>
 ```
 
-The precedence at a scope is: Original base CSS → built-in design CSS (when applicable) → preset `tokens` → preset
-`light` or `dark` → Provider `tokens` → explicit Scope `style`. Omitted
-`themePreset` inherits the design through React, including mtone portal
-surfaces. Use `themePreset={mtoneOriginalTheme}` to keep the previous
-palette for the whole app or a nested area. Use `theme` to change the mode independently.
+The cascade starts with the Original CSS, then applies the built-in design
+when applicable. Preset `tokens` and the active preset's `light` or `dark`
+values come next. Provider `tokens` and explicit Scope `style` take
+precedence. When a scope omits `themePreset`, it inherits the design
+through React, including on mtone portal surfaces.
 A custom system-mode palette uses its light map for server rendering, then
 reads and follows the browser preference. Built-in designs and their modes are CSS-driven.
 The library does not persist the user's theme choice.
@@ -46,7 +63,7 @@ where their values match.
 | Family | Belongs to the theme? |
 | --- | --- |
 | Shared semantic palette | Yes: text, surfaces, borders, focus, navigation selection, form feedback, statuses, shadows and overlays. Stock values are defined by mode in `packages/mtone/src/theme.css`. See [COLOR-TOKENS.md](COLOR-TOKENS.md) for optional component-role overrides. |
-| Shared accent choices | Yes, but independent of semantic colors: the eight `--mt-accent-*` colors remain selectable hues. |
+| Shared accent choices | Nine `--mt-accent-*` colors serve as selectable hues. Focus, selection and feedback use semantic tokens. |
 | Shared control geometry | Yes: `--mt-control-height-xs/sm/md/lg` (24/28/32/36px), `--mt-button-input-height-sm` (26px for small Button and single-line Input), `--mt-control-line-height` (20px), `--mt-radius` (4px), and `--mt-option-row-gap` (3px). The latter also reaches the BlockEditor suggestion list. |
 | Component body insets | Card, CheckCard and Collapse default to 8px (small: 6px). Panel and HoverCard have a single 8px body inset. Override the relevant `--mt-*-body-padding` or `--mt-*-body-padding-sm` token on a theme scope. These do not control headers, page layouts or large-size variants. |
 | Page content insets | `--mt-layout-content-padding-block` (12px) is the default block-axis padding for `AdminLayout.Content`, `AppLayout.Content` and the bordered `PageLayout` body. Set it on `:root`, a theme scope or a single layout. Horizontal insets do not change. An explicit `--mt-app-layout-content-padding` still overrides the AppLayout shorthand. Borderless PageLayout keeps its no-inset behavior; `bodyPadding` still only controls horizontal insets. |

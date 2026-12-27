@@ -4,6 +4,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -21,9 +22,10 @@ const pages = componentDocs.filter(
   (doc) =>
     !doc.sidebarParent && !doc.sidebarSection && !isTypographySection(doc.name),
 );
+const parameterizedPages = pages.filter(({ name }) => name !== "FileManager");
 
 test("every public component page starts with an interactive example and preserves unique section links", () => {
-  const absent = pages.filter(
+  const absent = parameterizedPages.filter(
     ({ name }) => !docSections[name]?.[0]?.playground,
   );
   expect(absent.map(({ name }) => name)).toEqual([]);
@@ -46,7 +48,7 @@ test("Button playground renders real labeled controls with a reset", () => {
   expect(screen.getByRole("button", { name: "重置" })).toBeInTheDocument();
 });
 
-test.each(pages.map(({ name }) => name))(
+test.each(parameterizedPages.map(({ name }) => name))(
   "%s starts with an accessible settings group and preview",
   (name) => {
     const Demo = docSections[name][0].Demo!;
@@ -72,13 +74,22 @@ test.each(pages.map(({ name }) => name))(
   },
 );
 
+test("FileManager starts with a working browser for sample entries", () => {
+  const Demo = docSections.FileManager[0].Demo!;
+  render(<Demo />);
+  expect(screen.getByRole("tree")).toBeInTheDocument();
+  expect(screen.getByRole("table")).toBeInTheDocument();
+  expect(screen.getByRole("radiogroup", { name: "文件视图" })).toBeInTheDocument();
+});
+
 test("changing the tone affects the preview Button and reset reverses it", async () => {
   const user = userEvent.setup();
   const Demo = docSections.Button[0].Demo!;
   const { container } = render(<Demo />);
   const button = () => screen.getByRole("button", { name: "保存" });
-  const code = () => container.querySelector(".component-demo-source code")?.textContent ?? "";
-  expect(code()).toContain("<Button>");
+  const code = () => container.querySelector(".component-demo-source pre code")?.textContent ?? "";
+  fireEvent.click(screen.getByText("查看代码"));
+  await waitFor(() => expect(code()).toContain("<Button>"));
   const tone = screen.getByRole("combobox", { name: "颜色" });
   tone.focus();
   await user.keyboard("{ArrowDown}");

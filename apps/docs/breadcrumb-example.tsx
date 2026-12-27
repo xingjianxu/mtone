@@ -11,7 +11,7 @@ export function BreadcrumbExample() {
         <Breadcrumb
           items={[
             { label: "首页", href: "#/" },
-            { label: "组件", href: "#/components" },
+            { label: "组件", href: "#/gallery" },
             { label: "Breadcrumb" },
           ]}
         />
@@ -21,7 +21,7 @@ export function BreadcrumbExample() {
         <Breadcrumb
           items={[
             { label: null, icon: <Home />, href: "#/", "aria-label": "首页" },
-            { label: "知识库", icon: <Folder />, href: "#/components" },
+            { label: "知识库", icon: <Folder />, href: "#/gallery" },
             { label: "组件规范", icon: <BookOpen /> },
           ]}
         />
@@ -64,7 +64,7 @@ export function BreadcrumbExample() {
           items={[
             {
               label: "组件",
-              href: "#/components",
+              href: "#/gallery",
               menu: {
                 align: "right",
                 width: 180,

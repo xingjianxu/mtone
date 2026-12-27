@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import { secondaryDocSections } from "../apps/docs/secondary-demo-registry";
 import type { DocSection } from "../apps/docs/doc-section";
+import { datePickerExampleSettings, datePickerPrecisions, datePickerSectionTarget } from "../apps/docs/date-picker-navigation";
 
 describe("standalone component demos", () => {
   test.each(Object.entries(secondaryDocSections))(
@@ -28,32 +29,29 @@ describe("standalone component demos", () => {
   );
 });
 
-test("DatePicker has independently linkable precision and datetime selection demos", () => {
-  const [precisions, modes, ranges] = secondaryDocSections.DatePicker;
-  const children = (section: DocSection) => section.children ?? [];
-  expect(children(precisions).map(({ id }) => id)).toEqual(
-    ["date", "week", "month", "quarter", "year", "datetime"].map((precision) => `precision-${precision}`),
-  );
-  expect(children(ranges).map(({ id }) => id)).toEqual(
-    ["date", "week", "month", "quarter", "year", "datetime"].map((precision) => `range-${precision}`),
-  );
-  expect(children(ranges).every(({ source }) => source?.includes('mode="range"'))).toBe(true);
-  expect(children(modes).map(({ id }) => id)).toEqual(["mode-single", "mode-range", "mode-multiple"]);
-  for (const [mode, demo] of ["single", "range", "multiple"].map((mode, index) => [mode, children(modes)[index]] as const)) {
-    expect(demo.source).toContain('precision="datetime"');
-    expect(demo.source).toContain(`mode="${mode}"`);
+test("DatePicker precision links preserve the selected mode and the value demo", () => {
+  for (const precision of datePickerPrecisions) {
+    for (const mode of ["single", "range"] as const) {
+      const id = `${mode === "single" ? "precision" : "range"}-${precision}`;
+      expect(datePickerExampleSettings(id)).toEqual({ mode, precision });
+      expect(datePickerSectionTarget(id)).toBe("interactive");
+    }
   }
+  expect(datePickerExampleSettings("mode-range")).toEqual(datePickerExampleSettings("range-datetime"));
+  expect(datePickerSectionTarget("mode-multiple")).toBe("mode-multiple");
+  const [chips, confirm] = secondaryDocSections.DatePicker;
+  expect(chips.source).toContain('mode="multiple"');
+  expect(confirm.source).toContain('onValueChange={setRange}');
 });
 
-
-test("Rate exposes dedicated demos for each major rating capability", () => {
-  const sections = secondaryDocSections.Rate;
-  expect(sections.map(({ id }) => id)).toEqual([
-    "usage", "sizes", "half", "copywriting", "readonly", "clear", "character", "custom", "rtl",
-  ]);
-  expect(sections.find(({ id }) => id === "readonly")?.source).toContain("readOnly");
-  expect(sections.find(({ id }) => id === "copywriting")?.source).toContain("RateTooltip");
-  expect(sections.find(({ id }) => id === "clear")?.source).toContain("allowClear={false}");
+test("Rate groups scoring and presentation while keeping all original demo anchors", () => {
+  const [score, appearance, rtl] = secondaryDocSections.Rate;
+  expect(score.children?.map(({ id }) => id)).toEqual(["usage", "half", "clear", "copywriting"]);
+  expect(appearance.children?.map(({ id }) => id)).toEqual(["readonly", "sizes", "character", "custom"]);
+  expect(rtl.id).toBe("rtl");
+  expect(appearance.children?.find(({ id }) => id === "readonly")?.source).toContain("readOnly");
+  expect(score.children?.find(({ id }) => id === "copywriting")?.source).toContain("RateTooltip");
+  expect(score.children?.find(({ id }) => id === "clear")?.source).toContain("allowClear={false}");
 });
 
 test("HoverCard exposes the keyboard-links demo with two supplemental links", () => {

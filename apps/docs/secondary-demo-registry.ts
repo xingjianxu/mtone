@@ -353,12 +353,12 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     { id: "styles", title: "部位样式和保留状态", note: "定制标题与内容样式，收起后仍保留表单输入。", Demo: CollapseStyles, source: standaloneSource(CollapseStylesSource), compact: true },
   ],
   Drawer: [
+    { id: "preview", title: "列表详情预览", note: "点击列表项，在抽屉内预览详情。", Demo: DrawerPreview, source: standaloneSource(DrawerPreviewSource), compact: true },
+    { id: "form", title: "提交表单", note: "底部提交按钮通过原生 form 属性提交正文表单。", Demo: DrawerForm, source: standaloneSource(DrawerFormSource), compact: true },
     { id: "placements", title: "四向打开", note: "分别从上、右、下、左侧打开。", Demo: DrawerPlacements, source: standaloneSource(DrawerPlacementsSource), compact: true },
     { id: "resize", title: "调整抽屉尺寸", note: "拖动内侧边缘或按方向键，尺寸受容器和设定上下限约束。", Demo: DrawerResize, source: standaloneSource(DrawerResizeSource), compact: true },
     { id: "loading", title: "加载与标题栏操作", note: "骨架只占用正文，不隐藏标题栏操作。", Demo: DrawerLoading, source: standaloneSource(DrawerLoadingSource), compact: true },
     { id: "inline", title: "在当前容器打开", note: "抽屉局限在指定区域，不锁定页面。", Demo: DrawerInline, source: standaloneSource(DrawerInlineSource), compact: true },
-    { id: "form", title: "提交表单", note: "底部提交按钮通过原生 form 属性提交正文表单。", Demo: DrawerForm, source: standaloneSource(DrawerFormSource), compact: true },
-    { id: "preview", title: "列表详情预览", note: "点击列表项，在抽屉内预览详情。", Demo: DrawerPreview, source: standaloneSource(DrawerPreviewSource), compact: true },
     { id: "nested", title: "多层抽屉", note: "打开子层时推移父抽屉，Escape 优先关闭当前层。", Demo: DrawerNested, source: standaloneSource(DrawerNestedSource), compact: true },
     { id: "size-mask", title: "尺寸与遮罩", note: "比较预设、百分比、自定义遮罩和背景模糊。", Demo: DrawerSizeMask, source: standaloneSource(DrawerSizeMaskSource), compact: true },
     { id: "styles", title: "关闭按钮与语义样式", note: "调整关闭按钮位置、图标，以及标题栏和正文样式。", Demo: DrawerStyles, source: standaloneSource(DrawerStylesSource), compact: true },
@@ -385,14 +385,26 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     { id: "slots", title: "自定义样式", note: "按部位覆盖背景、形状与文字。", Demo: BadgeSlots, source: standaloneSource(BadgeSlotsSource), compact: true },
   ],
   Rate: [
-    { id: "usage", title: "基础用法", note: "点击星星评分，方向键也可以调节。", Demo: RateUsage, source: standaloneSource(RateUsageSource), compact: true },
-    { id: "sizes", title: "尺寸", note: "使用 sm、md、lg 三档字符尺寸。", Demo: RateSizes, source: standaloneSource(RateSizesSource), compact: true },
-    { id: "half", title: "半星", note: "点击字符的前半部分可选半星。", Demo: RateHalf, source: standaloneSource(RateHalfSource), compact: true },
-    { id: "copywriting", title: "评价文案", note: "按分数显示文案，单项提示也可以使用富内容。", Demo: RateCopywriting, source: standaloneSource(RateCopywritingSource), compact: true },
-    { id: "readonly", title: "只读", note: "显示已有评分，不改变星色，不参与操作。", Demo: RateReadonly, source: standaloneSource(RateReadonlySource), compact: true },
-    { id: "clear", title: "清除评分", note: "再次点击当前评分可清零；也可以禁止清除。", Demo: RateClear, source: standaloneSource(RateClearSource), compact: true },
-    { id: "character", title: "更换标记", note: "用爱心或文字替换星星。", Demo: RateCharacter, source: standaloneSource(RateCharacterSource), compact: true },
-    { id: "custom", title: "逐项自定义标记", note: "通过回调为每一项提供独立内容。", Demo: RateCustom, source: standaloneSource(RateCustomSource), compact: true },
+    {
+      id: "score",
+      title: "填写与清除评分",
+      children: [
+        { id: "usage", title: "基础用法", note: "点击星星评分，方向键也可以调节。", Demo: RateUsage, source: standaloneSource(RateUsageSource), compact: true },
+        { id: "half", title: "半星", note: "点击字符的前半部分可选半星。", Demo: RateHalf, source: standaloneSource(RateHalfSource), compact: true },
+        { id: "clear", title: "清除评分", note: "再次点击当前评分可清零；也可以禁止清除。", Demo: RateClear, source: standaloneSource(RateClearSource), compact: true },
+        { id: "copywriting", title: "评价文案", note: "按分数显示文案，单项提示也可以使用富内容。", Demo: RateCopywriting, source: standaloneSource(RateCopywritingSource), compact: true },
+      ],
+    },
+    {
+      id: "appearance",
+      title: "只读展示与自定义外观",
+      children: [
+        { id: "readonly", title: "只读", note: "显示已有评分，不改变星色，不参与操作。", Demo: RateReadonly, source: standaloneSource(RateReadonlySource), compact: true },
+        { id: "sizes", title: "尺寸", note: "使用 sm、md、lg 三档字符尺寸。", Demo: RateSizes, source: standaloneSource(RateSizesSource), compact: true },
+        { id: "character", title: "更换标记", note: "用爱心或文字替换星星。", Demo: RateCharacter, source: standaloneSource(RateCharacterSource), compact: true },
+        { id: "custom", title: "逐项自定义标记", note: "通过回调为每一项提供独立内容。", Demo: RateCustom, source: standaloneSource(RateCustomSource), compact: true },
+      ],
+    },
     { id: "rtl", title: "从右向左", note: "评分方向、半星命中区域与键盘同步翻转。", Demo: RateRtl, source: standaloneSource(RateRtlSource), compact: true },
   ],
   CheckCard: [
@@ -728,12 +740,6 @@ export default function Demo() {
   ],
   Tree: [
     {
-      id: "node-actions",
-      title: "节点右侧操作",
-      Demo: TreeNodeActions,
-      source: source(TreeNodeActionsSource),
-    },
-    {
       id: "document-navigation",
       title: "侧栏文档树",
       note: "将 Tree 嵌入 Sidebar，实现带异步子目录与操作按钮的知识库导航。",
@@ -753,6 +759,13 @@ export default function Demo() {
       title: "异步加载子节点",
       Demo: Tree4,
       source: source(Tree4Source),
+    },
+    {
+      id: "node-actions",
+      title: "节点右侧操作",
+      note: "在选中或悬停的节点上显示操作。与下方拖放示例对照，节点操作无需重新排列节点。",
+      Demo: TreeNodeActions,
+      source: source(TreeNodeActionsSource),
     },
     {
       id: "virtual",

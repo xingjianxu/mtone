@@ -7,12 +7,16 @@ export function PlaygroundFrame({
   start,
   advanced,
   onReset,
+  resetLabel = "重置",
+  resetTitle = "重置参数和示例内容",
   children,
 }: {
   name: string;
   start: ReactNode;
   advanced?: ReactNode;
   onReset: () => void;
+  resetLabel?: string;
+  resetTitle?: string;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -27,13 +31,14 @@ export function PlaygroundFrame({
           <>
             <Button
               variant="outline"
+              title={resetTitle}
               leftSection={<RotateCcw size={14} />}
               onClick={() => {
                 setOpen(false);
                 onReset();
               }}
             >
-              重置
+              {resetLabel}
             </Button>
             {advanced && (
               <Popover

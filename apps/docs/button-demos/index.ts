@@ -11,14 +11,13 @@ import SizesDemo from "./button-sizes";
 import sizesSource from "./button-sizes.tsx?raw";
 import StateDemo from "./button-state";
 import stateSource from "./button-state.tsx?raw";
-import SectionsDemo from "./button-sections";
-import sectionsSource from "./button-sections.tsx?raw";
 
 export const buttonDocSections = [
   {
     id: "button-variants",
     compact: true,
-    title: "按钮变体",
+    title: "主操作、次要操作与危险操作",
+    note: "用 solid 突出一组中最重要的动作，次要动作可用 outline 或 ghost。切换「危险」查看不可逆操作的色调。",
     Demo: VariantsDemo,
     source: variantsSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
   },
@@ -26,7 +25,7 @@ export const buttonDocSections = [
     id: "button-sizes",
     compact: true,
     title: "图标与尺寸",
-    note: "通过 leftSection 或 rightSection 传入图标。未指定尺寸的 mtone Icon 和 Lucide 图标随按钮变化：sm 14px、md 16px、lg 20px。",
+    note: "保存图标放在文字前，下载图标放在文字后。用 leftSection 和 rightSection 指定位置，两者随阅读方向互换。未指定图标尺寸时，sm、md、lg 分别采用 14、16、20px。",
     Demo: SizesDemo,
     source: sizesSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
   },
@@ -39,14 +38,6 @@ export const buttonDocSections = [
     source: iconOnlySource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
   },
   {
-    id: "button-toggle",
-    compact: true,
-    title: "开关按钮组合",
-    note: "保持按钮名称不变，通过按下态背景或图标变化表示状态切换（如收藏、置顶与书签）。",
-    Demo: ToggleDemo,
-    source: toggleSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
-  },
-  {
     id: "button-state",
     compact: true,
     title: "加载与禁用",
@@ -54,12 +45,11 @@ export const buttonDocSections = [
     source: stateSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
   },
   {
-    id: "button-sections",
-    compact: true,
-    title: "左右图标",
-    note: "前置图标用 leftSection，后置图标用 rightSection；children 留给按钮正文。两侧按逻辑方向排列，RTL 时自动互换。",
-    Demo: SectionsDemo,
-    source: sectionsSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
+    id: "button-toggle",
+    title: "开关按钮组合",
+    note: "保持收藏、置顶等操作的按钮名称，通过按下态背景、图标和 aria-pressed 表示切换结果。",
+    Demo: ToggleDemo,
+    source: toggleSource.replace("../../../packages/mtone/src", "@bixlab/mtone"),
   },
   {
     id: "button-palette",
