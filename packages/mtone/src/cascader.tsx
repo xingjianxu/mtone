@@ -1,3 +1,4 @@
+import { emptyList, registerFormControl, type FormControlAttributes } from "./form-control";
 import { useToolbarControlSize } from "./toolbar-slot";
 import { useFieldsetDisabled } from "./fieldset-context";
 import * as React from "react";
@@ -69,7 +70,7 @@ type CascaderSelection =
       ) => void;
     };
 export type CascaderPanelProps = CascaderCommon & CascaderSelection;
-export type CascaderProps = CascaderPanelProps & {
+export type CascaderProps = CascaderPanelProps & FormControlAttributes & {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -729,7 +730,7 @@ export const Cascader = React.forwardRef<HTMLButtonElement, CascaderProps>(
         <div
           className={cn("mt-cascader", props.className)}
           data-size={size}
-          data-status={props.status}
+          data-status={props["aria-invalid"] === true || props["aria-invalid"] === "true" ? "error" : props.status}
           data-disabled={props.disabled || undefined}
           style={props.style}
         >
@@ -743,7 +744,11 @@ export const Cascader = React.forwardRef<HTMLButtonElement, CascaderProps>(
             aria-label={props["aria-label"] ?? (zh ? "级联选择" : "Cascader")}
             aria-labelledby={props["aria-labelledby"]}
             aria-readonly={props.readOnly || undefined}
-            aria-invalid={props.status === "error" || undefined}
+            aria-invalid={props.status === "error" || props["aria-invalid"]}
+            aria-describedby={props["aria-describedby"]}
+            aria-busy={props["aria-busy"]}
+            aria-required={props.required || undefined}
+            onBlur={props.onBlur}
             onKeyDown={(e) => {
               if (["ArrowDown", "ArrowUp"].includes(e.key)) {
                 e.preventDefault();
@@ -857,3 +862,5 @@ export const Cascader = React.forwardRef<HTMLButtonElement, CascaderProps>(
     );
   },
 );
+
+registerFormControl(Cascader, { empty: emptyList, labelledBy: true });

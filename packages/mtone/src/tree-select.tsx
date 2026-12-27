@@ -1,3 +1,4 @@
+import { emptyList, registerFormControl, type FormControlAttributes } from "./form-control";
 import { useToolbarControlSize } from "./toolbar-slot";
 import * as React from "react";
 import { Popover } from "@base-ui/react/popover";
@@ -16,7 +17,7 @@ import {
   treeCheckDisabled,
 } from "./tree-model";
 
-export interface TreeSelectCommonProps {
+export interface TreeSelectCommonProps extends FormControlAttributes {
   items: TreeItem[];
   disabled?: boolean;
   readOnly?: boolean;
@@ -217,7 +218,7 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
             className="mt-tree-select"
             data-disabled={disabled || undefined}
             data-size={size}
-            data-status={props.status}
+            data-status={props["aria-invalid"] === true || props["aria-invalid"] === "true" ? "error" : props.status}
           >
             <Popover.Trigger
               ref={button}
@@ -229,7 +230,11 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
               aria-label={label}
               aria-labelledby={props["aria-labelledby"]}
               aria-readonly={props.readOnly || undefined}
-              aria-invalid={props.status === "error" || undefined}
+              aria-invalid={props.status === "error" || props["aria-invalid"]}
+              aria-describedby={props["aria-describedby"]}
+              aria-busy={props["aria-busy"]}
+              aria-required={props.required || undefined}
+              onBlur={props.onBlur}
               onKeyDown={(event) => {
                 if (event.key === "ArrowDown" || event.key === "ArrowUp") {
                   event.preventDefault();
@@ -433,3 +438,8 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
     );
   },
 );
+
+registerFormControl(TreeSelect, ({ multiple }) => ({
+  empty: multiple ? emptyList : null,
+  labelledBy: true,
+}));

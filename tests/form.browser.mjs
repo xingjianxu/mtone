@@ -91,6 +91,37 @@ try {
   await title.fill("阅读笔记");
   await validate.click();
   await expect(validation.getByRole("status")).toHaveText("字段校验通过。");
+  const fieldBindings = page.locator(".component-doc-section").filter({
+    has: page.locator("#field-bindings"),
+  });
+  const dueDate = fieldBindings.getByRole("combobox", { name: "交付日期", exact: true });
+  const submitFields = fieldBindings.getByRole("button", { name: "提交示例", exact: true });
+  const managed = fieldBindings.getByRole("status", { name: "托管结果", exact: true });
+  const native = fieldBindings.getByRole("status", { name: "原生 FormData", exact: true });
+
+  await submitFields.click();
+  await expect(dueDate).toHaveAttribute("aria-invalid", "true");
+  await fieldBindings.locator("label").filter({ hasText: "交付日期" }).click();
+  await expect(dueDate).toBeFocused();
+  await dueDate.fill("2026-11-20");
+  await fieldBindings.getByRole("button", { name: "减少", exact: true }).click();
+  await fieldBindings.getByRole("combobox", { name: "负责人", exact: true }).click();
+  await page.getByRole("treeitem", { name: "林同学" }).click();
+  await fieldBindings.getByRole("combobox", { name: "地区", exact: true }).click();
+  await page.getByRole("treeitem", { name: "浙江" }).click();
+  await page.getByRole("treeitem", { name: "杭州" }).click();
+
+  await submitFields.click();
+  await expect(managed).toHaveText(JSON.stringify({
+    dueDate: "2026-11-20", count: 0, owner: 0, region: ["zhejiang", "hangzhou"],
+  }));
+  await expect(native).toHaveText(JSON.stringify({
+    dueDate: "2026-11-20", count: "0", owner: "0", region: '["zhejiang","hangzhou"]',
+  }));
+  await fieldBindings.getByRole("button", { name: "重置表单", exact: true }).click();
+  await expect(dueDate).toHaveValue("");
+  await expect(fieldBindings.getByRole("textbox", { name: "数量" })).toHaveValue("1");
+  await expect(managed).toHaveCount(0);
   console.log("Form binding, asynchronous errors, submission, reset, and current docs previews passed");
 } finally {
   await browser?.close();

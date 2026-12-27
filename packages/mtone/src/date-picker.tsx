@@ -1,4 +1,5 @@
 import { useToolbarControlSize } from "./toolbar-slot";
+import { FormControlResetContext, registerFormControl, type FormControlAttributes } from "./form-control";
 import * as React from "react";
 import { Popover } from "@base-ui/react/popover";
 import { ArrowRight, CalendarDays, X } from "lucide-react";
@@ -28,7 +29,9 @@ export interface DatePickerPreset<T> {
   label: React.ReactNode;
   value: T | (() => T);
 }
-export interface DatePickerCommonProps {
+export interface DatePickerCommonProps extends FormControlAttributes {
+  /** ID of the primary date input or the add-date trigger. */
+  id?: string;
   precision?: DatePickerPrecision;
   /** Inclusive calendar dates, in YYYY-MM-DD. */
   min?: string;
@@ -69,6 +72,8 @@ export type DatePickerProps = DatePickerCommonProps &
     | ({ mode: "range" } & Selection<DatePickerRange | null>)
     | ({ mode: "multiple" } & Selection<readonly string[]>)
   );
+
+const emptyDates: readonly string[] = Object.freeze([]);
 
 type RangeEndpoint = 0 | 1;
 type RangeDraft = [string, string];
@@ -113,11 +118,11 @@ export function DatePicker(props: DatePickerProps) {
   const zh = useMtone().locale === "zh";
   const t = (zhText: string, en: string) => (zh ? zhText : en);
   const inputLabel = label ?? t("选择日期", "Choose date");
-  const blank = mode === "range" ? null : mode === "multiple" ? [] : "";
+  const blank = mode === "range" ? null : mode === "multiple" ? emptyDates : "";
+  const controlled = props.value !== undefined;
   type Value = string | DatePickerRange | readonly string[] | null;
-  const [local, setLocal] = React.useState<Value>(
-    () => props.defaultValue ?? blank,
-  );
+  const initialValue = React.useRef(props.defaultValue ?? blank);
+  const [local, setLocal] = React.useState<Value>(initialValue.current);
   const current = props.value === undefined ? local : props.value;
   const asList = (v: Value): readonly string[] =>
     typeof v === "string" ? (v ? [v] : []) : (v ?? []);
@@ -131,7 +136,8 @@ export function DatePicker(props: DatePickerProps) {
   const today = todayKey();
   const clamp = (v: string) => (v < first ? first : v > last ? last : v);
   const noteId = React.useId();
-  const triggerId = React.useId();
+  const generatedTriggerId = React.useId();
+  const triggerId = props.id ?? generatedTriggerId;
   const endTriggerId = React.useId();
   const [rangeEndpoint, setRangeEndpoint] = React.useState<RangeEndpoint>(0);
   const [rangeDraft, setRangeDraft] = React.useState<RangeDraft>(["", ""]);
@@ -175,6 +181,41 @@ export function DatePicker(props: DatePickerProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const focusCalendarOnOpen = React.useRef(false);
   const focusNext = React.useRef(false);
+  const clearDraftState = React.useCallback(() => {
+    setOpen(false);
+    setChipEdit(null);
+    setEditing(null);
+    setInvalid(false);
+    setDraft(emptyDates);
+    setRangeDraft(["", ""]);
+    setRangeEdits([null, null]);
+    setRangeEndpoint(0);
+    setHover(undefined);
+    restoreAddFocus.current = false;
+    focusCalendarOnOpen.current = false;
+    focusNext.current = false;
+  }, []);
+  const resetCount = React.useContext(FormControlResetContext);
+  const previousResetCount = React.useRef(resetCount);
+  React.useLayoutEffect(() => {
+    if (previousResetCount.current === resetCount) return;
+    previousResetCount.current = resetCount;
+    clearDraftState();
+  }, [resetCount, clearDraftState]);
+  React.useEffect(() => {
+    const owner = rangeFieldRef.current?.closest("form");
+    if (!owner) return;
+    const reset = (event: Event) => {
+      // Read cancellation after React and native reset listeners have run.
+      queueMicrotask(() => {
+        if (event.defaultPrevented || rangeFieldRef.current?.closest("form") !== owner) return;
+        if (!controlled) setLocal(initialValue.current);
+        clearDraftState();
+      });
+    };
+    owner.addEventListener("reset", reset);
+    return () => owner.removeEventListener("reset", reset);
+  }, [controlled, clearDraftState]);
   const dateOk = (v: string, from?: string) => {
     if (!validPickerValue(v, precision)) return false;
     const d = v.slice(0, 10);
@@ -196,6 +237,10 @@ export function DatePicker(props: DatePickerProps) {
       )
     )
       return false;
+    // Form.Item can validate during the change callback, before the next layout effect.
+    inputRef.current?.setCustomValidity("");
+    startRef.current?.setCustomValidity("");
+    endRef.current?.setCustomValidity("");
     if (props.value === undefined) setLocal(v);
     if (props.mode === "range")
       props.onValueChange?.(v as DatePickerRange | null);
@@ -342,6 +387,10 @@ export function DatePicker(props: DatePickerProps) {
   const singleTextInvalid =
     parsedSingle === null || (!!parsedSingle && !dateOk(parsedSingle));
   const invalidMessage = t("此日期不可选", "This date is unavailable");
+  const externalError = props["aria-invalid"] === true || props["aria-invalid"] === "true";
+  const hasExternalDescription = externalError && !!props["aria-describedby"];
+  const describe = (invalid: boolean) =>
+    [props["aria-describedby"], invalid && !hasExternalDescription ? noteId : undefined].filter(Boolean).join(" ") || undefined;
   const showError =
     !disabled &&
     !readOnly &&
@@ -601,7 +650,7 @@ export function DatePicker(props: DatePickerProps) {
     <div
       className={cssVars}
       data-size={size}
-      data-status={showError ? "error" : status}
+      data-status={showError || externalError ? "error" : status}
     >
       {name && (
         <input
@@ -678,13 +727,12 @@ export function DatePicker(props: DatePickerProps) {
                   type="text"
                   disabled={disabled}
                   readOnly={readOnly}
+                  required={props.required}
                   aria-label={inputLabel}
-                  aria-invalid={
-                    (showError && singleTextInvalid) || status === "error" || undefined
-                  }
-                  aria-describedby={
-                    showError && singleTextInvalid ? noteId : undefined
-                  }
+                  aria-labelledby={props["aria-labelledby"]}
+                  aria-invalid={(showError && singleTextInvalid) || status === "error" || props["aria-invalid"]}
+                  aria-describedby={describe(showError && singleTextInvalid)}
+                  aria-busy={props["aria-busy"]}
                   onInvalid={() => setInvalid(true)}
                   value={editing ?? shown}
                   placeholder={
@@ -708,6 +756,7 @@ export function DatePicker(props: DatePickerProps) {
                   onBlur={(event) => {
                     if (editing !== null && !validateText(event.target.value))
                       setInvalid(true);
+                    props.onBlur?.(event);
                   }}
                 />
               }
@@ -717,8 +766,10 @@ export function DatePicker(props: DatePickerProps) {
               {([0, 1] as const).map((endpoint) => {
                 const field = (liveOpen ? rangeDraft : selected)[endpoint];
                 const endpointName = rangeLabel(endpoint);
+                const endpointLabelId = `${endTriggerId}-label-${endpoint}`;
                 return (
                   <React.Fragment key={endpoint}>
+                    {props["aria-labelledby"] && <span id={endpointLabelId} hidden>{endpointName}</span>}
                     {endpoint === 1 && (
                       <ArrowRight
                         size={14}
@@ -762,17 +813,12 @@ export function DatePicker(props: DatePickerProps) {
                           type="text"
                           disabled={disabled}
                           readOnly={readOnly}
+                          required={props.required}
                           aria-label={inputLabel + " · " + endpointName}
-                          aria-invalid={
-                            (showError && rangeTextInvalid[endpoint]) ||
-                            status === "error" ||
-                            undefined
-                          }
-                          aria-describedby={
-                            showError && rangeTextInvalid[endpoint]
-                              ? noteId
-                              : undefined
-                          }
+                          aria-labelledby={props["aria-labelledby"] ? `${props["aria-labelledby"]} ${endpointLabelId}` : undefined}
+                          aria-invalid={(showError && rangeTextInvalid[endpoint]) || status === "error" || props["aria-invalid"]}
+                          aria-describedby={describe(showError && rangeTextInvalid[endpoint])}
+                          aria-busy={props["aria-busy"]}
                           data-active={
                             (liveOpen && rangeEndpoint === endpoint) ||
                             undefined
@@ -795,7 +841,10 @@ export function DatePicker(props: DatePickerProps) {
                               updateEndpoint(edits, endpoint, text),
                             );
                           }}
-                          onBlur={() => commitRangeText(endpoint, false)}
+                          onBlur={(event) => {
+                            commitRangeText(endpoint, false);
+                            props.onBlur?.(event);
+                          }}
                         />
                       }
                     />
@@ -850,6 +899,11 @@ export function DatePicker(props: DatePickerProps) {
                 className="mt-date-chip-add"
                 disabled={disabled || readOnly}
                 aria-label={inputLabel}
+                aria-labelledby={props["aria-labelledby"]}
+                aria-invalid={status === "error" || props["aria-invalid"]}
+                aria-describedby={describe(false)}
+                aria-busy={props["aria-busy"]}
+                onBlur={props.onBlur}
                 title={t("添加日期", "Add date")}
               >
                 {!selected.length && (
@@ -1032,7 +1086,7 @@ export function DatePicker(props: DatePickerProps) {
           }
         />
       </Popover.Root>
-      {showError && (
+      {showError && !hasExternalDescription && (
         <span id={noteId} role="alert" className="mt-error">
           {invalidMessage}
         </span>
@@ -1040,3 +1094,17 @@ export function DatePicker(props: DatePickerProps) {
     </div>
   );
 }
+
+registerFormControl(DatePicker, ({ mode }) => ({
+  empty: mode === "range" ? null : mode === "multiple" ? emptyDates : "",
+  labelledBy: true,
+  trackReset: true,
+  getDraftError(field) {
+    // A rejected draft leaves the committed date unchanged. Surface its error
+    // when Form validates the field so submission cannot silently use that date.
+    for (const input of field.querySelectorAll<HTMLInputElement>("input.mt-date-text")) {
+      if (input.validity.customError) return input.validationMessage || undefined;
+    }
+    return undefined;
+  },
+}));

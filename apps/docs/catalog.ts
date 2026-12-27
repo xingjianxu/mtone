@@ -220,7 +220,20 @@ export default function Demo() {
   "importNames": [
     "TreeSelect"
   ],
-  "code": "import { TreeSelect } from \"@bixlab/mtone\";\n\nconst items = [{ id: \"resources\", label: \"资源\", children: [\n  { id: \"design\", label: \"设计规范\" },\n  { id: \"notes\", label: \"研究笔记\" },\n] }];\n\n<TreeSelect items={items} aria-label=\"选择资源\" searchable allowClear\n  onValueChange={(value, nodes) => console.log(value, nodes)} />",
+  "code": `import { TreeSelect } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+const items = [{ id: "resources", label: "资源", children: [
+  { id: "design", label: "设计规范" },
+  { id: "notes", label: "研究笔记" },
+] }];
+
+export default function Demo() {
+  return (
+    <TreeSelect items={items} aria-label="选择资源" searchable allowClear
+      onValueChange={(value, nodes) => console.log(value, nodes)} />
+  );
+}`,
   "props": [
     {
       "name": "items",
@@ -394,12 +407,18 @@ export default function Demo() {
       "description": "控件可访问名称。"
     },
     {
+      "name": "required / aria-describedby / aria-invalid / aria-busy / onBlur",
+      "type": "boolean / string / AriaAttributes / FocusEventHandler",
+      "description": "作用于可见触发器。required 标注必填状态，具名 Form.Item 执行必填校验。"
+    },
+    {
       "name": "ref",
       "type": "Ref<HTMLButtonElement>",
       "description": "触发按钮引用，可调用 focus()。"
     }
   ],
   "notes": [
+    "可直接放入具名 Form.Item。表单保留键类型，清空单选为 null，清空多选为 []。原生 FormData 使用字符串。",
     "TreeKey 为 string | number（数字 1 与字符串 \"1\" 视为不同键）。单选 value 为键或 null，多选为键数组；节点 id 在整棵树中须唯一。",
     "多选默认父子联动；disabled、disableCheckbox 或 checkable={false} 节点会阻断勾选传导。筛选状态下勾选父节点仍按完整 items 计算。",
     "异步节点需标记 isLeaf={false}，并在 loadData 中拉取数据后不可变更新 items；搜索期间不会触发 loadData。",
@@ -592,7 +611,12 @@ export default function Demo() {
     description:
       "多级路径选择器，支持单选、多选父子联动、关键词搜索、异步加载与独立面板。整个弹出层淡入淡出，不延迟各级选项切换。",
     importNames: ["Cascader"],
-    code: '<Cascader aria-label="地区" options={[{value:"zhejiang",label:"浙江",children:[{value:"hangzhou",label:"杭州"}]}]} searchable allowClear onValueChange={(path) => console.log(path)} />',
+    code: `import { Cascader } from "@bixlab/mtone";
+import "@bixlab/mtone/styles.css";
+
+export default function Demo() {
+  return <Cascader aria-label="地区" options={[{ value: "zhejiang", label: "浙江", children: [{ value: "hangzhou", label: "杭州" }] }]} searchable allowClear onValueChange={(path) => console.log(path)} />;
+}`,
     props: [
       {
         name: "options",
@@ -731,6 +755,11 @@ export default function Demo() {
           "仅 Cascader：前缀、JSON 序列化值的隐藏表单字段名、触发按钮 ID",
       },
       {
+        name: "required / aria-describedby / aria-invalid / aria-busy / onBlur",
+        type: "boolean / string / AriaAttributes / FocusEventHandler",
+        description: "作用于 Cascader 的可见触发器。required 标注必填状态，具名 Form.Item 执行必填校验。",
+      },
+      {
         name: "ref",
         type: "Ref<HTMLButtonElement>",
         description: "仅 Cascader：触发按钮的原生引用",
@@ -745,7 +774,8 @@ export default function Demo() {
       "路径类型为 (string | number)[]（单选如 [\"east\", \"hangzhou\"]，多选为路径数组）；数字与同名字符串视为不同值。",
       "富文本 label 建议补充 textValue 供搜索与读屏使用；禁用节点及其子节点均不可选。",
       "搜索与多选父子联动均基于当前已加载的 options；异步分支需标记 isLeaf={false} 并在 loadOptions 中更新选项树。",
-      "支持方向键在同级与层级间移动、Enter / 空格选择、Escape 关闭；接入 Form 时请使用受控 value / onValueChange。",
+      "支持方向键在同级与层级间移动、Enter / 空格选择、Escape 关闭。",
+      "可直接放入具名 Form.Item。单选保存一条路径，多选保存路径数组，清空返回 []。原生 FormData 以 JSON 字符串提交。",
     ],
   },
   {
@@ -2989,7 +3019,7 @@ export default function Demo() {
       "name": "Form.Item: trigger",
       "type": "string",
       "description": "取值事件名；同名子控件事件仍会调用。",
-      "default": "Input: onChange；Select: onValueChange"
+      "default": "文本 Input 使用 onChange。Select、Input.OTP、Input.Number、DatePicker、TreeSelect 和 Cascader 自动使用 onValueChange"
     },
     {
       "name": "Form.Item: getValueFromEvent",
@@ -3009,8 +3039,8 @@ export default function Demo() {
     {
       "name": "Form.Item: required",
       "type": "boolean",
-      "description": "必填标记和传给控件的 required；规则引擎是否必填应使用 rules.required。",
-      "default": "从 rules.required 推断"
+      "description": "控制必填标记与校验。rules.required 始终生效。未显式设置时继承子控件的 required。用 required={false} 可取消子控件继承的必填。",
+      "default": "从 rules.required 或子控件推断"
     },
     {
       "name": "Form.Item rules: rule.required / whitespace",
@@ -3048,6 +3078,7 @@ export default function Demo() {
     "initialValues 仅在表单初始化时生效；动态回填数据请调用 setFieldsValue，多选 Select 建议初始值设为 []。",
     "校验规则按顺序执行并在首个错误处停止。非必填空值会跳过内建类型与格式检查，但仍会执行自定义 validator；要求勾选 Checkbox 等约束请使用自定义 validator。",
     "异步 validator 可返回 Promise；值变更或重置会使旧校验失效，手动调用 validateFields 时需捕获并忽略 outOfDate 错误。",
+    "日期、数字、树键和级联路径直接使用具名 Form.Item。托管提交保留原始类型，原生 FormData 按各控件的规则返回字符串。需要立即查看组合用法时打开 #/components/Form?section=field-bindings。",
     "自动向子控件注入 id、required、aria-invalid、aria-describedby 与 aria-busy；Checkbox 等非 value 控件可配置 valuePropName=\"checked\" 与 trigger=\"onCheckedChange\"。",
     "用户交互触发 onValuesChange，编程式 setFieldValue / resetFields 不触发该回调；type=\"reset\" 按钮可一键恢复初始值与校验状态。",
   ]
@@ -3401,9 +3432,9 @@ export default function Demo() {
         description: "提供可访问名称。",
       },
       {
-        name: "aria-labelledby / aria-describedby",
-        type: "string / string",
-        description: "转发到实际数字输入框，可关联外部标题和说明。",
+        name: "aria-labelledby / aria-describedby / aria-invalid / aria-busy / onBlur",
+        type: "AriaAttributes / FocusEventHandler",
+        description: "转发到实际数字输入框，用于关联外部标题、说明、校验状态与失焦处理。",
       },
       {
         name: "disabled",
@@ -3414,6 +3445,11 @@ export default function Demo() {
         name: "name",
         type: "string",
         description: "表单字段名称。",
+      },
+      {
+        name: "id / required",
+        type: "string / boolean",
+        description: "实际输入框 ID 与必填约束。",
       },
       {
         name: "className",
@@ -3454,12 +3490,13 @@ export default function Demo() {
     ],
     notes: [
       "默认外框高度 32px（含边框），减号与加号分列两侧。",
-      "内容清空时 value 为 null；最小值和最大值独立于显示宽度。",
+      "可直接放入具名 Form.Item，表单保留数值类型。0 是有效数值，清空返回 null。",
+      "最小值和最大值独立于显示宽度。",
     ],
   },
   {
     name: "DatePicker",
-    description: "mtone 主题下的浮层日历，支持单选、范围、多选和多种日期粒度。日期面板浮层淡入淡出。",
+    description: "在表单中选择日期、时间或范围，支持多选。需要浏览日程或自定义日期单元格时使用 Calendar。",
     importNames: ["DatePicker"],
     code: `import { DatePicker } from "@bixlab/mtone";
 import "@bixlab/mtone/styles.css";
@@ -3487,12 +3524,15 @@ export default function Demo() {
       { name: "cellRender / footer", type: "((value: string, defaultLabel: ReactNode) => ReactNode) / ReactNode", description: "自定义单元格内容和附加页脚。" },
       { name: "panelDate", type: "string", description: "无选中值时的初始面板日期，默认今天。" },
       { name: "label / placeholder / name / className", type: "string", description: "可访问名称、占位文案、表单名称或根样式类。范围与多选用 JSON 序列化提交。" },
+      { name: "id / required", type: "string / boolean", description: "主输入框或添加日期按钮的 ID。单选和范围输入支持原生必填，托管 Form.Item 支持三种模式。" },
+      { name: "aria-labelledby / aria-describedby / aria-invalid / aria-busy / onBlur", type: "AriaAttributes / FocusEventHandler", description: "转发到可见日期控件。范围输入保留起止端点各自的名称。" },
       { name: "clearable / disabled / readOnly", type: "boolean", description: "清除按钮默认启用；禁用继承 Fieldset，只读不提交变更。" },
       { name: "size / status / placement", type: '"sm" | "md" | "lg" / "error" | "warning" / "top" | "bottom"', description: "默认中号 32px，支持校验色和浮层方向。" },
     ],
     notes: [
       "默认外框高 32px。普通单面板默认宽 352px，范围双面板和日期时间面板按内容加宽；窄屏自动收缩。高度随内容展开，只有视口放不下时才滚动。",
-      "单选和范围端点的无效手输会阻止原生表单提交，提交时会聚焦到有误的输入框；改正或清除后恢复提交。仅设置 status 不会改变原生校验。",
+      "可直接放入具名 Form.Item。托管和原生表单都检查单选与范围端点的无效手输，原生提交会聚焦到出错的输入。仅设置 status 不会改变校验。",
+      "原生表单重置恢复非受控初始日期并清理编辑状态。受控值由调用方决定，Form.resetFields() 也会清理托管日期的草稿。重置不触发 onValueChange。",
       "日期为 YYYY-MM-DD。周、月、季度和年使用该周期的开始日期（周从周一开始）。日期时间使用 YYYY-MM-DDTHH:mm，不做时区转换。",
       "单选点击输入框打开日历，仍可直接键入日期；按 ↓ 可进入日历，Esc 关闭。有日期且可清除时，右侧图标悬停或键盘聚焦显示清除按钮，触屏直接显示清除图标。",
       "三种模式使用同一套日历布局：周面板显示周号和七天，按整周选择；选项行之间留有少量间距，范围高亮在同一行内连续。日期时间的时分在宽屏位于日历右侧，窄屏移到下方；取消和确定置于时分栏底部。可用方向键、Home/End、PageUp/PageDown 浏览，Enter/空格选择。",

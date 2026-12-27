@@ -4,7 +4,11 @@ import { cn } from "./classnames";
 import { useMtone } from "./theme-provider";
 import { useFieldsetDisabled } from "./fieldset-context";
 
-export interface InputNumberProps extends Pick<React.AriaAttributes, "aria-labelledby" | "aria-describedby"> {
+import { registerFormControl, type FormControlAttributes } from "./form-control";
+
+export interface InputNumberProps extends FormControlAttributes {
+  /** ID of the visible numeric input. */
+  id?: string;
   name?: string;
   label?: string;
   className?: string;
@@ -19,7 +23,9 @@ export interface InputNumberProps extends Pick<React.AriaAttributes, "aria-label
   minDigits?: number;
 }
 export function InputNumber({
-  label, className, minDigits = 2, "aria-labelledby": labelledBy, "aria-describedby": describedBy, ...props
+  label, className, minDigits = 2, onBlur,
+  "aria-labelledby": labelledBy, "aria-describedby": describedBy,
+  "aria-invalid": invalid, "aria-busy": busy, ...props
 }: InputNumberProps) {
   props = { ...props, disabled: useFieldsetDisabled(props.disabled) };
   const { locale } = useMtone();
@@ -36,6 +42,9 @@ export function InputNumber({
         <NumberField.Input className="mt-number-input" aria-label={label}
           {...(labelledBy === undefined ? {} : { "aria-labelledby": labelledBy })}
           aria-describedby={describedBy}
+          {...(invalid === undefined ? {} : { "aria-invalid": invalid })}
+          aria-busy={busy}
+          onBlur={onBlur}
           render={(inputProps) => (
             <input
               {...inputProps}
@@ -57,3 +66,5 @@ export function InputNumber({
     </NumberField.Root>
   );
 }
+
+registerFormControl(InputNumber, { empty: null, labelledBy: true });

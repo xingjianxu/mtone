@@ -26,8 +26,10 @@ export interface FormValidationError {
 }
 // Private registration policy: a single Select can have a genuine "" option.
 export const emptyStringIsValue = Symbol("emptyStringIsValue");
+export const getDraftError = Symbol("getDraftError");
 export interface FieldRegistration {
   [emptyStringIsValue]?: boolean;
+  [getDraftError]?: () => string | undefined;
   rules?: FormRule[];
   initialValue?: unknown;
 }
@@ -51,7 +53,9 @@ interface Field {
   token: symbol;
   rules: FormRule[];
   emptyStringIsValue: boolean;
+  getDraftError?: () => string | undefined;
   epoch: number;
+  resetCount: number;
   validating: boolean;
   errors: string[];
 }
@@ -147,24 +151,49 @@ async function validateRule(
   return undefined;
 }
 
+interface FormStoreSubscriptions {
+  subscribeField(name: string, listener: () => void): () => void;
+  getFieldSnapshot(name: string): number;
+  getFieldResetCount(name: string): number;
+  hasFields(): boolean;
+}
+
+const stores = new WeakMap<FormInstance, FormStoreSubscriptions>();
+
+export function getFormStoreSubscriptions(form: FormInstance) {
+  return stores.get(form);
+}
+
 export function createFormStore(initialValues: FormValues = {}): FormInstance {
   let baseline: FormValues = { ...initialValues };
   let values: FormValues = { ...initialValues };
   const fieldDefaults = new Map<string, unknown>();
   const fields = new Map<string, Field>();
   const listeners = new Set<() => void>();
+  const fieldListeners = new Map<string, { version: number; listeners: Set<() => void> }>();
+  const validating = new Set<string>();
   let version = 0;
   let revision = 0;
-  const publish = () => {
+  const publish = (changed: Iterable<string>) => {
     version++;
-    for (const listener of [...listeners]) listener();
+    const notify = new Set(listeners);
+    for (const name of new Set(changed)) {
+      const subscription = fieldListeners.get(name);
+      if (!subscription) continue;
+      subscription.version = version;
+      for (const listener of subscription.listeners) notify.add(listener);
+    }
+    for (const listener of notify) listener();
   };
   const invalidate = () => {
     revision++;
-    for (const field of fields.values()) {
-      field.epoch++;
-      field.validating = false;
+    const changed = [...validating];
+    for (const name of changed) {
+      const field = fields.get(name);
+      if (field) field.validating = false;
     }
+    validating.clear();
+    return changed;
   };
   const getFieldsError = (names = [...fields.keys()]): FormFieldError[] =>
     [...new Set(names)].map((name) => ({
@@ -172,15 +201,16 @@ export function createFormStore(initialValues: FormValues = {}): FormInstance {
       errors: [...(fields.get(name)?.errors ?? [])],
     }));
   const setFieldsValue = (next: FormValues) => {
-    invalidate();
+    const changed = invalidate();
     values = { ...values, ...next };
-    for (const name of Object.keys(next)) {
+    const names = Object.keys(next);
+    for (const name of names) {
       const field = fields.get(name);
       if (field) field.errors = [];
     }
-    publish();
+    publish([...changed, ...names]);
   };
-  return {
+  const store: FormInstance = {
     getFieldValue: (name) => (own(values, name) ? values[name] : undefined),
     getFieldsValue: () => ({ ...values }),
     setFieldValue: (name, value) => setFieldsValue({ [name]: value }),
@@ -196,7 +226,7 @@ export function createFormStore(initialValues: FormValues = {}): FormInstance {
     },
     getSnapshot: () => version,
     register(name, config) {
-      invalidate();
+      const changed = invalidate();
       const previous = fields.get(name);
       if (!fieldDefaults.has(name) && own(config, "initialValue"))
         fieldDefaults.set(name, config.initialValue);
@@ -213,28 +243,33 @@ export function createFormStore(initialValues: FormValues = {}): FormInstance {
         get emptyStringIsValue() {
           return config[emptyStringIsValue] === true;
         },
+        getDraftError: config[getDraftError],
         epoch: 0,
+        resetCount: previous?.resetCount ?? 0,
         validating: false,
         errors: previous?.errors ?? [],
       };
       fields.set(name, field);
-      publish();
+      publish([...changed, name]);
       return () => {
         if (fields.get(name)?.token !== field.token) return;
-        invalidate();
+        const changed = invalidate();
         fields.delete(name);
-        publish();
+        publish([...changed, name]);
       };
     },
     setInitialValues(next) {
-      invalidate();
+      const changed = invalidate();
       baseline = { ...next };
-      for (const name of Object.keys(next))
-        if (!own(values, name)) values = { ...values, [name]: next[name] };
-      publish();
+      for (const name of Object.keys(next)) {
+        if (own(values, name)) continue;
+        values = { ...values, [name]: next[name] };
+        changed.push(name);
+      }
+      publish(changed);
     },
     resetFields(names) {
-      invalidate();
+      const changed = invalidate();
       const targets = names
         ? [...new Set(names)]
         : [
@@ -263,10 +298,13 @@ export function createFormStore(initialValues: FormValues = {}): FormInstance {
           });
         else delete next[name];
         const field = fields.get(name);
-        if (field) field.errors = [];
+        if (field) {
+          field.errors = [];
+          field.resetCount++;
+        }
       }
       values = next;
-      publish();
+      publish([...changed, ...targets]);
     },
     async validateFields(names) {
       const snapshot = { ...values };
@@ -277,20 +315,21 @@ export function createFormStore(initialValues: FormValues = {}): FormInstance {
           if (!field) return [];
           field.epoch++;
           field.validating = true;
+          validating.add(name);
           return [{ name, field, epoch: field.epoch }];
         },
       );
-      if (targets.length) publish();
+      if (targets.length) publish(targets.map(({ name }) => name));
       const stale = (target: (typeof targets)[number]) =>
         revision !== startedRevision ||
         fields.get(target.name) !== target.field ||
         target.field.epoch !== target.epoch;
       const results = await Promise.all(
         targets.map(async (target) => {
-          let error: string | undefined;
+          let error = stale(target) ? undefined : target.field.getDraftError?.();
           const preserveEmptyString = target.field.emptyStringIsValue;
           for (const rule of target.field.rules) {
-            if (stale(target)) break;
+            if (error !== undefined || stale(target)) break;
             error = await validateRule(
               target.name,
               rule,
@@ -303,7 +342,8 @@ export function createFormStore(initialValues: FormValues = {}): FormInstance {
           if (!stale(target)) {
             target.field.errors = error === undefined ? [] : [error];
             target.field.validating = false;
-            publish();
+            validating.delete(target.name);
+            publish([target.name]);
           }
           return {
             name: target.name,
@@ -322,4 +362,23 @@ export function createFormStore(initialValues: FormValues = {}): FormInstance {
       return snapshot;
     },
   };
+  stores.set(store, {
+    subscribeField(name, listener) {
+      let subscription = fieldListeners.get(name);
+      if (!subscription) {
+        subscription = { version, listeners: new Set() };
+        fieldListeners.set(name, subscription);
+      }
+      const subscribed = subscription;
+      subscribed.listeners.add(listener);
+      return () => {
+        subscribed.listeners.delete(listener);
+        if (subscribed.listeners.size === 0) fieldListeners.delete(name);
+      };
+    },
+    getFieldSnapshot: name => fieldListeners.get(name)?.version ?? version,
+    getFieldResetCount: name => fields.get(name)?.resetCount ?? 0,
+    hasFields: () => fields.size > 0,
+  });
+  return store;
 }

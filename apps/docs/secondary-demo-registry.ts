@@ -201,6 +201,8 @@ import Menubar1 from "./secondary-demos/menubar-controlled";
 import Menubar1Source from "./secondary-demos/menubar-controlled.tsx?raw";
 import AutoComplete1 from "./secondary-demos/auto-complete-remote";
 import AutoComplete1Source from "./secondary-demos/auto-complete-remote.tsx?raw";
+import FormFieldBindings from "./secondary-demos/form-field-bindings";
+import FormFieldBindingsSource from "./secondary-demos/form-field-bindings.tsx?raw";
 import Form1 from "./secondary-demos/form-validation";
 import Form1Source from "./secondary-demos/form-validation.tsx?raw";
 import Typography0 from "./secondary-demos/typography-title";
@@ -527,6 +529,13 @@ export const secondaryDocSections: Record<string, readonly DocSection[]> = {
     },
   ],
   Form: [
+    {
+      id: "field-bindings",
+      title: "日期、数值与路径字段",
+      note: "选择交付日期后提交。对比托管结果中的数字和路径数组，以及原生 FormData 中的字符串。重置恢复初始值。",
+      Demo: FormFieldBindings,
+      source: standaloneSource(FormFieldBindingsSource),
+    },
     {
       id: "validation",
       title: "自定义与异步校验",

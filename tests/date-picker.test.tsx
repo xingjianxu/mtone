@@ -384,3 +384,61 @@ it("marks only the invalid range endpoint and clears its native error after corr
   expect(form.checkValidity()).toBe(true);
   expect(new FormData(form).get("window")).toBe(JSON.stringify(["2000-01-21", "2000-02-25"]));
 });
+
+it("resets all uncontrolled date modes and closes pending input without callbacks", async () => {
+  const change = vi.fn();
+  render(
+    <MtoneProvider locale="en">
+      <form aria-label="Schedule">
+        <DatePicker label="Single" name="single" defaultValue="2026-02-01" onValueChange={change} />
+        <DatePicker label="Range" name="range" mode="range"
+          defaultValue={["2026-02-01", "2026-02-07"]} onValueChange={change} />
+        <DatePicker label="Multiple" name="multiple" mode="multiple"
+          defaultValue={["2026-02-04", "2026-02-05"]} onValueChange={change} />
+      </form>
+    </MtoneProvider>,
+  );
+  const form = screen.getByRole<HTMLFormElement>("form", { name: "Schedule" });
+  for (const button of screen.getAllByRole("button", { name: "Clear date" })) fireEvent.click(button);
+  expect(Object.fromEntries(new FormData(form))).toEqual({ single: "", range: "null", multiple: "[]" });
+  fireEvent.click(screen.getByRole("combobox", { name: "Range · Start date" }));
+  expect(screen.getByRole("dialog")).toBeInTheDocument();
+  change.mockClear();
+  await act(async () => form.reset());
+  expect(change).not.toHaveBeenCalled();
+  expect(screen.getByRole("combobox", { name: "Single" })).toHaveValue("2026-02-01");
+  expect(screen.getByRole("combobox", { name: "Range · Start date" })).toHaveValue("2026-02-01");
+  expect(screen.getByRole("combobox", { name: "Range · End date" })).toHaveValue("2026-02-07");
+  expect(screen.getByRole("button", { name: "Edit 2026-02-04" })).toBeInTheDocument();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(Object.fromEntries(new FormData(form))).toEqual({
+    single: "2026-02-01", range: '["2026-02-01","2026-02-07"]', multiple: '["2026-02-04","2026-02-05"]',
+  });
+});
+
+it("honors canceled native reset and leaves controlled dates to the parent", async () => {
+  const change = vi.fn();
+  render(
+    <MtoneProvider locale="en">
+      <form aria-label="Pinned dates" onReset={event => event.preventDefault()}>
+        <DatePicker label="Editable" name="editable" defaultValue="2026-02-01" />
+      </form>
+      <form aria-label="Controlled dates">
+        <DatePicker label="Fixed" name="fixed" value="2026-02-04" onValueChange={change} />
+        <DatePicker label="Disabled" name="disabled" disabled defaultValue="2026-02-06" />
+      </form>
+    </MtoneProvider>,
+  );
+  const pinned = screen.getByRole<HTMLFormElement>("form", { name: "Pinned dates" });
+  const controlled = screen.getByRole<HTMLFormElement>("form", { name: "Controlled dates" });
+  const editable = screen.getByRole("combobox", { name: "Editable" });
+  fireEvent.change(editable, { target: { value: "2026-02-12" } });
+  await act(async () => {
+    pinned.reset();
+    controlled.reset();
+  });
+  expect(editable).toHaveValue("2026-02-12");
+  expect(new FormData(pinned).get("editable")).toBe("2026-02-12");
+  expect(Object.fromEntries(new FormData(controlled))).toEqual({ fixed: "2026-02-04" });
+  expect(change).not.toHaveBeenCalled();
+});

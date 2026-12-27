@@ -34,6 +34,12 @@ BlockEditor 2.0 also accepts mtone 4.x as a peer. Upgrade both together.
 
 # Unreleased
 
+## Managed form fields and required validation
+
+Named Form.Item fields automatically collect DatePicker, Input.Number, TreeSelect and Cascader values. Existing `trigger`, `valuePropName` and `getValueFromEvent` overrides still take precedence. If you maintain these fields through `Form.Item`, set their initial values with `Form.initialValues` or `Form.Item.initialValue`.
+
+A managed field whose child declares `required` now rejects an empty submission. If that field is intended to be optional, remove the child's `required` or set `required={false}` on Form.Item. Explicit validation rules with `required: true` keep enforcing required values.
+
 ## Complete AI coding reference moved to `llms-full.txt`
 
 The package and documentation site still expose `llms.txt`, now as a short
