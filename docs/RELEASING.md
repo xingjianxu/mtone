@@ -58,4 +58,4 @@ CI 使用 Node 24（npm 要求至少 11.5.1 / Node 22.14）。发布任务不使
 - `v<主包版本>`：只发布 `@bixlab/mtone`。
 - `v<编辑器版本>-blockeditor`：只发布 `@bixlab/mtone-blockeditor`。例如编辑器 `0.2.1` 对应 `v0.2.1-blockeditor`。
 
-合并已验证的编辑器及版本改动后，从该提交创建正式 GitHub Release；如果主包已发，不要改动原 Release 或重发主包。编辑器 Release 不勾选预发布；在 GitHub 中选择不设为 latest，保留主包 Release 的 latest 标记。工作流校验精确提交、编辑器包名、版本、仓库和许可证后，构建两个 workspace、检查编辑器 tarball 内容，并通过 OIDC 直接发布已检查的 tarball。不会重跑全量回归，也不会发布主包。最后从 npm 官方 registry 全新安装两个包并核对版本。
+合并已验证的编辑器及版本改动后，从该提交创建正式 GitHub Release。如果主包已发，保留原 Release。创建正式编辑器 Release 时，在 GitHub 中选择不设为 latest，保留主包的 latest 标记。工作流校验精确提交、编辑器包名、版本、仓库和许可证，构建两个 workspace，并在独立项目中安装两个 tarball。公开导出、声明和样式检查通过后，工作流保留已验证的编辑器 tarball，通过 OIDC 发布该文件。最后从 npm 官方 registry 全新安装两个包并核对版本。

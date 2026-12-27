@@ -84,7 +84,7 @@ describe("Targeted CI selection", () => {
     expect([...plan.unit, ...plan.browser].sort()).toEqual(layoutTests.sort());
   });
   it("keeps ordinary prose outside npm, unit and browser checks", () => {
-    const plan = makePlan(["README.md", "docs/CONTRIBUTING-CI.md"], tests);
+    const plan = makePlan(["README.md", "docs/CONTRIBUTING-CI.md", "packages/mtone-blockeditor/README.md"], tests);
     expect(plan).toMatchObject({
       needsNpm: false,
       typecheck: false,
@@ -147,6 +147,72 @@ describe("Targeted CI selection", () => {
     expect(plan.browser).toContain("tests/docs-search.browser.mjs");
     expect(plan.unit).not.toContain("tests/tree.test.tsx");
   });
+
+  it.each([
+    "packages/mtone-blockeditor/src/editor-media.tsx",
+    "packages/mtone-blockeditor/package.json",
+    "packages/mtone-blockeditor/tsup.config.ts",
+    "apps/docs/block-editor-demos.tsx",
+    "apps/docs/public/block-editor-media/example.webm",
+  ])("selects the editor coverage for %s", (path) => {
+    const editor = [
+      "tests/block-editor.test.tsx",
+      "tests/block-editor-upload.test.tsx",
+      "tests/block-editor-custom-blocks.test.tsx",
+      "tests/block-editor-image-renderer.test.tsx",
+      "tests/block-editor-stats.test.ts",
+      "tests/block-editor.browser.mjs",
+      "tests/block-editor-content.browser.mjs",
+    ];
+    const smoke = path.startsWith("packages/");
+    const plan = makePlan([path], [...tests, ...editor]);
+    expect(plan).toMatchObject({
+      docsBuild: true,
+      packageSmoke: smoke,
+      editorSmoke: smoke,
+      unmatched: [],
+    });
+    expect([...plan.unit, ...plan.browser]).toEqual(expect.arrayContaining(editor));
+    expect(plan.unit).not.toContain("tests/tree.test.tsx");
+  });
+
+  it.each(["apps/docs/examples.tsx", "apps/docs/gallery-preview.tsx", "apps/docs/catalog/forms.ts"])(
+    "covers rendered gallery cards and example compilation for %s",
+    (path) => {
+      const unit = ["tests/gallery-preview.test.tsx", "tests/docs-snippets.test.tsx"];
+      const browser = "tests/gallery-preview.browser.mjs";
+      const plan = makePlan([path], [...tests, ...unit, browser]);
+      expect(plan.unit).toEqual(expect.arrayContaining(unit));
+      expect(plan.browser).toContain(browser);
+      const run = (_, [fixture], env) => {
+        if (fixture === browser) expect(env.MTONE_DOCS_PREBUILT).toBe("1");
+      };
+      runBrowserChecks(plan, run, {});
+    },
+  );
+
+  it("verifies both the shared panel and the code it presents", () => {
+    const unit = ["tests/component-playgrounds-docs.test.tsx", "tests/docs-snippets.test.tsx", "tests/demo-source.test.tsx"];
+    const browser = "tests/component-playgrounds-docs.browser.mjs";
+    const plan = makePlan(["apps/docs/playgrounds/frame.tsx"], [...tests, ...unit, browser]);
+    expect(plan.unit).toEqual(expect.arrayContaining(unit));
+    expect(plan.browser).toContain(browser);
+    expect(plan.editorSmoke).toBe(false);
+    expect(makePlan(["tests/docs-snippets.test.tsx"], unit).docsBuild).toBe(true);
+  });
+
+  it.each(["form-control", "form-store", "date-picker", "input-number", "tree-select", "cascader"])(
+    "checks the managed form contract when %s changes",
+    (name) => {
+      const form = ["tests/form.test.tsx", "tests/form-store.test.ts", "tests/form.browser.mjs"];
+      const control = name === "input-number"
+        ? "tests/input-family.test.tsx"
+        : `tests/${name.startsWith("form") ? "date-picker" : name}.test.tsx`;
+      const plan = makePlan([`packages/mtone/src/${name}.tsx`], [...form, control]);
+      expect(plan.unmatched).toEqual([]);
+      expect([...plan.unit, ...plan.browser]).toEqual(expect.arrayContaining([...form, control]));
+    },
+  );
 
   it("runs only the directly changed docs search fixture on all release engines", () => {
     const docsSearch = "tests/docs-search.browser.mjs";

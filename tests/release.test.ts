@@ -70,4 +70,12 @@ describe("npm publication and on-demand regression", () => {
       expect(workflow, entry).toContain(`tests/${entry}`);
     }
   });
+
+  it("publishes the same editor tarball that was installed and verified", () => {
+    const editor = publish.split(/^  publish-blockeditor:\n/m)[1];
+    expect(editor).toContain('npm run test:package -- --with-editor --editor-output "$RUNNER_TEMP"');
+    expect(editor).toContain('npm publish "$RUNNER_TEMP/bixlab-mtone-blockeditor-$version.tgz"');
+    expect(editor.indexOf("--editor-output")).toBeLessThan(editor.indexOf("npm publish"));
+    expect(editor).not.toContain("npm pack");
+  });
 });

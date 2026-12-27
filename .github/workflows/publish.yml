@@ -109,21 +109,9 @@ jobs:
       - run: npm ci
       - run: npm run build -w @bixlab/mtone
       - run: npm run build -w @bixlab/mtone-blockeditor
-      - name: Verify packed editor files
+      - name: Verify the installed editor and retain the tested tarball
         run: |
-          npm pack -w @bixlab/mtone-blockeditor --json --pack-destination "$RUNNER_TEMP" > "$RUNNER_TEMP/blockeditor-pack.json"
-          node --input-type=commonjs <<'NODE'
-          const assert = require("node:assert/strict");
-          const path = require("node:path");
-          const [pack] = require(path.join(process.env.RUNNER_TEMP, "blockeditor-pack.json"));
-          const pkg = require("./packages/mtone-blockeditor/package.json");
-          assert.equal(pack.name, pkg.name);
-          assert.equal(pack.version, pkg.version);
-          for (const file of ["dist/index.js", "dist/index.d.ts", "dist/styles.css", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
-            assert.ok(pack.files.some(entry => entry.path === file), `Missing ${file}`);
-          }
-          assert.equal(pack.filename, `bixlab-mtone-blockeditor-${pkg.version}.tgz`);
-          NODE
+          npm run test:package -- --with-editor --editor-output "$RUNNER_TEMP"
           git diff --exit-code HEAD --
       - name: Publish verified BlockEditor tarball using npm OIDC
         run: |

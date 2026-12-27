@@ -1,10 +1,18 @@
 // Test the real distributable in an isolated consumer, never workspace source.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { constants, copyFileSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import assert from "node:assert/strict";
+import { parseArgs } from "node:util";
 const root = resolve(import.meta.dirname, "..");
+const { values: args } = parseArgs({
+  options: {
+    "with-editor": { type: "boolean" },
+    "editor-output": { type: "string" },
+  },
+});
+assert(!args["editor-output"] || args["with-editor"], "--editor-output requires --with-editor");
 // Keep the consumer's type dependency on the repository-verified release.
 // A floating @types/react range can resolve a just-published, unavailable tarball.
 const lock = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
@@ -23,11 +31,14 @@ try {
     npm(["pack", "-w", "@bixlab/mtone", "--json", "--pack-destination", dir]),
   );
   assert.equal(pack.name, "@bixlab/mtone");
-  const editorPack = process.argv.includes("--with-editor")
+  const editorPack = args["with-editor"]
     ? JSON.parse(npm(["pack", "-w", "@bixlab/mtone-blockeditor", "--json", "--pack-destination", dir]))[0]
     : null;
   if (editorPack) {
-    assert.equal(editorPack.name, "@bixlab/mtone-blockeditor");
+    const expectedEditor = JSON.parse(readFileSync(join(root, "packages/mtone-blockeditor/package.json"), "utf8"));
+    assert.equal(editorPack.name, expectedEditor.name);
+    assert.equal(editorPack.version, expectedEditor.version);
+    assert.equal(editorPack.filename, `bixlab-mtone-blockeditor-${expectedEditor.version}.tgz`);
     for (const required of ["dist/index.js", "dist/index.d.ts", "dist/styles.css", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
       assert(editorPack.files.some((f) => f.path === required), `Missing BlockEditor file ${required}`);
     }
@@ -389,6 +400,21 @@ export const tooltipDemo = <TooltipProvider delay={80}><Tooltip {...tipProps}><B
 export const action = () => useToast().success({title:'Saved', body:'Ready', position:'top-right'});
 `,
   );
+  if (editorPack) {
+    writeFileSync(join(dir, "editor-smoke.tsx"), `import { BlockEditor, getBlockEditorStats, type BlockEditorProps, type BlockEditorRef } from "@bixlab/mtone-blockeditor";
+import { MtoneProvider } from "@bixlab/mtone";
+import { createRef } from "react";
+import "@bixlab/mtone/styles.css";
+import "@bixlab/mtone-blockeditor/styles.css";
+const ref = createRef<BlockEditorRef>();
+const props: BlockEditorProps = {
+  documentKey: "smoke",
+  initialContent: [{ type: "paragraph", content: "Package sample" }],
+  onChange(blocks) { getBlockEditorStats(blocks); },
+};
+export const editor = <MtoneProvider><BlockEditor ref={ref} {...props} /></MtoneProvider>;
+`);
+  }
   execFileSync(
     process.execPath,
     [
@@ -405,6 +431,7 @@ export const action = () => useToast().success({title:'Saved', body:'Ready', pos
       "--target",
       "ES2022",
       "smoke.tsx",
+      ...(editorPack ? ["editor-smoke.tsx"] : []),
     ],
     { cwd: dir, stdio: "inherit" },
   );
@@ -430,6 +457,23 @@ export const action = () => useToast().success({title:'Saved', body:'Ready', pos
     assert.equal(editorMetadata.peerDependencies["@bixlab/mtone"], "^6.0.0");
     assert.match(editorStyles, /var\(--mt-fg-text\b/);
     assert.doesNotMatch(editorStyles, /var\(--mt-fg(?:,|\s*\))/);
+    writeFileSync(join(dir, "editor-smoke.mjs"), `import assert from "node:assert/strict";
+import { BlockEditor, getBlockEditorStats } from "@bixlab/mtone-blockeditor";
+assert.equal(typeof BlockEditor, "function");
+assert.equal(getBlockEditorStats([{ type: "paragraph", content: "Package sample" }]).wordCount, 2);
+assert.equal(import.meta.resolve("@bixlab/mtone-blockeditor/styles.css"),
+  new URL("./node_modules/@bixlab/mtone-blockeditor/dist/styles.css", import.meta.url).href);
+assert.equal(import.meta.resolve("@bixlab/mtone/styles.css"),
+  new URL("./node_modules/@bixlab/mtone/dist/styles.css", import.meta.url).href);
+`);
+    execFileSync(process.execPath, ["editor-smoke.mjs"], { cwd: dir, stdio: "inherit" });
+    if (args["editor-output"]) {
+      copyFileSync(
+        join(dir, editorPack.filename),
+        join(args["editor-output"], editorPack.filename),
+        constants.COPYFILE_EXCL,
+      );
+    }
     console.log(`Paired package smoke passed: ${editorPack.filename} with ${pack.filename}`);
   }
   console.log(

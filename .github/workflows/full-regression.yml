@@ -31,6 +31,8 @@ jobs:
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/block-editor-content.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+      - run: MTONE_DOCS_PREBUILT=1 node tests/gallery-preview.browser.mjs
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - run: node tests/ai-elements.browser.mjs
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
       - name: Color theme browser regressions

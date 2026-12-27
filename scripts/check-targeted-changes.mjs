@@ -6,6 +6,9 @@ const exactSha = /^[0-9a-f]{40}$/;
 const unitPattern = /^tests\/[a-z0-9-]+\.test\.[cm]?[jt]sx?$/;
 const browserPattern = /^tests\/[a-z0-9-]+\.browser\.mjs$/;
 const docsSearchBrowser = "tests/docs-search.browser.mjs";
+const galleryBrowser = "tests/gallery-preview.browser.mjs";
+const prebuiltDocsChecks = new Set([docsSearchBrowser, galleryBrowser, "tests/component-layout.browser.mjs"]);
+const snippetsCheck = "tests/docs-snippets.test.tsx";
 const releaseBrowsers = ["chromium", "firefox", "webkit"];
 const crossBrowserFixtures = new Set([
   docsSearchBrowser,
@@ -29,6 +32,7 @@ const testName = (path) =>
     .at(-1)
     .replace(/\.(test|browser)\..*$/, "");
 const unique = (items) => [...new Set(items)].sort();
+const formFields = ["select", "date-picker", "input-family", "tree-select", "cascader"];
 
 const aliases = {
   "action-bar": ["component-playgrounds-docs"],
@@ -42,6 +46,8 @@ const aliases = {
   "ai-chat": ["ai-elements"],
   "ai-evidence": ["ai-elements"],
   avatar: ["avatar-popconfirm"],
+  button: ["basic", "button-group", "button-sections", "control-height", "field-focus"],
+  "button-size-context": ["button-group", "button-sections", "control-height"],
   basic: [
     "button-group",
     "button-sections",
@@ -50,6 +56,9 @@ const aliases = {
     "typography",
   ],
   "calendar-model": ["calendar"],
+  cascader: ["form"],
+  classnames: ["basic", "module-boundaries"],
+  "clear-mark": ["component-motion", "input-family", "field-focus"],
   carousel: ["component-playgrounds-docs"],
   collapse: ["component-playgrounds-docs"],
   accordion: ["component-playgrounds-docs"],
@@ -58,7 +67,13 @@ const aliases = {
   drawer: ["modal-layout"],
   watermark: ["component-playgrounds-docs", "modal-layout"],
   "confirm-transaction": ["interactive", "popconfirm", "avatar-popconfirm", "modal-layout"],
+  "control-icon": ["component-motion", "field-focus"],
   data: ["list", "data-list", "table-advanced"],
+  "date-picker": ["form"],
+  "date-picker-popup": ["date-picker", "form"],
+  dialog: ["interactive", "modal-layout"],
+  "document-items": ["basic", "list"],
+  empty: ["basic", "component-playgrounds-docs"],
   "file-manager-model": ["file-manager"],
   "file-manager-example": ["file-manager"],
   "data-list-viewport": ["list", "data-list"],
@@ -66,8 +81,11 @@ const aliases = {
   "layout-widths": ["container", "page-layout"],
   "fieldset-context": ["fieldset", "form"],
   "floating-owner": ["hover-card-portals", "dropdown", "menu", "select-layout"],
-  "form-store": ["form"],
+  form: formFields,
+  "form-control": ["form", ...formFields],
+  "form-store": ["form", ...formFields],
   input: ["auto-complete", "field-focus", "control-height"],
+  "input-number": ["input-family", "control-height", "form"],
   motion: [
     "component-motion", "navigation", "nav-submenu", "interactive", "menu",
     "menubar", "dropdown", "modal-layout", "select", "select-layout",
@@ -85,6 +103,7 @@ const aliases = {
     "dropdown",
     "button-group",
   ],
+  "interaction-types": ["interactive", "select", "module-boundaries"],
   kbd: ["component-playgrounds-docs"],
   layout: [
     "admin-layout",
@@ -104,19 +123,29 @@ const aliases = {
   ],
   "pagination-controls": ["pagination", "table"],
   popconfirm: ["avatar-popconfirm"],
+  popover: ["interactive", "menu", "dropdown", "modal-layout"],
+  "scroll-layout-parts": ["scroll-layout", "page-layout", "app-layout"],
+  "selection-controls": ["interactive", "form", "fieldset", "radio-group"],
+  select: ["form"],
   shortcuts: ["spotlight", "docs-search"],
   "sidebar-resize": ["admin-layout", "page-layout", "splitter"],
+  skeleton: ["basic", "component-playgrounds-docs"],
   "splitter-utils": ["splitter"],
+  spinner: ["spin", "basic"],
   "table-filter": ["table"],
   "table-model": ["table"],
   "table-pagination": ["table"],
   "table-selection": ["table"],
   "table-types": ["table"],
   theme: ["theme-palette", "theme-docs", "color-theme"],
+  "theme-provider": ["basic", "module-boundaries", "theme-palette", "theme-docs", "color-theme"],
+  "tooltip-floating": ["tooltip", "hover-card-portals"],
   "toolbar-search": ["table", "data-list"],
   "toolbar-slot": ["table", "data-list", "toolbar"],
+  transfer: ["theme-palette"],
   "tree-model": ["tree"],
   "tree-drag-visual": ["tree"],
+  "tree-select": ["form"],
   "tree-types": ["tree", "tree-select"],
 };
 
@@ -141,9 +170,17 @@ const ciUnits = [
 const appUnits = [
   "tests/component-layout.test.tsx",
   "tests/docs-categories.test.tsx",
+  "tests/docs.test.tsx",
+  "tests/docs-demo-workflows.test.tsx",
   "tests/secondary-demo-registry.test.tsx",
   "tests/llms.test.ts",
+  snippetsCheck,
 ];
+const docsNavigation = /^apps\/docs\/(?:docs-(?!.*\.css$)|component-(?:choices|navigation|page)|demo-loaders|compose-sections|main\.|catalog(?:\.|\/)|app-shell|app-layout|theme|index\.html)/;
+const docsGallery = /^apps\/docs\/(?:examples(?:-index)?\.|gallery(?:[-./]|$)|docs-(?:app|shell|routes|groups|index)|catalog(?:\.|\/)|site\.css)/;
+const docsPlayground = /^apps\/docs\/(?:playgrounds\/|common-demos\/|(?:component-page|demo-panel|demo-loaders|compose-sections|demo-sections|doc-section|list-demos|code-block)\.)/;
+const docsEditor = /^apps\/docs\/(?:block-editor(?:[-./]|$)|public\/block-editor-media\/|catalog\/forms\.ts$)/;
+const editorPackage = /^packages\/mtone-blockeditor\//;
 const sharedPackage = new Set([
   "packages/mtone/src/index.ts",
   "packages/mtone/src/styles.css",
@@ -153,10 +190,7 @@ const sharedPackage = new Set([
   "package-lock.json",
   ".npmrc",
 ]);
-const prose = (path) =>
-  /^(?:docs\/.*|(?:AGENTS|CHANGELOG|LICENSE|README)(?:\.[^/]*)?)\.(?:md|mdx)$/.test(
-    path,
-  ) || /^(?:LICENSE|NOTICE)(?:\.[^/]*)?$/.test(path);
+const prose = (path) => /\.(?:md|mdx)$|(?:^|\/)(?:LICENSE|NOTICE)(?:\.[^/]*)?$/.test(path);
 const ciFiles = (path) =>
   path.startsWith(".github/workflows/") ||
   /^scripts\/(?:check-targeted-changes|merge-verified|verify-docs-regression|check-release)\.mjs$/.test(
@@ -177,6 +211,7 @@ export function makePlan(changes, testFiles) {
     typecheck: false,
     docsBuild: false,
     packageSmoke: false,
+    editorSmoke: false,
     unit: new Set(),
     browser: new Set(),
   };
@@ -210,6 +245,12 @@ export function makePlan(changes, testFiles) {
     build({ packageSmoke: true });
     add([...sharedUnits, ...sharedBrowser]);
     if (path === "packages/mtone/src/theme.css") component("theme");
+    if (path === "packages/mtone/src/styles.css") component("component-motion");
+  }
+  function checkEditor({ smoke }) {
+    build({ packageSmoke: smoke });
+    plan.editorSmoke ||= smoke;
+    component("block-editor");
   }
   function unknown(path) {
     plan.unmatched.push(path);
@@ -247,15 +288,30 @@ export function makePlan(changes, testFiles) {
     ) {
       shared(path);
       add(ciUnits);
+      if (path === "package-lock.json" || path === "package.json" || path === "scripts/package-smoke.mjs") {
+        checkEditor({ smoke: true });
+      }
+    } else if (editorPackage.test(path)) {
+      checkEditor({ smoke: true });
     } else if (path.startsWith("apps/docs/")) {
       build();
       add(appUnits);
-      if (
-        /^apps\/docs\/(?:docs-app|docs-router|main|catalog|app-shell|app-layout|theme|index\.html)/.test(
-          path,
-        )
-      )
-        add([docsSearchBrowser]);
+      if (docsNavigation.test(path)) {
+        add([docsSearchBrowser, "tests/docs-search.test.tsx", "tests/docs-navigation.test.tsx"]);
+      }
+      if (docsGallery.test(path)) {
+        add([galleryBrowser, "tests/gallery-preview.test.tsx"]);
+      }
+      if (docsPlayground.test(path)) {
+        add([
+          "tests/component-playgrounds-docs.test.tsx",
+          "tests/component-playgrounds-docs.browser.mjs",
+          "tests/common-demos.test.tsx",
+          "tests/demo-source.test.tsx",
+        ]);
+      }
+      if (path.startsWith("apps/docs/common-demos/")) add(["tests/common-demos.browser.mjs"]);
+      if (docsEditor.test(path)) checkEditor({ smoke: false });
       if (/^apps\/docs\/.*(?:css|layout|showcase)/.test(path))
         add([
           "tests/component-layout.browser.mjs",
@@ -267,9 +323,10 @@ export function makePlan(changes, testFiles) {
       if (family) component(family, { withBrowsers: false });
     } else if (path.startsWith("packages/mtone/src/")) {
       build({ packageSmoke: true });
+      if (!path.endsWith(".css")) add([snippetsCheck, "tests/module-boundaries.test.ts"]);
       if (!component(stem(path))) unknown(path);
     } else if (unitPattern.test(path) || browserPattern.test(path)) {
-      if (path === "tests/styles.test.ts") build({ typecheck: false });
+      if (path === "tests/styles.test.ts" || path === snippetsCheck) build({ typecheck: false });
       if (known.has(path)) add([path]);
       else {
         const family = nearestFamily(testName(path));
@@ -348,12 +405,13 @@ export function runBrowserChecks(plan, run, env = process.env) {
   const failures = [];
   for (const { path, browser } of browserRuns(plan)) {
     const label = `${path} (${browser})`;
+    const started = performance.now();
     console.log(`Running ${label}`);
     try {
       run(process.execPath, [path], {
         ...env,
         BROWSER: browser,
-        ...(path === docsSearchBrowser && plan.docsBuild
+        ...(prebuiltDocsChecks.has(path) && plan.docsBuild
           ? { MTONE_DOCS_PREBUILT: "1" }
           : {}),
       });
@@ -361,6 +419,8 @@ export function runBrowserChecks(plan, run, env = process.env) {
       // A test failure is independent; a failed spawn or signal is not.
       if (!Number.isInteger(error.status) || error.status === 0) throw error;
       failures.push(label);
+    } finally {
+      console.log(`Finished ${label} in ${((performance.now() - started) / 1000).toFixed(1)}s`);
     }
   }
   if (failures.length) throw new Error(`Targeted browser checks failed: ${failures.join(", ")}`);
@@ -379,9 +439,14 @@ function runPlan(plan) {
   }
   if (plan.unit.length) {
     // Passing at least one concrete test filename is an invariant of this branch.
-    run("npm", ["exec", "--", "vitest", "run", ...plan.unit]);
+    run("npm", ["exec", "--", "vitest", "run", ...plan.unit], {
+      ...process.env,
+      ...(plan.docsBuild ? { MTONE_DOCS_PREBUILT: "1" } : {}),
+    });
   }
-  if (plan.packageSmoke) run("npm", ["run", "test:package"]);
+  if (plan.packageSmoke) {
+    run("npm", ["run", "test:package", ...(plan.editorSmoke ? ["--", "--with-editor"] : [])]);
+  }
   if (plan.browser.length) {
     // Preserve all release engines for directly edited cross-browser fixtures.
     run("npm", [
