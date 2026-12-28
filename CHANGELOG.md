@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.0.3
+
+- Increase Breadcrumb interactive item horizontal padding from 2px to 6px. Hover and open states preserve item geometry; static items and separate menu arrows remain compact.
+
 ## 6.0.2
 
 - Add opt-in `NavSubmenu.boldWhenChildActive` to use weight 500 on a parent label with an active child. Parent labels are no longer bold by default; child selection styling is unchanged.
