@@ -142,6 +142,13 @@ it('keeps Splitter forced-color rules inside a valid top-level media query', () 
   expect(grip).toMatch(/(?:^|;)\s*forced-color-adjust:\s*none\s*;/);
 });
 
+it('reserves wider horizontal breadcrumb padding only for full interactive items', () => {
+  const css = readFileSync('packages/mtone/src/styles.css', 'utf8');
+  expect(css).toMatch(/:is\(a, button\)\.mt-breadcrumb-content:not\(\.mt-breadcrumb-menu-arrow\)\s*\{\s*padding-inline:\s*6px;/);
+  const base = css.slice(css.indexOf('.mt-breadcrumb-content {')).split('}')[0];
+  expect(base).toContain('padding: 0 2px');
+});
+
 it('keeps breadcrumb hover neutral and underline-free without removing keyboard focus', () => {
   const css = readFileSync('packages/mtone/src/styles.css', 'utf8');
   const rule = css.slice(css.indexOf('.mt-breadcrumb a:hover {')).split('}')[0];

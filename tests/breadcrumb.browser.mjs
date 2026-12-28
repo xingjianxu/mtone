@@ -11,6 +11,34 @@ try {for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['web
  await page.goto('http://127.0.0.1:5209/tests/fixtures/breadcrumb.html');
  const trigger=page.getByRole('button',{name:'Projects',exact:true});
  const openMenu=page.locator('.mt-menu-popup[data-open]');
+ const spacing=page.getByRole('navigation',{name:'Spacing'});
+ const root=spacing.getByRole('link',{name:'Root'});
+ const wholeMenu=spacing.getByRole('button',{name:'Library'});
+ const action=spacing.getByRole('button',{name:'Action'});
+ for(const item of [root,wholeMenu,action]) {
+  await expect(item).toHaveCSS('padding-inline-start','6px');
+  await expect(item).toHaveCSS('padding-inline-end','6px');
+  await expect(item).toHaveCSS('padding-top','0px');
+  await expect(item).toHaveCSS('padding-bottom','0px');
+ }
+ for(const item of [spacing.getByText('Plain',{exact:true}).locator('..'),spacing.getByText('Unavailable',{exact:true}).locator('..'),spacing.locator('[aria-current="page"]'),trigger]) {
+  await expect(item).toHaveCSS('padding-inline-start','2px');
+  await expect(item).toHaveCSS('padding-inline-end','2px');
+ }
+ const geometry=()=>spacing.locator('.mt-breadcrumb-content,.mt-breadcrumb-separator').evaluateAll(els=>els.map(el=>{const {x,y,width,height}=el.getBoundingClientRect();return {x,y,width,height};}));
+ const before=await geometry();
+ await wholeMenu.hover();
+ await expect(wholeMenu).toHaveCSS('background-color','rgb(241, 241, 239)');
+ assert.deepEqual(await geometry(),before,'hover must not shift any crumb or separator');
+ await wholeMenu.click();
+ await expect(openMenu).toBeVisible();
+ assert.deepEqual(await geometry(),before,'opening whole-item menu must not shift layout');
+ await page.keyboard.press('Escape');
+ await expect(wholeMenu).toBeFocused();
+ await expect(openMenu).toHaveCount(0);
+ await root.hover();
+ assert.deepEqual(await geometry(),before,'link hover must not shift layout');
+
  await trigger.focus(); await page.keyboard.press('ArrowDown');
  await expect(page.getByRole('menuitem',{name:'One',exact:true})).toBeFocused();
  // Menu intentionally keeps disabled items focusable for discoverability.

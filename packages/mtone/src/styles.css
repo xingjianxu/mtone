@@ -1055,6 +1055,10 @@ a.mt-nav-item {
   border: 0; background: transparent; padding: 0 2px; border-radius: var(--mt-radius, 4px);
   text-decoration: none;
 }
+/* Reserve the hover target width in every state; standalone arrows stay compact. */
+:is(a, button).mt-breadcrumb-content:not(.mt-breadcrumb-menu-arrow) {
+  padding-inline: 6px;
+}
 button.mt-breadcrumb-content { cursor: pointer; }
 button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open], .mt-breadcrumb a:hover {
   color: var(--mt-fg-text, #494742); background: var(--mt-hover, #f1f1ef); text-decoration: none;

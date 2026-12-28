@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Home } from 'lucide-react';
+import { Folder, Home } from 'lucide-react';
 import { Breadcrumb, MtoneProvider } from '../../packages/mtone/src';
 import '../../packages/mtone/src/styles.css';
 import RouteDemo from '../../apps/docs/secondary-demos/breadcrumb-from-route';
@@ -13,6 +13,14 @@ function App() {
   {label:null,icon:<Home/>,href:'#home','aria-label':'Home'},
   {label:'Projects',href:'#projects',menu:{onSelect:setSelected,items:[{key:'one',label:'One'},{key:'disabled',label:'Disabled',disabled:true},{key:'nested',label:'Nested',children:[{key:'child',label:'Child'}]}]}},
   {label:'Current'}
+ ]}/>
+ <Breadcrumb aria-label="Spacing" items={[
+  {label:"Root",href:"#root",icon:<Home/>},
+  {label:"Library",icon:<Folder/>,menu:{items:[{key:"docs",label:"Documents"}]}},
+  {label:"Action",onClick:()=>{}},
+  {label:"Plain"},
+  {label:"Unavailable",href:"#disabled",disabled:true},
+  {label:"End"}
  ]}/>
  <p role="status">{selected}</p><button>Outside</button>
  <Breadcrumb aria-label="Long" items={[{label:'VeryLongProjectNameWithoutSpacesThatMustWrapInsideTheNarrowViewport',menu:{items:[{key:'x',label:'Option'}]}},{label:'Last'}]}/>
