@@ -671,7 +671,8 @@ return <Accordion${jsxAttrs({ ...props, animated: undefined, showIndicator: unde
     {
       size: c("尺寸", "medium", ["small", "medium"]),
       variant: c("外观", "outlined", ["outlined", "borderless"]),
-      hoverable: f("悬停效果"),
+      hoverable: f("悬停阴影与上浮"),
+      background: c("背景色", "default", ["default", "yellow", "green", "blue", "pink"]),
       collapsible: f("可折叠", false, true),
       loading: f("加载中", false, true),
       inner: f("内嵌样式", false, true),
@@ -705,6 +706,7 @@ return <Accordion${jsxAttrs({ ...props, animated: undefined, showIndicator: unde
         size,
         variant: v,
         hoverable,
+        background,
         collapsible,
         loading,
         inner,
@@ -718,6 +720,7 @@ return <Accordion${jsxAttrs({ ...props, animated: undefined, showIndicator: unde
           variant: v === "outlined" ? undefined : v,
           type: inner ? "inner" : undefined,
           hoverable,
+          background: background === "default" ? undefined : background,
           collapsible,
           loading,
           tabList: showTabs

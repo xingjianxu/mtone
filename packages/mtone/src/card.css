@@ -102,15 +102,38 @@
 .mt-card.mt-card-borderless {
   border-color: transparent;
 }
-.mt-card-hoverable,
+/* Card.Grid remains a separate shadow-only affordance. Lift only an explicitly
+ * hoverable card on real hover-capable pointers; translate does not reflow its grid. */
 .mt-card-grid-hoverable {
   transition: box-shadow 120ms ease;
 }
-.mt-card-hoverable:hover {
-  box-shadow: 0 3px 12px var(--mt-card-shadow, #00000012);
+@media (hover: hover) and (pointer: fine) {
+  .mt-card-hoverable:hover {
+    box-shadow: var(--mt-card-hover-shadow, 0 4px 12px var(--mt-card-shadow, #00000020));
+  }
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mt-card-hoverable {
+    position: relative;
+    transition: box-shadow var(--mt-card-hover-duration, var(--mt-motion-interaction-duration, 140ms)) ease,
+      translate var(--mt-card-hover-duration, var(--mt-motion-interaction-duration, 140ms)) ease;
+  }
+  .mt-card-hoverable:hover {
+    translate: 0 calc(-1 * var(--mt-card-hover-lift, 2px));
+  }
+  /* Preserve the original lower-edge hit area after lifting, preventing flicker.
+   * The guard stays outside the content and does not change layout geometry. */
+  .mt-card-hoverable:hover::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(-1px - var(--mt-card-hover-lift, 2px));
+    height: calc(1px + var(--mt-card-hover-lift, 2px));
+  }
+}
+
 .mt-card-inner > .mt-card-header {
-  background: var(--mt-card-header-bg, var(--mt-subtle, #f7f7f5));
+  background: var(--mt-card-header-bg, var(--mt-card-background, var(--_mt-card-background, var(--mt-subtle, #f7f7f5))));
 }
 .mt-card-small > .mt-card-body:not(:has(> .mt-card-grid)),
 .mt-card-small
@@ -284,4 +307,24 @@
 .mt-card-collapse-content > .mt-card-cover:first-child {
   border-start-start-radius: 0;
   border-start-end-radius: 0;
+}
+
+.mt-card[data-card-background="yellow"] {
+  --_mt-card-background: var(--mt-card-background-yellow, #fffbea);
+  --_mt-card-border-color: var(--mt-card-border-yellow, #e6c85a);
+}
+
+.mt-card[data-card-background="green"] {
+  --_mt-card-background: var(--mt-card-background-green, #edf9f0);
+  --_mt-card-border-color: var(--mt-card-border-green, #93cfa7);
+}
+
+.mt-card[data-card-background="blue"] {
+  --_mt-card-background: var(--mt-card-background-blue, #eef7fc);
+  --_mt-card-border-color: var(--mt-card-border-blue, #a1cde6);
+}
+
+.mt-card[data-card-background="pink"] {
+  --_mt-card-background: var(--mt-card-background-pink, #fff0f2);
+  --_mt-card-border-color: var(--mt-card-border-pink, #e6a6b1);
 }

@@ -11,3 +11,20 @@ test('loading keeps header and actions but replaces body with accessible skeleto
 test('falls back when an uncontrolled active tab disappears and excludes disabled initial tabs',()=>{const {rerender}=render(<Card tabList={[{key:'x',label:'Disabled',disabled:true},{key:'a',label:'Alpha',content:'A'}]}/>);expect(screen.getByRole('tabpanel')).toHaveTextContent('A');rerender(<Card tabList={[{key:'b',label:'Beta',content:'B'}]}/>);expect(screen.getByRole('tabpanel')).toHaveTextContent('B');});
 test('converts numeric Card tokens to lengths and keeps explicit root style priority',()=>{const {container}=render(<Card tokens={{bodyPadding:20,bodyPaddingSM:9,headerBg:'#eee',borderRadius:4}} styles={{root:{color:'red'}}} style={{color:'blue'}}>Body</Card>);const el=container.firstElementChild as HTMLElement;expect(el.style.getPropertyValue('--mt-card-body-padding')).toBe('20px');expect(el.style.getPropertyValue('--mt-card-body-padding-sm')).toBe('9px');expect(el.style.getPropertyValue('--mt-card-header-bg')).toBe('#eee');expect(el.style.color).toBe('blue');});
 test('omits conditional false and empty optional slots while preserving numeric content',()=>{const {container,rerender}=render(<Card title={false} extra={null} cover={false} tabBarExtraContent={false}><Card.Meta title={false} description=""/></Card>);expect(container.querySelector('.mt-card-header')).toBeNull();expect(container.querySelector('.mt-card-cover')).toBeNull();expect(container.querySelector('.mt-card-meta-title')).toBeNull();rerender(<Card title={0}>Body</Card>);expect(container.querySelector('.mt-card-title')).toHaveTextContent('0');});
+
+test("supports theme-aware decorative background on bare and structured cards without leaking DOM props", () => {
+  render(<><Card data-testid="tinted-bare" background="yellow"><strong>Note</strong><Card data-testid="nested-default">Nested</Card></Card>
+    <Card data-testid="tinted-structured" background="pink" hoverable variant="borderless" title="Note" tokens={{background:"#fff0f2",borderColor:"#e6a6b1",hoverLift:3,hoverDuration:"160ms"}}>Body</Card></>);
+  const bare = screen.getByTestId("tinted-bare"), structured = screen.getByTestId("tinted-structured");
+  expect(bare).toHaveAttribute("data-card-background", "yellow");
+  expect(bare).not.toHaveAttribute("background");
+  expect(bare).not.toHaveClass("mt-card-structured");
+  expect(screen.getByTestId("nested-default")).not.toHaveAttribute("data-card-background");
+  expect(structured).toHaveAttribute("data-card-background", "pink");
+  expect(structured).toHaveClass("mt-card-hoverable", "mt-card-borderless");
+  expect(structured).not.toHaveAttribute("role");
+  expect(structured).not.toHaveAttribute("tabindex");
+  expect(structured.style.getPropertyValue("--mt-card-background")).toBe("#fff0f2");
+  expect(structured.style.getPropertyValue("--mt-card-hover-lift")).toBe("3px");
+  expect(structured.style.getPropertyValue("--mt-card-hover-duration")).toBe("160ms");
+});

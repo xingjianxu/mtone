@@ -1,5 +1,13 @@
-import React from 'react';import {createRoot} from 'react-dom/client';import {Card,Button,Avatar,MtoneProvider,CheckCard,Collapse,Panel,HoverCard} from '../../packages/mtone/src';import '../../packages/mtone/dist/styles.css';
+import React from 'react';import {createRoot} from 'react-dom/client';import {Card,Button,Avatar,MtoneProvider,CheckCard,Collapse,Panel,HoverCard,MtoneScope} from '../../packages/mtone/src';import '../../packages/mtone/dist/styles.css';
 function Demo(){const [loading,setLoading]=React.useState(false);const [tab,setTab]=React.useState('overview');const [count,setCount]=React.useState(0);return <><Card data-testid="standalone" title="Standalone" style={{width:300}}>Without provider</Card><MtoneProvider locale="en" tokens={{'--mt-bg':'#fafafa'}}><main style={{maxWidth:680,margin:'auto',display:'grid',gap:16}}>
+<section data-testid="note-cards" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:12}}>
+  <Card data-testid="note-yellow" hoverable background="yellow" title="Reading"><Button variant="ghost">Open note</Button></Card>
+  <Card data-testid="note-blue" background="blue">Blue note<Card data-testid="note-nested">Plain nested</Card></Card>
+  <Card data-testid="note-green" hoverable background="green">Green note</Card>
+  <Card data-testid="note-pink" background="pink" variant="borderless">Pink note</Card>
+</section>
+<MtoneScope theme="dark"><Card data-testid="note-dark" background="yellow">Dark note</Card></MtoneScope>
+<MtoneScope theme="system"><Card data-testid="note-system" background="yellow">System note</Card></MtoneScope>
 <Card data-testid="plain">Plain content</Card><Card data-testid="legacy" style={{padding:8}}>Legacy content</Card><Card data-testid="bare-grid"><><Card.Grid>One</Card.Grid><Card.Grid hoverable={false}>Two</Card.Grid></></Card>
 <div><Button onClick={()=>setLoading(x=>!x)}>Toggle loading</Button><span role="status">Actions {count}</span></div>
 <Card data-testid="full" title="Knowledge workspace" htmlTitle="Workspace tooltip" extra={<Button onClick={()=>setCount(x=>x+1)}>More</Button>} cover={<img alt="Workspace cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='90'%3E%3Crect width='600' height='90' fill='%23edf0f2'/%3E%3C/svg%3E"/>} loading={loading} loadingLabel="Loading workspace" actions={[<Button key="save" onClick={()=>setCount(x=>x+1)}>Save</Button>,<Button key="share">Share</Button>]}><Card.Meta avatar={<Avatar name="AB"/>} title="Reading list" description="Compact, reusable knowledge cards"/></Card>

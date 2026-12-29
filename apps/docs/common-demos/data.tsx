@@ -64,6 +64,20 @@ function CardDensity() {
 }
 // end-example
 
+// example:CardPastelNotes
+function CardPastelNotes() {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 12 }}>
+      <Card hoverable background="yellow" title="书单 · 近期想读">《设计心理学》《置身事内》</Card>
+      <Card hoverable title="关于界面的几点思考">减少装饰，把视觉权重留给文字本身。</Card>
+      <Card hoverable background="blue" title="快捷键备忘">⌘ + K 全局搜索</Card>
+      <Card hoverable background="green" title="周末清单">轻薄防风外套、充电线</Card>
+      <Card hoverable background="pink" title="灵感速记">把好想法先记录下来。</Card>
+    </div>
+  );
+}
+// end-example
+
 // example:PropertyLinks
 function PropertyLinks() {
   return (
@@ -523,6 +537,13 @@ const stateImport = 'import { useState } from "react";';
 
 export const dataCommonDemos: Record<string, readonly DocSection[]> = {
   Card: [
+    {
+      id: "card-pastel-notes",
+      title: "便签背景与悬浮反馈",
+      note: "将鼠标移到卡片上：hoverable 自动增加阴影和 2px 上浮，减少动态效果时仅保留阴影。背景色与状态反馈色独立，明暗主题自动适配。",
+      Demo: CardPastelNotes,
+      source: source("CardPastelNotes", "Card"),
+    },
     {
       id: "common-card-density",
       title: "小尺寸卡片与无边框说明",

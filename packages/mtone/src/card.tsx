@@ -7,7 +7,13 @@ export type CardSemantic =
   "root" | "header" | "title" | "extra" | "cover" | "body" | "actions" | "tabs";
 export type CardSemanticValue<K extends string, V, P> =
   Partial<Record<K, V>> | ((info: { props: P }) => Partial<Record<K, V>>);
+export type CardBackground = "default" | "yellow" | "green" | "blue" | "pink";
 export interface CardTokens {
+  background?: string;
+  borderColor?: string;
+  hoverLift?: number | string;
+  hoverShadow?: string;
+  hoverDuration?: string;
   bodyPadding?: number | string;
   bodyPaddingSM?: number | string;
   headerPadding?: number | string;
@@ -49,7 +55,10 @@ export interface CardProps extends Omit<
   loadingLabel?: string;
   size?: "medium" | "small";
   variant?: "outlined" | "borderless";
+  /** Adds shadow and a 2px lift on hover (shadow only for reduced motion). */
   hoverable?: boolean;
+  /** Decorative, theme-aware pastel background with matching border. */
+  background?: CardBackground;
   type?: "inner";
   tabList?: CardTabItem[];
   activeTabKey?: string;
@@ -107,6 +116,7 @@ function CardRoot(props: CardProps) {
     size = "medium",
     variant = "outlined",
     hoverable = false,
+    background = "default",
     type,
     tabList,
     activeTabKey,
@@ -180,6 +190,7 @@ function CardRoot(props: CardProps) {
       <div
         {...native}
         title={htmlTitle}
+        data-card-background={background === "default" ? undefined : background}
         className={cn("mt-card", className)}
         style={style}
       >
@@ -255,6 +266,7 @@ function CardRoot(props: CardProps) {
     <div
       {...native}
       title={htmlTitle}
+      data-card-background={background === "default" ? undefined : background}
       {...(collapsible ? { "data-collapsed": isCollapsed } : {})}
       aria-busy={loading || native["aria-busy"]}
       className={cn(

@@ -157,7 +157,7 @@ export function DesignLanguage() {
 
       <section>
         <DesignHeading id="surfaces" />
-        <p>一个内容区域只保留一条主边界。有边框的组件放入文档演示时，不再套一圈演示边框；浮层保留自身边界与轻阴影，模态才用遮罩。每组操作只用一个最重要的实底按钮。</p>
+        <p>一个内容区域只保留一条主边界。有边框的组件放入文档演示时，不再套一圈演示边框；浮层保留自身边界与轻阴影，模态才用遮罩。每组操作只用一个最重要的实底按钮。Card 可通过 hoverable 启用 2px 上浮和阴影，减少动态效果时仅保留阴影；便签 background 预设属于装饰色，不能代替成功、警告、错误等反馈色。</p>
         <div className="design-language-example" aria-label="主次操作示例">
           <M.Button variant="solid" tone="accent">新建项目</M.Button>
           <M.Button variant="ghost">筛选</M.Button>

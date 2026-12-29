@@ -4547,7 +4547,7 @@ export default function Demo() {
 },
   {
     "name": "Card",
-    "description": "结构化内容卡片容器，支持标题栏、封面图、标签页、折叠收起、底部操作、加载占位与内嵌网格。",
+    "description": "结构化内容卡片容器，支持悬停上浮、便签背景色、标题栏、封面图、标签页、折叠收起、底部操作、加载占位与内嵌网格。",
     "importNames": [
       "Card",
       "Button",
@@ -4603,7 +4603,13 @@ export default function Demo() {
       {
         "name": "hoverable",
         "type": "boolean",
-        "description": "默认 false，仅增加悬浮视觉反馈，不添加按钮语义、键盘操作或点击处理。"
+        "description": "默认 false；鼠标悬停自动出现阴影与 2px 上浮，进入和退出 140ms，不改变布局。减少动态效果时只保留阴影，不添加按钮语义、键盘操作或点击处理。"
+      },
+      {
+        "name": "background",
+        "type": "CardBackground (\"default\" | \"yellow\" | \"green\" | \"blue\" | \"pink\")",
+        "default": "default",
+        "description": "便签式装饰背景与协调边框，自动适配浅色/深色，独立于 hoverable，borderless 仍无可见边框。可用 tokens.background 和 tokens.borderColor 自定义具体颜色。"
       },
       {
         "name": "type",
@@ -4643,7 +4649,7 @@ export default function Demo() {
       {
         "name": "tokens",
         "type": "CardTokens",
-        "description": "单张卡片主题 token：bodyPadding、bodyPaddingSM、headerPadding、headerPaddingSM、headerHeight、headerHeightSM、headerFontSize、headerFontSizeSM、headerBg、actionsBg、actionsPadding、borderRadius、gridMinWidth。尺寸数字按 px 处理，也支持 CSS 长度字符串。"
+        "description": "单张卡片主题 token：bodyPadding、bodyPaddingSM、headerPadding、headerPaddingSM、headerHeight、headerHeightSM、headerFontSize、headerFontSizeSM、headerBg、actionsBg、actionsPadding、borderRadius、gridMinWidth、background、borderColor、hoverLift、hoverShadow、hoverDuration。尺寸数字按 px 处理，也支持 CSS 长度字符串。"
       },
       {
         "name": "Card.Meta",
@@ -4653,7 +4659,7 @@ export default function Demo() {
       {
         "name": "Card.Grid",
         "type": "hoverable?: boolean + HTMLAttributes<HTMLDivElement>",
-        "description": "卡片网格项，hoverable 默认 true；作为 Card 的直接子元素使用以启用响应式网格布局。"
+        "description": "卡片网格项，hoverable 默认 true、仅阴影（不随 Card 上浮）；作为 Card 的直接子元素使用以启用响应式网格布局。"
       },
       {
         "name": "原生属性",
@@ -4664,6 +4670,7 @@ export default function Demo() {
     "notes": [
       "开启 collapsible 后，收起卡片仍保留标题栏与 extra 操作，正文区域隐藏但不卸载以保留内部表单状态。",
       "标题栏直接接标签栏时，默认只保留标签栏下方的分隔线；卡片外框不变，仍可通过 styles.header 自定义。",
+      "便签颜色属于装饰语义而非状态反馈，使用 background=\"yellow\" 等预设；Card.Grid 仍保持仅阴影的独立悬停语义。",
       "Card.Grid 用于单张卡片内部划分网格；多张独立卡片的响应式排列请使用 CardGroup。Card.Meta 与 Card.Grid 均为静态子组件。",
       "需要原生悬浮提示时请使用 htmlTitle（title 用于渲染可见标题栏）；交互入口请使用卡片内的按钮或链接，避免把整张卡片 div 当作按钮。",
     ]
