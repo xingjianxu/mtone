@@ -23,12 +23,12 @@ try{for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['webk
  await yellow.hover();
  await expect.poll(async()=>Math.round((await yellow.boundingBox()).y-initial.y)).toBe(-2);
  await expect(yellow).not.toHaveCSS("box-shadow","none");
- assert.equal(Math.round((await blue.boundingBox()).y-sibling.y),0);
- assert.equal(Math.round((await yellow.boundingBox()).height-initial.height),0);
+ assert(Math.abs((await blue.boundingBox()).y-sibling.y)<0.5, "sibling should not move");
+ assert(Math.abs((await yellow.boundingBox()).height-initial.height)<0.5, "hover should not change card height");
  await page.mouse.move(initial.x+20,initial.y+initial.height-1);
  await expect.poll(async()=>Math.round((await yellow.boundingBox()).y-initial.y)).toBe(-2);
  await page.mouse.move(0,0);
- await expect.poll(async()=>Math.round((await yellow.boundingBox()).y-initial.y)).toBe(0);
+ await expect.poll(async()=>Math.abs((await yellow.boundingBox()).y-initial.y)).toBeLessThan(0.5);
  await expect(yellow).toHaveCSS("box-shadow","none");
  await blue.hover();
  await expect(blue).toHaveCSS("box-shadow","none");
