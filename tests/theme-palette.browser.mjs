@@ -133,7 +133,12 @@ try {
   await quietSelected.hover();
   await expect(quietSelected).toHaveCSS("background-color", "rgb(233, 242, 255)");
   await control.focus();
-  await expect(control).toHaveCSS("outline-color", "rgb(82, 121, 173)");
+  await expect(control).toHaveCSS("border-top-color", "rgb(82, 121, 173)");
+  await expect(control).toHaveCSS("outline-style", "none");
+  await page.keyboard.press("Tab");
+  const quietButton = quiet.locator(":scope > .mt-btn");
+  await expect(quietButton).toBeFocused();
+  await expect(quietButton).toHaveCSS("outline-color", "rgb(82, 121, 173)");
   await expect(control).toHaveCSS("height", "32px");
   await expect(page.locator("#quiet-reset > .mt-input")).toHaveCSS("border-radius", "4px");
   await expect(page.locator("#quiet-reset > .mt-popup")).toHaveCSS("border-radius", "6px");

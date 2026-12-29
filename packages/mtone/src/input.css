@@ -227,8 +227,7 @@
 .mt-input-variant-borderless > .mt-input,
 .mt-input-variant-borderless.mt-input-decorated { border-color: transparent !important; }
 
-/* Quiet keeps a contrast-qualified keyboard cue even when the input is wrapped.
- * Outline is independent of the pointer-focus border; error/warning keep their border. */
-.mt-input-decorated:has(> .mt-input-control:focus-visible):not([data-disabled], .mt-input-variant-borderless, .mt-input-variant-underlined) {
-  box-shadow: var(--mt-focus-keyboard-shadow, none);
+/* The wrapper owns the focus border; preserve variants and feedback. */
+.mt-input-decorated:has(> .mt-input-control:focus-visible):not([data-disabled], [data-status="error"], [data-status="warning"]) {
+  border-color: var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
 }

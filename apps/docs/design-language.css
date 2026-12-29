@@ -1,5 +1,7 @@
 .design-language {
+  min-inline-size: 0;
   max-inline-size: 56rem;
+  overflow-wrap: anywhere;
 }
 .design-language > section {
   margin-block: 28px;
@@ -138,4 +140,19 @@
 .design-quiet-controls > .mt-input-wrap {
   flex: 1 1 8rem;
   min-inline-size: 0;
+}
+
+.design-quiet-usage {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.design-quiet-controls > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.design-quiet-usage > code {
+  white-space: inherit;
+  overflow-wrap: anywhere;
 }

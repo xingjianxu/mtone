@@ -1188,6 +1188,12 @@ button.mt-breadcrumb-content:hover, .mt-breadcrumb-menu-trigger[data-popup-open]
 :is(.mt-number-group, .mt-select-multiple, .mt-select-inline-search):not(:has(input:disabled)):not([aria-invalid="true"]):not([data-invalid]):not(:has([aria-invalid="true"], [data-invalid])):focus-within {
   border-color: var(--mt-focus, #93b4dc);
 }
+/* The bordered field, not a second outline, owns keyboard focus. Keep
+ * original palettes on the pale-blue fallback and semantic errors intact. */
+:is(.mt-input, .mt-select):not(:disabled):not([data-disabled]):not([aria-invalid="true"]):not([data-invalid]):focus-visible,
+:is(.mt-number-group, .mt-select-multiple, .mt-select-inline-search):not(:has(input:disabled)):not([aria-invalid="true"]):not([data-invalid]):not(:has([aria-invalid="true"], [data-invalid])):has(:focus-visible) {
+  border-color: var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
+}
 .mt-number-group:has([aria-invalid="true"], [data-invalid]) { border-color: var(--mt-input-error, var(--mt-field-error-border, #c66660)); }
 @media (forced-colors: active) {
   .mt-option[data-highlighted]:not([data-disabled]) {

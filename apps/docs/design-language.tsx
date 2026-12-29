@@ -83,12 +83,12 @@ function QuietComparison() {
       )}
     </div>
     <p>两个示例使用同一组实际组件和状态，不改变控件高度。数据的普通状态推荐 Status（圆点＋文字），Tag 保留分类和强调语义，不由主题自动转换。Quiet UI 仅在显式启用时生效：</p>
-    <pre><code>{'import { MtoneProvider, mtoneQuietTheme } from "@bixlab/mtone";\n<MtoneProvider theme="system" themePreset={mtoneQuietTheme}>…</MtoneProvider>'}</code></pre>
+    <pre className="design-quiet-usage"><code>{'import { MtoneProvider, mtoneQuietTheme } from "@bixlab/mtone";\n<MtoneProvider theme="system" themePreset={mtoneQuietTheme}>…</MtoneProvider>'}</code></pre>
     <ul className="notes">
       <li>形状：<code>--mt-radius-control</code> 6px、<code>--mt-radius-panel</code> 8px、<code>--mt-radius-overlay</code> 10px；独立图片、圆形图标和无边框区域保留专用规则。</li>
       <li>边界：<code>--mt-border-control</code> 辨认输入/选择控件，<code>--mt-border-divider</code> 用于内容分隔；不代替错误或警告边线。<code>--mt-surface-navigation</code> 区分侧栏和正文。</li>
       <li>字色：正文仍显式使用 <code>--mt-text</code>，组件默认 <code>--mt-fg-text</code>；叶导航项选中与表头可使用适度字重，父级字重仍由 NavSubmenu 现有选项控制。</li>
-      <li>键盘：<code>--mt-focus-keyboard</code> 为已有 1px 焦点轮廓提供对比充分的蓝色，鼠标焦点、错误、禁用和选中状态保留独立角色。控件边界对正文白底/深底的对比度为 3.16:1 / 4.10:1，键盘焦点为 4.47:1 / 9.20:1；自定义主题仍需实测相邻颜色。<code>--mt-motion-interaction-duration</code> 140ms，仅用于原有短过渡，减少动态效果模式不新增动效。</li>
+      <li>键盘：<code>--mt-focus-keyboard</code> 为已有 1px 焦点边界或轮廓提供对比充分的蓝色，鼠标焦点、错误、禁用和选中状态保留独立角色。控件边界对正文白底/深底的对比度为 3.16:1 / 4.10:1，键盘焦点为 4.47:1 / 9.20:1；自定义主题仍需实测相邻颜色。<code>--mt-motion-interaction-duration</code> 140ms，仅用于原有短过渡，减少动态效果模式不新增动效。</li>
     </ul>
   </>;
 }

@@ -400,7 +400,6 @@
   --mt-border-divider: initial;
   --mt-surface-navigation: initial;
   --mt-focus-keyboard: initial;
-  --mt-focus-keyboard-shadow: initial;
   --mt-motion-interaction-duration: initial;
   --mt-nav-current-font-weight: initial;
   --mt-table-heading-font-weight: initial;
@@ -414,7 +413,6 @@
   --mt-border-control: #92918c;
   --mt-surface-navigation: #f8f8f6;
   --mt-focus-keyboard: #5279ad;
-  --mt-focus-keyboard-shadow: 0 0 0 1px var(--mt-focus-keyboard);
   --mt-motion-interaction-duration: 140ms;
   --mt-nav-current-font-weight: 500;
   --mt-table-heading-font-weight: 600;
