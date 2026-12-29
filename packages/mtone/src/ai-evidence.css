@@ -2,7 +2,7 @@
   color: var(--mt-fg-text, #30342f);
   background: var(--mt-bg, #fff);
   border: 1px solid var(--mt-border, #d9ddd7);
-  border-radius: var(--mt-radius, 6px);
+  border-radius: var(--mt-radius-panel, var(--mt-radius, 6px));
   font-size: 13px;
   line-height: 1.5;
   min-width: 0;
@@ -30,7 +30,7 @@
 .mt-ai-evidence pre:focus-visible,
 .mt-ai-evidence a:focus-visible,
 .mt-ai-citation:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-ai-evidence-muted,
@@ -107,7 +107,7 @@ a.mt-ai-citation:hover {
   font-size: 12px;
   line-height: 1.6;
   background: var(--mt-subtle, #f7f8f6);
-  border-radius: 0 0 var(--mt-radius, 6px) var(--mt-radius, 6px);
+  border-radius: 0 0 var(--mt-radius-panel, var(--mt-radius, 6px)) var(--mt-radius-panel, var(--mt-radius, 6px));
 }
 .mt-ai-stack-frames {
   margin: 0;

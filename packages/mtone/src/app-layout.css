@@ -19,7 +19,7 @@
   min-inline-size: 0;
   min-block-size: 0;
   padding: 0;
-  border-inline-end: 1px solid var(--mt-border, #e9e9e7);
+  border-inline-end: 1px solid var(--mt-border-divider, var(--mt-border, #e9e9e7));
   border-radius: 0;
 }
 .mt-app-layout-sidebar > .mt-sidebar-heading {
@@ -39,7 +39,7 @@
 }
 .mt-app-layout-sidebar > .mt-sidebar-footer {
   margin-block-start: auto;
-  border-block-start: 1px solid var(--mt-border, #e9e9e7);
+  border-block-start: 1px solid var(--mt-border-divider, var(--mt-border, #e9e9e7));
   padding: 6px 8px;
 }
 .mt-app-layout-sidebar > .mt-sidebar-footer > .mt-sidebar-footer-content {
@@ -119,7 +119,7 @@
   --_mt-app-layout-shadow-x: -3px;
   margin-inline-start: 4px;
   background: var(--mt-bg, #fff);
-  border-inline-start: 1px solid var(--mt-border, #e9e9e7);
+  border-inline-start: 1px solid var(--mt-border-divider, var(--mt-border, #e9e9e7));
   box-shadow: var(--_mt-app-layout-shadow-x) 0 8px -3px
     color-mix(in srgb, var(--mt-shadow-light, #0002) 40%, transparent);
   border-start-start-radius: calc(3 * var(--mt-radius, 4px));

@@ -358,8 +358,8 @@
  * changes. Unmarked DOM scopes use Azure unless an ancestor named a
  * different design; React scopes always carry the resolved preset. */
 :is(:root, .mt-scope, [data-mt-theme], [data-mt-theme-preset]):where(
-  [data-mt-theme-preset="azure"],
-  :not([data-mt-theme-preset], [data-mt-theme-preset]:not([data-mt-theme-preset="azure"]) *)
+  :is([data-mt-theme-preset="azure"], [data-mt-theme-preset="quiet"]),
+  :not([data-mt-theme-preset], [data-mt-theme-preset]:not([data-mt-theme-preset="azure"], [data-mt-theme-preset="quiet"]) *)
 ) {
   --mt-selected-bg: #e9f2ff;
   --mt-selected-text: #2561ad;
@@ -368,8 +368,8 @@
 }
 
 [data-mt-theme="dark"]:where(
-  [data-mt-theme-preset="azure"],
-  :not([data-mt-theme-preset], [data-mt-theme-preset]:not([data-mt-theme-preset="azure"]) *)
+  :is([data-mt-theme-preset="azure"], [data-mt-theme-preset="quiet"]),
+  :not([data-mt-theme-preset], [data-mt-theme-preset]:not([data-mt-theme-preset="azure"], [data-mt-theme-preset="quiet"]) *)
 ) {
   --mt-selected-bg: #24384f;
   --mt-selected-text: #bcd9ff;
@@ -379,12 +379,59 @@
 
 @media (prefers-color-scheme: dark) {
   [data-mt-theme="system"]:where(
-    [data-mt-theme-preset="azure"],
-    :not([data-mt-theme-preset], [data-mt-theme-preset]:not([data-mt-theme-preset="azure"]) *)
+    :is([data-mt-theme-preset="azure"], [data-mt-theme-preset="quiet"]),
+    :not([data-mt-theme-preset], [data-mt-theme-preset]:not([data-mt-theme-preset="azure"], [data-mt-theme-preset="quiet"]) *)
   ) {
     --mt-selected-bg: #24384f;
     --mt-selected-text: #bcd9ff;
     --mt-toggle-on-bg: #4d87cc;
     --mt-toggle-on-ink: #0a1726;
+  }
+}
+
+/* Quiet UI is opt-in. Role variables are unset at a different named boundary;
+ * consumers can override them at their paint sites or through Provider tokens.
+ * Keep legacy geometry, light/dark palette and interaction contracts intact. */
+:where([data-mt-theme-preset]:not([data-mt-theme-preset="quiet"])) {
+  --mt-radius-control: initial;
+  --mt-radius-panel: initial;
+  --mt-radius-overlay: initial;
+  --mt-border-control: initial;
+  --mt-border-divider: initial;
+  --mt-surface-navigation: initial;
+  --mt-focus-keyboard: initial;
+  --mt-focus-keyboard-shadow: initial;
+  --mt-motion-interaction-duration: initial;
+  --mt-nav-current-font-weight: initial;
+  --mt-table-heading-font-weight: initial;
+}
+[data-mt-theme-preset="quiet"] {
+  --mt-radius-control: 6px;
+  --mt-radius-panel: 8px;
+  --mt-radius-overlay: 10px;
+  --mt-border: #e5e5e0;
+  --mt-border-divider: #ecece8;
+  --mt-border-control: #92918c;
+  --mt-surface-navigation: #f8f8f6;
+  --mt-focus-keyboard: #5279ad;
+  --mt-focus-keyboard-shadow: 0 0 0 1px var(--mt-focus-keyboard);
+  --mt-motion-interaction-duration: 140ms;
+  --mt-nav-current-font-weight: 500;
+  --mt-table-heading-font-weight: 600;
+}
+[data-mt-theme-preset="quiet"][data-mt-theme="dark"] {
+  --mt-border: #43433e;
+  --mt-border-divider: #393935;
+  --mt-border-control: #808078;
+  --mt-surface-navigation: #242421;
+  --mt-focus-keyboard: #a1c6f0;
+}
+@media (prefers-color-scheme: dark) {
+  [data-mt-theme-preset="quiet"][data-mt-theme="system"] {
+    --mt-border: #43433e;
+    --mt-border-divider: #393935;
+    --mt-border-control: #808078;
+    --mt-surface-navigation: #242421;
+    --mt-focus-keyboard: #a1c6f0;
   }
 }

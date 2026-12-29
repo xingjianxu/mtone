@@ -39,3 +39,26 @@ test("shares the pale blue selected surface without recoloring alerts or focus b
   expect(theme().match(/--_mt-original-selected-bg:\s*#e9eef4;/g)).toHaveLength(1);
   expect(theme().match(/--_mt-original-selected-bg:\s*#293746;/g)).toHaveLength(2);
 });
+
+test("Quiet control boundaries and keyboard focus meet 3:1 on their intended surfaces", () => {
+  const luminance = (hex: string) => {
+    const channels = hex.match(/.{2}/g)!.map((value) => parseInt(value, 16) / 255)
+      .map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  };
+  const contrast = (a: string, b: string) => {
+    const [lo, hi] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const quietRules = [...theme().matchAll(/\[data-mt-theme-preset="quiet"\](?:\[data-mt-theme="(?:dark|system)"\])?\s*\{([^}]+)\}/g)];
+  expect(quietRules).toHaveLength(3);
+  for (const [i, [, rule]] of quietRules.entries()) {
+    const bg = i === 0 ? "ffffff" : "20201f";
+    const selected = i === 0 ? "e9f2ff" : "24384f";
+    const control = rule.match(/--mt-border-control: #([0-9a-f]{6})/)![1];
+    const focus = rule.match(/--mt-focus-keyboard: #([0-9a-f]{6})/)![1];
+    expect(contrast(control, bg)).toBeGreaterThanOrEqual(3);
+    expect(contrast(focus, bg)).toBeGreaterThanOrEqual(3);
+    expect(contrast(focus, selected)).toBeGreaterThanOrEqual(3);
+  }
+});

@@ -12,7 +12,7 @@
   justify-content: center;
   width: 16px;
   height: 16px;
-  border: 1px solid var(--mt-border, #d4d4d0);
+  border: 1px solid var(--mt-border-control, var(--mt-border, #d4d4d0));
   background: var(--mt-bg, #fff);
   border-radius: 3px;
   padding: 0;
@@ -155,8 +155,8 @@
   font-size: 14px;
   box-sizing: border-box;
   line-height: var(--mt-control-line-height, 20px);
-  border: 1px solid var(--mt-border, #e9e9e7);
-  border-radius: var(--mt-radius, 4px);
+  border: 1px solid var(--mt-border-control, var(--mt-border, #e9e9e7));
+  border-radius: var(--mt-radius-control, var(--mt-radius, 4px));
   background: var(--mt-bg, #fff);
   color: var(--mt-fg-text, #494742);
   display: inline-flex;
@@ -311,7 +311,7 @@
   pointer-events: var(--_mt-select-clear-hit, none);
 }
 .mt-select-clear:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-select-group-label {
@@ -423,7 +423,7 @@
   background: var(--mt-bg, #fff);
   color: var(--mt-fg-text, #494742);
   border: 1px solid var(--mt-border, #e9e9e7);
-  border-radius: 6px;
+  border-radius: var(--mt-radius-overlay, 6px);
   padding: 4px;
   box-shadow: 0 4px 16px var(--mt-overlay-shadow, #00000014);
   font-size: 14px;
@@ -464,7 +464,7 @@
   cursor: pointer;
 }
 .mt-select-popup-custom-clear:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-select-popup-search.mt-popup {
@@ -873,7 +873,7 @@
 }
 .mt-tooltip-disabled-trigger > :disabled { pointer-events: none; }
 .mt-tooltip-disabled-trigger:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: 1px;
 }
 @media (forced-colors: active) {
@@ -899,7 +899,7 @@
   color: var(--mt-fg-text, #494742);
   border: 1px solid var(--mt-border, #e9e9e7);
   padding: 24px;
-  border-radius: 8px;
+  border-radius: var(--mt-radius-overlay, 8px);
   box-shadow: 0 16px 64px var(--mt-modal-shadow, #0003);
   outline: none;
   box-sizing: border-box;
@@ -951,7 +951,7 @@
   padding-inline: 10px;
   padding-block: clamp(0px, calc((var(--mt-height, var(--mt-control-height-md, 32px)) - var(--mt-control-line-height, 20px) - 2px) / 2), 5px);
   border: 1px solid var(--mt-border, #e9e9e7);
-  border-radius: var(--mt-radius, 4px);
+  border-radius: var(--mt-radius-control, var(--mt-radius, 4px));
   background: var(--mt-bg, #fff);
   color: var(--mt-fg-text, #494742);
   cursor: pointer;
@@ -972,7 +972,7 @@
 .mt-segment:focus-visible,
 .mt-action:focus-visible,
 .mt-tab:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-check-label:has([data-disabled]) {
@@ -1087,9 +1087,9 @@
   .mt-inline-menu-item:is(:hover, :focus-visible):not([data-disabled]) { border-color: Highlight; }
 }
 .mt-inline-menu:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: 2px;
-  border-radius: var(--mt-radius, 4px);
+  border-radius: var(--mt-radius-control, var(--mt-radius, 4px));
 }
 .mt-menu-group-label {
   padding: 6px 8px 4px;
@@ -1133,7 +1133,7 @@
   overflow-x: auto;
   padding: 3px;
   border: 1px solid var(--mt-border, #e9e9e7);
-  border-radius: var(--mt-radius, 4px);
+  border-radius: var(--mt-radius-control, var(--mt-radius, 4px));
   background: var(--mt-bg, #fff);
 }
 .mt-menubar-trigger {
@@ -1146,7 +1146,7 @@
   padding-inline: 9px;
   padding-block: clamp(0px, calc((var(--mt-height, var(--mt-control-height-md, 32px)) - var(--mt-control-line-height, 20px) - 2px) / 2), 5px);
   border: 1px solid transparent;
-  border-radius: var(--mt-radius, 4px);
+  border-radius: var(--mt-radius-control, var(--mt-radius, 4px));
   color: var(--mt-fg-text, #494742);
   background: transparent;
   font: inherit;
@@ -1160,7 +1160,7 @@
   border-color: var(--mt-focus, #93b4dc);
 }
 .mt-menubar-trigger:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-menubar-trigger[data-disabled] { opacity: .45; cursor: not-allowed; }

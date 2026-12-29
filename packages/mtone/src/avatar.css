@@ -94,7 +94,7 @@
   font: inherit;
 }
 .mt-avatar-overflow:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
   z-index: 1;
 }

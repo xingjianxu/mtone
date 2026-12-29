@@ -92,6 +92,12 @@ try {
     <div class="mt-block-editor-toolbar-track" id="editor-gap-custom" style="--mt-block-editor-toolbar-gap: 7px"></div>
     <div class="mt-block-editor-media" data-media="default"><video></video></div>
     <div class="mt-block-editor-media" data-media="override" style="--mt-media-stage-bg: #28405a"><video></video></div>
+    <div class="mt-scope" data-mt-theme-preset="quiet" data-mt-theme="light" id="quiet"><input class="mt-input" aria-label="Quiet input"><button class="mt-btn">Quiet button</button><div class="mt-card">Card</div><div class="mt-popup">Popup</div><div class="mt-sidebar"><button class="mt-nav-item mt-active">Selected nav</button></div><div class="mt-table-wrap"><div class="mt-table-frame">Table</div></div>
+      <div class="mt-scope" data-mt-theme-preset="azure" data-mt-theme="light" id="quiet-reset"><input class="mt-input" aria-label="Quiet input"><button class="mt-btn">Quiet button</button><div class="mt-card">Card</div><div class="mt-popup">Popup</div><div class="mt-sidebar"><button class="mt-nav-item mt-active">Selected nav</button></div><div class="mt-table-wrap"><div class="mt-table-frame">Table</div></div></div>
+      <div class="mt-scope" data-mt-theme-preset="quiet" data-mt-theme="dark" id="quiet-dark"><input class="mt-input" aria-label="Quiet input"><button class="mt-btn">Quiet button</button><div class="mt-card">Card</div><div class="mt-popup">Popup</div><div class="mt-sidebar"><button class="mt-nav-item mt-active">Selected nav</button></div><div class="mt-table-wrap"><div class="mt-table-frame">Table</div></div></div>
+      <div class="mt-scope" data-mt-theme-preset="quiet" data-mt-theme="system" id="quiet-system"><input class="mt-input" aria-label="Quiet input"><button class="mt-btn">Quiet button</button><div class="mt-card">Card</div><div class="mt-popup">Popup</div><div class="mt-sidebar"><button class="mt-nav-item mt-active">Selected nav</button></div><div class="mt-table-wrap"><div class="mt-table-frame">Table</div></div></div>
+      <div class="mt-scope" data-mt-theme-preset="quiet" data-mt-theme="light" id="quiet-custom" style="--mt-radius-control:3px; --mt-border-control:#675345"><input class="mt-input" aria-label="Quiet input"><button class="mt-btn">Quiet button</button><div class="mt-card">Card</div><div class="mt-popup">Popup</div><div class="mt-sidebar"><button class="mt-nav-item mt-active">Selected nav</button></div><div class="mt-table-wrap"><div class="mt-table-frame">Table</div></div></div>
+    </div>
     ${semanticColorMarkup}
     <div class="mt-scope" id="button-palette" data-mt-theme="light" style="--mt-action-danger-filled-bg: #990000">
       <button class="mt-btn mt-btn-solid" data-color="magenta" data-tone="danger">Palette override</button>
@@ -110,6 +116,35 @@ try {
     </div>
   `);
   await page.addStyleTag({ path: resolve(process.env.THEME_CSS_PATH ?? "packages/mtone/dist/styles.css") });
+  const quiet = page.locator("#quiet");
+  const control = quiet.locator(":scope > .mt-input");
+  const defaultInput = page.locator("#default .mt-input");
+  await expect(control).toHaveCSS("height", "32px");
+  await expect(defaultInput).toHaveCSS("height", "32px");
+  await expect(control).toHaveCSS("border-radius", "6px");
+  await expect(defaultInput).toHaveCSS("border-radius", "4px");
+  await expect(control).toHaveCSS("border-top-color", "rgb(146, 145, 140)");
+  await expect(quiet.locator(":scope > .mt-card")).toHaveCSS("border-radius", "8px");
+  await expect(quiet.locator(":scope > .mt-popup")).toHaveCSS("border-radius", "10px");
+  await expect(quiet.locator(":scope > .mt-table-wrap")).toHaveCSS("border-radius", "8px");
+  await expect(quiet.locator(":scope > .mt-sidebar")).toHaveCSS("background-color", "rgb(248, 248, 246)");
+  const quietSelected = quiet.locator(":scope > .mt-sidebar .mt-active");
+  await expect(quietSelected).toHaveCSS("background-color", "rgb(233, 242, 255)");
+  await quietSelected.hover();
+  await expect(quietSelected).toHaveCSS("background-color", "rgb(233, 242, 255)");
+  await control.focus();
+  await expect(control).toHaveCSS("outline-color", "rgb(82, 121, 173)");
+  await expect(control).toHaveCSS("height", "32px");
+  await expect(page.locator("#quiet-reset > .mt-input")).toHaveCSS("border-radius", "4px");
+  await expect(page.locator("#quiet-reset > .mt-popup")).toHaveCSS("border-radius", "6px");
+  await expect(page.locator("#quiet-dark > .mt-input")).toHaveCSS("border-top-color", "rgb(128, 128, 120)");
+  await expect(page.locator("#quiet-dark .mt-active")).toHaveCSS("background-color", "rgb(36, 56, 79)");
+  await expect(page.locator("#quiet-custom > .mt-input")).toHaveCSS("border-radius", "3px");
+  await expect(page.locator("#quiet-custom > .mt-input")).toHaveCSS("border-top-color", "rgb(103, 83, 69)");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("#quiet-system > .mt-input")).toHaveCSS("border-top-color", "rgb(128, 128, 120)");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("#quiet-system > .mt-input")).toHaveCSS("border-top-color", "rgb(146, 145, 140)");
   const affordance = page.locator("#control-icons .mt-control-icon");
   const clear = page.getByRole("button", { name: "Clear", exact: true });
   const mark = clear.locator(".mt-clear-mark");

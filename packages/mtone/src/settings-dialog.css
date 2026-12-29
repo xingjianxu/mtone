@@ -54,7 +54,7 @@
   font-weight: 600;
 }
 .mt-settings-dialog-category-title:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: 2px;
 }
 .mt-settings-dialog-back {
@@ -71,7 +71,7 @@
   background: var(--mt-hover, #f1f1ef);
 }
 .mt-settings-dialog-back:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-settings-dialog-layout[data-compact] .mt-settings-dialog-columns {

@@ -7,7 +7,7 @@
     .mt-nav-submenu-popup, .mt-hover-card, .mt-popconfirm,
     .mt-select-popup, .mt-auto-complete-popup, .mt-tree-select-popup, .mt-cascader-popup
   ) {
-    transition: opacity var(--mt-motion-fade-duration, 120ms) ease-out;
+    transition: opacity var(--mt-motion-fade-duration, var(--mt-motion-interaction-duration, 120ms)) ease-out;
   }
   :is(
     .mt-modal, .mt-backdrop:not(.mt-drawer-backdrop),
@@ -28,13 +28,13 @@
     transition: height 160ms ease-out;
   }
   .mt-nav-submenu-chevron {
-    transition: transform var(--mt-motion-fade-duration, 120ms) ease-out;
+    transition: transform var(--mt-motion-fade-duration, var(--mt-motion-interaction-duration, 120ms)) ease-out;
   }
   .mt-nav-item, .mt-nav-item-row {
-    transition: background-color var(--mt-motion-fade-duration, 120ms) ease-out;
+    transition: background-color var(--mt-motion-fade-duration, var(--mt-motion-interaction-duration, 120ms)) ease-out;
   }
   .mt-nav-item:not(.mt-nav-submenu-trigger)::before {
-    transition: opacity var(--mt-motion-fade-duration, 120ms) ease-out;
+    transition: opacity var(--mt-motion-fade-duration, var(--mt-motion-interaction-duration, 120ms)) ease-out;
   }
 }
 .mt-motion-disclosure {
@@ -67,11 +67,11 @@
   .mt-input-wrap .mt-input-action:hover:not(:disabled, :focus-visible, :has(> .mt-clear-mark)),
   .mt-input-search-button:hover:not(:disabled, :focus-visible),
   .mt-settings-dialog-back:hover:not(:disabled, :focus-visible) {
-    transition: background-color var(--mt-motion-fade-duration, 120ms) ease-out;
+    transition: background-color var(--mt-motion-fade-duration, var(--mt-motion-interaction-duration, 120ms)) ease-out;
   }
 
   .mt-global-notice .mt-global-notice-action:hover:not(:disabled, :focus-visible) {
-    transition: border-color var(--mt-motion-fade-duration, 120ms) ease-out;
+    transition: border-color var(--mt-motion-fade-duration, var(--mt-motion-interaction-duration, 120ms)) ease-out;
   }
 
   .mt-toolbar[data-background="gray"][data-control-style="borderless"]
@@ -80,7 +80,7 @@
     > .mt-select:hover:not(:disabled, :focus-within, [data-disabled], [aria-disabled="true"],
       [aria-expanded="true"], [aria-invalid="true"], [data-invalid],
       :has([aria-expanded="true"], [aria-invalid="true"], [data-invalid], input:disabled, input[data-disabled], input[aria-disabled="true"])) {
-    transition: background-color var(--mt-motion-fade-duration, 120ms) ease-out;
+    transition: background-color var(--mt-motion-fade-duration, var(--mt-motion-interaction-duration, 120ms)) ease-out;
   }
 
   .mt-calendar-day:hover:not(:disabled, :focus-visible, [data-selected]),
@@ -89,11 +89,11 @@
   }
 
   .mt-splitter > .mt-splitter-separator-line:hover:not([aria-disabled="true"], [data-separator="active"], :focus-visible) {
-    transition: --_mt-splitter-line-ink var(--mt-motion-fade-duration, 120ms) ease-out;
+    transition: --_mt-splitter-line-ink var(--mt-motion-fade-duration, var(--mt-motion-interaction-duration, 120ms)) ease-out;
   }
 
   .mt-splitter > .mt-splitter-separator:not(.mt-splitter-separator-line):hover:not([aria-disabled="true"], [data-separator="active"], :focus-visible)
     > .mt-splitter-grip {
-    transition: background-color var(--mt-motion-fade-duration, 120ms) ease-out;
+    transition: background-color var(--mt-motion-fade-duration, var(--mt-motion-interaction-duration, 120ms)) ease-out;
   }
 }

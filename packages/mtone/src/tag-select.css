@@ -102,7 +102,7 @@
 }
 .mt-tag-toggle-group-option:focus-visible,
 .mt-tag-toggle-group-trigger:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 @media (forced-colors: active) {

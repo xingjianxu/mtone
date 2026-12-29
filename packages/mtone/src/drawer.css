@@ -223,7 +223,7 @@
 }
 .mt-drawer-resize:focus-visible,
 .mt-drawer-close:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 @media (prefers-reduced-motion: reduce) {

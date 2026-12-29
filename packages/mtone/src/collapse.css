@@ -83,7 +83,7 @@
   background: var(--mt-hover, #f1f1ef);
 }
 .mt-collapse-trigger:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-collapse-trigger:disabled {

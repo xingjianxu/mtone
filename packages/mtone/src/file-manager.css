@@ -2,7 +2,7 @@
   min-inline-size: 0;
   max-inline-size: 100%;
   border: 1px solid var(--mt-border);
-  border-radius: var(--mt-radius);
+  border-radius: var(--mt-radius-panel, var(--mt-radius));
   background: var(--mt-bg);
   color: var(--mt-fg-text);
   font-family: var(--mt-ui-font, inherit);

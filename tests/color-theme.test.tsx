@@ -1,7 +1,7 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { MtoneProvider, MtoneScope, mtoneOriginalTheme } from "../packages/mtone/src/basic";
+import { MtoneProvider, MtoneScope, mtoneOriginalTheme, mtoneAzureTheme, mtoneQuietTheme } from "../packages/mtone/src/basic";
 import { Dialog, Select } from "../packages/mtone/src/interactive";
 import { MentionInput } from "../packages/mtone/src/mentions";
 import { ToastProvider, useToast } from "../packages/mtone/src/toast";
@@ -164,4 +164,23 @@ it("uses Azure by default and keeps explicit Original scoped through portalled c
   expect(screen.getByTestId("default-azure")).toHaveAttribute("data-mt-theme-preset", "azure");
   expect(screen.getByTestId("original-descendant")).toHaveAttribute("data-mt-theme-preset", "original");
   expect(screen.getByRole("listbox").closest("[data-mt-theme-preset]")).toHaveAttribute("data-mt-theme-preset", "original");
+});
+
+it("opts into Quiet locally and carries it through a portalled Select without changing other presets", () => {
+  render(<MtoneProvider>
+    <MtoneScope data-testid="quiet-neighbor" />
+    <MtoneScope themePreset={mtoneQuietTheme} theme="dark" data-testid="quiet-root">
+      <MtoneScope data-testid="quiet-nested">
+        <Select label="Quiet scope" defaultOpen options={[{ value: "docs", label: "Docs" }]} />
+      </MtoneScope>
+      <MtoneScope themePreset={mtoneAzureTheme} data-testid="quiet-reset" />
+    </MtoneScope>
+  </MtoneProvider>);
+  for (const id of ["quiet-root", "quiet-nested"]) {
+    expect(screen.getByTestId(id)).toHaveAttribute("data-mt-theme-preset", "quiet");
+    expect(screen.getByTestId(id)).toHaveAttribute("data-mt-theme", "dark");
+  }
+  expect(screen.getByTestId("quiet-reset")).toHaveAttribute("data-mt-theme-preset", "azure");
+  expect(screen.getByTestId("quiet-neighbor")).toHaveAttribute("data-mt-theme-preset", "azure");
+  expect(screen.getByRole("listbox").closest("[data-mt-theme-preset]")).toHaveAttribute("data-mt-theme-preset", "quiet");
 });

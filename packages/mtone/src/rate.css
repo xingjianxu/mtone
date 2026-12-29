@@ -25,7 +25,7 @@
   --mt-rate-character-size: var(--mt-rate-size, 24px);
 }
 .mt-rate:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-rate-character {

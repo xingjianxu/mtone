@@ -6445,8 +6445,8 @@ export default function Demo() {
   },
   {
     name: "MtoneProvider",
-    description: "应用级配置上下文，统一设置明暗主题、主题预设（澄蓝 / 原调 / 自定义）、界面语言与 CSS 变量。",
-    importNames: ["MtoneProvider", "mtoneAzureTheme", "mtoneOriginalTheme", "Button"],
+    description: "应用级配置上下文，统一设置明暗主题、主题预设（澄蓝 / 原调 / Quiet UI / 自定义）、界面语言与 CSS 变量。",
+    importNames: ["MtoneProvider", "mtoneAzureTheme", "mtoneOriginalTheme", "mtoneQuietTheme", "Button"],
     code: 'import { MtoneProvider, Button } from "@bixlab/mtone";\nimport "@bixlab/mtone/styles.css";\n\nexport default function Demo() {\n  return (\n    <MtoneProvider locale="zh" theme="system" tokens={{"--mt-primary":"#446c52"}}><Button variant="solid">保存</Button></MtoneProvider>\n  );\n}',
     props: [
       {
@@ -6469,7 +6469,7 @@ export default function Demo() {
       {
         name: "themePreset",
         type: "MtoneThemePreset",
-        description: "独立于明暗模式的设计预设。显式传入 mtoneOriginalTheme 可切回原调。",
+        description: "独立于明暗模式的设计预设。显式传入 mtoneOriginalTheme 可切回原调，mtoneQuietTheme 启用可选 Quiet UI。",
         default: "继承上层；最外层为 mtoneAzureTheme（澄蓝）",
       },
       {
@@ -6486,6 +6486,7 @@ export default function Demo() {
     ],
     notes: [
       "默认采用浅色「澄蓝」主题与中文界面；传入 theme=\"system\" 可实时跟随操作系统明暗模式。",
+      "Quiet UI 保持控件高度、颜色角色和 API，使用 6/8/10px 控件/面板/浮层圆角以及独立控件边界、分隔线、导航表面、键盘焦点与动效语义变量。",
       "组件库内置预编译 CSS，无需宿主配置 Tailwind；弹窗与下拉浮层会自动继承所在 Provider 的主题上下文。",
       "主题通过 CSS 变量生效（非 Shadow DOM 隔离）；浮层默认 z-index 为 1200–1300。",
     ],
@@ -6510,7 +6511,7 @@ export default function Demo() {
       {
         name: "themePreset",
         type: "MtoneThemePreset",
-        description: "覆盖当前区域及其浮层的设计预设，例如 mtoneOriginalTheme。",
+        description: "覆盖当前区域及其浮层的设计预设，例如 mtoneOriginalTheme 或 mtoneQuietTheme。",
         default: "继承上层；最外层为 mtoneAzureTheme",
       },
       {

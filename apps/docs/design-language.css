@@ -110,3 +110,32 @@
   display: grid;
   gap: 8px;
 }
+
+.design-quiet-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 12px;
+  margin-block: 12px;
+}
+.design-quiet-sample {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-inline-size: 0;
+  background: var(--mt-bg, #fff);
+  color: var(--mt-fg-text);
+  padding: 10px;
+  border: 1px solid var(--mt-border);
+  border-radius: var(--mt-radius-panel, 6px);
+}
+.design-quiet-controls, .design-quiet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-block: 8px;
+}
+.design-quiet-controls > .mt-input-wrap {
+  flex: 1 1 8rem;
+  min-inline-size: 0;
+}

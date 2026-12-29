@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
-it('uses the Input light-blue token and a single-pixel edge for every focus outline', () => {
+it('uses the Input light-blue fallback or semantic keyboard token and a single-pixel edge for every focus outline', () => {
   const roots = ['packages/mtone/src', 'apps/docs'];
   let count = 0;
   for (const root of roots) for (const file of readdirSync(root).filter(name => name.endsWith('.css'))) {
@@ -10,7 +10,7 @@ it('uses the Input light-blue token and a single-pixel edge for every focus outl
       if (!selector.includes(':focus') || !/outline:\s*\d/.test(body)) continue;
       if (!body.includes('solid')) continue;
       count++;
-      expect(body, `${file}: ${selector}`).toMatch(/outline: 1px solid (?:var\(--mt-focus, #93b4dc\)|Highlight)/);
+      expect(body, `${file}: ${selector}`).toMatch(/outline: 1px solid (?:var\(--mt-focus, #93b4dc\)|var\(--mt-focus-keyboard, var\(--mt-focus, #93b4dc\)\)|Highlight)/);
     }
   }
   expect(count).toBeGreaterThan(20);

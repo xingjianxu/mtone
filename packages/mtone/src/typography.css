@@ -108,7 +108,7 @@
   .mt-typography-code-block .mt-code-token { color: inherit; }
 }
 .mt-typography-code-block:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-typography kbd:not(.mt-kbd) {
@@ -146,7 +146,7 @@
 }
 .mt-typography-action:focus-visible,
 .mt-typography-link:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-typography-action:disabled {

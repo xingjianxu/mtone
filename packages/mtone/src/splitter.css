@@ -84,7 +84,7 @@
   background: var(--mt-focus, #93b4dc);
 }
 .mt-splitter-separator:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
   z-index: 2;
 }
@@ -142,7 +142,7 @@
   --_mt-splitter-line-ink: var(--_mt-splitter-quiet-ink);
 }
 .mt-splitter > .mt-splitter-separator-quiet:focus-visible:not([aria-disabled="true"]) {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-splitter > .mt-splitter-separator-quiet:not([aria-disabled="true"]):is(:hover, [data-separator="active"], :focus-visible)::after,

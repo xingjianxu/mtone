@@ -41,7 +41,7 @@
 }
 .mt-image-trigger:focus-visible,
 .mt-image-group-trigger:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-image-placeholder,
@@ -145,7 +145,7 @@
   background: var(--mt-image-preview-control-hover, #ffffff24);
 }
 .mt-image-preview button:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-image-preview button:disabled {

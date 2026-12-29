@@ -60,7 +60,7 @@
   background: var(--mt-bg, #fff);
   color: var(--mt-fg-text, #494742);
   border: 1px solid var(--mt-border, #e9e9e7);
-  border-radius: 8px;
+  border-radius: var(--mt-radius-overlay, 8px);
   /* Transient feedback uses the light floating-surface elevation. */
   box-shadow: 0 4px 16px var(--mt-toast-shadow, #0000001f);
   font-size: 14px;
@@ -126,7 +126,7 @@
   display: none;
 }
 .mt-toast:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 

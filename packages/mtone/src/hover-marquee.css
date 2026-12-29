@@ -7,7 +7,7 @@
   white-space: nowrap;
 }
 .mt-hover-marquee:focus-visible {
-  outline: 1px solid var(--mt-focus, #93b4dc);
+  outline: 1px solid var(--mt-focus-keyboard, var(--mt-focus, #93b4dc));
   outline-offset: -1px;
 }
 .mt-hover-marquee-lane,
