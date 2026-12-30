@@ -33,6 +33,9 @@
   /* Block-axis inset for page-level main content, independent of headers. */
   --mt-layout-content-padding-block: 12px;
 
+  /* Default Card header minimum; tall content can expand it. */
+  --mt-card-header-height: 32px;
+
   /* Content insets for cards and panels (not their headers or controls). */
   --mt-card-body-padding: 8px;
   --mt-card-body-padding-sm: 6px;

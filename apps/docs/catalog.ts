@@ -4568,7 +4568,7 @@ export default function Demo() {
       {
         "name": "title / extra",
         "type": "ReactNode",
-        "description": "可见标题与标题栏尾部区域；无内容时不生成空标题栏。"
+        "description": "可见标题与标题栏尾部区域；无内容时不生成空标题栏。默认 medium 标题栏最小高度 32px，多行标题或较高操作区可自然增高。"
       },
       {
         "name": "htmlTitle",
@@ -4649,7 +4649,7 @@ export default function Demo() {
       {
         "name": "tokens",
         "type": "CardTokens",
-        "description": "单张卡片主题 token：bodyPadding、bodyPaddingSM、headerPadding、headerPaddingSM、headerHeight、headerHeightSM、headerFontSize、headerFontSizeSM、headerBg、actionsBg、actionsPadding、borderRadius、gridMinWidth、background、borderColor、hoverLift、hoverShadow、hoverDuration。尺寸数字按 px 处理，也支持 CSS 长度字符串。"
+        "description": "单张卡片主题 token：bodyPadding、bodyPaddingSM、headerPadding、headerPaddingSM、headerHeight、headerHeightSM、headerFontSize、headerFontSizeSM、headerBg、actionsBg、actionsPadding、borderRadius、gridMinWidth、background、borderColor、hoverLift、hoverShadow、hoverDuration。尺寸数字按 px 处理，也支持 CSS 长度字符串。headerHeight（--mt-card-header-height）默认 32px，headerHeightSM（--mt-card-header-height-sm）仍为 36px；均为最小高度。"
       },
       {
         "name": "Card.Meta",

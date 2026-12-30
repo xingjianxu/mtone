@@ -160,7 +160,7 @@ can also be set through `MtoneProvider` tokens for inherited application themes.
 | bodyPaddingSM | --mt-card-body-padding-sm | 6px |
 | headerPadding | --mt-card-header-padding | 16px |
 | headerPaddingSM | --mt-card-header-padding-sm | 12px |
-| headerHeight | --mt-card-header-height | 42px minimum |
+| headerHeight | --mt-card-header-height | 32px minimum |
 | headerHeightSM | --mt-card-header-height-sm | 36px minimum |
 | headerFontSize | --mt-card-header-font-size | 14px |
 | headerFontSizeSM | --mt-card-header-font-size-sm | 13px |
@@ -169,6 +169,10 @@ can also be set through `MtoneProvider` tokens for inherited application themes.
 | actionsPadding | --mt-card-actions-padding | 8px per action |
 | borderRadius | --mt-card-border-radius | 6px |
 | gridMinWidth | --mt-card-grid-min-width | 180px, bounded by available width |
+
+The medium header has a 32px minimum (including its divider and padding);
+wrapped titles and tall extra content may increase the height. The small header
+continues to use its separate minimum and padding.
 
 ```tsx
 <Card

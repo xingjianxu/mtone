@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Declare the default Card header minimum height as 32px and reduce medium header vertical padding to 4px. Preserve natural growth and the distinct small-header token.
+
 - Remove the optional Quiet UI theme preset, its public export and dedicated documentation/preview; Azure, Original, custom themes, and semantic styling tokens remain available.
 
 ## 6.1.0

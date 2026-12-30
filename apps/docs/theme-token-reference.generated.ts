@@ -87,7 +87,7 @@ export const themeTokenReference: readonly ThemeTokenRow[] = [
   ["--mt-card-header-bg",[],["transparent","var(--mt-card-background, var(--_mt-card-background, var(--mt-subtle, #f7f7f5)))"],["card"],["background"]],
   ["--mt-card-header-font-size",[],["14px"],["card"],["font-size"]],
   ["--mt-card-header-font-size-sm",[],["13px"],["card"],["font-size"]],
-  ["--mt-card-header-height",[],["42px"],["card"],["min-height"]],
+  ["--mt-card-header-height",[["32px",""]],["32px"],["card"],["min-height"]],
   ["--mt-card-header-height-sm",[],["36px"],["card"],["min-height"]],
   ["--mt-card-header-padding",[],["16px"],["card"],["padding","padding-inline","padding-inline-end"]],
   ["--mt-card-header-padding-sm",[],["12px"],["card"],["padding"]],

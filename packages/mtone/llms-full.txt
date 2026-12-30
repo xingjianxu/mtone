@@ -2474,7 +2474,7 @@ export default function Demo() {
 - onCollapsedChange: (collapsed: boolean) => void. 用户点击折叠按钮时请求切换状态；受控模式由父组件接受更新。
 - collapseLabel: string. 折叠按钮可访问名称；默认按状态与 locale 显示收起卡片/展开卡片（英文对应 Collapse card/Expand card）。
 - children: ReactNode. 卡片主体；tabList 项未指定 content 时也用作该标签页主体。
-- title / extra: ReactNode. 可见标题与标题栏尾部区域；无内容时不生成空标题栏。
+- title / extra: ReactNode. 可见标题与标题栏尾部区域；无内容时不生成空标题栏。默认 medium 标题栏最小高度 32px，多行标题或较高操作区可自然增高。
 - htmlTitle: string. 原生 HTML title 悬浮提示。旧 Card title 原生提示用法需迁移到此属性。
 - cover: ReactNode. 独立封面区域，可放图片或其他内容；图片请提供合适的 alt。
 - actions: ReactNode[]. 底部操作区域；请使用 Button 或链接等有语义的交互元素。
@@ -2490,7 +2490,7 @@ export default function Demo() {
 - tabBarExtraContent: ReactNode. 标签页区域的附加内容，和顶部 extra 独立。
 - tabProps: { className?: string }. 传给复用的 mtone Tabs 的样式类；值与回调通过 Card 的标签属性控制。
 - classNames / styles: object | ({ props: CardProps }) => object. 分区 className / CSSProperties；键为 root、header、title、extra、cover、body、actions、tabs。
-- tokens: CardTokens. 单张卡片主题 token：bodyPadding、bodyPaddingSM、headerPadding、headerPaddingSM、headerHeight、headerHeightSM、headerFontSize、headerFontSizeSM、headerBg、actionsBg、actionsPadding、borderRadius、gridMinWidth、background、borderColor、hoverLift、hoverShadow、hoverDuration。尺寸数字按 px 处理，也支持 CSS 长度字符串。
+- tokens: CardTokens. 单张卡片主题 token：bodyPadding、bodyPaddingSM、headerPadding、headerPaddingSM、headerHeight、headerHeightSM、headerFontSize、headerFontSizeSM、headerBg、actionsBg、actionsPadding、borderRadius、gridMinWidth、background、borderColor、hoverLift、hoverShadow、hoverDuration。尺寸数字按 px 处理，也支持 CSS 长度字符串。headerHeight（--mt-card-header-height）默认 32px，headerHeightSM（--mt-card-header-height-sm）仍为 36px；均为最小高度。
 - Card.Meta: avatar?: ReactNode; title?: ReactNode; description?: ReactNode; htmlTitle?: string. 元信息布局；支持原生 div 属性，以及 root、section、avatar、title、description 分区 classNames/styles（对象或 ({props}) => 对象）。
 - Card.Grid: hoverable?: boolean + HTMLAttributes<HTMLDivElement>. 卡片网格项，hoverable 默认 true、仅阴影（不随 Card 上浮）；作为 Card 的直接子元素使用以启用响应式网格布局。
 - 原生属性: Omit<HTMLAttributes<HTMLDivElement>, "title">. 支持根节点 className、style、aria-* 与适用 DOM 事件。title 已改为可见标题；原生提示使用 htmlTitle。

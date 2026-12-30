@@ -3,7 +3,19 @@ const server=await createServer({root:process.cwd(),server:{host:'127.0.0.1',por
 try{for(const [name,engine] of [['chromium',chromium],['firefox',firefox],['webkit',webkit]]){
   if (process.env.MTONE_CARD_BROWSER && process.env.MTONE_CARD_BROWSER !== name) continue;
   const browser=await engine.launch({headless:true, executablePath:name === 'chromium' ? process.env.CHROMIUM_PATH : undefined});try{const page=await browser.newPage({viewport:{width:900,height:1200}});page.setDefaultTimeout(10000);await page.goto('http://127.0.0.1:5198/tests/fixtures/card.html');
- assert.equal(await page.getByTestId('standalone').locator('.mt-card-header').evaluate(el=>el.getBoundingClientRect().height),42);assert.equal(await page.getByTestId('small-tab-grid').locator('.mt-card-body').evaluate(el=>getComputedStyle(el).paddingTop),'0px');
+ assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--mt-card-header-height').trim()),'32px');
+ for(const [id,height] of [['standalone',32],['note-yellow',32],['theme-header',48],['local-header',40],['small',36]]){
+ const header=page.getByTestId(id).locator('.mt-card-header');
+ await expect(header).toHaveCSS('min-height',height+'px');
+ if(id!=='small') assert.equal(await header.evaluate(el=>el.getBoundingClientRect().height),height);
+ }
+ assert(await page.getByTestId('multi-line-header').locator('.mt-card-header').evaluate(el=>el.getBoundingClientRect().height)>32);
+ assert(await page.getByTestId('full').locator('.mt-card-header').evaluate(el=>el.getBoundingClientRect().height)>32);
+ // Removing the declared inherited token exercises the component CSS fallback.
+ const standalone=page.getByTestId('standalone');
+ await standalone.evaluate(el=>el.style.setProperty('--mt-card-header-height','initial'));
+ await expect(standalone.locator('.mt-card-header')).toHaveCSS('min-height','32px');
+ await standalone.evaluate(el=>el.style.removeProperty('--mt-card-header-height'));assert.equal(await page.getByTestId('small-tab-grid').locator('.mt-card-body').evaluate(el=>getComputedStyle(el).paddingTop),'0px');
  const yellow=page.getByTestId("note-yellow"), blue=page.getByTestId("note-blue"), green=page.getByTestId("note-green");
  await expect(yellow).toHaveCSS("background-color","rgb(255, 251, 234)");
  await expect(yellow).toHaveCSS("border-top-color","rgb(230, 200, 90)");

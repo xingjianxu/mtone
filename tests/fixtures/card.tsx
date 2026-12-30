@@ -8,6 +8,7 @@ function Demo(){const [loading,setLoading]=React.useState(false);const [tab,setT
 </section>
 <MtoneScope theme="dark"><Card data-testid="note-dark" background="yellow">Dark note</Card></MtoneScope>
 <MtoneScope theme="system"><Card data-testid="note-system" background="yellow">System note</Card></MtoneScope>
+<Card data-testid="multi-line-header" title={<span>First line<br/>Second line</span>}>Wrapped title</Card>
 <Card data-testid="plain">Plain content</Card><Card data-testid="legacy" style={{padding:8}}>Legacy content</Card><Card data-testid="bare-grid"><><Card.Grid>One</Card.Grid><Card.Grid hoverable={false}>Two</Card.Grid></></Card>
 <div><Button onClick={()=>setLoading(x=>!x)}>Toggle loading</Button><span role="status">Actions {count}</span></div>
 <Card data-testid="full" title="Knowledge workspace" htmlTitle="Workspace tooltip" extra={<Button onClick={()=>setCount(x=>x+1)}>More</Button>} cover={<img alt="Workspace cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='90'%3E%3Crect width='600' height='90' fill='%23edf0f2'/%3E%3C/svg%3E"/>} loading={loading} loadingLabel="Loading workspace" actions={[<Button key="save" onClick={()=>setCount(x=>x+1)}>Save</Button>,<Button key="share">Share</Button>]}><Card.Meta avatar={<Avatar name="AB"/>} title="Reading list" description="Compact, reusable knowledge cards"/></Card>
@@ -29,7 +30,9 @@ function Demo(){const [loading,setLoading]=React.useState(false);const [tab,setT
   <Panel data-testid="top-panel" items={[{value:"tab",label:"Top panel",content:"Top tab content"}]} />
   <Panel data-testid="side-panel" tabPlacement="left" size="sm" items={[{value:"tab",label:"Side panel",content:"Side tab content"}]} />
   <HoverCard trigger={<a href="#preview">Preview card</a>} content="Preview card content" openDelay={0} />
-  <MtoneProvider tokens={{"--mt-card-body-padding":"18px","--mt-card-body-padding-sm":"13px","--mt-check-card-body-padding-sm":"9px","--mt-collapse-body-padding":"11px","--mt-panel-body-padding":"14px","--mt-hover-card-body-padding":"15px"}}>
+  <MtoneProvider tokens={{"--mt-card-header-height":"48px","--mt-card-body-padding":"18px","--mt-card-body-padding-sm":"13px","--mt-check-card-body-padding-sm":"9px","--mt-collapse-body-padding":"11px","--mt-panel-body-padding":"14px","--mt-hover-card-body-padding":"15px"}}>
+    <Card data-testid="theme-header" title="Scoped header">Theme override</Card>
+    <Card data-testid="local-header" title="Local header" tokens={{headerHeight:40}}>Local override</Card>
     <Card data-testid="theme-plain">Scoped card</Card>
     <Card data-testid="theme-small" size="small">Scoped small card</Card>
     <Card data-testid="theme-local" tokens={{bodyPadding:7}}>Locally overridden card</Card>
