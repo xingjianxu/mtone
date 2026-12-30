@@ -1,7 +1,7 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { MtoneProvider, MtoneScope, mtoneOriginalTheme, mtoneAzureTheme, mtoneQuietTheme } from "../packages/mtone/src/basic";
+import { MtoneProvider, MtoneScope, mtoneOriginalTheme, mtoneAzureTheme } from "../packages/mtone/src/basic";
 import { Dialog, Select } from "../packages/mtone/src/interactive";
 import { MentionInput } from "../packages/mtone/src/mentions";
 import { ToastProvider, useToast } from "../packages/mtone/src/toast";
@@ -166,21 +166,22 @@ it("uses Azure by default and keeps explicit Original scoped through portalled c
   expect(screen.getByRole("listbox").closest("[data-mt-theme-preset]")).toHaveAttribute("data-mt-theme-preset", "original");
 });
 
-it("opts into Quiet locally and carries it through a portalled Select without changing other presets", () => {
+it("uses a custom preset locally and carries it through a portalled Select without changing other presets", () => {
+  const preset = { id: "custom-roles", name: "Custom roles", tokens: { "--mt-radius-control": "7px" } } as const;
   render(<MtoneProvider>
-    <MtoneScope data-testid="quiet-neighbor" />
-    <MtoneScope themePreset={mtoneQuietTheme} theme="dark" data-testid="quiet-root">
-      <MtoneScope data-testid="quiet-nested">
-        <Select label="Quiet scope" defaultOpen options={[{ value: "docs", label: "Docs" }]} />
+    <MtoneScope data-testid="roles-neighbor" />
+    <MtoneScope themePreset={preset} theme="dark" data-testid="roles-root">
+      <MtoneScope data-testid="roles-nested">
+        <Select label="Custom roles scope" defaultOpen options={[{ value: "docs", label: "Docs" }]} />
       </MtoneScope>
-      <MtoneScope themePreset={mtoneAzureTheme} data-testid="quiet-reset" />
+      <MtoneScope themePreset={mtoneAzureTheme} data-testid="roles-reset" />
     </MtoneScope>
   </MtoneProvider>);
-  for (const id of ["quiet-root", "quiet-nested"]) {
-    expect(screen.getByTestId(id)).toHaveAttribute("data-mt-theme-preset", "quiet");
+  for (const id of ["roles-root", "roles-nested"]) {
+    expect(screen.getByTestId(id)).toHaveAttribute("data-mt-theme-preset", "custom-roles");
     expect(screen.getByTestId(id)).toHaveAttribute("data-mt-theme", "dark");
   }
-  expect(screen.getByTestId("quiet-reset")).toHaveAttribute("data-mt-theme-preset", "azure");
-  expect(screen.getByTestId("quiet-neighbor")).toHaveAttribute("data-mt-theme-preset", "azure");
-  expect(screen.getByRole("listbox").closest("[data-mt-theme-preset]")).toHaveAttribute("data-mt-theme-preset", "quiet");
+  expect(screen.getByTestId("roles-reset")).toHaveAttribute("data-mt-theme-preset", "azure");
+  expect(screen.getByTestId("roles-neighbor")).toHaveAttribute("data-mt-theme-preset", "azure");
+  expect(screen.getByRole("listbox").closest("[data-mt-theme-preset]")).toHaveAttribute("data-mt-theme-preset", "custom-roles");
 });

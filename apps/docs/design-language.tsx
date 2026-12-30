@@ -1,5 +1,3 @@
-import { useState } from "react";
-import { Folder, Home, Search, Plus } from "lucide-react";
 import * as M from "../../packages/mtone/src";
 import { focusDocSection } from "./doc-section";
 import { componentDocGroups } from "./catalog";
@@ -9,7 +7,6 @@ import "./design-language.css";
 
 export const designLanguageHref = "#/design-language";
 export const designLanguageSections = [
-  ["quiet", "Quiet UI 对比"],
   ["color", "配色与对比"],
   ["feedback", "成功、警告与错误"],
   ["type", "排版与密度"],
@@ -45,54 +42,6 @@ function DesignHeading({ id }: { id: (typeof designLanguageSections)[number][0] 
   return <h2 id={`design-language-${id}`} tabIndex={-1}>{sections[id]}</h2>;
 }
 
-function QuietComparison() {
-  const [mode, setMode] = useState<"light" | "dark">("light");
-  const [active, setActive] = useState("projects");
-  return <>
-    <div className="design-language-example" role="group" aria-label="A/B 对比模式">
-      {(["light", "dark"] as const).map(value => <M.Button key={value}
-        variant={mode === value ? "solid" : "outline"} aria-pressed={mode === value}
-        onClick={() => setMode(value)}>{value === "light" ? "浅色" : "深色"}</M.Button>)}
-    </div>
-    <div className="design-quiet-comparison">
-      {([M.mtoneAzureTheme, M.mtoneQuietTheme] as const).map((preset, index) =>
-        <M.MtoneScope key={preset.id} theme={mode} themePreset={preset}
-          role="region" aria-label={index ? "B Quiet UI" : "A 澄蓝"} className="design-quiet-sample">
-          <strong>{index ? "B · Quiet UI" : "A · 澄蓝（默认）"}</strong>
-          <M.Sidebar>
-            <M.NavGroup label="工作区" divider={false}>
-              <M.NavItem icon={<Home />} active={active === "home"} onClick={() => setActive("home")}>概览</M.NavItem>
-              <M.NavItem icon={<Folder />} active={active === "projects"} onClick={() => setActive("projects")}>项目资料库</M.NavItem>
-            </M.NavGroup>
-          </M.Sidebar>
-          <M.Card title="项目资料库" extra={<M.Button size="sm" variant="solid" leftSection={<Plus />}>新建</M.Button>}>
-            <div className="design-quiet-controls">
-              <M.Input aria-label="搜索项目" placeholder="搜索项目" prefix={<Search />} />
-              <M.Select label="状态" defaultValue="all" options={[{ value: "all", label: "全部" }, { value: "active", label: "进行中" }]} />
-            </div>
-            <M.Table bordered highlightOnHover>
-              <thead><tr><th scope="col">项目名称</th><th scope="col">状态</th></tr></thead>
-              <tbody>
-                <tr><td>组件文档</td><td><M.Status tone="blue">进行中</M.Status></td></tr>
-                <tr><td>资料归档</td><td><M.Status tone="green">已完成</M.Status></td></tr>
-              </tbody>
-            </M.Table>
-            <div className="design-quiet-actions"><M.Button variant="outline" size="sm">导出</M.Button><M.Button variant="ghost" size="sm">筛选</M.Button></div>
-          </M.Card>
-        </M.MtoneScope>
-      )}
-    </div>
-    <p>两个示例使用同一组实际组件和状态，不改变控件高度。数据的普通状态推荐 Status（圆点＋文字），Tag 保留分类和强调语义，不由主题自动转换。Quiet UI 仅在显式启用时生效：</p>
-    <pre className="design-quiet-usage"><code>{'import { MtoneProvider, mtoneQuietTheme } from "@bixlab/mtone";\n<MtoneProvider theme="system" themePreset={mtoneQuietTheme}>…</MtoneProvider>'}</code></pre>
-    <ul className="notes">
-      <li>形状：<code>--mt-radius-control</code> 6px、<code>--mt-radius-panel</code> 8px、<code>--mt-radius-overlay</code> 10px；独立图片、圆形图标和无边框区域保留专用规则。</li>
-      <li>边界：<code>--mt-border-control</code> 辨认输入/选择控件，<code>--mt-border-divider</code> 用于内容分隔；不代替错误或警告边线。<code>--mt-surface-navigation</code> 区分侧栏和正文。</li>
-      <li>字色：正文仍显式使用 <code>--mt-text</code>，组件默认 <code>--mt-fg-text</code>；叶导航项选中与表头可使用适度字重，父级字重仍由 NavSubmenu 现有选项控制。</li>
-      <li>键盘：<code>--mt-focus-keyboard</code> 为已有 1px 焦点边界或轮廓提供对比充分的蓝色，鼠标焦点、错误、禁用和选中状态保留独立角色。控件边界对正文白底/深底的对比度为 3.16:1 / 4.10:1，键盘焦点为 4.47:1 / 9.20:1；自定义主题仍需实测相邻颜色。<code>--mt-motion-interaction-duration</code> 140ms，仅用于原有短过渡，减少动态效果模式不新增动效。</li>
-    </ul>
-  </>;
-}
-
 export function DesignLanguage() {
   return (
     <article className="design-language">
@@ -107,11 +56,6 @@ export function DesignLanguage() {
           }}>{label}</a>;
         })}
       </nav>
-
-      <section>
-        <DesignHeading id="quiet" />
-        <QuietComparison />
-      </section>
 
       <section>
         <DesignHeading id="color" />

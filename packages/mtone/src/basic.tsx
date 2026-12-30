@@ -43,12 +43,6 @@ export const mtoneAzureTheme: MtoneThemePreset = Object.freeze({
   name: "澄蓝",
 });
 
-/** Optional Quiet UI: visual roles only, with Azure state colors. */
-export const mtoneQuietTheme: MtoneThemePreset = Object.freeze({
-  id: "quiet",
-  name: "Quiet UI",
-});
-
 const darkModeQuery = "(prefers-color-scheme: dark)";
 const lightSnapshot = () => false;
 function systemIsDark() {

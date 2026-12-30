@@ -7,7 +7,7 @@ import { ComponentExample } from "../apps/docs/examples";
 import { docSections, parseRoute, searchDocs } from "../apps/docs/docs-app";
 // These supporting exports share a component guide instead of having standalone pages.
 const nonStandaloneExports = [
-  "cn", "useMtone", "useToast", "getMentions", "mtoneOriginalTheme", "mtoneAzureTheme", "mtoneQuietTheme",
+  "cn", "useMtone", "useToast", "getMentions", "mtoneOriginalTheme", "mtoneAzureTheme",
   "ShortcutScope", "useShortcut", "formatShortcut", "TooltipProvider",
   "moveTreeItem", "getTreeNodeInfo",
   "BreadcrumbProvider", "useBreadcrumbs",
@@ -23,6 +23,7 @@ describe("documentation", () => {
       .toEqual([...names, "Input.Number"].sort());
     expect(componentDocs.filter((d) => d.packageName).map((d) => [d.name,d.packageName])).toEqual([["BlockEditor","@bixlab/mtone-blockeditor"]]);
     expect(M).not.toHaveProperty("BlockEditor");
+    expect(M).not.toHaveProperty("mtoneQuietTheme");
     expect(docSections.BlockEditor.find((d) => d.id === "formats")?.source).toContain('from "@bixlab/mtone-blockeditor"');
     const blockEditorDoc = componentDocs.find(({ name }) => name === "BlockEditor")!;
     expect(blockEditorDoc.code).toContain('import "@bixlab/mtone-blockeditor/styles.css"');

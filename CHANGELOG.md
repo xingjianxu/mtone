@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Remove the optional Quiet UI theme preset, its public export and dedicated documentation/preview; Azure, Original, custom themes, and semantic styling tokens remain available.
+
 ## 6.1.0
 
 - Card hoverable adds a subtle shadow and a 2px lift with a 140ms transition. Add optional yellow, green, blue and pink decorative backgrounds with coordinated borders and light/dark presets. Reduced motion keeps shadow only.

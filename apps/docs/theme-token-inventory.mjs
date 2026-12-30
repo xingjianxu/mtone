@@ -68,7 +68,7 @@ export function buildThemeTokenReference(root = project) {
           const selector = d.parent?.selector ?? "";
           const mode = selector.includes('data-mt-theme="dark"') || d.parent?.parent?.params?.includes("dark") ? "深色"
             : selector.includes('data-mt-theme="light"') ? "浅色" : "";
-          const preset = selector.includes('data-mt-theme-preset="quiet"') && selector.includes('data-mt-theme-preset="azure"') ? "澄蓝 / Quiet" : selector.includes('data-mt-theme-preset="quiet"') && !selector.includes(":not(") ? "Quiet" : selector.includes('data-mt-theme-preset="azure"') ? "澄蓝" : "";
+          const preset = selector.includes('data-mt-theme-preset="azure"') ? "澄蓝" : "";
           const context = shared ? [preset, mode].filter(Boolean).join(" · ") : "组件内";
           const set = declared.get(d.prop) ?? new Map();
           const value = compact(d.value);

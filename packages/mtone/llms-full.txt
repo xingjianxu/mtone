@@ -14,7 +14,7 @@ This file describes this package checkout, not necessarily the latest published 
 - Consumers do not need to install/configure Tailwind or copy component source. Base UI and Lucide are package dependencies.
 - Optional provider: <MtoneProvider locale="zh"><Button>保存</Button></MtoneProvider>. Locale: zh | en. Default single-line controls use a unified 32px baseline; density is no longer a provider prop. Independent size variants and CSS token customization remain available. Provider tokens are CSS custom properties.
 - Color theme: <MtoneProvider theme="system">…</MtoneProvider> follows the OS in real time. Use light or dark to override. Without an explicit theme, top-level providers remain light; nested MtoneScope can override and floats inherit their React scope. The library does not store the choice.
-- Theme presets: Azure (澄蓝), exported as mtoneAzureTheme, is the default. Set themePreset={mtoneOriginalTheme} to opt into the previous Original (原调) palette. Azure uses a pale-blue selection surface, deep-blue selected ink and deep-blue on-state controls in light mode; dark mode uses a contrast-matched counterpart. Pass themePreset={{ id, name, tokens, light, dark }} to MtoneProvider or MtoneScope. Shared tokens apply in both modes, mode-specific overrides follow theme, and Provider tokens win as local overrides. Optional mtoneQuietTheme keeps Azure state colors, compact heights and row gaps, with 6/8/10px control/panel/overlay radii, distinct control borders and dividers, navigation surface and keyboard-focus colors, and 140ms paint transitions. Use themePreset={mtoneQuietTheme} on MtoneProvider or MtoneScope; default Azure remains unchanged. Use Status (dot + text) for routine row metadata, not a global Tag conversion. Prefer semantic variables --mt-radius-control, --mt-radius-panel, --mt-radius-overlay, --mt-border-control, --mt-border-divider, --mt-surface-navigation and --mt-focus-keyboard; preserve explicit component overrides. See https://xingjianxu.github.io/mtone/#/design-language?section=quiet. Defaults retain a 32px control height, 4px radius and a shared 3px compact option-row gap. See https://xingjianxu.github.io/mtone/#/theme for semantic colors, shared control sizes and spacing tokens, and an interactive example.
+- Theme presets: Azure (澄蓝), exported as mtoneAzureTheme, is the default. Set themePreset={mtoneOriginalTheme} to opt into the previous Original (原调) palette. Azure uses a pale-blue selection surface, deep-blue selected ink and deep-blue on-state controls in light mode; dark mode uses a contrast-matched counterpart. Pass themePreset={{ id, name, tokens, light, dark }} to MtoneProvider or MtoneScope. Shared tokens apply in both modes, mode-specific overrides follow theme, and Provider tokens win as local overrides. Use Status (dot + text) for routine row metadata, not a global Tag conversion. Prefer semantic variables --mt-radius-control, --mt-radius-panel, --mt-radius-overlay, --mt-border-control, --mt-border-divider, --mt-surface-navigation and --mt-focus-keyboard; preserve explicit component overrides. See https://xingjianxu.github.io/mtone/#/design-language. Defaults retain a 32px control height, 4px radius and a shared 3px compact option-row gap. See https://xingjianxu.github.io/mtone/#/theme for semantic colors, shared control sizes and spacing tokens, and an interactive example.
 - Interactive components need a client boundary in React Server Component frameworks.
 
 ## AI coding guidance
@@ -3746,17 +3746,16 @@ export default function Demo() {
 
 ### MtoneProvider
 
-- [MtoneProvider](https://xingjianxu.github.io/mtone/#/components/MtoneProvider): 应用级配置上下文，统一设置明暗主题、主题预设（澄蓝 / 原调 / Quiet UI / 自定义）、界面语言与 CSS 变量。
+- [MtoneProvider](https://xingjianxu.github.io/mtone/#/components/MtoneProvider): 应用级配置上下文，统一设置明暗主题、主题预设（澄蓝 / 原调 / 自定义）、界面语言与 CSS 变量。
 - [MtoneProvider plain-text reference](https://xingjianxu.github.io/mtone/components/MtoneProvider/llms.txt)
-- Import: MtoneProvider, mtoneAzureTheme, mtoneOriginalTheme, mtoneQuietTheme, Button from @bixlab/mtone
+- Import: MtoneProvider, mtoneAzureTheme, mtoneOriginalTheme, Button from @bixlab/mtone
 - children: ReactNode. 组件内容。
 - locale: "zh" | "en" (default: zh). 内置控件文案语言。
 - theme: MtoneTheme ("light" | "dark" | "system") (default: 最外层为 light). 浅色、深色或实时跟随设备设置；省略时继承上层主题。
-- themePreset: MtoneThemePreset (default: 继承上层；最外层为 mtoneAzureTheme（澄蓝）). 独立于明暗模式的设计预设。显式传入 mtoneOriginalTheme 可切回原调，mtoneQuietTheme 启用可选 Quiet UI。
+- themePreset: MtoneThemePreset (default: 继承上层；最外层为 mtoneAzureTheme（澄蓝）). 独立于明暗模式的设计预设。显式传入 mtoneOriginalTheme 可切回原调，也可传入自定义预设。
 - tokens: Tokens. CSS 自定义属性与 CSSProperties。组件默认字色由 --mt-fg-text 控制；--mt-text 只供应用正文显式读取。可覆盖 --mt-fg-secondary、--mt-muted、--mt-fg-disabled 等语义色。
 - alert: AlertDefaults. 配置子树内 Alert 的状态图标、关闭图标及 showIcon / variant 默认值；实例可覆写。
 - 默认采用浅色「澄蓝」主题与中文界面；传入 theme="system" 可实时跟随操作系统明暗模式。
-- Quiet UI 保持控件高度、颜色角色和 API，使用 6/8/10px 控件/面板/浮层圆角以及独立控件边界、分隔线、导航表面、键盘焦点与动效语义变量。
 - 组件库内置预编译 CSS，无需宿主配置 Tailwind；弹窗与下拉浮层会自动继承所在 Provider 的主题上下文。
 - 主题通过 CSS 变量生效（非 Shadow DOM 隔离）；浮层默认 z-index 为 1200–1300。
 
@@ -3778,7 +3777,7 @@ export default function Demo() {
 - Import: MtoneScope, MtoneProvider, Button from @bixlab/mtone
 - children: ReactNode. 组件内容。
 - theme: MtoneTheme ("light" | "dark" | "system") (default: 继承上层主题). 仅覆盖此作用域及其浮层的颜色模式。
-- themePreset: MtoneThemePreset (default: 继承上层；最外层为 mtoneAzureTheme). 覆盖当前区域及其浮层的设计预设，例如 mtoneOriginalTheme 或 mtoneQuietTheme。
+- themePreset: MtoneThemePreset (default: 继承上层；最外层为 mtoneAzureTheme). 覆盖当前区域及其浮层的设计预设，例如 mtoneOriginalTheme 或自定义预设。
 - 原生属性: HTMLAttributes. 支持对应元素的 className、style 与适用的 DOM 属性；以 TypeScript 定义为准。
 - 适合在浅色页面中嵌入深色预览区或局部换肤；未显式覆盖的语言与主题变量仍自动继承外层 MtoneProvider。
 

@@ -420,7 +420,7 @@ function Theme() {
         />
         <p>
           <code>theme</code> 支持 <code>light</code>、<code>dark</code> 与 <code>system</code>（实时跟随系统设置）；未指定时默认浅色。
-          <code>themePreset</code> 决定配色与圆角间距，默认采用「澄蓝」，也可切回「原调」、启用 Quiet UI 或传入自定义预设。
+          <code>themePreset</code> 决定配色与圆角间距，默认采用「澄蓝」，也可切回「原调」 或传入自定义预设。
           弹窗、下拉菜单等浮层会自动继承所属作用域的主题。Provider 本身不填充页面背景，可在应用容器上使用 <code>background: var(--mt-bg)</code>。
         </p>
         <p>

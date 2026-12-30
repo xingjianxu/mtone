@@ -1,7 +1,7 @@
 import React from "react";
 import {
   Button, Input, MtoneScope, NavGroup, NavItem, Select, Switch,
-  mtoneAzureTheme, mtoneOriginalTheme, mtoneQuietTheme, type MtoneTheme, type MtoneThemePreset,
+  mtoneAzureTheme, mtoneOriginalTheme, type MtoneTheme, type MtoneThemePreset,
 } from "../../packages/mtone/src";
 import { CodeBlock } from "./code-block";
 
@@ -47,7 +47,6 @@ const meadow: MtoneThemePreset = {
 const presets = [
   [mtoneAzureTheme, "澄蓝（Azure，默认）"],
   [mtoneOriginalTheme, "原调（Original）"],
-  [mtoneQuietTheme, "Quiet UI（可选）"],
   [meadow, "苔绿（自定义示例）"],
 ] as const;
 
@@ -97,12 +96,11 @@ export function ThemePlayground() {
           </div>
         </div>
       </MtoneScope>
-      <p>「澄蓝」是内置默认主题：浅色模式用浅蓝选中背景和深蓝文字，开关及切换按钮开启时用深蓝。仍可选「原调」保留原来的配色。Quiet UI 保留澄蓝选中配色与控件高度，仅优化视觉层级。「苔绿」只用于演示自定义配色。</p>
-      <CodeBlock code={`import { MtoneProvider, mtoneOriginalTheme, mtoneQuietTheme, type MtoneThemePreset } from "@bixlab/mtone";
+      <p>「澄蓝」是内置默认主题：浅色模式用浅蓝选中背景和深蓝文字，开关及切换按钮开启时用深蓝。仍可选「原调」保留原来的配色。「苔绿」只用于演示自定义配色。</p>
+      <CodeBlock code={`import { MtoneProvider, mtoneOriginalTheme, type MtoneThemePreset } from "@bixlab/mtone";
 
 // 不指定 themePreset 时使用澄蓝（mtoneAzureTheme）。
 // 原调：themePreset={mtoneOriginalTheme}。
-// Quiet UI：themePreset={mtoneQuietTheme}（可选，不改变尺寸）。
 const meadow: MtoneThemePreset = ${JSON.stringify(meadow, null, 2)};
 
 <MtoneProvider themePreset={meadow} theme="system">
