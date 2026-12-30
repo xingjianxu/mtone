@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 7.0.0
 
 - Declare the default Card header minimum height as 32px and reduce medium header vertical padding to 4px. Preserve natural growth and the distinct small-header token.
 
-- Remove the optional Quiet UI theme preset, its public export and dedicated documentation/preview; Azure, Original, custom themes, and semantic styling tokens remain available.
+- **Breaking:** Remove the optional Quiet UI theme preset, its public export and dedicated documentation/preview; Azure, Original, custom themes, and semantic styling tokens remain available.
+
+### BlockEditor 3.0.1 (separate package)
+
+- Accept mtone 7.x alongside 6.x. No editor API or saved document format changes.
 
 ## 6.1.0
 

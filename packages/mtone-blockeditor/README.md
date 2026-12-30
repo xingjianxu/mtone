@@ -6,7 +6,7 @@ for role-specific theme overrides. Default editor spacing is unchanged.
 
 An optional React block editor using mtone controls and the BlockNote editing engine. The package is not part of, installed by, or exported by `@bixlab/mtone`.
 
-Install `npm install @bixlab/mtone @bixlab/mtone-blockeditor` and import both stylesheets:
+BlockEditor 3.0.1 supports mtone 6.x and 7.x. Install `npm install @bixlab/mtone @bixlab/mtone-blockeditor` and import both stylesheets:
 
 ```tsx
 "use client";

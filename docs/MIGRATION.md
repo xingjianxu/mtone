@@ -1,9 +1,15 @@
+# mtone 7.0.0 / BlockEditor 3.0.1: Quiet UI removal and Card header
+
+- Remove the former `mtoneQuietTheme` import and the corresponding `themePreset` selection. Omit the preset to use Azure (default), choose `mtoneOriginalTheme` for Original, or supply your own preset. Generic semantic CSS tokens remain available; there is no compatibility alias.
+- Card medium header now uses `--mt-card-header-height: 32px` as a minimum. Use `tokens={{ headerHeight: 42 }}` on a Card or override the CSS variable on a theme scope to restore the previous minimum. Tall contents can still expand; the separate small header remains unchanged.
+- Upgrade applications using BlockEditor together: `npm install @bixlab/mtone@^7 @bixlab/mtone-blockeditor@^3.0.1`. BlockEditor 3.0.1 supports both mtone 6.x and 7.x without an editor API or saved document migration.
+
 # mtone 6.0.0 / BlockEditor 3.0.0: text color roles
 
 - Rename component color overrides from `--mt-fg` to `--mt-fg-text` in theme declarations and `var()` references. The old name is no longer read.
 - `--mt-text` now supplies the original foreground values for explicitly styled application prose. If a component previously used your `--mt-text` override, migrate the component override to `--mt-fg-text`.
 - Selected, placeholder, validation and feedback tokens keep their explicit roles. See [text hierarchy](COLOR-TOKENS.md#text-hierarchy).
-- If you use BlockEditor, upgrade both packages together: `npm install @bixlab/mtone@^6 @bixlab/mtone-blockeditor@^3`. BlockEditor 3 requires mtone 6; the editor API and saved document format are unchanged.
+- If you use BlockEditor, upgrade both packages together: `npm install @bixlab/mtone@^6 @bixlab/mtone-blockeditor@^3`. BlockEditor 3.0.0 requires mtone 6; the editor API and saved document format are unchanged.
 - Toolbar defaults to `size="sm"` and sets the size of supported controls, even where they specify a size themselves. Set the size on the Toolbar to retain a larger presentation.
 
 # mtone 4.0.0 / BlockEditor 2.0.0: numeric spacing tokens removed
